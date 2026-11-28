@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f6ae1b">
+<title>Book a call | Demo concept for Leaders Who Coach</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/leaders-who-coach/style.css">
+</head>
+<body>
+<div class="demobar">Demo concept by Murtaza Mustafa. Not the official Leaders Who Coach website. No email is sent and nothing leaves your browser.</div>
+<header><nav class="wrap nav" aria-label="Demo pages"><a class="brand" href="/leaders-who-coach">Leaders Who Coach <span class="tag">demo</span></a><ul><li><a href="/leaders-who-coach">Overview</a></li><li><a href="/leaders-who-coach/book" aria-current="page">Book a call</a></li><li><a href="/leaders-who-coach/white-paper">White paper</a></li><li><a href="/leaders-who-coach/follow-up">Follow up</a></li><li><a href="/leaders-who-coach/pipeline">Team view</a></li></ul></nav></header>
+<main>
+
+<div class="wrap">
+<section><h1>Book a conversation</h1><p>Tell us what you are exploring and pick a time that suits you.</p></section>
+<form id="f">
+<div class="card">
+<h3>What would you like to talk about?</h3><div class="chips" id="topics"></div>
+<h3>Pick a day</h3><div class="chips" id="days"></div>
+<h3>Pick a time</h3><p class="small muted" id="tz"></p><div class="chips" id="times"></div>
+<h3>Your details</h3><p class="small muted">Use made up details if you like.</p>
+<div class="grid"><label>Name<input id="name" required autocomplete="off"></label><label>Work email<input id="email" type="email" required autocomplete="off"></label><label>Organization<input id="org" required autocomplete="off"></label></div>
+<button class="btn" id="go" disabled>Confirm the call</button><span class="small muted" id="hint">Choose a topic, day and time first.</span>
+</div></form>
+<section id="out" class="hidden" aria-live="polite"></section>
+</div>
+</main>
+<footer><div class="wrap">
+<p>Built by Murtaza Mustafa, Business Automation, Karachi, Pakistan.<br>Reply: <a href="mailto:murtazamustafaa02@gmail.com?subject=Leaders%20Who%20Coach%20demo">murtazamustafaa02@gmail.com</a></p>
+<p class="small">Program facts are taken from <a href="https://www.leaderswhocoach.com/" rel="noopener">leaderswhocoach.com</a>. Email wording, contacts and times shown here are samples for you to change.</p>
+</div></footer>
+<script src="/leaders-who-coach/app.js"></script>
+<script>
+const pick={};
+const $=id=>document.getElementById(id);
+function chips(box,list,key){list.forEach(([label,val])=>{const b=el('button',{type:'button',class:'chip','aria-pressed':'false',onclick:()=>{[...$(box).children].forEach(c=>c.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');pick[key]={label,val};if(key==='day')times();ready()}},label);$(box).append(b)})}
+function ready(){const ok=pick.topic&&pick.day&&pick.time;$('go').disabled=!ok;$('hint').textContent=ok?'':'Choose a topic, day and time first.'}
+chips('topics',['Essentials program','Custom program for our organization','Executive or team coaching','Speaking'].map(t=>[t,t]),'topic');
+const days=[];let d=new Date();while(days.length<6){d.setDate(d.getDate()+1);if(d.getDay()%6)days.push([d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}),new Date(d)])}
+chips('days',days,'day');
+$('tz').textContent='Sample availability. The live version would show your real free times in the visitor time zone.';
+function times(){$('times').textContent='';delete pick.time;chips('times',[[9,0],[10,30],[13,0],[15,0]].map(([h,m])=>{const x=pick.day.val;const t=new Date(x.getFullYear(),x.getMonth(),x.getDate(),h,m);return [t.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}),t]}),'time')}
+$('f').addEventListener('submit',e=>{e.preventDefault();
+const name=$('name').value.trim(),org=$('org').value.trim(),email=$('email').value.trim(),first=name.split(' ')[0];
+const when=pick.day.label+' at '+pick.time.label,topic=pick.topic.val;
+addLead({name,org,email,source:'Booked a call',detail:topic+', '+when,tags:['Call booked',topic]});
+const o=$('out');o.textContent='';o.classList.remove('hidden');
+o.append(el('h2',{},'Booked. Here is what happens next.'),el('p',{class:'done'},topic+': '+when),
+mail('Sent at once to '+email,'Your conversation with Leaders Who Coach','Hi '+first+',\n\nYour conversation is set for '+when+'.\nTopic: '+topic+'.\n\nBefore we talk, one question to think about: where would better coaching conversations help '+org+' most?\n\nDeb'),
+mail('24 hours before','Tomorrow: our conversation','Hi '+first+',\n\nA quick reminder that we meet at '+pick.time.label+' tomorrow. Reply to this email if you need another time.\n\nDeb'),
+mail('1 hour before','Starting in an hour','Hi '+first+',\n\nSee you shortly. Your joining link would appear here.\n\nDeb'),
+el('a',{class:'btn',href:'/leaders-who-coach/pipeline'},'See it in the team view'));
+o.scrollIntoView({behavior:'smooth'})});
+</script>
+</body>
+</html>

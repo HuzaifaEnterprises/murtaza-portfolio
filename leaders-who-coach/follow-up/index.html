@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f6ae1b">
+<title>Follow up | Demo concept for Leaders Who Coach</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/leaders-who-coach/style.css">
+</head>
+<body>
+<div class="demobar">Demo concept by Murtaza Mustafa. Not the official Leaders Who Coach website. No email is sent and nothing leaves your browser.</div>
+<header><nav class="wrap nav" aria-label="Demo pages"><a class="brand" href="/leaders-who-coach">Leaders Who Coach <span class="tag">demo</span></a><ul><li><a href="/leaders-who-coach">Overview</a></li><li><a href="/leaders-who-coach/book">Book a call</a></li><li><a href="/leaders-who-coach/white-paper">White paper</a></li><li><a href="/leaders-who-coach/follow-up" aria-current="page">Follow up</a></li><li><a href="/leaders-who-coach/pipeline">Team view</a></li></ul></nav></header>
+<main>
+
+<div class="wrap"><section><h1>Follow up that sounds like you</h1><p>Choose who the person is. Each sequence stops as soon as they book a call or reply. All wording is a draft for you to edit.</p>
+<div class="chips" id="who"></div></section><div id="seq" aria-live="polite"></div></div>
+</main>
+<footer><div class="wrap">
+<p>Built by Murtaza Mustafa, Business Automation, Karachi, Pakistan.<br>Reply: <a href="mailto:murtazamustafaa02@gmail.com?subject=Leaders%20Who%20Coach%20demo">murtazamustafaa02@gmail.com</a></p>
+<p class="small">Program facts are taken from <a href="https://www.leaderswhocoach.com/" rel="noopener">leaderswhocoach.com</a>. Email wording, contacts and times shown here are samples for you to change.</p>
+</div></footer>
+<script src="/leaders-who-coach/app.js"></script>
+<script>
+const S={
+'White paper reader':[['Day 2','One idea to try this week','Hi {first},\n\nOne of the four core coaching skills is listening actively. In your next one to one, try letting the other person finish, then ask one more question before offering advice.\n\nDeb'],
+['Day 6','Where would coaching help most?','Hi {first},\n\nThink of one team where better conversations would change results. If you like, we can talk it through.\n\n[ Book a conversation ]\n\nDeb'],
+['Day 12','The January Essentials series','Hi {first},\n\nOur live virtual Essentials series runs January 12, 14 and 20, 2027, from 8:30 am to 12:15 pm Pacific (11:30 am to 3:15 pm Eastern).\n\n[ See the program ]\n\nDeb']],
+'Assessment taker':[['Same day','Your readiness assessment: a next step','Hi {first},\n\nThank you for completing the assessment. If it raised questions about your organization, I am happy to go through them with you.\n\n[ Book a conversation ]\n\nDeb'],
+['Day 5','Four skills leaders can learn','Hi {first},\n\nOur model has four core skills: listening actively, coaching questions, encouragement and creating ownership. Which would help your leaders most right now?\n\nDeb'],
+['Day 10','Two ways to begin','Hi {first},\n\nSome organizations start with our Essentials series. Others start with a custom program built around an initial assessment. We can help you choose.\n\n[ Book a conversation ]\n\nDeb']],
+'Essentials registrant':[['On registration','You are in','Hi {first},\n\nThank you for registering for Leaders Who Coach Essentials. Your session dates and joining details would appear here.\n\nDeb'],
+['2 days before','Before our first session','Hi {first},\n\nBring one real situation where you would like to coach rather than direct. We will use it.\n\nDeb'],
+['30 days after','How is the coaching going?','Hi {first},\n\nAhead of your follow through session, what has been easiest to use, and what has been hardest?\n\nDeb']]};
+const who=document.getElementById('who'),seq=document.getElementById('seq');
+function show(k,b){[...who.children].forEach(c=>c.setAttribute('aria-pressed',c===b));seq.textContent='';S[k].forEach(([w,s,t])=>seq.append(mail(w,s,t.replace('{first}','Alex'))))}
+Object.keys(S).forEach((k,i)=>{const b=el('button',{type:'button',class:'chip',onclick:()=>show(k,b)},k);who.append(b);if(!i)show(k,b)});
+</script>
+</body>
+</html>

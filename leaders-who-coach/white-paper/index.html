@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f6ae1b">
+<title>White paper | Demo concept for Leaders Who Coach</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/leaders-who-coach/style.css">
+</head>
+<body>
+<div class="demobar">Demo concept by Murtaza Mustafa. Not the official Leaders Who Coach website. No email is sent and nothing leaves your browser.</div>
+<header><nav class="wrap nav" aria-label="Demo pages"><a class="brand" href="/leaders-who-coach">Leaders Who Coach <span class="tag">demo</span></a><ul><li><a href="/leaders-who-coach">Overview</a></li><li><a href="/leaders-who-coach/book">Book a call</a></li><li><a href="/leaders-who-coach/white-paper" aria-current="page">White paper</a></li><li><a href="/leaders-who-coach/follow-up">Follow up</a></li><li><a href="/leaders-who-coach/pipeline">Team view</a></li></ul></nav></header>
+<main>
+
+<div class="wrap"><section><h1>Building a Coaching Culture</h1><p>Request the white paper and it arrives straight away.</p></section>
+<div class="grid">
+<form class="card top" id="f"><h3>Send me the white paper</h3><p class="small muted">Use made up details if you like.</p>
+<label>Name<input id="name" required autocomplete="off"></label><label>Work email<input id="email" type="email" required autocomplete="off"></label><label>Organization<input id="org" autocomplete="off"></label>
+<label>What brings you here?<select id="why"><option>Exploring a coaching culture</option><option>Developing our leaders</option><option>Improving team performance</option></select></label>
+<button class="btn">Send it to me</button></form>
+<div class="card"><h3>Why coach?</h3><ul><li>More committed people</li><li>Higher performing teams</li><li>Greater innovation</li><li>Sustained results</li></ul><p class="small muted">The four results listed on your home page.</p></div>
+</div>
+<section id="out" class="hidden" aria-live="polite"></section></div>
+</main>
+<footer><div class="wrap">
+<p>Built by Murtaza Mustafa, Business Automation, Karachi, Pakistan.<br>Reply: <a href="mailto:murtazamustafaa02@gmail.com?subject=Leaders%20Who%20Coach%20demo">murtazamustafaa02@gmail.com</a></p>
+<p class="small">Program facts are taken from <a href="https://www.leaderswhocoach.com/" rel="noopener">leaderswhocoach.com</a>. Email wording, contacts and times shown here are samples for you to change.</p>
+</div></footer>
+<script src="/leaders-who-coach/app.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+$('f').addEventListener('submit',e=>{e.preventDefault();
+const name=$('name').value.trim(),email=$('email').value.trim(),org=$('org').value.trim()||'Not given',why=$('why').value;
+addLead({name,org,email,source:'White paper request',detail:why,tags:['White paper',why]});
+const o=$('out');o.textContent='';o.classList.remove('hidden');
+o.append(el('h2',{},'Delivered'),
+mail('Sent at once to '+email,'Your white paper: Building a Coaching Culture','Hi '+name.split(' ')[0]+',\n\nThank you for asking. Here is the white paper.\n\n[ Download link: your real white paper goes here ]\n\nYou told us you are '+why.toLowerCase()+'. If it helps to talk it through, you can pick a time on our booking page.\n\nDeb'),
+el('p',{},'Contact tagged: ',el('span',{class:'tag'},'White paper'),el('span',{class:'tag'},why)),
+el('a',{class:'btn',href:'/leaders-who-coach/follow-up'},'See what follows'),el('a',{class:'btn ghost',href:'/leaders-who-coach/pipeline'},'Team view'));
+o.scrollIntoView({behavior:'smooth'})});
+</script>
+</body>
+</html>
