@@ -70,6 +70,15 @@
           "value": "noindex, nofollow"
         }
       ]
+    },
+    {
+      "source": "/her",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     }
   ]
 }
