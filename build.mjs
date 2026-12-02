@@ -11,6 +11,14 @@ const OUT = process.env.OUT_DIR ? join(process.cwd(), process.env.OUT_DIR) : joi
 // When a custom domain is connected, change this one line (or set SITE_URL) and rebuild.
 const SITE = (process.env.SITE_URL || 'https://murtazamustafa.vercel.app').replace(/\/$/, '');
 const MAIL = 'murtazamustafaa02@gmail.com';
+const CALENDLY = 'https://calendly.com/murtazamustafaa02/automation-mapping';
+// Inline Calendly widget (used on the free process review and contact pages).
+const calendlyInline = `<div class="calendly-inline-widget" data-url="${CALENDLY}?hide_event_type_details=1&hide_gdpr_banner=1" style="min-width:320px;height:700px;"></div>
+<script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>`;
+// Floating "Schedule time with me" badge (used on every page that has no inline widget).
+const calendlyBadge = `<link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
+<script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
+<script type="text/javascript">window.addEventListener('load', function () { if (window.Calendly) Calendly.initBadgeWidget({ url: '${CALENDLY}', text: 'Schedule time with me', color: '#0069ff', textColor: '#ffffff', branding: true }); });</script>`;
 const LINKEDIN = 'https://www.linkedin.com/in/murtaza-mustafa2911';
 const DEMO = 'https://importdeskpro.vercel.app';
 const LOOM = 'https://www.loom.com/share/bba57e99701e4fc896fb9cb9f97edd1b';
@@ -28,8 +36,8 @@ const esc = (t) => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g
 const btn = (label, href, primary, ext) =>
   `<a class="btn ${primary ? 'btn-primary' : 'btn-secondary'}" href="${href}"${ext ? ' target="_blank" rel="noopener"' : ''}>${label}</a>`;
 // The free process review is the one primary action. "Book a call" is a quiet link unless it is the only button (p = true).
-const call = (p) => p ? btn('Book a call', `mailto:${MAIL}?subject=Book%20a%20call`, true)
-  : `<a class="btn btn-quiet" href="mailto:${MAIL}?subject=Book%20a%20call">Or book a call</a>`;
+const call = (p) => p ? btn('Book a call', '/free-process-review#book', true)
+  : `<a class="btn btn-quiet" href="/free-process-review#book">Or book a call</a>`;
 const review = (p) => btn('Request a free process review', '/free-process-review', p);
 const btns = (...b) => `<div class="btns">${b.join('')}</div>`;
 const arrow = (label, href, ext) =>
@@ -177,7 +185,7 @@ ${body}
   </div>
   <p class="footer-base">© 2026 Murtaza Mustafa</p>
 </div></footer>
-<script src="/assets/site.js?v=${V}" defer></script>${scripts}
+<script src="/assets/site.js?v=${V}" defer></script>${scripts}${body.includes('calendly-inline-widget') || noindex ? '' : calendlyBadge}
 </body>
 </html>
 `;
@@ -679,7 +687,7 @@ ${sec('What you get', 'A one-page map you keep', `
 <p>It's yours whether we work together or not.</p>`)}
 
 ${wide('How it works', null, `<ol class="steps">
-  <li><h3>Email me</h3><p>the process you want fixed, in a line or two.</p></li>
+  <li><h3>Book a time</h3><p>and tell me the process you want fixed, in a line or two.</p></li>
   <li><h3>We meet</h3><p>for 20 minutes on Google Meet. You walk me through it; I ask questions.</p></li>
   <li><h3>You get the map,</h3><p>on one page.</p></li>
 </ol>`)}
@@ -690,10 +698,12 @@ ${sec("Who it's for", null, '<p>Owners and operations heads at importers, distri
 
 ${sec("Why it's worth 20 minutes", null, "<p>At Huzaifa Enterprises, putting the ledgers in one place showed over $10K in unpaid balances that had been written in a diary and forgotten. You often can't see a leak until the process is drawn out.</p>")}
 
-<section class="section"><div class="wrap reveal"><div class="cta">
-  ${btn('Request a free process review', `mailto:${MAIL}?subject=Free%20process%20review`, true).replace('class="btn', 'style="margin:0" class="btn')}
-  <p>I reply within 24 hours.</p>
-</div></div></section>
+<section class="section" id="book"><div class="wrap reveal">
+  <h2>Pick a time</h2>
+  <p>Choose a slot that suits you. Calls run 20 minutes on Google Meet.</p>
+  ${calendlyInline}
+  <p>Prefer email? <a href="mailto:${MAIL}?subject=Free%20process%20review">Write to me</a> and I reply within 24 hours.</p>
+</div></section>
 `,
 });
 
@@ -714,6 +724,11 @@ ${pageHero('Contact', 'Contact Murtaza Mustafa',
   <li><span class="label">Phone / WhatsApp</span><a href="https://wa.me/923181253085" target="_blank" rel="noopener">+92 318 1253085</a></li>
   <li><span class="label">Location</span><span>Karachi, Pakistan</span></li>
 </ul>
+</div></section>
+
+<section class="section" id="book"><div class="wrap reveal">
+  <h2>Book a call</h2>
+  ${calendlyInline}
 </div></section>
 
 ${sec('Call hours', null, '<p>I take calls from 7am to 2pm US Central Time, Monday to Friday.</p>')}
