@@ -144,6 +144,14 @@ var SB_KEY='sb_publishable_CvdCOw8OMt3FP9TPMSxAGA_eovSaV2q';
 var sb=supabase.createClient(SB_URL,SB_KEY);
 var S={user:null,role:null,name:'',tz:undefined,billing:null,tick:null};
 var app=document.getElementById('app');
+var NIL='00000000-0000-0000-0000-000000000000';
+var PROGS={PTS:{name:'Psychic Training School',short:'PTS'},RR:{name:'Relationships + Regulation',short:'R+R'}};
+try{var sp0=sessionStorage.getItem('ttwh_prog');if(sp0&&PROGS[sp0])S.prog=sp0}catch(e){}
+function prog(){return S.prog||'PTS'}
+function setProg(c){S.prog=c;try{sessionStorage.setItem('ttwh_prog',c)}catch(e){}}
+var PKG={};
+function getPkg(code){code=code||prog();return PKG[code]?Promise.resolve(PKG[code]):sb.from('ttwh_packages').select('*').eq('code',code).maybeSingle().then(must).then(function(p){if(p)PKG[code]=p;return p})}
+function getPkgById(id){return sb.from('ttwh_packages').select('*').eq('id',id).maybeSingle().then(must)}
 
 /* ---------- helpers ---------- */
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -206,8 +214,8 @@ function lockOf(p,pct){
 var TABS=[['home','← Programs'],['overview','Overview'],['contracts','Contracts'],['payments','Payments'],['progress','Progress'],['updates','Updates'],['package','Package'],['qa','Q&A']];
 function shell(route,html){
   var tabs=TABS.slice();if(isAdmin())tabs.push(['timer','Timer']);
-  app.innerHTML='<header class="hero"><div class="wrap"><h1><span class="strip">ttwh</span> <span class="strip" style="transform:rotate(1deg)">package portal</span></h1><p>One private place for the contract, payments, progress and updates '+(route==='home'||route==='rr'?'for each program.':'for the Psychic Training School package.')+'</p><div id="qabanner"></div></div></header>'
-   +'<nav class="tabs" aria-label="Sections"><div class="wrap">'+(route==='home'||route==='rr'?'':tabs.map(function(t){return '<a href="#/'+t[0]+'"'+(route===t[0]?' class="on" aria-current="page"':'')+'>'+t[1]+'</a>'}).join(''))
+  app.innerHTML='<header class="hero"><div class="wrap"><h1><span class="strip">ttwh</span> <span class="strip" style="transform:rotate(1deg)">package portal</span></h1><p>One private place for the contract, payments, progress and updates '+(route==='home'?'for each program.':'for the '+PROGS[prog()].name+' package.')+'</p><div id="qabanner"></div></div></header>'
+   +'<nav class="tabs" aria-label="Sections"><div class="wrap">'+(route==='home'?'':tabs.map(function(t){return '<a href="#/'+t[0]+'"'+(route===t[0]?' class="on" aria-current="page"':'')+'>'+t[1]+'</a>'}).join(''))
    +'<button class="btn sm alt" id="logout">Sign out</button></div></nav><main><div class="wrap" id="page">'+html+'</div></main>';
   $('#logout').onclick=function(){S.user=null;S.role=null;sb.auth.signOut().then(function(){history.replaceState(null,'',location.pathname);loginView()},function(){history.replaceState(null,'',location.pathname);loginView()})};
 }
@@ -237,7 +245,7 @@ function boot(){
 function route(){
   if(S.tick){clearInterval(S.tick);S.tick=null}
   var h=(location.hash||'#/home').replace(/^#\//,'').split('/'),r=h[0]||'home';
-  var map={home:pHome,rr:pRR,overview:pOverview,contracts:pContracts,payments:pPayments,progress:pProgress,updates:pUpdates,package:pPackage,qa:pQA,timer:pTimer,invoice:pInvoice};
+  var map={home:pHome,rr:pRR,prog:pProg,overview:pOverview,contracts:pContracts,payments:pPayments,progress:pProgress,updates:pUpdates,package:pPackage,qa:pQA,timer:pTimer,invoice:pInvoice};
   if(!map[r]||(r==='timer'&&!isAdmin())){r='home'}
   if(r==='invoice'){app.innerHTML='<main><div class="wrap" id="page"></div></main>'}
   else shell(r,'<p>Loading…</p>');
@@ -248,46 +256,47 @@ window.addEventListener('hashchange',function(){if(S.user)route()});
 
 /* ---------- home ---------- */
 function qaWaiting(){
-  return Promise.all([sb.from('ttwh_qa_threads').select('id,status'),sb.from('ttwh_qa_messages').select('thread_id,author_id,created_at').order('created_at')]).then(function(r){
+  return getPkg().then(function(pkg){return Promise.all([sb.from('ttwh_qa_threads').select('id,status').eq('package_id',pkg?pkg.id:NIL),sb.from('ttwh_qa_messages').select('thread_id,author_id,created_at').order('created_at')]).then(function(r){
     var th=must(r[0]).filter(function(t){return t.status!=='resolved'}),ms=must(r[1]),n=0;
-    th.forEach(function(t){var m=ms.filter(function(x){return x.thread_id===t.id}),l=m[m.length-1];if(l&&l.author_id!==S.user.id)n++});return n}).catch(function(){return 0});
+    th.forEach(function(t){var m=ms.filter(function(x){return x.thread_id===t.id}),l=m[m.length-1];if(l&&l.author_id!==S.user.id)n++});return n})}).catch(function(){return 0});
 }
 function pHome(){
   setPage('<h2>welcome'+(S.name?', '+esc(S.name):'')+'</h2><p>Choose a program to see its contract, payments, progress and updates.</p><div class="grid c2">'
-   +'<a class="card g" href="#/overview" style="text-decoration:none;color:inherit"><div class="bar"></div><div class="in" style="padding:34px 20px;text-align:center"><h3 style="font-size:2.2rem;margin:0">Psychic Training School</h3><p class="small" style="margin:6px 0 0">PTS · open the package portal →</p></div></a>'
-   +'<a class="card o" href="#/rr" style="text-decoration:none;color:inherit"><div class="bar"></div><div class="in" style="padding:34px 20px;text-align:center"><h3 style="font-size:2.2rem;margin:0">Relationships + Regulation</h3><p class="small" style="margin:6px 0 0">R+R · open the package portal →</p></div></a></div>');
+   +'<a class="card g" href="#/prog/pts" style="text-decoration:none;color:inherit"><div class="bar"></div><div class="in" style="padding:34px 20px;text-align:center"><h3 style="font-size:2.2rem;margin:0">Psychic Training School</h3><p class="small" style="margin:6px 0 0">PTS · open the package portal →</p></div></a>'
+   +'<a class="card o" href="#/prog/rr" style="text-decoration:none;color:inherit"><div class="bar"></div><div class="in" style="padding:34px 20px;text-align:center"><h3 style="font-size:2.2rem;margin:0">Relationships + Regulation</h3><p class="small" style="margin:6px 0 0">R+R · open the package portal →</p></div></a></div>');
 }
-function pRR(){
-  setPage('<p><a href="#/home">← Home</a></p><h2>Relationships + Regulation</h2><div class="card o"><div class="bar"></div><div class="in"><p><b>Coming soon.</b> R+R has its own separate agreement, payments and progress. They will appear here once the agreement is ready.</p></div></div>');
-}
+function pProg(a){setProg(a==='rr'?'RR':'PTS');location.hash='#/overview'}
+function pRR(){return pProg('rr')}
 
 /* ---------- overview ---------- */
 function pOverview(){
-  return Promise.all([
-    sb.from('ttwh_packages').select('*').eq('code','PTS').maybeSingle(),
-    getPct(),
-    sb.from('ttwh_payments').select('*').order('seq'),
-    sb.from('ttwh_updates').select('*').order('published_at',{ascending:false,nullsFirst:false}).limit(1),
-    sb.from('ttwh_qa_threads').select('id').eq('status','open'),
-    sb.from('ttwh_contract_versions').select('status,version').order('version',{ascending:false}).limit(1)
-  ]).then(function(r){
-    var pkg=must(r[0]),pays=must(r[2]),up=must(r[3])[0],open=must(r[4]),cv=must(r[5])[0];
-    var pct=r[1],next=pays.find(function(p){return p.status!=='paid'}),lk=lockOf(next,pct);
-    var marks=pays.filter(function(p){return p.unlock_at_pct!=null}).map(function(p){return p.unlock_at_pct});
-    setPage('<h2>overview</h2><div class="grid c2">'
-     +'<div class="card"><div class="bar"></div><div class="in"><h3>package</h3><p><b>'+esc(pkg&&pkg.title)+'</b><br>'+money(pkg&&pkg.total_amount)+', paid in installments by PayPal.</p><p>Contract: '+(cv?chip(cv.status)+' <a href="#/contracts">open</a>':'<span class="small">coming soon</span>')+'</p></div></div>'
-     +'<div class="card g"><div class="bar"></div><div class="in"><h3>progress</h3>'+barMarks(pct,marks.length?marks:[33,66,100])+'<p><b>'+pct+'%</b> of 27 items across 5 components. <a href="#/progress">see the grid</a></p></div></div>'
-     +'<div class="card m"><div class="bar"></div><div class="in"><h3>next payment</h3>'+(next?'<p><b>'+esc(next.label)+'</b> '+chip(next.status)+'<br>'+money(next.amount)+(next.due_milestone?' · '+esc(next.due_milestone):'')+(lk.locked?'<br><span class="small">🔒 '+esc(lk.why)+'</span>':'<br><span class="small">Invoice is open. Due within 3 days.</span>')+'</p>':'<p class="small">All payments are done. Thank you.</p>')+'<a href="#/payments">payments</a></div></div>'
-     +'<div class="card o"><div class="bar"></div><div class="in"><h3>latest update</h3>'+(up?'<p><b>'+esc(up.title)+'</b><br><span class="small">'+fmtDate(up.published_at||up.created_at)+'</span></p><a href="#/updates">read</a>':'<p class="small">No updates yet.</p>')+'</div></div>'
-     +'</div><p style="margin-top:14px">Open questions: <b>'+open.length+'</b> · <a href="#/qa">Q&amp;A</a></p>');
+  return getPkg().then(function(pkg){
+    if(!pkg){setPage('<h2>overview</h2><p class="small">This program is not set up yet.</p>');return}
+    return Promise.all([
+      loadProg(pkg),
+      sb.from('ttwh_payments').select('*').eq('package_id',pkg.id).order('seq'),
+      sb.from('ttwh_updates').select('*').eq('package_id',pkg.id).order('published_at',{ascending:false,nullsFirst:false}).limit(1),
+      sb.from('ttwh_qa_threads').select('id').eq('package_id',pkg.id).eq('status','open'),
+      sb.from('ttwh_contract_versions').select('status,version,ttwh_contracts!inner(package_id)').eq('ttwh_contracts.package_id',pkg.id).order('version',{ascending:false}).limit(1)
+    ]).then(function(r){
+      var d=r[0],pays=must(r[1]),up=must(r[2])[0],open=must(r[3]),cv=must(r[4])[0];
+      var pct=d.pct,n=d.courses.length,next=pays.find(function(p){return p.status!=='paid'}),lk=lockOf(next,pct);
+      var marks=pays.filter(function(p){return p.unlock_at_pct!=null}).map(function(p){return p.unlock_at_pct});
+      setPage('<h2>overview</h2><div class="grid c2">'
+       +'<div class="card"><div class="bar"></div><div class="in"><h3>package</h3><p><b>'+esc(pkg.title)+'</b><br>'+money(pkg.total_amount)+', paid in installments by PayPal.</p><p>Contract: '+(cv?chip(cv.status)+' <a href="#/contracts">open</a>':'<span class="small">coming soon</span>')+'</p></div></div>'
+       +'<div class="card g"><div class="bar"></div><div class="in"><h3>progress</h3>'+barMarks(pct,marks.length?marks:[33,66,100])+'<p><b>'+pct+'%</b> of '+n+' items across 5 components. <a href="#/progress">see the grid</a></p></div></div>'
+       +'<div class="card m"><div class="bar"></div><div class="in"><h3>next payment</h3>'+(next?'<p><b>'+esc(next.label)+'</b> '+chip(next.status)+'<br>'+money(next.amount)+(next.due_milestone?' · '+esc(next.due_milestone):'')+(lk.locked?'<br><span class="small">🔒 '+esc(lk.why)+'</span>':'<br><span class="small">Invoice is open. Due within 3 days.</span>')+'</p>':'<p class="small">All payments are done. Thank you.</p>')+'<a href="#/payments">payments</a></div></div>'
+       +'<div class="card o"><div class="bar"></div><div class="in"><h3>latest update</h3>'+(up?'<p><b>'+esc(up.title)+'</b><br><span class="small">'+fmtDate(up.published_at||up.created_at)+'</span></p><a href="#/updates">read</a>':'<p class="small">No updates yet.</p>')+'</div></div>'
+       +'</div><p style="margin-top:14px">Open questions: <b>'+open.length+'</b> · <a href="#/qa">Q&amp;A</a></p>');
+    });
   });
 }
 
 /* ---------- contracts ---------- */
 function pContracts(){
-  return Promise.all([
-    sb.from('ttwh_contracts').select('*'),
-    sb.from('ttwh_contract_versions').select('*').order('version',{ascending:false}),
+  return getPkg().then(function(pkg){var pid=pkg?pkg.id:NIL;return Promise.all([
+    sb.from('ttwh_contracts').select('*').eq('package_id',pid),
+    sb.from('ttwh_contract_versions').select('*,ttwh_contracts!inner(package_id)').eq('ttwh_contracts.package_id',pid).order('version',{ascending:false}),
     sb.from('ttwh_signatures').select('*'),
     sb.from('ttwh_profiles').select('*')
   ]).then(function(r){
@@ -328,20 +337,21 @@ function pContracts(){
       p.then(pContracts,function(err){fail(err);b.disabled=false});
     };
   });
+  });
 }
 
 /* ---------- payments & invoices ---------- */
 function pPayments(){
-  return Promise.all([
-    sb.from('ttwh_payments').select('*').order('seq'),
-    sb.from('ttwh_invoices').select('*').order('issued_on',{ascending:false}).order('number'),
-    sb.from('ttwh_packages').select('*').eq('code','PTS').maybeSingle(),
-    getPct()
-  ]).then(function(r){
+  return getPkg().then(function(pkg0){
+    if(!pkg0){setPage('<h2>payments</h2><p class="small">The payment schedule will appear here once it is agreed.</p>');return}
+    return sb.from('ttwh_payments').select('*').eq('package_id',pkg0.id).order('seq').then(must).then(function(pays0){
+      var ids=pays0.map(function(p){return p.id}),iq=sb.from('ttwh_invoices').select('*').order('issued_on',{ascending:false}).order('number');
+      iq=prog()==='PTS'?iq.or('payment_id.is.null'+(ids.length?',payment_id.in.('+ids.join(',')+')':'')):(ids.length?iq.in('payment_id',ids):Promise.resolve({data:[],error:null}));
+      return Promise.all([{data:pays0,error:null},iq,{data:pkg0,error:null},getPct()]).then(function(r){
     var pays=must(r[0]),invs=must(r[1]),pkg=must(r[2]),pct=r[3],byId={};
     pays.forEach(function(p){byId[p.id]=p});
     var total=pays.reduce(function(a,p){return a+Number(p.amount||0)},0),paid=pays.filter(function(p){return p.status==='paid'}).reduce(function(a,p){return a+Number(p.amount||0)},0);
-    var remaining=total-paid;
+    var tot0=Math.round(Number(pkg&&pkg.total_amount||0)*1.029*100)/100;if(tot0>total)total=tot0;var remaining=total-paid;
     var marks=pays.filter(function(p){return p.unlock_at_pct!=null}).map(function(p){return p.unlock_at_pct});
     var html='<h2>payments</h2><div class="card m"><div class="bar"></div><div class="in"><div class="row"><span>Package total <span class="small">(incl. PayPal fees)</span></span><b>'+money(total)+'</b></div><div class="row"><span>Paid so far</span><b>'+money(paid)+'</b></div>'+'<div class="row"><span>Remaining to pay</span><b>'+money(remaining)+'</b></div>'
      +'<p style="margin-top:12px"><b>Project progress: '+pct+'%</b></p>'+barMarks(pct,marks.length?marks:[33,66,100])+'<p class="small">Each invoice unlocks when the bar reaches its mark. PayPal fees are added to the installments, so the invoices add up to a little more than the package price.</p></div></div><h3>timeline</h3>';
@@ -382,13 +392,16 @@ function pPayments(){
         }};
     }
   });
+  });});
 }
 function payUrl(l){return /^https?:/i.test(l)?l:'https://'+l}
 function qrSvg(t){try{var q=qrcode(0,'M');q.addData(t);q.make();return q.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(e){return ''}}
 function pInvoice(id){
   return sb.from('ttwh_invoices').select('*').eq('id',id).maybeSingle().then(must).then(function(inv){
     if(!inv){setPage('<p>Not found.</p><p><a href="#/payments">Back</a></p>');return}
-    return Promise.all([inv.payment_id?sb.from('ttwh_payments').select('*').eq('id',inv.payment_id).maybeSingle().then(must):null,getPct()]).then(function(x){
+    return (inv.payment_id?sb.from('ttwh_payments').select('*').eq('id',inv.payment_id).maybeSingle().then(must):Promise.resolve(null)).then(function(pay0){
+      return (pay0?getPkgById(pay0.package_id).then(function(pk){if(!pk)return 0;if(PROGS[pk.code])setProg(pk.code);return loadProg(pk).then(function(d){return d.pct})}):Promise.resolve(0)).then(function(pct0){return [pay0,pct0]})
+    }).then(function(x){
       var pay=x[0],pct=x[1],lk=inv.kind==='invoice'?lockOf(pay,pct):{locked:false};
       var B=S.billing||{},items=inv.line_items||[],total=items.reduce(function(a,i){return a+Number(i.amount||0)},0),mins=items.reduce(function(a,i){return a+Number(i.minutes||0)},0);
       var rec=inv.kind==='receipt',hasMin=items.some(function(i){return i.minutes!=null});
@@ -439,8 +452,9 @@ function cellPct(key,cell,vs){if(key==='wix_program'&&vs.length)return wxAvg(vs)
 function itemPct(cells,km,vs){return cells.reduce(function(a,c){return a+(WEIGHT[km[c.component_id]]||0)*cellPct(km[c.component_id],c,vs)/100},0)}
 function overallOf(cells,comps,vids){if(!cells.length)return 0;var km=keyMap(comps),by={},n=0,t=0;cells.forEach(function(c){(by[c.course_id]=by[c.course_id]||[]).push(c)});
   Object.keys(by).forEach(function(id){t+=itemPct(by[id],km,vids.filter(function(v){return v.course_id===id}));n++});return t/n}
-function getVids(){return sb.from('ttwh_videos').select('*').order('position').then(function(r){return r.error?[]:(r.data||[])},function(){return[]})}
-function getPct(){return Promise.all([sb.from('ttwh_progress_cells').select('stage,course_id,component_id'),sb.from('ttwh_components').select('id,key'),getVids()]).then(function(r){return Math.round(overallOf(must(r[0]),must(r[1]),r[2]))})}
+function getVids(ids){if(!ids||!ids.length)return Promise.resolve([]);return sb.from('ttwh_videos').select('*').in('course_id',ids).order('position').then(function(r){return r.error?[]:(r.data||[])},function(){return[]})}
+function loadProg(pkg){return Promise.all([sb.from('ttwh_courses').select('*').eq('package_id',pkg.id).order('position'),sb.from('ttwh_components').select('*').order('position')]).then(function(r){var courses=must(r[0]),comps=must(r[1]),ids=courses.map(function(c){return c.id});return Promise.all([ids.length?sb.from('ttwh_progress_cells').select('*').in('course_id',ids).then(must):Promise.resolve([]),getVids(ids)]).then(function(x){return {courses:courses,comps:comps,cells:x[0],vids:x[1],pct:Math.round(overallOf(x[0],comps,x[1]))}})})}
+function getPct(){return getPkg().then(function(pkg){return pkg?loadProg(pkg).then(function(d){return d.pct}):0})}
 function stageBar(cells,comps,vids){
   var km=keyMap(comps),c={},L={ns:'Not started',ip:'In progress',ir:'Nearly there',dn:'Done'},n=cells.length||1;
   cells.forEach(function(x){var k=km[x.component_id],t=tierOf(cellPct(k,x,vids.filter(function(v){return v.course_id===x.course_id})));if(t==='ir'&&cellPct(k,x,vids.filter(function(v){return v.course_id===x.course_id}))>=100)t='dn';c[t]=(c[t]||0)+1});
@@ -450,18 +464,15 @@ function stageBar(cells,comps,vids){
 function vidSummary(vs){var up=vs.filter(function(v){return v.stage==='uploaded'}).length;return up+'/'+vs.length+' on Drive'}
 function pProgress(id){
   OPEN=id||null;
-  return Promise.all([
-    sb.from('ttwh_courses').select('*').order('position'),
-    sb.from('ttwh_components').select('*').order('position'),
-    sb.from('ttwh_progress_cells').select('*'),
-    getVids()
-  ]).then(function(r){
-    var courses=must(r[0]),comps=must(r[1]),cells=must(r[2]),vids=r[3],map={},km=keyMap(comps);
+  return getPkg().then(function(pkg){
+  if(!pkg){setPage('<h2>progress</h2><p class="small">Nothing here yet.</p>');return}
+  return loadProg(pkg).then(function(d){
+    var courses=d.courses,comps=d.comps,cells=d.cells,vids=d.vids,map={},km=keyMap(comps);
     PD={courses:courses,comps:comps,cells:cells,vids:vids,km:km};
     if(OPEN){showCourse();return}SEL={};
     cells.forEach(function(c){map[c.course_id+'|'+c.component_id]=c});
     var overall=Math.round(overallOf(cells,comps,vids));
-    var html='<h2>progress</h2><div class="bar-wrap"><div class="bar-fill" style="width:'+overall+'%"></div></div><p style="margin-top:6px"><b>'+overall+'%</b> overall · 27 items. <span class="small">Each item: video editing 30%, workbook 30%, splash page 20%, YouTube 10%, Wix program 10%. <span class="star">★</span> = not recorded yet. Click an item name for its full breakdown.</span></p>'+stageBar(cells,comps,vids);
+    var html='<h2>progress</h2><div class="bar-wrap"><div class="bar-fill" style="width:'+overall+'%"></div></div><p style="margin-top:6px"><b>'+overall+'%</b> overall · '+courses.length+' items. <span class="small">Each item: video editing 30%, workbook 30%, splash page 20%, YouTube 10%, Wix program 10%. <span class="star">★</span> = not recorded yet. Click an item name for its full breakdown.</span></p>'+stageBar(cells,comps,vids);
     html+='<div class="tblwrap"><table><thead><tr><th>#</th><th>Item</th>'+comps.map(function(c){return '<th>'+esc(c.label)+'<br><span class="small" style="font-weight:400">'+(WEIGHT[c.key]||0)+'%</span></th>'}).join('')+'<th>%</th><th>Current task</th></tr></thead><tbody>';
     courses.forEach(function(c){
       var cc=comps.map(function(k){return map[c.id+'|'+k.id]}).filter(Boolean),vs=vids.filter(function(v){return v.course_id===c.id});
@@ -480,6 +491,7 @@ function pProgress(id){
       sb.from('ttwh_progress_cells').update({stage:s.value,updated_at:new Date().toISOString()}).eq('course_id',s.dataset.c).eq('component_id',s.dataset.k).then(must).then(pProgress).catch(fail)};
     $('#page').onfocusout=function(e){var i=e.target.closest('input[data-task]');if(!i)return;
       sb.from('ttwh_courses').update({current_task:i.value||null}).eq('id',i.dataset.task).then(must).catch(fail)};
+  });
   });
 }
 var VOPTS=[['not_started','Not started'],['in_process','In process'],['done_laptop','Done on laptop'],['uploaded','Uploaded to Drive']];
@@ -553,23 +565,24 @@ function wireCourse(dlg){
 
 /* ---------- updates ---------- */
 function pUpdates(){
-  return sb.from('ttwh_updates').select('*').order('created_at',{ascending:false}).then(must).then(function(ups){
+  return getPkg().then(function(pkg){return sb.from('ttwh_updates').select('*').eq('package_id',pkg?pkg.id:NIL).order('created_at',{ascending:false}).then(must).then(function(ups){
     var html='<h2>updates</h2>';
     if(isAdmin())html+='<form class="card" id="uf"><div class="bar"></div><div class="in"><label>Title</label><input name="title" required><label>Update (markdown)</label><textarea name="body"></textarea><p style="margin-top:10px"><button class="btn sm" name="m" value="draft" type="submit">Save as draft</button> <button class="btn sm go" name="m" value="published" type="submit">Publish</button></p></div></form>';
     html+=ups.length?ups.map(function(u){return '<div class="card"><div class="bar"></div><div class="in"><h3 style="margin-top:0">'+esc(u.title)+'</h3><p class="small">'+chip(u.status)+' '+fmtDate(u.published_at||u.created_at)+'</p>'+md(u.body_md)+(isAdmin()?'<button class="btn sm alt" data-id="'+u.id+'" data-st="'+u.status+'">'+(u.status==='draft'?'Publish':'Move back to draft')+'</button>':'')+'</div></div>'}).join(''):'<p class="small">No updates yet.</p>';
     setPage(html);
     if(isAdmin()){
       $('#uf').onsubmit=function(e){e.preventDefault();var f=e.target,m=e.submitter&&e.submitter.value||'draft';
-        sb.from('ttwh_updates').insert({title:f.title.value,body_md:f.body.value,status:m,published_at:m==='published'?new Date().toISOString():null}).then(must).then(pUpdates).catch(fail)};
+        sb.from('ttwh_updates').insert({package_id:pkg&&pkg.id,title:f.title.value,body_md:f.body.value,status:m,published_at:m==='published'?new Date().toISOString():null}).then(must).then(pUpdates).catch(fail)};
       $('#page').onclick=function(e){var b=e.target.closest('button[data-id]');if(!b)return;var pub=b.dataset.st==='draft';
         sb.from('ttwh_updates').update({status:pub?'published':'draft',published_at:pub?new Date().toISOString():null}).eq('id',b.dataset.id).then(must).then(pUpdates).catch(fail)};
     }
+  });
   });
 }
 
 /* ---------- package pages ---------- */
 function pPackage(){
-  return sb.from('ttwh_pages').select('*').order('position').then(must).then(function(pages){
+  return getPkg().then(function(pkg){return sb.from('ttwh_pages').select('*').eq('package_id',pkg?pkg.id:NIL).order('position').then(must).then(function(pages){
     var html='<h2>package details</h2>';
     if(!pages.length)html+='<p class="small">Details will appear here soon.</p>';
     else html+='<p class="small">Jump to: '+pages.map(function(p){return '<a href="#/package" data-jump="pg-'+esc(p.slug)+'">'+esc(p.title)+'</a>'}).join(' · ')+'</p>';
@@ -582,6 +595,7 @@ function pPackage(){
       var j=e.target.closest('[data-jump]');if(j){e.preventDefault();var t=document.getElementById('pgc-'+j.dataset.jump.slice(3));if(t)t.scrollIntoView({behavior:'smooth',block:'start'});return}
       var b=e.target.closest('button[data-slug]');if(!b||!isAdmin())return;var s=b.dataset.slug;
       sb.from('ttwh_pages').update({body_md:$('#pg-'+s).value,published:$('#pp-'+s).checked}).eq('slug',s).then(must).then(function(){b.textContent='Saved'}).catch(fail)};
+  });
   });
 }
 
@@ -615,12 +629,12 @@ function threadCard(t,msgs,atts,who,courses,comps){
   return '<details class="card thread'+(res?' resolved':'')+'" id="th-'+t.id+'"'+(res?'':' open')+'><summary style="padding:10px 14px;cursor:pointer">'+head+'</summary><div class="in" style="padding:0 16px 14px">'+body+reply+acts+'</div></details>';
 }
 function pQA(id){
-  return Promise.all([
-    sb.from('ttwh_qa_threads').select('*').order('created_at',{ascending:false}),
+  return getPkg().then(function(pkg){return Promise.all([
+    sb.from('ttwh_qa_threads').select('*').eq('package_id',pkg?pkg.id:NIL).order('created_at',{ascending:false}),
     sb.from('ttwh_qa_messages').select('*').order('created_at'),
     sb.from('ttwh_qa_attachments').select('*'),
     sb.from('ttwh_profiles').select('*'),
-    sb.from('ttwh_courses').select('id,title,position').order('position'),
+    sb.from('ttwh_courses').select('id,title,position').eq('package_id',pkg?pkg.id:NIL).order('position'),
     sb.from('ttwh_components').select('id,label,position').order('position')
   ]).then(function(r){
     var th=must(r[0]),ms=must(r[1]),at=must(r[2]),who={},courses=must(r[4]),comps=must(r[5]);must(r[3]).forEach(function(p){who[p.user_id]=p.display_name;who['_role_'+p.user_id]=p.role});
@@ -638,7 +652,7 @@ function pQA(id){
     if(id){var el=document.getElementById('th-'+id);if(el){el.open=true;el.scrollIntoView()}}
     $('#qc').onchange=function(){$('#qkw').hidden=!this.value;if(!this.value)$('#qk').value=''};
     $('#qf').onsubmit=function(e){e.preventDefault();var btn=$('#qf button');btn.disabled=true;
-      sb.from('ttwh_qa_threads').insert({subject:$('#qs').value,course_id:$('#qc').value||null,component_id:$('#qc').value&&$('#qk').value?$('#qk').value:null}).select('id').single().then(must)
+      sb.from('ttwh_qa_threads').insert({package_id:pkg&&pkg.id,subject:$('#qs').value,course_id:$('#qc').value||null,component_id:$('#qc').value&&$('#qk').value?$('#qk').value:null}).select('id').single().then(must)
        .then(function(t){return sb.from('ttwh_qa_messages').insert({thread_id:t.id,body:$('#qb').value}).select('id').single().then(must).then(function(m){return uploadFiles($('#qa').files,m.id)}).catch(function(err){alert('Your question was posted, but the attachment failed: '+(err.message||err))}).then(function(){pQA(t.id)})})
        .catch(function(err){fail(err);btn.disabled=false})};
     var pg=$('#page');
@@ -665,6 +679,7 @@ function pQA(id){
       sb.from('ttwh_qa_messages').insert({thread_id:tid,body:f.querySelector('textarea').value}).select('id').single().then(must)
        .then(function(m){return uploadFiles(f.querySelector('.rfile').files,m.id).catch(function(err){alert('Your reply was sent, but the attachment failed: '+(err.message||err))})})
        .then(function(){pQA(tid)}).catch(function(err){fail(err);btn.disabled=false})};
+  });
   });
 }
 
