@@ -72,13 +72,20 @@
       ]
     },
     {
-      "source": "/her",
+      "source": "/scaleco",
       "headers": [
         {
           "key": "X-Robots-Tag",
           "value": "noindex, nofollow"
         }
       ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/her",
+      "destination": "/scaleco",
+      "permanent": false
     }
   ]
 }
