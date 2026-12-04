@@ -8,11 +8,7 @@
 <title>Asbaaq Attendance</title>
 <link rel="manifest" href="/asbaaq/manifest.json">
 <link rel="icon" href="/asbaaq/icon-192.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/asbaaq/apple-touch-icon.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Asbaaq">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="/asbaaq/icon-192.png">
 <style>
 :root{--navy:#0d3252;--gold:#f2c230;--cream:#fbf7ee;--ink:#14283b;--mute:#66717d;--line:#e6dfcd;--red:#a4262c;--green:#1d6b43}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -67,7 +63,6 @@ li button.del{color:var(--red)}
     <button class="btn alt" id="saveCode">Save code</button>
     <p class="note">Needed to back up online. You can record numbers without it.</p>
   </section>
-  <p id="ios" class="card note" hidden>iPhone: open this page in <b>Safari</b>, tap <b>Share</b> (square with ↑ arrow), then <b>Add to Home Screen</b>.</p>
   <section id="scan">
     <div class="count"><span>Scanned today</span><b id="count">0</b></div>
     <form class="card" id="form">
@@ -191,8 +186,6 @@ addEventListener('storage',function(){rows=load();render()});
 setInterval(sync,20000);
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/asbaaq/sw.js',{scope:'/asbaaq'}).catch(function(){});
-var isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
-$('ios').hidden=!isIOS||navigator.standalone===true;
 render();sync();
 </script>
 </body>
