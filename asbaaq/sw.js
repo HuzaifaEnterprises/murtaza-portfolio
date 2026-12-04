@@ -1,6 +1,6 @@
 /* Offline shell: network first (3s), then the saved copy. */
-var CACHE = 'asbaaq-v1';
-var SHELL = ['/asbaaq', '/asbaaq/manifest.json', '/asbaaq/icon-192.png', '/asbaaq/icon-512.png'];
+var CACHE = 'asbaaq-v2';
+var SHELL = ['/asbaaq', '/asbaaq/manifest.json', '/asbaaq/icon-192.png', '/asbaaq/icon-512.png', '/asbaaq/apple-touch-icon.png'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); }));
 });
