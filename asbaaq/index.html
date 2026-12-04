@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0d3252">
+<title>Asbaaq Attendance</title>
+<link rel="manifest" href="/asbaaq/manifest.json">
+<link rel="icon" href="/asbaaq/icon-192.png">
+<link rel="apple-touch-icon" href="/asbaaq/icon-192.png">
+<style>
+:root{--navy:#0d3252;--gold:#f2c230;--cream:#fbf7ee;--ink:#14283b;--mute:#66717d;--line:#e6dfcd;--red:#a4262c;--green:#1d6b43}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--cream);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+[hidden]{display:none!important}
+header{background:var(--navy);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 0}
+.wrap{max-width:480px;margin:0 auto}
+h1{font:700 22px Georgia,serif;color:var(--gold);letter-spacing:.3px}
+.top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+#clock{font-variant-numeric:tabular-nums;font-size:15px;white-space:nowrap}
+.sub{display:flex;justify-content:space-between;font-size:13px;opacity:.85;margin-top:2px}
+nav{display:flex;margin-top:10px}
+nav button{flex:1;background:none;border:0;border-bottom:3px solid transparent;color:#fff;padding:10px;font:600 15px inherit;font-family:inherit}
+nav button.on{color:var(--gold);border-color:var(--gold)}
+.band{height:6px;background:repeating-linear-gradient(135deg,var(--gold) 0 8px,#fff3c4 8px 16px)}
+main{padding:14px 14px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.count{display:flex;align-items:center;justify-content:space-between;background:var(--navy);color:#fff;border-radius:14px;padding:10px 18px;margin-bottom:14px}
+.count b{font-size:40px;color:var(--gold);font-variant-numeric:tabular-nums}
+label{display:block;text-align:center;font-weight:700;color:var(--navy);margin-bottom:8px;font-size:18px}
+input{width:100%;border:2px solid var(--navy);border-radius:12px;text-align:center;font-size:clamp(34px,11vw,46px);font-weight:700;letter-spacing:4px;padding:14px 4px;color:var(--ink);background:#fff;font-variant-numeric:tabular-nums}
+input:focus{outline:3px solid var(--gold)}
+input::placeholder{color:#c9ced4}
+.btn{width:100%;border:0;border-radius:12px;background:var(--navy);color:#fff;font:700 20px system-ui,sans-serif;padding:16px;margin-top:10px}
+.btn:disabled{opacity:.4}
+.btn.alt{background:#fff;color:var(--navy);border:2px solid var(--navy);font-size:17px;padding:12px}
+#msg{text-align:center;min-height:24px;margin-top:10px;font-weight:700}
+.ok{color:var(--green)}.bad{color:var(--red)}
+h2{font:700 15px Georgia,serif;color:var(--navy);margin-bottom:4px}
+ul{list-style:none}
+li{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line);padding:8px 0}
+li .no{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:1px}
+li .t{color:var(--mute);font-size:12px;margin-right:auto}
+li button{border:1px solid var(--line);background:var(--cream);border-radius:8px;padding:8px 10px;font-size:13px;font-weight:600;color:var(--navy)}
+li button.del{color:var(--red)}
+.empty{color:var(--mute);padding:8px 0;font-size:14px}
+.row{display:flex;gap:8px}
+.note{font-size:13px;color:var(--mute);text-align:center;margin-top:8px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="top"><h1>Asbaaq Attendance</h1><span id="clock"></span></div>
+  <div class="sub"><span id="date"></span><span id="status" role="status"></span></div>
+  <nav><button id="tabScan" class="on">Scan</button><button id="tabHist">History</button></nav>
+</div></header>
+<div class="band"></div>
+<main class="wrap">
+  <section id="codeBox" class="card" hidden>
+    <h2>Enter sync code (one time)</h2>
+    <input id="code" type="password" inputmode="numeric" autocomplete="off" aria-label="Sync code">
+    <button class="btn alt" id="saveCode">Save code</button>
+    <p class="note">Needed to back up online. You can record numbers without it.</p>
+  </section>
+  <section id="scan">
+    <div class="count"><span>Scanned today</span><b id="count">0</b></div>
+    <form class="card" id="form">
+      <label for="its">ITS No.</label>
+      <input id="its" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="00000000" maxlength="8">
+      <button class="btn" id="submit" disabled>Submit</button>
+      <div id="msg" aria-live="polite"></div>
+    </form>
+    <div class="card"><h2>Last 10 entries</h2><ul id="recent"></ul></div>
+  </section>
+  <section id="hist" hidden><div id="days"></div></section>
+</main>
+<script>
+var API='https://qypzizczwdtrzwgirjns.supabase.co/rest/v1/rpc/asbaaq_sync';
+var KEY='sb_publishable_CvdCOw8OMt3FP9TPMSxAGA_eovSaV2q';
+var $=function(i){return document.getElementById(i)};
+var mem={};
+function get(k){try{var v=localStorage.getItem(k);return v===null?mem[k]||null:v}catch(e){return mem[k]||null}}
+function set(k,v){mem[k]=v;try{localStorage.setItem(k,v);return true}catch(e){return false}}
+function load(){try{return JSON.parse(get('asbaaq.rows'))||[]}catch(e){return[]}}
+var rows=load(), saved=true, busy=false, again=false, state='';
+function persist(){saved=set('asbaaq.rows',JSON.stringify(rows))}
+function fmt(d,o){o.timeZone='Asia/Karachi';return new Intl.DateTimeFormat('en-GB',o).format(new Date(d))}
+function day(d){return fmt(d,{year:'numeric',month:'2-digit',day:'2-digit'})}
+function time(d){return fmt(d,{hour:'numeric',minute:'2-digit',hour12:true})}
+function nice(d){return fmt(d,{weekday:'short',day:'numeric',month:'short',year:'numeric'})}
+function uuid(){var b=crypto.getRandomValues(new Uint8Array(16));b[6]=b[6]&15|64;b[8]=b[8]&63|128;var h=[].map.call(b,function(x){return(x+256).toString(16).slice(1)}).join('');return h.slice(0,8)+'-'+h.slice(8,12)+'-'+h.slice(12,16)+'-'+h.slice(16,20)+'-'+h.slice(20)}
+function live(){return rows.filter(function(r){return!r.deleted}).sort(function(a,b){return Date.parse(a.scanned_at)-Date.parse(b.scanned_at)})}
+/* one line per person per day */
+function unique(list){var s={};return list.filter(function(r){var k=day(r.scanned_at)+r.its_no;if(s[k])return false;s[k]=1;return true})}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function say(t,c){$('msg').textContent=t;$('msg').className=c}
+
+function item(r){
+  var li=el('li');
+  li.append(el('span','no',r.its_no),el('span','t',time(r.scanned_at)+(r.dirty?' · on phone':'')));
+  var e=el('button','',"Edit"),d=el('button','del','Delete');
+  e.onclick=function(){
+    var v=prompt('Correct ITS No. (8 digits)',r.its_no);if(v===null)return;v=v.trim();
+    if(!/^\d{8}$/.test(v))return alert('ITS No. must be exactly 8 digits.');
+    if(live().some(function(x){return x.id!==r.id&&x.its_no===v&&day(x.scanned_at)===day(r.scanned_at)}))return alert(v+' is already recorded for that day.');
+    change(r.id,{its_no:v});
+  };
+  d.onclick=function(){if(confirm('Delete '+r.its_no+'?'))change(r.id,{deleted:true})};
+  li.append(e,d);return li;
+}
+function change(id,patch){
+  rows=load().length?load():rows;
+  rows.forEach(function(r){if(r.id===id){Object.assign(r,patch);r.updated_at=new Date().toISOString();r.dirty=true}});
+  persist();render();sync();
+}
+function text(list){
+  return 'Asbaaq Attendance\n'+nice(list[0].scanned_at)+'\nTotal: '+list.length+'\n\n'+list.map(function(r){return r.its_no}).join('\n');
+}
+function copy(t,b){
+  var done=function(){b.textContent='Copied ✓';setTimeout(function(){b.textContent='Copy'},1500)};
+  var old=function(){var a=el('textarea');a.value=t;document.body.append(a);a.select();var ok=document.execCommand('copy');a.remove();ok?done():prompt('Copy this',t)};
+  navigator.clipboard?navigator.clipboard.writeText(t).then(done,old):old();
+}
+function render(){
+  var all=live(),today=day(Date.now());
+  $('count').textContent=unique(all.filter(function(r){return day(r.scanned_at)===today})).length;
+  var rec=all.slice(-10).reverse();
+  $('recent').replaceChildren.apply($('recent'),rec.length?rec.map(item):[el('li','empty','Nothing scanned yet.')]);
+  var groups={},order=[];
+  all.slice().reverse().forEach(function(r){var k=day(r.scanned_at);if(!groups[k]){groups[k]=[];order.push(k)}groups[k].unshift(r)});
+  var out=order.map(function(k){
+    var g=groups[k],u=unique(g),c=el('div','card'),row=el('div','row'),cp=el('button','btn alt','Copy'),wa=el('button','btn','Send on WhatsApp');
+    c.append(el('h2','',nice(g[0].scanned_at)+' — '+u.length+' scanned'));
+    cp.onclick=function(){copy(text(u),cp)};
+    wa.onclick=function(){window.open('https://wa.me/?text='+encodeURIComponent(text(u)),'_blank')};
+    wa.style.fontSize='16px';row.append(cp,wa);
+    var ul=el('ul');ul.style.marginTop='12px';g.slice().reverse().forEach(function(r){ul.append(item(r))});
+    c.append(row,ul);return c;
+  });
+  $('days').replaceChildren.apply($('days'),out.length?out:[el('div','card empty','No history yet.')]);
+  var n=rows.filter(function(r){return r.dirty}).length;
+  $('status').textContent=!saved?'⚠ Phone storage blocked':state==='ok'&&!n?'● Backed up':n?'○ '+n+' waiting to upload':navigator.onLine?'● Ready':'○ Offline';
+  $('codeBox').hidden=!!get('asbaaq.code')&&state!=='bad';
+}
+function sync(){
+  var code=get('asbaaq.code');
+  if(!code){render();return}
+  if(busy){again=true;return}
+  busy=true;
+  var send=rows.filter(function(r){return r.dirty}).slice(0,500).map(function(r){return{id:r.id,its_no:r.its_no,scanned_at:r.scanned_at,updated_at:r.updated_at,deleted:!!r.deleted}});
+  var ac=new AbortController(),t=setTimeout(function(){ac.abort()},12000);
+  fetch(API,{method:'POST',signal:ac.signal,headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({p_code:code,p_rows:send})})
+  .then(function(res){return res.json().then(function(j){if(!res.ok)throw new Error(j.message);return j})})
+  .then(function(server){
+    var map={};server.forEach(function(r){map[r.id]=r});
+    load().concat(saved?[]:rows).forEach(function(r){
+      /* keep anything changed on this phone that the server doesn't have yet */
+      if(r.dirty&&(!map[r.id]||Date.parse(r.updated_at)>Date.parse(map[r.id].updated_at)))map[r.id]=r;
+    });
+    rows=Object.keys(map).map(function(k){return map[k]});state='ok';persist();
+  })
+  .catch(function(e){state=e.message==='bad_code'?'bad':'off';if(state==='bad')say('Wrong sync code — enter it again.','bad')})
+  .then(function(){clearTimeout(t);busy=false;render();if(again){again=false;sync()}});
+}
+$('its').oninput=function(){this.value=this.value.replace(/\D/g,'').slice(0,8);$('submit').disabled=this.value.length!==8;if(this.value)say('','')};
+$('form').onsubmit=function(ev){
+  ev.preventDefault();var v=$('its').value;if(!/^\d{8}$/.test(v))return;
+  var now=new Date().toISOString();
+  var dup=live().filter(function(r){return r.its_no===v&&day(r.scanned_at)===day(now)})[0];
+  if(dup){say(v+' already scanned at '+time(dup.scanned_at),'bad')}
+  else{
+    if(load().length)rows=load();
+    rows.push({id:uuid(),its_no:v,scanned_at:now,updated_at:now,deleted:false,dirty:true});persist();
+    say('✓ '+v+' recorded','ok');if(navigator.vibrate)navigator.vibrate(60);
+  }
+  $('its').value='';$('submit').disabled=true;$('its').focus();render();sync();
+};
+$('saveCode').onclick=function(){var v=$('code').value.trim();if(!v)return;set('asbaaq.code',v);state='';say('','');render();sync()};
+function tab(h){$('scan').hidden=h;$('hist').hidden=!h;$('tabHist').className=h?'on':'';$('tabScan').className=h?'':'on'}
+$('tabScan').onclick=function(){tab(false)};$('tabHist').onclick=function(){tab(true)};
+function tick(){$('clock').textContent=fmt(Date.now(),{hour:'numeric',minute:'2-digit',second:'2-digit',hour12:true});$('date').textContent=nice(Date.now())}
+tick();setInterval(tick,1000);
+addEventListener('online',sync);addEventListener('offline',render);
+addEventListener('storage',function(){rows=load();render()});
+setInterval(sync,20000);
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/asbaaq/sw.js',{scope:'/asbaaq'}).catch(function(){});
+render();sync();
+</script>
+</body>
+</html>
