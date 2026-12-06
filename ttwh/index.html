@@ -190,7 +190,7 @@ function $(s,r){return (r||document).querySelector(s)}
 function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
 function must(res){if(res.error)throw res.error;return res.data}
 var STAGES=['not_started','in_progress','in_review','done'];
-var WEIGHT={ai_video:30,workbook:30,splash_page:20,youtube:10,wix_program:10};
+var WEIGHT={ai_video:35,workbook:25,splash_page:15,youtube:12.5,wix_program:12.5};
 var COMP_STAGES={
  ai_video:[['not_started','Not started',0],['in_progress','In progress',25],['in_review','In review',75],['done','Done',100]],
  youtube:[['not_started','Not started',0],['in_draft','In draft',50],['published','Published',100]],
@@ -472,7 +472,7 @@ function pProgress(id){
     if(OPEN){showCourse();return}SEL={};
     cells.forEach(function(c){map[c.course_id+'|'+c.component_id]=c});
     var overall=Math.round(overallOf(cells,comps,vids));
-    var html='<h2>progress</h2><div class="bar-wrap"><div class="bar-fill" style="width:'+overall+'%"></div></div><p style="margin-top:6px"><b>'+overall+'%</b> overall · '+courses.length+' items. <span class="small">Each item: video editing 30%, workbook 30%, splash page 20%, YouTube 10%, Wix program 10%. <span class="star">★</span> = not recorded yet. Click an item name for its full breakdown.</span></p>'+stageBar(cells,comps,vids);
+    var html='<h2>progress</h2><div class="bar-wrap"><div class="bar-fill" style="width:'+overall+'%"></div></div><p style="margin-top:6px"><b>'+overall+'%</b> overall · '+courses.length+' items. <span class="small">Each item: video editing 35%, workbook 25%, splash page 15%, YouTube 12.5%, Wix program 12.5%. <span class="star">★</span> = not recorded yet. Click an item name for its full breakdown.</span></p>'+stageBar(cells,comps,vids);
     html+='<div class="tblwrap"><table><thead><tr><th>#</th><th>Item</th>'+comps.map(function(c){return '<th>'+esc(c.label)+'<br><span class="small" style="font-weight:400">'+(WEIGHT[c.key]||0)+'%</span></th>'}).join('')+'<th>%</th><th>Current task</th></tr></thead><tbody>';
     courses.forEach(function(c){
       var cc=comps.map(function(k){return map[c.id+'|'+k.id]}).filter(Boolean),vs=vids.filter(function(v){return v.course_id===c.id});
