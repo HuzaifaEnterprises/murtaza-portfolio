@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarot Times with Heidi: home page 2027 preview (layout 1)</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Design preview of the 2027 home page for Tarot Times with Heidi. Not the live site.">
+<style>
+@font-face{font-family:ttwh;src:url("https://static.wixstatic.com/ufonts/b8c7c9_317a9f45bc634930a4211955a14e0af1/woff2/file.woff2") format("woff2");font-display:swap}
+@font-face{font-family:futura-book;src:url("https://static.parastorage.com/fonts/v2/790166f1-b347-4f16-8a29-f0c4931a7c35/v1/futura-lt-w01-book.woff2") format("woff2");font-display:swap}
+:root{--ink:#0e2523;--paper:#fbf9f6;--purple:#8341ab;--green:#73c074;--orange:#d5560f;--mustard:#ffbf31}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:futura-book,Futura,"Jost","Trebuchet MS",sans-serif;font-size:18px;line-height:1.6}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:ttwh,"Comic Sans MS",cursive;font-weight:400;text-transform:lowercase;margin:0;line-height:1.1}
+p{margin:0 0 .9em}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+.card{border:3px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--ink)}
+.btn{display:inline-block;font-family:ttwh,"Comic Sans MS",cursive;font-size:24px;text-transform:lowercase;color:var(--ink);text-decoration:none;background:#fff;border:3px solid var(--ink);border-radius:12px;box-shadow:4px 4px 0 var(--ink);padding:8px 22px;line-height:1.2;transition:transform .12s,box-shadow .12s;cursor:pointer}
+.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(--purple);outline-offset:3px}
+.pill{display:inline-block;font-family:ttwh,"Comic Sans MS",cursive;font-size:24px;text-transform:lowercase;color:var(--ink);text-decoration:none;border:3px solid var(--ink);border-radius:999px;padding:6px 24px;box-shadow:4px 4px 0 var(--ink)}
+.chip{display:inline-block;border:3px solid var(--ink);border-radius:999px;padding:2px 14px;font-size:15px;background:#fff}
+.doodle{position:absolute;pointer-events:none;user-select:none}
+.ribbon{background:var(--ink);color:#fff;text-align:center;font-size:14px;padding:6px 12px}
+/* header + nav */
+header.top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 28px;padding:18px 0 10px}
+header.top .logo img{width:230px;height:auto}
+header.top .kind img{width:84px;height:84px}
+nav.main{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+nav.main>.item{position:relative}
+nav.main a.l{display:block;text-decoration:none;font-size:18px;padding:8px 12px;border-radius:10px}
+nav.main a.l.on{color:var(--purple)}
+nav.main a.l:hover{background:#fff}
+.sub{display:none;position:absolute;left:0;top:100%;z-index:20;min-width:260px;background:var(--paper);border:3px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink);padding:6px}
+.sub a{display:block;text-decoration:none;padding:9px 14px;border-radius:8px}
+.sub a:hover{background:#fff;color:var(--purple)}
+.item:hover .sub,.item:focus-within .sub{display:block}
+/* sections */
+.btnrow{display:flex;gap:18px;flex-wrap:wrap}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:30px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:26px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:30px}
+.tag{font-family:ttwh,"Comic Sans MS",cursive;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:12px;padding:4px 20px;text-align:center}
+form.signup{display:flex;flex-direction:column;gap:8px}
+form.signup label{font-size:16px}
+form.signup input{font:inherit;color:var(--ink);border:3px solid var(--ink);border-radius:12px;padding:10px 14px;background:#fff;width:100%}
+.port{position:relative;width:340px;max-width:100%;aspect-ratio:600/528;margin:0 auto}
+.port .photo{position:absolute;inset:8% 7% 9% 7%;border-radius:50%;overflow:hidden;background:#e9e3d9}
+.port .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 42%;transform:scale(1.12);transform-origin:50% 45%}
+.port .ring{position:absolute;inset:0;width:100%;height:100%}
+footer.foot{background:var(--mustard);border-top:3px solid var(--ink);padding:38px 28px 32px;text-align:center}
+footer.foot .kindbig{width:130px;height:130px;margin:0 auto 10px}
+.soc{display:flex;gap:14px;justify-content:center;margin:12px 0 18px}
+.soc a{width:46px;height:46px;border-radius:50%;border:3px solid var(--ink);background:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none;font-family:ttwh,cursive;font-size:18px}
+@media(max-width:720px){.wrap{padding:0 18px}.hide-m{display:none}h1{font-size:56px!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="ribbon">Design preview for Heidi (layout 1). Not the live site. Copy marked draft is a placeholder.</div>
+<div class="wrap">
+<header class="top">
+<a class="logo" href="#"><img src="img/logo.png" alt="Tarot Times with Heidi" width="230" height="58"></a>
+<nav class="main" aria-label="main">
+<div class="item"><a class="l on" href="#">home</a></div>
+<div class="item"><a class="l" href="#">about</a></div>
+<div class="item"><a class="l" href="#">book a service</a></div>
+<div class="item"><a class="l" href="#" aria-haspopup="true">programs + workshops</a>
+<div class="sub"><a href="#">psychic training school</a><a href="#">relationships + regulation</a><a href="#">workshops</a></div></div>
+<div class="item"><a class="l" href="#">app</a></div>
+<div class="item"><a class="l" href="#">bundles</a></div>
+<div class="item"><a class="l" href="#">blog</a></div>
+<div class="item"><a class="l" href="#">more</a></div>
+</nav>
+<a class="kind" href="#"><img src="img/kind.png" alt="Be kind smiley face illustration" width="84" height="84"></a>
+</header>
+
+<!-- hero -->
+<section class="card" style="position:relative;background:#fff;margin:14px 0 46px;padding:70px 30px 64px;text-align:center;overflow:hidden">
+<img class="doodle hide-m" src="img/tick.png" alt="" aria-hidden="true" style="left:18px;top:14px;width:120px">
+<img class="doodle hide-m" src="img/tall.png" alt="" aria-hidden="true" style="right:-10px;bottom:-30px;width:210px;transform:rotate(14deg)">
+<img class="doodle hide-m" src="img/spiral.png" alt="" aria-hidden="true" style="right:60px;top:10px;width:120px">
+<img class="doodle hide-m" src="img/dots.png" alt="" aria-hidden="true" style="left:60px;bottom:-40px;width:150px;opacity:.9">
+<h1 style="font-size:clamp(60px,10vw,120px);position:relative">tarot times</h1>
+<h2 style="font-size:clamp(36px,5.5vw,60px);margin-top:4px;position:relative">with heidi</h2>
+<p style="max-width:560px;margin:22px auto 28px;font-size:20px;position:relative">tarot readings, programs + workshops and counselling, from vancouver and online. <span style="font-size:13px">(draft copy)</span></p>
+<div class="btnrow" style="justify-content:center;position:relative"><a class="btn" href="#" style="background:var(--mustard)">book your free discovery call</a><a class="btn" href="#">explore programs + workshops</a></div>
+</section>
+
+<!-- three doors -->
+<section class="grid3" style="margin-bottom:46px">
+<article class="card" style="background:var(--purple);color:#fff;padding:28px;display:flex;flex-direction:column;align-items:center;gap:16px;min-height:380px"><h2 class="tag" style="font-size:42px">tarot</h2><img src="img/spiral.png" alt="" aria-hidden="true" width="140" style="filter:invert(1)"><p style="text-align:center;margin:0">readings with heidi: in person, online or over the phone.</p><a class="btn" href="#" style="margin-top:auto;text-align:center">learn more about tarot readings</a></article>
+<article class="card" style="background:var(--mustard);padding:28px;display:flex;flex-direction:column;align-items:center;gap:16px;min-height:380px"><h2 class="tag" style="font-size:36px">programs + workshops</h2><img src="img/flower.png" alt="" aria-hidden="true" width="120"><p style="text-align:center;margin:0">courses, classes and workshops, from first steps to deep practice. <span style="font-size:13px">(draft copy)</span></p><a class="btn" href="#" style="margin-top:auto">see programs and workshops</a></article>
+<article class="card" style="background:var(--green);padding:28px;display:flex;flex-direction:column;align-items:center;gap:16px;min-height:380px"><h2 class="tag" style="font-size:42px">counselling</h2><img src="img/dots.png" alt="" aria-hidden="true" width="150" style="height:120px;object-fit:cover"><p style="text-align:center;margin:0">one-to-one support, in a calm and non-judgmental space. <span style="font-size:13px">(draft copy)</span></p><a class="btn" href="#" style="margin-top:auto">learn more about counselling</a></article>
+</section>
+
+<!-- call band -->
+<section class="card" style="background:var(--orange);padding:36px 24px;text-align:center;margin-bottom:60px"><a class="btn" href="#" style="background:var(--mustard);font-size:30px;padding:12px 30px">book your free discovery call with heidi</a></section>
+
+<!-- about -->
+<section class="grid2" style="align-items:center;margin-bottom:68px;gap:44px">
+<div><div class="port"><div class="photo"><img src="img/portrait.webp" alt="Portrait of Heidi, tarot reader and astrologer" width="560" height="560" loading="lazy"></div><img class="ring" src="img/ring.png" alt="" aria-hidden="true"></div></div>
+<div><h2 style="font-size:56px;margin-bottom:14px">hi! i'm heidi</h2>
+<p>I wasn't trying to fall into the tarot when it came into my life back in 2010. The deck that found me was created by a queer collective in Portland, and I was connected to it right away.</p>
+<p>I ran an artist residency program (the Hammock Residency) and strangers often let me read for them. Since then I've read in my house, health food stores and Mintage Mall in Vancouver, online and over the phone.</p>
+<a class="btn" href="#" style="margin-top:8px">learn more about heidi</a></div>
+</section>
+
+<!-- offerings -->
+<section class="card" style="position:relative;background:var(--green);padding:44px 28px 48px;margin-bottom:60px;overflow:hidden">
+<img class="doodle hide-m" src="img/tick.png" alt="" aria-hidden="true" style="right:14px;top:6px;width:90px">
+<h2 style="text-align:center;font-size:48px;margin-bottom:30px">our most popular offerings and services</h2>
+<div class="grid4">
+<article class="card" style="background:var(--mustard);padding:22px;display:flex;flex-direction:column;gap:12px"><span class="chip" style="align-self:flex-start">program</span><h3 style="font-size:34px">psychic training school</h3><a class="btn" href="#" style="align-self:flex-start;margin-top:auto">learn more</a></article>
+<article class="card" style="background:#fff;padding:22px;display:flex;flex-direction:column;gap:12px"><span class="chip" style="align-self:flex-start">program</span><h3 style="font-size:34px">relationships + regulation</h3><a class="btn" href="#" style="background:var(--green);align-self:flex-start;margin-top:auto">learn more</a></article>
+<article class="card" style="background:#fff;padding:22px;display:flex;flex-direction:column;gap:12px"><span class="chip" style="align-self:flex-start">bundle</span><h3 style="font-size:34px">tarot x astro course bundle</h3><a class="btn" href="#" style="background:var(--mustard);align-self:flex-start;margin-top:auto">learn more</a></article>
+<article class="card" style="background:#fff;padding:22px;display:flex;flex-direction:column;gap:12px"><span class="chip" style="align-self:flex-start">reading</span><h3 style="font-size:34px">1hr tarot with heidi</h3><a class="btn" href="#" style="background:var(--purple);color:#fff;align-self:flex-start;margin-top:auto">learn more</a></article>
+</div></section>
+
+<!-- kind words -->
+<section style="margin-bottom:60px"><h2 style="text-align:center;font-size:52px">kind words</h2><img src="img/divider.png" alt="" aria-hidden="true" width="300" style="margin:4px auto 28px">
+<div class="grid3"><figure class="card" style="margin:0;background:#fff;color:var(--ink);padding:26px"><blockquote style="margin:0 0 14px;font-size:18px;line-height:1.5">I was given insight that will improve my relationship with my husband and allow us to strengthen our marriage from a place of compassion.</blockquote><figcaption style="font-family:ttwh,cursive;font-size:26px">Kiam Chan</figcaption></figure><figure class="card" style="margin:0;background:#fff;color:var(--ink);padding:26px"><blockquote style="margin:0 0 14px;font-size:18px;line-height:1.5">About an hour or two after the session I realized I felt like I could breathe for the first time in a long time.</blockquote><figcaption style="font-family:ttwh,cursive;font-size:26px">E.G.</figcaption></figure><figure class="card" style="margin:0;background:#fff;color:var(--ink);padding:26px"><blockquote style="margin:0 0 14px;font-size:18px;line-height:1.5">It was empowering and very useful. It provided me guidance for the near and distant future that I was looking for.</blockquote><figcaption style="font-family:ttwh,cursive;font-size:26px">Zahra</figcaption></figure></div><p style="text-align:center;font-size:14px;margin:18px 0 0">Preview note: quotes shortened, names to be matched to quotes with Heidi.</p></section>
+
+<!-- podcast -->
+<section class="card" style="position:relative;background:var(--purple);color:#fff;padding:38px 32px;margin-bottom:64px;overflow:hidden"><div class="grid2" style="align-items:center">
+<div><h2 style="font-size:46px;margin-bottom:10px">sign up for podcast updates</h2><p style="margin:0">Get Heidi's latest podcast episodes, plus tarot insights and event updates, straight to your inbox.</p></div>
+<form class="signup" onsubmit="return false"><label for="a-e">your email</label><input id="a-e" type="email" autocomplete="email"><label for="a-c">your city</label><input id="a-c" type="text"><button type="button" class="btn" style="background:var(--mustard);align-self:flex-start;margin-top:6px">sign up</button></form></div></section>
+</div>
+<footer class="foot">
+<img class="kindbig" src="img/kind.png" alt="Be kind smiley face illustration" width="130" height="130">
+<div class="soc"><a href="#" aria-label="Instagram">ig</a><a href="#" aria-label="Facebook">fb</a><a href="#" aria-label="YouTube">yt</a><a href="#" aria-label="Pinterest">pin</a></div>
+<p style="max-width:780px;margin:0 auto 12px;font-size:16px">I acknowledge that the land on which I live and work is the unceded territory of the Coast Salish Peoples, including the territories of the xʷməθkwəy̓əm (Musqueam), Skwxwú7mesh (Squamish), and Səl̓ílwətaʔ/Selilwitulh (Tsleil-Waututh) Nations.</p>
+<p style="margin:0;font-size:16px">© Tarot Times with Heidi</p>
+</footer>
+</body>
+</html>
