@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Idea 2: a smarter wig care booking step</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="/caitie/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="wrap">
+    <span class="note">a short note for caitie</span>
+    <nav aria-label="Pages">
+      <a href="/caitie">note</a>
+      <a href="/caitie/website">website</a>
+      <a href="/caitie/booking" aria-current="page">booking</a>
+      <a href="/caitie/app">app</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section style="padding-bottom:2rem">
+    <div class="wrap">
+      <a class="crumb" href="/caitie">back to the note</a>
+      <span class="tag" style="display:block;width:max-content">idea 2 of 3</span>
+      <h1>tell us about your wig, and we plan the time</h1>
+      <p class="lead">Wig Care is currently a 15-minute booking, and the details get sorted out later by message. This extra step lets the client say what they have up front, so the slot fits the job. Try it.</p>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap grid-2">
+      <form class="panel" id="f" onsubmit="return false" aria-label="Wig care booking details">
+        <fieldset class="opt-group">
+          <legend>What kind of wig is it?</legend>
+          <div class="chips" data-name="type">
+            <label><input type="radio" name="type" value="human" checked><span>Human hair</span></label>
+            <label><input type="radio" name="type" value="synthetic"><span>Synthetic</span></label>
+            <label><input type="radio" name="type" value="lace"><span>Lace front</span></label>
+            <label><input type="radio" name="type" value="ext"><span>Extensions</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="opt-group">
+          <legend>How long is it?</legend>
+          <div class="chips">
+            <label><input type="radio" name="len" value="short"><span>Short</span></label>
+            <label><input type="radio" name="len" value="med" checked><span>Shoulder</span></label>
+            <label><input type="radio" name="len" value="long"><span>Long</span></label>
+            <label><input type="radio" name="len" value="xl"><span>Very long</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="opt-group">
+          <legend>Add-ons</legend>
+          <div class="chips">
+            <label><input type="checkbox" name="add" value="restore"><span>Restorative treatment</span></label>
+            <label><input type="checkbox" name="add" value="repair"><span>Small repair</span></label>
+          </div>
+        </fieldset>
+
+        <div class="opt-group">
+          <label for="day" style="font-family:var(--display);font-size:1.2rem;display:block;margin-bottom:.6rem">Which day suits you to drop it off?</label>
+          <select id="day">
+            <option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option>
+          </select>
+        </div>
+
+        <div class="opt-group" style="margin-bottom:0">
+          <label for="notes" style="font-family:var(--display);font-size:1.2rem;display:block;margin-bottom:.2rem">Anything we should know?</label>
+          <p class="small" style="margin:0 0 .5rem">For example, if your scalp is tender or you would like a quiet appointment.</p>
+          <textarea id="notes" rows="3"></textarea>
+        </div>
+      </form>
+
+      <aside class="summary" aria-live="polite">
+        <p class="small" style="margin:0;color:#cfc4b8">we would book about</p>
+        <div class="big" id="mins">45 min</div>
+        <ul id="lines"></ul>
+        <p id="sentence" style="margin:0 0 1rem"></p>
+        <button class="btn" type="button" id="go">request booking</button>
+        <div class="confirm" id="conf" hidden role="status">This is a demo, so nothing was sent. In the real version this is where your Square booking would take over.</div>
+        <p class="disclaimer small" style="color:#cfc4b8;margin-top:1rem">The times above are my first guesses for you to correct. Please change them to match how long things really take in your studio.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <p class="lead">This shows the idea, and connecting it to your real Square booking is a later step. No prices appear here, since those are for you to set.</p>
+      <div class="btn-row">
+        <a class="btn" href="/caitie/app">next: the app idea</a>
+        <a class="btn ghost" href="/caitie">back to the note</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Built by Murtaza Mustafa. A demo: nothing is sent or stored.</span>
+    <a href="mailto:murtazamustafaa02@gmail.com">murtazamustafaa02@gmail.com</a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var base = 45; // wash, condition and style
+  var type = { human: [0, 'Human hair'], synthetic: [-10, 'Synthetic'], lace: [15, 'Lace front'], ext: [10, 'Extensions'] };
+  var len = { short: [-10, 'short'], med: [0, 'shoulder length'], long: [15, 'long'], xl: [25, 'very long'] };
+  var add = { restore: [30, 'Restorative treatment'], repair: [20, 'Small repair'] };
+
+  function val(name) { return document.querySelector('input[name=' + name + ']:checked').value; }
+
+  function run() {
+    var t = val('type'), l = val('len');
+    var total = base + type[t][0] + len[l][0];
+    var lines = [type[t][1] + ', ' + len[l][1], 'Wash, condition and style'];
+    document.querySelectorAll('input[name=add]:checked').forEach(function (c) {
+      total += add[c.value][0]; lines.push(add[c.value][1]);
+    });
+    total = Math.max(30, Math.round(total / 15) * 15);
+    var h = Math.floor(total / 60), m = total % 60;
+    document.getElementById('mins').textContent = total + ' min';
+    document.getElementById('lines').innerHTML = lines.map(function (s) { return '<li>' + s + '</li>'; }).join('');
+    var span = (h ? h + (h === 1 ? ' hour' : ' hours') : '') + (h && m ? ' and ' : '') + (m ? m + ' minutes' : '');
+    document.getElementById('sentence').textContent = 'We will book about ' + span + ' for this, on ' + document.getElementById('day').value + '.';
+    document.getElementById('conf').hidden = true;
+  }
+
+  document.getElementById('f').addEventListener('change', run);
+  document.getElementById('go').addEventListener('click', function () { document.getElementById('conf').hidden = false; });
+  run();
+})();
+</script>
+</body>
+</html>
