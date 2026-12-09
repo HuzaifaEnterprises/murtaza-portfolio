@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarot Times with Heidi: home page 2027 preview (layout 3, immersive)</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Immersive 3D design preview of the 2027 home page for Tarot Times with Heidi. Not the live site.">
+<style>
+@font-face{font-family:ttwh;src:url("https://static.wixstatic.com/ufonts/b8c7c9_317a9f45bc634930a4211955a14e0af1/woff2/file.woff2") format("woff2");font-display:swap}
+@font-face{font-family:futura-book;src:url("https://static.parastorage.com/fonts/v2/790166f1-b347-4f16-8a29-f0c4931a7c35/v1/futura-lt-w01-book.woff2") format("woff2");font-display:swap}
+:root{--ink:#0e2523;--paper:#fbf9f6;--purple:#8341ab;--green:#73c074;--orange:#d5560f;--mustard:#ffbf31}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:futura-book,Futura,"Jost","Trebuchet MS",sans-serif;font-size:18px;line-height:1.6}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:ttwh,"Comic Sans MS",cursive;font-weight:400;text-transform:lowercase;margin:0;line-height:1.1}
+p{margin:0 0 .9em}
+a{color:inherit}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.layer{position:relative;z-index:2}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+.card{border:3px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--ink)}
+.btn{display:inline-block;font-family:ttwh,"Comic Sans MS",cursive;font-size:24px;text-transform:lowercase;color:var(--ink);text-decoration:none;background:#fff;border:3px solid var(--ink);border-radius:12px;box-shadow:4px 4px 0 var(--ink);padding:8px 22px;line-height:1.2;transition:transform .12s,box-shadow .12s;cursor:pointer}
+.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(--purple);outline-offset:3px}
+.btn.on-dark{border-color:#fff;box-shadow:4px 4px 0 #fff}
+.btn.on-dark:hover{box-shadow:2px 2px 0 #fff}
+.tag{font-family:ttwh,"Comic Sans MS",cursive;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:12px;padding:4px 20px;text-align:center}
+.chip{display:inline-block;border:3px solid var(--ink);border-radius:999px;padding:2px 14px;font-size:15px;background:#fff}
+.ribbon{background:var(--ink);color:#fff;text-align:center;font-size:14px;padding:6px 12px;position:relative;z-index:30}
+/* header */
+header.top{position:fixed;left:0;right:0;top:30px;z-index:25;transition:background .25s,box-shadow .25s}
+header.top.solid{background:var(--paper);box-shadow:0 3px 0 var(--ink)}
+header.top .in{max-width:1240px;margin:0 auto;padding:10px 28px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 24px}
+.logo img{width:190px;height:auto;filter:invert(1);transition:filter .25s}
+header.top.solid .logo img{filter:none}
+nav.main{display:flex;flex-wrap:wrap;gap:2px 6px;align-items:center}
+nav.main .item{position:relative}
+nav.main a.l{display:block;text-decoration:none;font-size:18px;padding:8px 12px;border-radius:10px;color:#fff;transition:color .25s}
+header.top.solid nav.main a.l{color:var(--ink)}
+nav.main a.l:hover{background:rgba(255,255,255,.18)}
+header.top.solid nav.main a.l:hover{background:#fff}
+nav.main a.l.on{color:var(--mustard)}
+header.top.solid nav.main a.l.on{color:var(--purple)}
+.sub{display:none;position:absolute;left:0;top:100%;z-index:40;min-width:270px;background:var(--paper);border:3px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink);padding:6px}
+.sub a{display:block;text-decoration:none;padding:9px 14px;border-radius:8px;color:var(--ink)}
+.sub a:hover{background:#fff;color:var(--purple)}
+.item:hover .sub,.item:focus-within .sub{display:block}
+.kindsm{width:64px;height:64px;filter:invert(1);transition:filter .25s,transform .4s}
+header.top.solid .kindsm{filter:none}
+.kindsm:hover{transform:rotate(-12deg) scale(1.1)}
+/* hero */
+.herobg{position:absolute;left:0;top:0;width:100%;height:100vh;background:var(--ink);border-radius:0 0 56px 56px;z-index:0}
+.hero{position:relative;color:var(--paper);min-height:100vh;display:flex;align-items:center;padding:150px 0 90px}
+.hero .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;width:100%}
+.hero h1{font-size:clamp(60px,9vw,128px);line-height:.95}
+.hero h1 .ch{display:inline-block;transform-origin:50% 100%}
+.hero h1 .sm{display:block;font-size:.5em;margin-top:.2em;color:var(--mustard)}
+.hero p.lead{font-size:21px;max-width:520px;margin:26px 0 30px}
+.btnrow{display:flex;gap:18px;flex-wrap:wrap}
+#cardSlot{position:relative;height:min(62vh,560px);min-height:380px}
+#moonSlot{position:absolute;right:6%;top:15%;width:200px;height:200px;pointer-events:none}
+.hint{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);font-family:ttwh,cursive;font-size:22px;color:var(--mustard);white-space:nowrap}
+#result{position:absolute;left:50%;bottom:-8px;transform:translate(-50%,10px);opacity:0;transition:opacity .4s,transform .4s;pointer-events:none;text-align:center}
+#result.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#result .btn{font-size:22px;background:var(--mustard)}
+.scrollcue{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);font-family:ttwh,cursive;color:#fff;opacity:.8;font-size:20px}
+/* marquee */
+.marq{background:var(--mustard);border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);margin-top:-28px;padding:18px 0 14px;overflow:hidden;transform:rotate(-1.4deg);position:relative;z-index:3}
+.marq .track{display:flex;width:max-content;animation:mq 34s linear infinite}
+.marq span{font-family:ttwh,cursive;font-size:clamp(34px,5vw,56px);text-transform:lowercase;white-space:nowrap;padding:0 26px;display:flex;align-items:center;gap:52px}
+.marq span img{width:46px;height:46px}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* reveal */
+.js .rv{opacity:0;transform:translateY(46px) rotate(-1.2deg);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+section.s{padding:90px 0 0}
+.sechead{text-align:center;margin-bottom:34px}
+.sechead h2{font-size:clamp(40px,6vw,66px)}
+.sechead img{margin:6px auto 0;width:300px}
+/* doors */
+.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:34px}
+.door{perspective:1100px;height:430px}
+.door .in{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .85s cubic-bezier(.3,.7,.2,1)}
+.door:hover .in,.door:focus-within .in,.door.flip .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center}
+.face.back{transform:rotateY(180deg)}
+.face .big{width:150px;height:150px;object-fit:contain;transition:transform .6s}
+.door:hover .face .big{transform:rotate(12deg) scale(1.08)}
+.face h2.tag{font-size:42px}
+.face .cue{font-family:ttwh,cursive;font-size:22px;opacity:.85}
+/* about */
+.about{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:48px;align-items:center}
+.port{position:relative;width:360px;max-width:100%;aspect-ratio:600/528;margin:0 auto;transition:transform .2s;transform-style:preserve-3d}
+.port .photo{position:absolute;inset:8% 7% 9% 7%;border-radius:50%;overflow:hidden;background:#e9e3d9}
+.port .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 42%;transform:scale(1.12);transform-origin:50% 45%}
+.port .ring{position:absolute;inset:0;width:100%;height:100%;transform:translateZ(30px)}
+.port .fl{position:absolute;width:70px;transform:translateZ(60px);animation:spin 14s linear infinite}
+@keyframes spin{to{transform:translateZ(60px) rotate(360deg)}}
+/* programs */
+.progs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:30px;perspective:1200px}
+.pc{position:relative;padding:24px;display:flex;flex-direction:column;gap:12px;min-height:290px;transform-style:preserve-3d;transition:transform .15s,box-shadow .15s;will-change:transform}
+.pc h3{font-size:36px;transform:translateZ(34px)}
+.pc .chip{align-self:flex-start;transform:translateZ(24px)}
+.pc .btn{align-self:flex-start;margin-top:auto;transform:translateZ(46px)}
+.pc .dd{position:absolute;right:8px;top:8px;width:92px;transform:translateZ(70px);transition:transform .4s;pointer-events:none}
+.pc:hover .dd{transform:translateZ(90px) rotate(14deg) scale(1.08)}
+/* words cylinder */
+.cyl{perspective:1500px;height:400px;position:relative;max-width:900px;margin:0 auto}
+.cyl .stage{position:absolute;left:50%;top:0;width:360px;height:340px;margin-left:-180px;transform-style:preserve-3d;transition:transform 1.1s cubic-bezier(.3,.7,.2,1)}
+.cyl figure{position:absolute;inset:0;margin:0;padding:26px;display:flex;flex-direction:column;justify-content:space-between;backface-visibility:hidden;transition:opacity .6s}
+.cyl blockquote{margin:0;font-size:19px;line-height:1.5}
+.cyl figcaption{font-family:ttwh,cursive;font-size:28px}
+.cyl .nav{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:16px}
+.cyl .nav button{font-family:ttwh,cursive;font-size:22px}
+/* cta */
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:30px}
+form.signup{display:flex;flex-direction:column;gap:8px}
+form.signup label{font-size:16px}
+form.signup input{font:inherit;color:var(--ink);border:3px solid var(--ink);border-radius:12px;padding:10px 14px;background:#fff;width:100%}
+footer.foot{position:relative;z-index:2;background:var(--mustard);border-top:3px solid var(--ink);padding:38px 28px 32px;text-align:center;margin-top:84px}
+footer.foot .kindbig{width:130px;height:130px;margin:0 auto 10px;transition:transform .5s}
+footer.foot .kindbig:hover{transform:rotate(-10deg) scale(1.1)}
+.soc{display:flex;gap:14px;justify-content:center;margin:12px 0 18px}
+.soc a{width:46px;height:46px;border-radius:50%;border:3px solid var(--ink);background:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none;font-family:ttwh,cursive;font-size:18px}
+@media(max-width:860px){.hero .grid{grid-template-columns:1fr}#cardSlot{height:360px;order:-1;margin-top:20px}.hero{padding-top:130px}#moonSlot{width:120px;height:120px;right:4%;top:10%}.cyl .stage{width:300px;margin-left:-150px}header.top .in{padding:8px 18px}nav.main a.l{font-size:16px;padding:6px 8px}.logo img{width:140px}}
+@media(max-width:560px){header.top{top:56px}.hero{padding-top:190px}#moonSlot{top:16%}.wrap{padding:0 18px}.kindsm{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.js .rv{opacity:1;transform:none}.marq{transform:none}}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<div class="ribbon">Design preview for Heidi (layout 3, immersive). Not the live site. Copy marked draft is a placeholder.</div>
+<div class="herobg" id="herobg"></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<header class="top" id="top"><div class="in">
+<a class="logo" href="#"><img src="/tarottimes-home3/img/logo.png" alt="Tarot Times with Heidi" width="190" height="48"></a>
+<nav class="main" aria-label="main">
+<div class="item"><a class="l on" href="#">home</a></div>
+<div class="item"><a class="l" href="#about">about</a></div>
+<div class="item"><a class="l" href="#">book a service</a></div>
+<div class="item"><a class="l" href="#doors" aria-haspopup="true">programs + workshops</a>
+<div class="sub"><a href="#">psychic training school</a><a href="#">relationships + regulation</a><a href="#">workshops</a></div></div>
+<div class="item"><a class="l" href="#">app</a></div>
+<div class="item"><a class="l" href="#">bundles</a></div>
+<div class="item"><a class="l" href="#">blog</a></div>
+<div class="item"><a class="l" href="#">more</a></div>
+</nav>
+<a href="#"><img class="kindsm" src="/tarottimes-home3/img/kind.png" alt="Be kind smiley face illustration" width="64" height="64"></a>
+</div></header>
+
+<main class="layer">
+<section class="hero" id="hero">
+<div id="moonSlot"></div>
+<div class="wrap"><div class="grid">
+<div>
+<h1 id="title" aria-label="tarot times with heidi">tarot times<span class="sm">with heidi</span></h1>
+<p class="lead">tarot readings, programs + workshops and counselling, from vancouver and online. <span style="font-size:13px">(draft copy)</span></p>
+<div class="btnrow"><a class="btn" href="#" style="background:var(--mustard)">book your free discovery call</a><a class="btn on-dark" href="#doors" style="background:var(--ink);color:#fff">explore programs + workshops</a></div>
+</div>
+<div id="cardSlot"><div class="hint" id="hint">tap the card to draw one</div>
+<div id="result" aria-live="polite"><a class="btn" id="resultLink" href="#doors">see it</a></div></div>
+</div></div>
+<div class="scrollcue" aria-hidden="true">scroll</div>
+</section>
+
+<div class="marq" aria-hidden="true"><div class="track">
+<span>tarot<img src="/tarottimes-home3/img/flower.png" alt="">astro<img src="/tarottimes-home3/img/flower.png" alt="">tea ceremony<img src="/tarottimes-home3/img/flower.png" alt="">reiki<img src="/tarottimes-home3/img/flower.png" alt="">runes<img src="/tarottimes-home3/img/flower.png" alt="">moon work<img src="/tarottimes-home3/img/flower.png" alt="">counselling<img src="/tarottimes-home3/img/flower.png" alt="">be kind<img src="/tarottimes-home3/img/flower.png" alt=""></span>
+<span>tarot<img src="/tarottimes-home3/img/flower.png" alt="">astro<img src="/tarottimes-home3/img/flower.png" alt="">tea ceremony<img src="/tarottimes-home3/img/flower.png" alt="">reiki<img src="/tarottimes-home3/img/flower.png" alt="">runes<img src="/tarottimes-home3/img/flower.png" alt="">moon work<img src="/tarottimes-home3/img/flower.png" alt="">counselling<img src="/tarottimes-home3/img/flower.png" alt="">be kind<img src="/tarottimes-home3/img/flower.png" alt=""></span>
+</div></div>
+
+<div class="wrap">
+<section class="s" id="doors">
+<div class="sechead rv"><h2>choose your door</h2><img src="/tarottimes-home3/img/divider.png" alt="" aria-hidden="true"></div>
+<div class="doors">
+<div class="door rv" tabindex="-1"><div class="in">
+<div class="face card" style="background:var(--purple);color:#fff"><h2 class="tag">tarot</h2><img class="big" src="/tarottimes-home3/img/spiral.png" alt="" aria-hidden="true" style="filter:invert(1)"><span class="cue">flip me</span></div>
+<div class="face back card" style="background:#fff"><p style="margin:0">readings with heidi: in person, online or over the phone. <span style="font-size:13px">(draft copy)</span></p><a class="btn" href="#" style="background:var(--purple);color:#fff">learn more about tarot readings</a></div></div></div>
+<div class="door rv" tabindex="-1"><div class="in">
+<div class="face card" style="background:var(--mustard)"><h2 class="tag" style="font-size:36px">programs + workshops</h2><img class="big" src="/tarottimes-home3/img/flower.png" alt="" aria-hidden="true"><span class="cue">flip me</span></div>
+<div class="face back card" style="background:#fff"><p style="margin:0">courses, classes and workshops, from first steps to deep practice. <span style="font-size:13px">(draft copy)</span></p><a class="btn" href="#" style="background:var(--mustard)">see programs and workshops</a></div></div></div>
+<div class="door rv" tabindex="-1"><div class="in">
+<div class="face card" style="background:var(--green)"><h2 class="tag">counselling</h2><img class="big" src="/tarottimes-home3/img/dots.png" alt="" aria-hidden="true"><span class="cue">flip me</span></div>
+<div class="face back card" style="background:#fff"><p style="margin:0">one-to-one support, in a calm and non-judgmental space. <span style="font-size:13px">(draft copy)</span></p><a class="btn" href="#" style="background:var(--green)">learn more about counselling</a></div></div></div>
+</div></section>
+
+<section class="s" id="about"><div class="about">
+<div class="rv"><div class="port" id="port"><div class="photo"><img src="/tarottimes-home3/img/portrait.webp" alt="Portrait of Heidi, tarot reader and astrologer" width="560" height="560" loading="lazy"></div><img class="ring" src="/tarottimes-home3/img/ring.png" alt="" aria-hidden="true"><img class="fl" src="/tarottimes-home3/img/flower.png" alt="" aria-hidden="true" style="right:-4%;top:6%"><img class="fl" src="/tarottimes-home3/img/flower.png" alt="" aria-hidden="true" style="left:-3%;bottom:4%;width:54px;animation-direction:reverse"></div></div>
+<div class="rv"><h2 style="font-size:clamp(44px,6vw,64px);margin-bottom:14px">hi! i'm heidi</h2>
+<p>I wasn't trying to fall into the tarot when it came into my life back in 2010. The deck that found me was created by a queer collective in Portland, and I was connected to it right away.</p>
+<p>I ran an artist residency program (the Hammock Residency) and strangers often let me read for them. Since then I've read in my house, health food stores and Mintage Mall in Vancouver, online and over the phone.</p>
+<a class="btn" href="#" style="margin-top:8px;background:var(--mustard)">learn more about heidi</a></div>
+</div></section>
+
+<section class="s" id="progs">
+<div class="sechead rv"><h2>our most popular offerings</h2><img src="/tarottimes-home3/img/divider.png" alt="" aria-hidden="true"></div>
+<div class="progs">
+<article class="card pc rv tilt" style="background:var(--mustard)"><img class="dd" src="/tarottimes-home3/img/tall.png" alt="" aria-hidden="true"><span class="chip">program</span><h3>psychic training school</h3><a class="btn" href="#">learn more</a></article>
+<article class="card pc rv tilt" style="background:var(--green)"><img class="dd" src="/tarottimes-home3/img/dots.png" alt="" aria-hidden="true"><span class="chip">program</span><h3>relationships + regulation</h3><a class="btn" href="#">learn more</a></article>
+<article class="card pc rv tilt" style="background:#fff"><img class="dd" src="/tarottimes-home3/img/spiral.png" alt="" aria-hidden="true"><span class="chip">bundle</span><h3>tarot x astro course bundle</h3><a class="btn" href="#" style="background:var(--mustard)">learn more</a></article>
+<article class="card pc rv tilt" style="background:var(--purple);color:#fff"><img class="dd" src="/tarottimes-home3/img/tick.png" alt="" aria-hidden="true" style="filter:invert(1)"><span class="chip" style="color:var(--ink)">reading</span><h3>1hr tarot with heidi</h3><a class="btn" href="#">learn more</a></article>
+</div></section>
+
+<section class="s" id="words">
+<div class="sechead rv"><h2>kind words</h2><img src="/tarottimes-home3/img/divider.png" alt="" aria-hidden="true"></div>
+<div class="cyl rv" id="cyl" aria-roledescription="carousel" aria-label="kind words">
+<div class="stage" id="stage">
+<figure class="card" style="background:var(--purple);color:#fff"><blockquote>I was given insight that will improve my relationship with my husband and allow us to strengthen our marriage from a place of compassion.</blockquote><figcaption>Kiam Chan</figcaption></figure>
+<figure class="card" style="background:var(--mustard)"><blockquote>About an hour or two after the session I realized I felt like I could breathe for the first time in a long time.</blockquote><figcaption>E.G.</figcaption></figure>
+<figure class="card" style="background:var(--green)"><blockquote>It was empowering and very useful. It provided me guidance for the near and distant future that I was looking for.</blockquote><figcaption>Zahra</figcaption></figure>
+</div>
+<div class="nav"><button class="btn" id="prev" aria-label="previous">back</button><button class="btn" id="next" aria-label="next">next</button></div>
+</div>
+<p style="text-align:center;font-size:14px;margin:16px 0 0">Preview note: quotes shortened, names to be matched to quotes with Heidi.</p>
+</section>
+
+<section class="s"><div class="two">
+<div class="card rv" style="background:var(--ink);color:#fff;padding:38px 32px;display:flex;flex-direction:column;justify-content:center;gap:16px;box-shadow:6px 6px 0 var(--orange)"><h2 style="font-size:46px">ready when you are</h2><p style="margin:0">Talk it through with Heidi first. The call is free. <span style="font-size:13px">(draft copy)</span></p><a class="btn on-dark" href="#" style="background:var(--mustard);align-self:flex-start">book your free discovery call</a></div>
+<div class="card rv" style="background:var(--orange);color:#fff;padding:32px"><h2 style="font-size:42px;margin-bottom:8px">podcast updates</h2><p>Get Heidi's latest podcast episodes, plus tarot insights and event updates.</p>
+<form class="signup" onsubmit="return false"><label for="e">your email</label><input id="e" type="email" autocomplete="email"><label for="c">your city</label><input id="c" type="text"><button type="button" class="btn" style="background:var(--mustard);align-self:flex-start;margin-top:6px">sign up</button></form></div>
+</div></section>
+</div>
+
+<footer class="foot">
+<img class="kindbig" src="/tarottimes-home3/img/kind.png" alt="Be kind smiley face illustration" width="130" height="130">
+<div class="soc"><a href="#" aria-label="Instagram">ig</a><a href="#" aria-label="Facebook">fb</a><a href="#" aria-label="YouTube">yt</a><a href="#" aria-label="Pinterest">pin</a></div>
+<p style="max-width:780px;margin:0 auto 12px;font-size:16px">I acknowledge that the land on which I live and work is the unceded territory of the Coast Salish Peoples, including the territories of the xʷməθkwəy̓əm (Musqueam), Skwxwú7mesh (Squamish), and Səl̓ílwətaʔ/Selilwitulh (Tsleil-Waututh) Nations.</p>
+<p style="margin:0;font-size:16px">© Tarot Times with Heidi</p>
+</footer>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+'use strict';
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var BASE='/tarottimes-home3/img/';
+var $=function(s){return document.querySelector(s)};
+/* ---------- DOM motion (works without WebGL) ---------- */
+// letters pop in
+(function(){var t=$('#title');if(!t||reduce)return;var first=t.firstChild;var txt=first.nodeValue;var frag=document.createDocumentFragment();
+for(var i=0;i<txt.length;i++){var s=document.createElement('span');s.className='ch';s.textContent=txt[i]===' '?' ':txt[i];s.style.cssText='opacity:0;transform:translateY(40px) rotate(-8deg);transition:opacity .5s '+(i*45)+'ms,transform .7s cubic-bezier(.3,1.5,.5,1) '+(i*45)+'ms';frag.appendChild(s)}
+t.replaceChild(frag,first);requestAnimationFrame(function(){requestAnimationFrame(function(){[].forEach.call(t.querySelectorAll('.ch'),function(c){c.style.opacity=1;c.style.transform='none'})})})})();
+// reveal on scroll
+(function(){var els=[].slice.call(document.querySelectorAll('.rv'));if(!('IntersectionObserver' in window)||reduce){els.forEach(function(e){e.classList.add('in')});return}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});els.forEach(function(e,i){e.style.transitionDelay=((i%4)*90)+'ms';io.observe(e)})})();
+// header solid after hero
+var top=$('#top'),hero=$('#hero'),hbg=$('#herobg');function sbg(){hbg.style.height=(hero.getBoundingClientRect().bottom+scrollY)+'px'}sbg();addEventListener('resize',sbg);addEventListener('load',sbg);function hdr(){top.classList.toggle('solid',window.scrollY>hero.offsetHeight-120)}addEventListener('scroll',hdr,{passive:true});hdr();
+// door flip on touch
+[].forEach.call(document.querySelectorAll('.door'),function(d){d.addEventListener('click',function(e){if(e.target.closest('a'))return;if(matchMedia('(hover:none)').matches)d.classList.toggle('flip')})});
+// tilt cards
+if(!reduce&&matchMedia('(hover:hover)').matches){[].forEach.call(document.querySelectorAll('.tilt'),function(c){
+c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='rotateY('+(x*14)+'deg) rotateX('+(-y*14)+'deg) translateZ(10px)';c.style.boxShadow=(6-x*10)+'px '+(6-y*10)+'px 0 #0e2523'});
+c.addEventListener('pointerleave',function(){c.style.transform='';c.style.boxShadow=''})});
+var port=$('#port');if(port){port.addEventListener('pointermove',function(e){var r=port.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;port.style.transform='perspective(900px) rotateY('+(x*18)+'deg) rotateX('+(-y*18)+'deg)'});port.addEventListener('pointerleave',function(){port.style.transform=''})}}
+// cylinder carousel
+(function(){var st=$('#stage'),figs=[].slice.call(st.children),n=figs.length,i=0,R=300,timer;
+figs.forEach(function(f,k){f.style.transform='rotateY('+(k*360/n)+'deg) translateZ('+R+'px)'});
+function go(d){i+=d;st.style.transform='translateZ(-'+R+'px) rotateY('+(-i*360/n)+'deg)';figs.forEach(function(f,k){var a=((k-i)%n+n)%n;f.style.opacity=a===0?1:.35;f.setAttribute('aria-hidden',a===0?'false':'true')})}
+go(0);$('#next').onclick=function(){go(1);rs()};$('#prev').onclick=function(){go(-1);rs()};
+function rs(){clearInterval(timer);if(!reduce)timer=setInterval(function(){go(1)},6500)}rs();
+$('#cyl').addEventListener('pointerenter',function(){clearInterval(timer)});$('#cyl').addEventListener('pointerleave',rs)})();
+
+/* ---------- WebGL paper-cut world ---------- */
+if(typeof THREE==='undefined')return;
+var canvas=$('#gl'),renderer;
+try{renderer=new THREE.WebGLRenderer({canvas:canvas,alpha:true,antialias:true})}catch(e){canvas.style.display='none';return}
+renderer.setClearColor(0x000000,0);
+var scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(40,1,.1,100);cam.position.z=12;
+var W=1,H=1,visH=1,visW=1,pxScale=1;
+var isSmall=function(){return innerWidth<860};
+function resize(){W=innerWidth;H=innerHeight;var dpr=Math.min(devicePixelRatio||1,2);renderer.setPixelRatio(dpr);renderer.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();visH=2*cam.position.z*Math.tan(cam.fov*Math.PI/360);visW=visH*cam.aspect;pxScale=visH/H}
+addEventListener('resize',resize);resize();
+var COLS={ink:'#0e2523',paper:'#fbf9f6',purple:'#8341ab',green:'#73c074',orange:'#d5560f',mustard:'#ffbf31'};
+function loadImg(n){return new Promise(function(res){var im=new Image();im.onload=function(){res(im)};im.onerror=function(){res(null)};im.src=BASE+n+'.png'})}
+function tint(im,col){var c=document.createElement('canvas');c.width=im.width;c.height=im.height;var x=c.getContext('2d');x.drawImage(im,0,0);x.globalCompositeOperation='source-in';x.fillStyle=col;x.fillRect(0,0,c.width,c.height);return c}
+function tex(canvasEl){var t=new THREE.CanvasTexture(canvasEl);t.anisotropy=4;return t}
+function rrShape(w,h,r){var s=new THREE.Shape(),x=-w/2,y=-h/2;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);return s}
+function rrPlane(w,h,r,mat){var g=new THREE.ShapeGeometry(rrShape(w,h,r),8),p=g.attributes.position,uv=g.attributes.uv;for(var i=0;i<p.count;i++)uv.setXY(i,(p.getX(i)+w/2)/w,(p.getY(i)+h/2)/h);return new THREE.Mesh(g,mat)}
+function rrBlock(w,h,r,d,color){var g=new THREE.ExtrudeGeometry(rrShape(w,h,r),{depth:d,bevelEnabled:false,curveSegments:8});return new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:color}))}
+function wrapText(x,txt,maxW){var words=txt.split(' '),lines=[],cur='';words.forEach(function(w){var t=cur?cur+' '+w:w;if(x.measureText(t).width>maxW&&cur){lines.push(cur);cur=w}else cur=t});lines.push(cur);return lines}
+function rrect(x,px,py,w,h,r){x.beginPath();x.moveTo(px+r,py);x.arcTo(px+w,py,px+w,py+h,r);x.arcTo(px+w,py+h,px,py+h,r);x.arcTo(px,py+h,px,py,r);x.arcTo(px,py,px+w,py,r);x.closePath()}
+function faceCanvas(bg,title,img,imgInv){var c=document.createElement('canvas');c.width=600;c.height=960;var x=c.getContext('2d');
+x.fillStyle=bg;rrect(x,0,0,600,960,70);x.fill();
+x.lineWidth=14;x.strokeStyle=COLS.ink;rrect(x,22,22,556,916,56);x.stroke();
+if(img){var s=Math.min(380/img.width,380/img.height),w=img.width*s,h=img.height*s;x.drawImage(imgInv?tint(img,'#ffffff'):img,300-w/2,330-h/2,w,h)}
+x.fillStyle='#fff';x.strokeStyle=COLS.ink;x.lineWidth=10;rrect(x,80,640,440,150,34);x.fill();x.stroke();
+x.fillStyle=COLS.ink;x.font='64px ttwh, "Comic Sans MS", cursive';x.textAlign='center';x.textBaseline='middle';
+var lines=wrapText(x,title,400);lines.forEach(function(l,i){x.fillText(l,300,715+(i-(lines.length-1)/2)*66)});
+// ink border re-stroke on top
+return c}
+function backCanvas(imgs){var c=document.createElement('canvas');c.width=600;c.height=960;var x=c.getContext('2d');
+x.fillStyle=COLS.ink;rrect(x,0,0,600,960,70);x.fill();x.strokeStyle=COLS.mustard;x.lineWidth=12;rrect(x,34,34,532,892,48);x.stroke();
+var cols=[COLS.mustard,COLS.green,COLS.orange,COLS.paper],k=0;
+for(var gy=0;gy<5;gy++)for(var gx=0;gx<3;gx++){var im=imgs[(gx+gy)%imgs.length];if(!im)continue;var s=110/Math.max(im.width,im.height),w=im.width*s,h=im.height*s;x.save();x.translate(110+gx*190+(gy%2)*20,150+gy*165);x.rotate(((gx*7+gy*3)%5-2)*.12);x.drawImage(tint(im,cols[k++%4]),-w/2,-h/2,w,h);x.restore()}
+return c}
+Promise.all(['tick','dots','tall','spiral','flower','ring'].map(loadImg)).then(function(L){
+var IM={tick:L[0],dots:L[1],tall:L[2],spiral:L[3],flower:L[4],ring:L[5]};
+var fontP=(document.fonts&&document.fonts.load)?Promise.race([document.fonts.load('64px ttwh'),new Promise(function(r){setTimeout(r,2500)})]):Promise.resolve();
+fontP.catch(function(){}).then(function(){start(IM)})});
+
+function start(IM){
+var clock=new THREE.Clock(),pointer={x:0,y:0,px:-1,py:-1};
+addEventListener('pointermove',function(e){pointer.x=e.clientX/W*2-1;pointer.y=-(e.clientY/H*2-1);pointer.px=e.clientX;pointer.py=e.clientY},{passive:true});
+function slotWorld(el){var r=el.getBoundingClientRect();return{x:((r.left+r.width/2)/W-.5)*visW,y:(.5-(r.top+r.height/2)/H)*visH,w:r.width*pxScale,h:r.height*pxScale,vis:r.bottom>-80&&r.top<H+80}}
+/* hero card */
+var faces=[{t:'tarot',bg:COLS.purple,img:IM.spiral,inv:true,go:'#doors',label:'see tarot readings'},{t:'programs + workshops',bg:COLS.mustard,img:IM.flower,inv:false,go:'#progs',label:'see programs + workshops'},{t:'counselling',bg:COLS.green,img:IM.dots,inv:false,go:'#doors',label:'see counselling'}];
+var CW=1,CH=1.6,card=new THREE.Group(),inner=new THREE.Group();card.add(inner);
+var shadow=rrBlock(CW,CH,.1,.1,COLS.orange);shadow.position.set(.1,-.1,-.12);inner.add(shadow);
+var body=rrBlock(CW,CH,.1,.16,COLS.ink);body.position.z=-.08;inner.add(body);
+var fm=new THREE.MeshBasicMaterial({map:tex(faceCanvas(faces[0].bg,faces[0].t,faces[0].img,faces[0].inv)),transparent:true});
+var front=rrPlane(CW,CH,.1,fm);front.position.z=.082;inner.add(front);
+var bm=new THREE.MeshBasicMaterial({map:tex(backCanvas([IM.flower,IM.spiral,IM.tick,IM.dots])),transparent:true});
+var backP=rrPlane(CW,CH,.1,bm);backP.rotation.y=Math.PI;backP.position.z=-.082;inner.add(backP);
+scene.add(card);
+var cur=0,flipT=-1,flipBase=0,pending=0,resultEl=$('#result'),resultLink=$('#resultLink'),hint=$('#hint');
+function setFace(i){var f=faces[i];fm.map.dispose();fm.map=tex(faceCanvas(f.bg,f.t,f.img,f.inv));fm.needsUpdate=true}
+function drawCard(){if(flipT>=0)return;pending=(cur+1+Math.floor(Math.random()*2))%faces.length;flipT=0;flipBase=0;resultEl.classList.remove('show');hint.style.opacity=0}
+var slot=$('#cardSlot');
+slot.style.cursor='pointer';slot.setAttribute('role','button');slot.setAttribute('tabindex','0');slot.setAttribute('aria-label','draw a card: shows tarot, programs + workshops or counselling');
+slot.addEventListener('click',function(e){if(e.target.closest('#result'))return;drawCard()});slot.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();drawCard()}});
+/* moon */
+var moonG=new THREE.Group(),moon=new THREE.Mesh(new THREE.SphereGeometry(.5,40,28),new THREE.MeshLambertMaterial({color:0xffbf31}));moonG.add(moon);
+var halo=new THREE.Mesh(new THREE.PlaneGeometry(1.5,1.5*IM.ring.height/IM.ring.width),new THREE.MeshBasicMaterial({map:tex(tint(IM.ring,COLS.paper)),transparent:true,depthWrite:false}));moonG.add(halo);scene.add(moonG);
+var sun=new THREE.DirectionalLight(0xffffff,1.15);scene.add(sun);scene.add(new THREE.AmbientLight(0x3b6a64,.75));
+/* sprites */
+var names=['tick','dots','tall','spiral','flower'],pal=['#0e2523','#8341ab','#d5560f','#73c074'],heroPal=['#fbf9f6','#ffbf31','#73c074','#d5560f'];
+var texCache={};function spriteTex(n,col){var k=n+col;return texCache[k]||(texCache[k]=tex(tint(IM[n],col)))}
+var sprites=[],total=Math.max(2,document.documentElement.scrollHeight/innerHeight),COUNT=isSmall()?26:56;
+function rnd(a,b){return a+Math.random()*(b-a)}
+function mkSprite(i){var n=names[i%names.length],hy=i<COUNT*.3,col=(hy?heroPal:pal)[Math.floor(Math.random()*4)],im=IM[n];
+var h=rnd(.8,2.2),m=new THREE.Mesh(new THREE.PlaneGeometry(h*im.width/im.height,h),new THREE.MeshBasicMaterial({map:spriteTex(n,col),transparent:true,depthWrite:false,opacity:hy?.95:.85}));
+var f=rnd(.55,1.25);m.userData={bx:rnd(-.55,.55)*visW*1.05,by:hy?visH/2-rnd(.05,1)*visH:visH/2-rnd(1,total)*visH,f:f,rot:rnd(-.5,.5),spin:rnd(-.25,.25),ph:rnd(0,6.28),sw:rnd(.3,.9)};
+m.position.z=(1-f)*-6;scene.add(m);return m}
+for(var i=0;i<COUNT;i++)sprites.push(mkSprite(i));
+/* confetti */
+var conf=[];function burst(wx,wy){for(var i=0;i<12;i++){var n=names[i%names.length],im=IM[n],h=rnd(.35,.7),col=heroPal[i%4];var m=new THREE.Mesh(new THREE.PlaneGeometry(h*im.width/im.height,h),new THREE.MeshBasicMaterial({map:spriteTex(n,col),transparent:true,depthWrite:false}));m.position.set(wx,wy,2);var a=rnd(0,6.28),s=rnd(2,6);m.userData={vx:Math.cos(a)*s,vy:Math.sin(a)*s+2,vr:rnd(-5,5),life:1};scene.add(m);conf.push(m)}}
+addEventListener('click',function(e){var r=hero.getBoundingClientRect();if(e.clientY>r.bottom||e.target.closest('a,button,form'))return;burst((e.clientX/W-.5)*visW,(.5-e.clientY/H)*visH)});
+function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
+var running=true;document.addEventListener('visibilitychange',function(){running=!document.hidden;if(running){clock.getDelta();loop()}});
+var smooth={x:0,y:0};
+function frame(dt,t){
+var sy=scrollY*pxScale;
+smooth.x+=(pointer.x-smooth.x)*Math.min(1,dt*4);smooth.y+=(pointer.y-smooth.y)*Math.min(1,dt*4);
+cam.position.x=smooth.x*.5;cam.position.y=smooth.y*.35;cam.lookAt(0,0,0);
+// card
+var s=slotWorld(slot),sc=Math.min(s.w/CW*.82,s.h/CH*.92);card.visible=s.vis;card.position.set(s.x,s.y+Math.sin(t*1.2)*.08,0);card.scale.setScalar(sc);
+var rotY=Math.sin(t*.7)*.28+smooth.x*.45,rotX=-smooth.y*.22+Math.sin(t*.9)*.04;
+if(flipT>=0){flipT+=dt/1.0;var k=Math.min(1,flipT),e=ease(k);rotY=e*Math.PI*2+(1-e)*rotY*0;rotX*=1-e;if(k>=.5&&cur!==pending){cur=pending;setFace(cur)}
+if(k>=1){flipT=-1;resultLink.textContent=faces[cur].label;resultLink.href=faces[cur].go;resultEl.classList.add('show')}}
+inner.rotation.set(rotX,rotY,Math.sin(t*.5)*.03);
+// moon
+var ms=slotWorld($('#moonSlot'));moonG.visible=ms.vis;moonG.position.set(ms.x+smooth.x*.2,ms.y,-1.5);moonG.scale.setScalar(ms.w/1.0*1.15);halo.rotation.z=t*.12;
+var a=t*.22;sun.position.set(Math.cos(a)*6,1.2,Math.sin(a)*6+2);moon.rotation.y=t*.05;
+// sprites
+for(var i=0;i<sprites.length;i++){var m=sprites[i],d=m.userData,y=d.by+sy*d.f+Math.sin(t*d.sw+d.ph)*.12;
+if(y<-visH||y>visH){m.visible=false;continue}m.visible=true;
+m.position.x=d.bx+smooth.x*(1-d.f)*-1.4+Math.cos(t*d.sw*.7+d.ph)*.08;m.position.y=y;m.rotation.z=d.rot+t*d.spin*.35}
+// confetti
+for(var j=conf.length-1;j>=0;j--){var c=conf[j],u=c.userData;u.vy-=9*dt;c.position.x+=u.vx*dt;c.position.y+=u.vy*dt;c.rotation.z+=u.vr*dt;u.life-=dt*.8;c.material.opacity=Math.max(0,u.life);if(u.life<=0){scene.remove(c);c.geometry.dispose();c.material.dispose();conf.splice(j,1)}}
+renderer.render(scene,cam)}
+function loop(){if(!running||reduce)return;var dt=Math.min(.05,clock.getDelta());frame(dt,clock.elapsedTime);requestAnimationFrame(loop)}
+if(reduce){frame(0,1.2);addEventListener('scroll',function(){frame(0,1.2)},{passive:true});addEventListener('resize',function(){frame(0,1.2)})}else loop();
+window.__ttwh={ready:true,sprites:sprites.length};
+}
+})();
+</script>
+</body>
+</html>
