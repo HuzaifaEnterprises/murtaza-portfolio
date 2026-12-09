@@ -176,4 +176,9 @@
   }
 
   document.querySelectorAll('[data-phone]').forEach(mount);
+
+  // hide the "tap the phone" call-out after the first tap
+  var cta = document.querySelector('.phone-cta');
+  var stage = cta && cta.parentNode;
+  if (stage) stage.addEventListener('click', function () { cta.classList.add('gone'); }, { once: true });
 })();
