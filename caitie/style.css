@@ -111,16 +111,17 @@ section { padding: clamp(3rem, 7vw, 5.5rem) 0; }
 .tabbar button[aria-selected="true"] { color: var(--ink); box-shadow: inset 0 -4px 0 var(--coral); }
 .phone-note { text-align: center; font-size: 1.05rem; font-weight: 600; color: var(--ink); background: var(--white); border: 2px solid var(--ink); border-radius: 12px; padding: .6rem .9rem; margin-top: 1rem; position: relative; z-index: 6; }
 
-/* "tap the phone" call-out */
-.phone-cta { position: absolute; z-index: 5; left: -215px; top: 36%; width: 200px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; font-family: var(--display); color: var(--ink); pointer-events: none; }
-.phone-cta b { font-size: 1.7rem; line-height: 1.05; font-weight: 700; background: var(--mustard); border: 2.5px solid var(--ink); border-radius: 14px; padding: 10px 14px; box-shadow: 4px 4px 0 var(--ink); transform: rotate(-4deg); }
-.phone-cta svg { width: 130px; height: 70px; margin-left: 50px; animation: cta-nudge 1.1s ease-in-out infinite; }
-@keyframes cta-nudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(12px); } }
+/* "tap the phone" call-out: right of the phone, level with the tab bar, arrow points left at the tabs */
+.phone-cta { position: absolute; z-index: 5; left: 298px; top: 642px; transform: translateY(-50%); display: flex; flex-direction: row; align-items: center; gap: 0; font-family: var(--display); color: var(--ink); pointer-events: none; }
+.phone-cta svg { order: -1; flex: none; width: 100px; height: 54px; transform: scaleX(-1); animation: cta-nudge 1.1s ease-in-out infinite; }
+@keyframes cta-nudge { 0%, 100% { transform: scaleX(-1) translateX(0); } 50% { transform: scaleX(-1) translateX(12px); } }
+.phone-cta b { font-size: 1.35rem; line-height: 1.1; font-weight: 700; background: var(--mustard); border: 2.5px solid var(--ink); border-radius: 14px; padding: 9px 13px; box-shadow: 4px 4px 0 var(--ink); transform: rotate(3deg); white-space: nowrap; }
 .phone-cta.gone { display: none; }
-@media (max-width: 1100px) and (min-width: 901px) { .phone-cta { left: -175px; } .phone-cta b { font-size: 1.4rem; } }
-@media (max-width: 900px) {
-  .phone-cta { position: static; width: auto; align-items: center; margin-bottom: 8px; }
-  .phone-cta svg { transform: rotate(90deg); margin: 0; animation: none; height: 56px; }
+/* narrower screens: no room on the right, so show it above the phone, arrow pointing down at it */
+@media (max-width: 1399px) {
+  .phone-cta { position: static; transform: none; flex-direction: column; align-items: center; margin-bottom: 8px; }
+  .phone-cta b { order: -1; transform: rotate(-3deg); }
+  .phone-cta svg { order: 0; transform: rotate(90deg); animation: none; height: 48px; width: 80px; }
 }
 @media (prefers-reduced-motion: reduce) { .phone-cta svg { animation: none; } }
 
