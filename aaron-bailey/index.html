@@ -9,51 +9,73 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-<style>:root{--bg:#EEF2EC;--ink:#20261F;--mut:#58634F;--card:#FFFFFF;--line:#D3DBCB;--acc:#A85A12;--onacc:#FFFFFF}
+<style>:root{--bg:#EEF2EC;--band:#DDE6D7;--deep:#3B2410;--deepink:#FAF0E6;--ink:#20261F;--mut:#58634F;--card:#FFFFFF;--line:#D3DBCB;--acc:#A85A12;--acc2:#8FD1A5;--onacc:#FFFFFF;--pad:clamp(22px,5.5vw,96px)}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.62 "Public Sans",system-ui,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.62 "Public Sans",system-ui,sans-serif;overflow-x:hidden}
 a{color:var(--acc)}
-a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.wrap{max-width:720px;margin:0 auto;padding:0 22px}
-.mast{padding:22px 0 0;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--mut);border-bottom:1px solid var(--line);padding-bottom:14px}
-.mast b{color:var(--ink);font-weight:600}
-.built{margin:34px 0 0;padding:12px 16px;border-left:4px solid var(--acc);background:var(--card);font-size:15px}
-h1,h2{font-family:"Fraunces",Georgia,serif;font-weight:600;line-height:1.14;letter-spacing:-.01em}
-h1{font-size:clamp(32px,6.2vw,50px);margin:26px 0 14px}
-h2{font-size:clamp(23px,4vw,30px);margin:0 0 14px}
-.lede{font-size:19px;color:var(--ink);margin:0 0 8px;max-width:62ch}
-section{padding:46px 0 0}
-.find{list-style:none;margin:0;padding:0;display:grid;gap:14px}
-.find li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
-.find h3{margin:0 0 6px;font-size:17px;font-weight:700}
-.find p{margin:0 0 8px;max-width:64ch}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:600;line-height:1.12;letter-spacing:-.01em}
+.in{padding-left:var(--pad);padding-right:var(--pad);width:100%}
+.mast{background:var(--band);border-bottom:3px solid var(--acc2);padding-top:16px;padding-bottom:16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--mut)}
+.mast b{color:var(--ink);font-weight:700}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;min-height:min(78vh,720px)}
+.hero-l{padding:clamp(36px,6vw,84px) var(--pad);display:flex;flex-direction:column;justify-content:center;gap:18px}
+.kick{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);margin:0}
+h1{font-size:clamp(34px,4.6vw,66px);margin:0}
+.lede{font-size:clamp(17px,1.5vw,21px);margin:0;max-width:60ch}
+.hero-r{background:var(--deep);color:var(--deepink);padding:clamp(32px,5vw,72px) clamp(24px,4vw,64px);display:flex;flex-direction:column;justify-content:center;gap:8px}
+.hero-r h2{font-size:15px;font-family:"Public Sans",sans-serif;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--acc2);margin:0 0 10px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.stat{border-top:3px solid var(--acc2);padding:12px 0 0}
+.stat strong{display:block;font:600 clamp(28px,3.4vw,46px)/1.05 "Fraunces",Georgia,serif;color:var(--deepink)}
+.stat span{font-size:14px;opacity:.85}
+.stats-note{font-size:12px;opacity:.7;margin:16px 0 0}
+.strip{background:var(--acc);color:var(--onacc);padding-top:18px;padding-bottom:18px;font-size:clamp(15px,1.3vw,18px)}
+.strip p{margin:0;max-width:110ch}
+.split{display:grid;grid-template-columns:minmax(240px,.8fr) 2.2fr;gap:clamp(24px,4vw,72px);padding-top:clamp(44px,6vw,88px);padding-bottom:clamp(44px,6vw,88px)}
+.split h2{font-size:clamp(26px,3vw,42px);margin:0 0 12px}
+.side p{margin:0 0 10px;color:var(--mut);font-size:15px}
+.side{align-self:start;position:sticky;top:24px}
+.band{background:var(--band)}
+.find{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.find li{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--acc2);border-radius:10px;padding:20px 22px}
+.find h3{margin:0 0 8px;font-size:20px}
+.find p{margin:0 0 10px}
 .src{font-size:13px;color:var(--mut)}
-.tl{list-style:none;margin:0;padding:0 0 0 18px;border-left:2px solid var(--line)}
-.tl li{position:relative;padding:0 0 18px 18px}
-.tl li:before{content:"";position:absolute;left:-26px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--acc);border:2px solid var(--bg)}
-.tl .d{font-weight:700;font-size:14px;display:block}
-.note{font-size:14px;color:var(--mut);margin:14px 0 0;max-width:64ch}
-.ideas{counter-reset:i;display:grid;gap:12px;margin:0;padding:0;list-style:none}
-.ideas li{counter-increment:i;padding:14px 16px 14px 56px;position:relative;border:1px solid var(--line);border-radius:10px;background:var(--card)}
-.ideas li:before{content:counter(i);position:absolute;left:16px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--acc);color:var(--onacc);display:grid;place-items:center;font-weight:700;font-size:14px}
-.ideas b{display:block;margin-bottom:2px}
-.est{margin-top:20px;border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--card)}
-.est h3{margin:0 0 4px;font-size:17px}
-.est .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
-.est label{display:block;font-size:13px;color:var(--mut)}
-.est input[type=number]{width:100%;font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
-.est input[type=range]{width:100%;accent-color:var(--acc)}
-.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.out div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
-.out strong{display:block;font-size:22px;font-family:"Fraunces",Georgia,serif}
-.out span{font-size:12px;color:var(--mut)}
-.btn{display:inline-block;font:600 16px "Public Sans",sans-serif;padding:12px 20px;border-radius:999px;border:2px solid var(--acc);color:var(--ink);background:transparent;text-decoration:none;cursor:pointer}
+.tl{list-style:none;margin:0;padding:0 0 0 18px;border-left:3px solid var(--acc2)}
+.tl li{position:relative;padding:0 0 22px 22px;font-size:18px}
+.tl li:before{content:"";position:absolute;left:-30px;top:8px;width:14px;height:14px;border-radius:50%;background:var(--acc);border:3px solid var(--bg)}
+.tl .d{font-weight:700;font-size:14px;display:block;color:var(--acc)}
+.deep{background:var(--deep);color:var(--deepink)}
+.deep .side p{color:var(--deepink);opacity:.8}
+.deep h2{color:var(--deepink)}
+.deep .kick{color:var(--acc2)}
+.ideas{counter-reset:i;display:grid;gap:14px;margin:18px 0 0;padding:0;list-style:none}
+.ideas li{counter-increment:i;padding:16px 18px 16px 62px;position:relative;border:1px solid rgba(255,255,255,.2);border-radius:10px;background:rgba(255,255,255,.07)}
+.ideas li:before{content:counter(i);position:absolute;left:16px;top:14px;width:32px;height:32px;border-radius:50%;background:var(--acc2);color:var(--deep);display:grid;place-items:center;font-weight:700}
+.ideas b{display:block;margin-bottom:3px;font-size:18px}
+.est{border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:22px;background:rgba(255,255,255,.07)}
+.est h3{margin:0 0 4px;font-size:22px}
+.est .src{color:var(--deepink);opacity:.75}
+.est .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:16px 0}
+.est label{display:block;font-size:13px;opacity:.85;margin-bottom:3px}
+.est input[type=number]{width:100%;font:inherit;padding:9px 11px;border-radius:8px;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.28);color:var(--deepink)}
+.est input[type=range]{width:100%;accent-color:var(--acc2)}
+.out{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.out div{background:rgba(0,0,0,.25);border-radius:8px;padding:12px 14px}
+.out strong{display:block;font:600 26px "Fraunces",Georgia,serif;color:var(--acc2)}
+.out span{font-size:12px;opacity:.85}
+.two{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,64px);align-items:start}
+.note{font-size:15px;margin:18px 0 0;max-width:60ch;opacity:.92}
+.btn{display:inline-block;font:700 16px "Public Sans",sans-serif;padding:13px 24px;border-radius:999px;border:2px solid var(--acc);color:var(--ink);background:transparent;text-decoration:none;cursor:pointer}
 .btn.solid{background:var(--acc);color:var(--onacc)}
+.deep .btn.solid{background:var(--acc2);border-color:var(--acc2);color:var(--deep)}
 .btn:hover{filter:brightness(1.08)}
 .btn:disabled{opacity:.6;cursor:wait}
-.me{display:grid;gap:10px}
-.me p{margin:0;max-width:64ch}
+.me p{margin:0 0 12px;max-width:62ch}
+.fbbox{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--acc);border-radius:12px;padding:22px}
+.fbbox h3{margin:0 0 12px;font-size:24px}
 .fbform fieldset{border:0;margin:0 0 14px;padding:0}
 .fbform legend{font-weight:600;font-size:15px;margin-bottom:6px;padding:0}
 .opts{display:flex;flex-wrap:wrap;gap:8px}
@@ -61,71 +83,68 @@ section{padding:46px 0 0}
 .opts input{position:absolute;opacity:0}
 .opts span{display:inline-block;padding:7px 13px;border:1px solid var(--line);border-radius:999px;font-size:14px;background:var(--bg)}
 .opts input:checked+span{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
-.opts input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
+.opts input:focus-visible+span{outline:3px solid var(--acc2);outline-offset:2px}
 .open label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
 .open textarea{width:100%;font:inherit;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:14px}
 .fbmsg{font-size:14px;margin:10px 0 0;min-height:20px;color:var(--mut)}
 .thanks{padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
 .thanks p{margin:4px 0 0}
-.endbox{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
-footer{padding:46px 0 80px;color:var(--mut);font-size:14px}
+footer{background:var(--band);padding-top:26px;padding-bottom:90px;color:var(--mut);font-size:14px;border-top:3px solid var(--acc2)}
 #fbtab{position:fixed;right:0;top:42%;z-index:50;writing-mode:vertical-rl;transform:rotate(180deg);background:var(--acc);color:var(--onacc);border:0;padding:16px 11px;border-radius:0 10px 10px 0;font:700 15px "Public Sans",sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.28)}
 #fbtab.sent{opacity:.7}
-#fb-drawer{position:fixed;top:0;right:0;bottom:0;width:min(400px,100%);z-index:60;background:var(--bg);color:var(--ink);border-left:1px solid var(--line);box-shadow:-8px 0 30px rgba(0,0,0,.3);transform:translateX(105%);transition:transform .28s ease;overflow:auto;padding:22px}
+#fb-drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);z-index:60;background:var(--bg);color:var(--ink);border-left:3px solid var(--acc);box-shadow:-8px 0 30px rgba(0,0,0,.3);transform:translateX(105%);transition:transform .28s ease;overflow:auto;padding:22px}
 #fb-drawer.open{transform:none}
-#fb-drawer h2{font-size:22px}
+#fb-drawer h2{font-size:22px;margin:0 0 6px}
 .xbtn{position:absolute;top:12px;right:14px;background:none;border:0;color:var(--ink);font-size:26px;line-height:1;cursor:pointer;padding:4px 8px}
 #fb-pop{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:16px}
 #fb-pop.open{display:flex}
-.popcard{position:relative;background:var(--bg);color:var(--ink);border-radius:14px;max-width:520px;width:100%;max-height:92vh;overflow:auto;padding:24px;border:1px solid var(--line)}
-.popcard h2{font-size:22px;padding-right:30px}
+.popcard{position:relative;background:var(--bg);color:var(--ink);border-radius:14px;border-top:5px solid var(--acc2);max-width:520px;width:100%;max-height:92vh;overflow:auto;padding:24px}
+.popcard h2{font-size:22px;padding-right:30px;margin:0 0 6px}
+@media (max-width:960px){.hero,.split,.two{grid-template-columns:1fr}.side{position:static}.hero{min-height:0}.find{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){#fb-drawer{transition:none}}
-@media (max-width:520px){body{font-size:16px}#fbtab{top:auto;bottom:90px;padding:13px 9px}}
+@media (max-width:520px){body{font-size:16px}#fbtab{top:auto;bottom:90px;padding:13px 9px}.stats,.est .grid,.out{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header class="mast"><span><b>Cambridge Homes</b> · Director of Purchasing</span><span>10 December 2026</span></header>
-<p class="built">I built this for you, Aaron. It is not a pitch. It is what I found when I looked at Cambridge Homes, put in one place in case it saves you time. Once you have had a look, please leave your feedback on the tab at the side. It takes under a minute.</p>
-<h1>A purchasing view of a Dallas Fort Worth builder: what the public record shows</h1>
-<p class="lede">I found less public detail on Cambridge Homes than on the larger companies, so this page is shorter. I included something you reposted recently, since it touches the building science side of your purchasing.</p>
+<header class="in mast"><span><b>Cambridge Homes</b> · Director of Purchasing</span><span>10 December 2026</span></header>
 
-<section aria-labelledby="f"><h2 id="f">What I found</h2><ul class="find"><li><h3>A local, family owned builder</h3><p>Cambridge Homes describes itself as family owned, building in the Dallas Fort Worth area and focused on craftsmanship, customer care and flexibility.</p><div class="src">Source: <a href="https://communityimpact.com/sponsored/enjoy-space-style-small-town-charm-in-cambridge-homes-tinsley-meadows/" target="_blank" rel="noopener noreferrer">Community Impact</a></div></li><li><h3>Recognition</h3><p>Houzz notes that D Home named Cambridge Homes Best Builder for nine consecutive years, with typical jobs between $300,000 and $900,000.</p><div class="src">Source: <a href="https://www.houzz.com/professionals/home-builders/cambridge-homes-pfvwus-pf~25939419" target="_blank" rel="noopener noreferrer">Houzz</a></div></li><li><h3>Communities in the public listings</h3><p>Public listings show Hillstead in Rowlett with homes from $379,990, and the Tinsley Meadows community, whose earlier Rolling Ridge neighborhood was down to its final lots. Several communities at once means many starts to buy for.</p><div class="src">Source: <a href="https://www2.newhomesource.com/communities/tx/dallas-area/frisco/page-11" target="_blank" rel="noopener noreferrer">NewHomeSource</a></div></li><li><h3>Something you reposted</h3><p>Aeroseal announced it acquired US-EcoLogic, a residential energy rating, building science and consulting firm with multifamily and homebuilder relationships. Energy performance requirements affect which materials a purchasing desk needs to specify.</p><div class="src">Source: <a href="https://www.linkedin.com/in/aaron-bailey-917483116/" target="_blank" rel="noopener noreferrer">Your reposted post on LinkedIn</a></div></li></ul></section>
+<div class="hero">
+<div class="hero-l"><p class="kick">A short briefing for Aaron</p><h1>A purchasing view of a Dallas Fort Worth builder: what the public record shows</h1><p class="lede">I found less public detail on Cambridge Homes than on the larger companies, so this page is shorter. I included something you reposted recently, since it touches the building science side of your purchasing.</p></div>
+<aside class="hero-r" aria-label="At a glance"><h2>At a glance</h2><div class="stats"><div class="stat"><strong>9</strong><span>years as D Home Best Builder</span></div><div class="stat"><strong>$300K to $900K</strong><span>typical job, per Houzz</span></div><div class="stat"><strong>$379,990</strong><span>Hillstead, homes from</span></div><div class="stat"><strong>DFW</strong><span>family owned builder</span></div></div><p class="stats-note">Figures come from the public sources listed below.</p></aside>
+</div>
 
-<section aria-labelledby="a"><h2 id="a">The automation angle</h2>
-<p class="lede" style="font-size:17px">Where a little automation could help a builder's purchasing desk. These are ideas, not claims about how your team works today. I am a business graduate who builds these with AI tools, so each one starts from the work, not from the software.</p>
-<ol class="ideas"><li><b>A trade and supplier quote comparison</b>Quotes that arrive by email get pulled into one table by lot and trade, so comparing takes a minute and the choice is on record.</li><li><b>Start to delivery schedule alerts</b>When a start date moves, the orders and deliveries that depend on it get flagged and drafts go to the suppliers affected.</li><li><b>Price change tracker</b>Lumber, concrete and other key costs checked weekly, with a short note if something moved enough to matter for open contracts.</li></ol>
+<div class="in strip"><p>I built this for you, Aaron. It is not a pitch. It is what I found when I looked at Cambridge Homes, put in one place in case it saves you time. Once you have had a look, please leave your feedback on the tab at the side. It takes under a minute.</p></div>
 
+<div class="band"><section class="in split" aria-labelledby="f"><div class="side"><h2 id="f">What I found</h2><p>Each point links to where I read it.</p></div><ul class="find"><li><h3>A local, family owned builder</h3><p>Cambridge Homes describes itself as family owned, building in the Dallas Fort Worth area and focused on craftsmanship, customer care and flexibility.</p><div class="src">Source: <a href="https://communityimpact.com/sponsored/enjoy-space-style-small-town-charm-in-cambridge-homes-tinsley-meadows/" target="_blank" rel="noopener noreferrer">Community Impact</a></div></li><li><h3>Recognition</h3><p>Houzz notes that D Home named Cambridge Homes Best Builder for nine consecutive years, with typical jobs between $300,000 and $900,000.</p><div class="src">Source: <a href="https://www.houzz.com/professionals/home-builders/cambridge-homes-pfvwus-pf~25939419" target="_blank" rel="noopener noreferrer">Houzz</a></div></li><li><h3>Communities in the public listings</h3><p>Public listings show Hillstead in Rowlett with homes from $379,990, and the Tinsley Meadows community, whose earlier Rolling Ridge neighborhood was down to its final lots. Several communities at once means many starts to buy for.</p><div class="src">Source: <a href="https://www2.newhomesource.com/communities/tx/dallas-area/frisco/page-11" target="_blank" rel="noopener noreferrer">NewHomeSource</a></div></li><li><h3>Something you reposted</h3><p>Aeroseal announced it acquired US-EcoLogic, a residential energy rating, building science and consulting firm with multifamily and homebuilder relationships. Energy performance requirements affect which materials a purchasing desk needs to specify.</p><div class="src">Source: <a href="https://www.linkedin.com/in/aaron-bailey-917483116/" target="_blank" rel="noopener noreferrer">Your reposted post on LinkedIn</a></div></li></ul></section></div>
+
+<div class="deep"><section class="in split" aria-labelledby="a">
+<div class="side"><p class="kick">My side of it</p><h2 id="a">The automation angle</h2><p>I am a business graduate who builds these with AI tools, so each one starts from the work, not from the software.</p><p><a class="btn solid" href="https://murtazamustafa.vercel.app" target="_blank" rel="noopener noreferrer">See my portfolio</a></p></div>
+<div class="two"><div><p style="margin:0">Where a little automation could help a builder's purchasing desk. These are ideas, not claims about how your team works today.</p><ol class="ideas"><li><b>A trade and supplier quote comparison</b>Quotes that arrive by email get pulled into one table by lot and trade, so comparing takes a minute and the choice is on record.</li><li><b>Start to delivery schedule alerts</b>When a start date moves, the orders and deliveries that depend on it get flagged and drafts go to the suppliers affected.</li><li><b>Price change tracker</b>Lumber, concrete and other key costs checked weekly, with a short note if something moved enough to matter for open contracts.</li></ol><p class="note">If one of these looks useful, tell me which one. I can sketch a working version on a small piece of your real process so you can judge it, with no obligation.</p></div>
 <div class="est" id="est"><h3>A rough sense of the time involved</h3>
 <p class="src" style="margin:0">Illustrative estimate, based on assumptions you can change. It says nothing about your actual team.</p>
-<p style="margin:10px 0 0;font-size:15px">Adjust the sliders for comparing quotes and chasing delivery dates.</p>
+<p style="margin:10px 0 0;font-size:15px">Adjust the numbers for comparing quotes and chasing delivery dates.</p>
 <div class="grid">
 <div><label for="e_people">People involved</label><input type="number" id="e_people" min="0" max="500" value="2"></div>
 <div><label for="e_hours">Hours per person, per week</label><input type="number" id="e_hours" min="0" max="60" step="0.5" value="6"></div>
 <div><label for="e_rate">Cost per hour ($)</label><input type="number" id="e_rate" min="0" max="500" value="40"></div>
-<div><label for="e_auto">Share that could be automated: <b id="e_auto_v">50%</b></label><input type="range" id="e_auto" min="0" max="100" step="5" value="50"></div>
+<div><label for="e_auto">Share automated: <b id="e_auto_v">50%</b></label><input type="range" id="e_auto" min="0" max="100" step="5" value="50"></div>
 </div>
 <div class="out" aria-live="polite">
 <div><strong id="o_hrs">0</strong><span>hours per month today</span></div>
 <div><strong id="o_cost">$0</strong><span>cost per month today</span></div>
 <div><strong id="o_saved">0</strong><span>hours back per month</span></div>
 <div><strong id="o_savedc">$0</strong><span>value back per month</span></div>
-</div></div>
-<p class="note">If one of these ideas looks useful, tell me which one. I can sketch a working version on a small piece of your real process so you can judge it, with no obligation.</p>
-<p style="margin:20px 0 0"><a class="btn solid" href="https://murtazamustafa.vercel.app" target="_blank" rel="noopener noreferrer">See my portfolio</a></p>
-</section>
+</div></div></div>
+</section></div>
 
-<section aria-labelledby="fbh"><h2 id="fbh">Was this useful? Tell me.</h2>
-<div class="endbox" id="fb-end" data-fb></div></section>
-
-<section aria-labelledby="me"><h2 id="me">A short intro about me</h2>
-<div class="me">
+<section class="in split" aria-labelledby="me">
+<div class="me"><h2 id="me">A short intro about me</h2>
 <p>Hi Aaron, I am Murtaza Mustafa, a business graduate based in Karachi. I am not a developer. I have worked in procurement, finance and online sales, and then built the automation myself with AI tools.</p>
 <p>For a timber importer I handle procurement emails with European sawmills, and I built an app there that opened up the customer ledgers. It brought $10K+ of long unpaid balances back into view, balances that had only been written in a diary. For five US clinics I built 15+ workflows in GoHighLevel, n8n, Make and Zapier.</p>
-<p><a href="https://murtazamustafa.vercel.app" target="_blank" rel="noopener noreferrer">Portfolio</a> · <a href="https://www.linkedin.com/in/murtaza-mustafa2911/" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
-</div></section>
-<footer>Built by Murtaza Mustafa</footer>
-</div>
+<p><a class="btn solid" href="https://murtazamustafa.vercel.app" target="_blank" rel="noopener noreferrer">See my portfolio</a> <a class="btn" href="https://www.linkedin.com/in/murtaza-mustafa2911/" target="_blank" rel="noopener noreferrer">LinkedIn</a></p></div>
+<div class="fbbox"><h3>Was this useful? Tell me.</h3><div id="fb-end" data-fb></div></div>
+</section>
+<footer class="in">Built by Murtaza Mustafa</footer>
 
 <button id="fbtab" type="button" aria-expanded="false" aria-controls="fb-drawer">Leave feedback</button>
 <aside id="fb-drawer" aria-hidden="true" aria-label="Feedback form">
