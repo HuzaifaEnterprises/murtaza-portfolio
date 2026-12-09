@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Idea 2: a smarter wig care booking step</title>
 <meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f6ede3">
+<meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Quicksand:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/caitie/style.css">
 </head>
 <body>
@@ -17,6 +22,7 @@
       <a href="/caitie/website">website</a>
       <a href="/caitie/booking" aria-current="page">booking</a>
       <a href="/caitie/app">app</a>
+    <a href="https://murtazamustafa.vercel.app" target="_blank" rel="noopener">my portfolio<span class="sr"> (opens in a new tab)</span></a><a class="cta" href="https://calendly.com/murtazamustafaa02/automation-mapping" target="_blank" rel="noopener">book a call<span class="sr"> (opens in a new tab)</span></a>
     </nav>
   </div>
 </header>
@@ -25,7 +31,6 @@
   <section style="padding-bottom:2rem">
     <div class="wrap">
       <a class="crumb" href="/caitie">back to the note</a>
-      <span class="tag" style="display:block;width:max-content">idea 2 of 3</span>
       <h1>tell us about your wig, and we plan the time</h1>
       <p class="lead">Wig Care is currently a 15-minute booking, and the details get sorted out later by message. This extra step lets the client say what they have up front, so the slot fits the job. Try it.</p>
     </div>
@@ -64,7 +69,7 @@
 
         <div class="opt-group">
           <label for="day" style="font-family:var(--display);font-size:1.2rem;display:block;margin-bottom:.6rem">Which day suits you to drop it off?</label>
-          <select id="day">
+          <select id="day" name="day" autocomplete="off">
             <option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option>
           </select>
         </div>
@@ -72,7 +77,7 @@
         <div class="opt-group" style="margin-bottom:0">
           <label for="notes" style="font-family:var(--display);font-size:1.2rem;display:block;margin-bottom:.2rem">Anything we should know?</label>
           <p class="small" style="margin:0 0 .5rem">For example, if your scalp is tender or you would like a quiet appointment.</p>
-          <textarea id="notes" rows="3"></textarea>
+          <textarea id="notes" name="notes" rows="3" autocomplete="off" spellcheck="true"></textarea>
         </div>
       </form>
 
@@ -93,6 +98,8 @@
       <p class="lead">This shows the idea, and connecting it to your real Square booking is a later step. No prices appear here, since those are for you to set.</p>
       <div class="btn-row">
         <a class="btn" href="/caitie/app">next: the app idea</a>
+        <a class="btn ghost" href="https://calendly.com/murtazamustafaa02/automation-mapping" target="_blank" rel="noopener">book a call with me<span class="sr"> (opens in a new tab)</span></a>
+        <a class="btn ghost" href="https://murtazamustafa.vercel.app" target="_blank" rel="noopener">see my portfolio<span class="sr"> (opens in a new tab)</span></a>
         <a class="btn ghost" href="/caitie">back to the note</a>
       </div>
     </div>
@@ -102,7 +109,7 @@
 <footer>
   <div class="wrap">
     <span>Built by Murtaza Mustafa. A demo: nothing is sent or stored.</span>
-    <a href="mailto:murtazamustafaa02@gmail.com">murtazamustafaa02@gmail.com</a>
+    <span class="flinks"><a href="https://murtazamustafa.vercel.app" target="_blank" rel="noopener">My portfolio<span class="sr"> (opens in a new tab)</span></a> <a href="https://calendly.com/murtazamustafaa02/automation-mapping" target="_blank" rel="noopener">Book a call<span class="sr"> (opens in a new tab)</span></a> <a href="mailto:murtazamustafaa02@gmail.com">murtazamustafaa02@gmail.com</a></span>
   </div>
 </footer>
 

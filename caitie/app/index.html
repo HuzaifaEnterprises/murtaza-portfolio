@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Idea 3: a wig care app for Caitie's clients</title>
 <meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f6ede3">
+<meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Quicksand:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/caitie/style.css">
 </head>
 <body>
@@ -17,31 +22,36 @@
       <a href="/caitie/website">website</a>
       <a href="/caitie/booking">booking</a>
       <a href="/caitie/app" aria-current="page">app</a>
+    <a href="https://murtazamustafa.vercel.app" target="_blank" rel="noopener">my portfolio<span class="sr"> (opens in a new tab)</span></a><a class="cta" href="https://calendly.com/murtazamustafaa02/automation-mapping" target="_blank" rel="noopener">book a call<span class="sr"> (opens in a new tab)</span></a>
     </nav>
+    <button class="calm-btn" type="button" aria-pressed="false" data-calm>pause hair motion</button>
   </div>
 </header>
 
 <main id="main">
-  <section class="app-hero">
-    <div class="wrap">
+  <section class="app-hero" style="position:relative">
+    <div class="strands" data-strands="22" data-colors="currentColor,#a8482a,#e2a745"></div>
+    <div class="wrap" style="position:relative;z-index:1">
       <div>
         <a class="crumb" href="/caitie">back to the note</a>
-        <span class="tag" style="display:block;width:max-content">idea 3 of 3, a later phase</span>
         <h1>where is my wig?</h1>
         <p class="lead">Wig clients often drop a wig off and then wait. This is an app they could open on their phone to see where it is, when to wash it next and how to book again.</p>
-        <ul>
-          <li>Tap the steps to see the wig move from dropped off to ready for pickup.</li>
-          <li>Care reminders and a tip of the week come from the guide on the website idea.</li>
-          <li>Book again opens the booking idea.</li>
+        <ul class="feat">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 6H14a3 3 0 0 1 0 6h-4a3 3 0 0 0 0 6h5.5"/></svg><span><b>Live wig status</b>See it move from dropped off to washing, drying and ready. The little picture changes with each step.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg><span><b>Wash day countdown and routine</b>A ring that counts down to the next wash and a tick list for the steps, so nervous first-timers know what to do.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.7A8 8 0 1 1 21 12z"/></svg><span><b>Quick questions</b>One tap answers like “is it ready yet?” and your opening hours, so fewer messages land in your inbox.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span><b>My wig and my visits</b>The wig's details, scalp comfort notes and past and upcoming visits in one place.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><span><b>Book again in a few taps</b>Choose add-ons and see the time it needs, using the same idea as the booking page.</span></li>
         </ul>
         <p class="small">Everything in the phone is sample data for a made-up client. There are no accounts and no logins, and nothing is saved. A real version would be a separate, later step.</p>
         <div class="btn-row">
           <a class="btn" href="/caitie/booking">see the booking idea</a>
-          <a class="btn ghost" href="/caitie">back to the note</a>
+          <a class="btn ghost" href="https://calendly.com/murtazamustafaa02/automation-mapping" target="_blank" rel="noopener">book a call with me<span class="sr"> (opens in a new tab)</span></a>
+          <a class="btn ghost" href="https://murtazamustafa.vercel.app" target="_blank" rel="noopener">see my portfolio<span class="sr"> (opens in a new tab)</span></a>
         </div>
       </div>
       <div class="phone-stage">
-        <div data-phone></div>
+        <div data-phone data-deeplink></div>
       </div>
     </div>
   </section>
@@ -50,9 +60,10 @@
 <footer>
   <div class="wrap">
     <span>Built by Murtaza Mustafa. Sample data only.</span>
-    <a href="mailto:murtazamustafaa02@gmail.com">murtazamustafaa02@gmail.com</a>
+    <span class="flinks"><a href="https://murtazamustafa.vercel.app" target="_blank" rel="noopener">My portfolio<span class="sr"> (opens in a new tab)</span></a> <a href="https://calendly.com/murtazamustafaa02/automation-mapping" target="_blank" rel="noopener">Book a call<span class="sr"> (opens in a new tab)</span></a> <a href="mailto:murtazamustafaa02@gmail.com">murtazamustafaa02@gmail.com</a></span>
   </div>
 </footer>
+<script src="/caitie/strands.js"></script>
 <script src="/caitie/phone.js"></script>
 </body>
 </html>

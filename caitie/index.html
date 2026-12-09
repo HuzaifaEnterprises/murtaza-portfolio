@@ -6,6 +6,11 @@
 <title>A short note for Caitie</title>
 <meta name="description" content="Three ideas for hairwithcaitie: a wig-first website, a smarter booking step and a wig care app.">
 <meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f6ede3">
+<meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Quicksand:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/caitie/style.css">
 </head>
 <body>
@@ -13,22 +18,25 @@
 
 <header class="bar">
   <div class="wrap">
-    <span class="note">a short note for caitie · 9 december 2026</span>
+    <span class="note">a short note for caitie, 9 december 2026</span>
     <nav aria-label="Pages">
       <a href="/caitie" aria-current="page">note</a>
       <a href="/caitie/website">website</a>
       <a href="/caitie/booking">booking</a>
       <a href="/caitie/app">app</a>
+    <a href="https://murtazamustafa.vercel.app" target="_blank" rel="noopener">my portfolio<span class="sr"> (opens in a new tab)</span></a><a class="cta" href="https://calendly.com/murtazamustafaa02/automation-mapping" target="_blank" rel="noopener">book a call<span class="sr"> (opens in a new tab)</span></a>
     </nav>
+    <button class="calm-btn" type="button" aria-pressed="false" data-calm>pause hair motion</button>
   </div>
 </header>
 
 <main id="main">
   <section class="hero">
+    <div class="strands" data-strands="22" data-colors="currentColor,#a8482a,#e2a745"></div>
     <div class="wrap">
       <div>
         <p class="stamp">hi caitie, heidi suggested i put this together for you</p>
-        <h1>wig clients should feel <em>looked after</em> before they walk in.</h1>
+        <h1>wig clients should feel looked after before they walk in.</h1>
         <p class="lead">Your Wig Care service is booked as a 15-minute slot, but wig clients need more than that to feel looked after before they arrive. Here is how it could look, in your colours.</p>
         <div class="btn-row">
           <a class="btn" href="#ideas">see the three ideas</a>
@@ -49,7 +57,6 @@
 
   <section id="numbers">
     <div class="wrap">
-      <span class="tag">where time and bookings may be leaking</span>
       <h2>what the back and forth may be costing</h2>
       <p class="lead">I do not know your real numbers, so every figure below starts as a guess. Move the sliders to match your studio and watch the result change.</p>
 
@@ -57,32 +64,32 @@
         <form class="sliders" onsubmit="return false" aria-label="Wig enquiry assumptions">
           <div class="field">
             <label for="enq">Wig enquiries per month <output id="o-enq"></output></label>
-            <input id="enq" type="range" min="1" max="60" value="12">
+            <input id="enq" name="enq" autocomplete="off" type="range" min="1" max="60" value="12">
           </div>
           <div class="field">
             <label for="min">Minutes of messages per enquiry <output id="o-min"></output></label>
-            <input id="min" type="range" min="5" max="60" step="5" value="20">
+            <input id="min" name="min" autocomplete="off" type="range" min="5" max="60" step="5" value="20">
           </div>
           <div class="field">
             <label for="out">Enquiries arriving outside Wed to Sat hours <output id="o-out"></output></label>
-            <input id="out" type="range" min="0" max="100" step="5" value="40">
+            <input id="out" name="out" autocomplete="off" type="range" min="0" max="100" step="5" value="40">
           </div>
           <div class="field">
             <label for="cold">Of those, the share that go quiet without a quick answer <output id="o-cold"></output></label>
-            <input id="cold" type="range" min="0" max="100" step="5" value="30">
+            <input id="cold" name="cold" autocomplete="off" type="range" min="0" max="100" step="5" value="30">
           </div>
           <div class="field">
             <label for="val">Value of one wig care booking, in dollars</label>
-            <input id="val" type="number" min="0" step="5" value="90" inputmode="numeric">
-            <p class="small" style="margin:.4rem 0 0">Your menu does not list a Wig Care price, so this starts at your Wash &amp; Style "from" price of $90. Change it to the real one.</p>
+            <input id="val" name="val" autocomplete="off" type="number" min="0" step="5" value="90" inputmode="numeric">
+            <p class="small" style="margin:.4rem 0 0">Your menu does not list a Wig Care price, so this starts at your Wash &amp; Style “from” price of $90. Change it to the real one.</p>
           </div>
           <div class="field">
             <label for="long">Wig appointments a month that run long because details were unknown <output id="o-long"></output></label>
-            <input id="long" type="range" min="0" max="20" value="4">
+            <input id="long" name="long" autocomplete="off" type="range" min="0" max="20" value="4">
           </div>
           <div class="field" style="margin-bottom:0">
             <label for="extra">Extra minutes each one takes <output id="o-extra"></output></label>
-            <input id="extra" type="range" min="10" max="90" step="5" value="30">
+            <input id="extra" name="extra" autocomplete="off" type="range" min="10" max="90" step="5" value="30">
           </div>
         </form>
 
@@ -106,17 +113,16 @@
 
   <section id="ideas" style="padding-top:0">
     <div class="wrap">
-      <span class="tag">three things i would build for you</span>
       <h2>pick one and click through it</h2>
       <div class="ideas">
         <a class="idea i1" href="/caitie/website">
-          <img src="/caitie/assets/wigs-collage.jpg" alt="Black and white collage of wigs on stands from Caitie's Instagram" loading="lazy">
+          <img src="/caitie/assets/wigs-collage.jpg" width="1000" height="1333" alt="Black and white collage of wigs on stands from Caitie's Instagram" loading="lazy">
           <h3>a wig-first website</h3>
           <p>Wig care at the front, your gender affirming values up top and a caring-for-your-wig guide clients can print. Your own page, not a popup.</p>
           <span class="go">open the website idea</span>
         </a>
         <a class="idea i2" href="/caitie/booking">
-          <img src="/caitie/assets/tools-collage.jpg" alt="Black and white collage of combs, clips and a flat iron" loading="lazy">
+          <img src="/caitie/assets/tools-collage.jpg" width="1000" height="1250" alt="Black and white collage of combs, clips and a flat iron" loading="lazy">
           <h3>a smarter booking step</h3>
           <p>Clients say what they have, and the slot is sized to match.</p>
           <span class="go">try the booking idea</span>
@@ -141,21 +147,23 @@
   </section>
 
   <section class="offer on-dark">
+    <div class="strands" data-strands="26" data-colors="currentColor,#e2a745,#e8604c"></div>
     <div class="wrap">
       <div>
-        <span class="tag" style="color:var(--ink)">a free first step</span>
-        <h2>i will build the first one for free</h2>
-        <p class="lead">Pick whichever idea felt most useful and I will build a working version of it, so you can judge it before spending anything.</p>
+        <h2>the first prototype demo is free</h2>
+        <p class="lead">Pick whichever idea felt most useful and I will build a first working prototype of it, at no cost, so you can judge it before spending anything. The full build would be a separate conversation, after you have seen the demo.</p>
         <ul>
           <li>Over $10K of long-unpaid customer balances noticed at a timber importer, using an app I built.</li>
           <li>15+ automations built for clinics, cutting client onboarding from 1 hour to 5 minutes.</li>
           <li>TikTok Shop revenue grown 10x in 6 months for a kitchenware brand.</li>
         </ul>
         <div class="btn-row">
-          <a class="btn" href="mailto:murtazamustafaa02@gmail.com?subject=Hi%20Murtaza%2C%20I%20liked%20the%20ideas&amp;body=Hi%20Murtaza%2C%0A%0AI%20looked%20at%20the%20page.%20I%20would%20like%20the%20first%20piece%20to%20be%3A%20">reply by email</a>
+          <a class="btn" href="https://calendly.com/murtazamustafaa02/automation-mapping" target="_blank" rel="noopener">book a call with me<span class="sr"> (opens in a new tab)</span></a>
+          <a class="btn ghost" href="https://murtazamustafa.vercel.app" target="_blank" rel="noopener">see my portfolio<span class="sr"> (opens in a new tab)</span></a>
+          <a class="btn ghost" href="mailto:murtazamustafaa02@gmail.com?subject=Hi%20Murtaza%2C%20I%20liked%20the%20ideas&amp;body=Hi%20Murtaza%2C%0A%0AI%20looked%20at%20the%20page.%20I%20would%20like%20the%20first%20piece%20to%20be%3A%20">reply by email</a>
         </div>
       </div>
-      <img src="/caitie/assets/care-collage.jpg" alt="Black and white close ups of a comb, conditioner on hair and suds" loading="lazy">
+      <img src="/caitie/assets/care-collage.jpg" width="1000" height="1333" alt="Black and white close ups of a comb, conditioner on hair and suds" loading="lazy">
     </div>
   </section>
 </main>
@@ -163,10 +171,11 @@
 <footer>
   <div class="wrap">
     <span>Built by Murtaza Mustafa. Not affiliated with your site. Images from your public Instagram, shown here as a sample.</span>
-    <a href="mailto:murtazamustafaa02@gmail.com">murtazamustafaa02@gmail.com</a>
+    <span class="flinks"><a href="https://murtazamustafa.vercel.app" target="_blank" rel="noopener">My portfolio<span class="sr"> (opens in a new tab)</span></a> <a href="https://calendly.com/murtazamustafaa02/automation-mapping" target="_blank" rel="noopener">Book a call<span class="sr"> (opens in a new tab)</span></a> <a href="mailto:murtazamustafaa02@gmail.com">murtazamustafaa02@gmail.com</a></span>
   </div>
 </footer>
 
+<script src="/caitie/strands.js"></script>
 <script src="/caitie/phone.js"></script>
 <script>
 (function () {
