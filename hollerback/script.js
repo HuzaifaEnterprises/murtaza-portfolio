@@ -196,6 +196,8 @@ async function save(lead) {
 
 function showDownload() {
   form.hidden = true;
+  const warn = document.querySelector(".warn");
+  if (warn) warn.hidden = true; // the download card repeats these steps
   download.hidden = false;
   const site = new URL("/hollerback", location.origin).href;
   const mac = /Mac/i.test(navigator.platform || navigator.userAgent);

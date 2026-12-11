@@ -321,15 +321,15 @@
           <p class="founding-note">Early users decide what gets built next.</p>
         </div>
 
-        <div class="calc">
-          <h3>How much time could you get back?</h3>
+        <details class="calc">
+          <summary>How much time could you get back?</summary>
           <label for="tasks">Claude tasks you run in a day: <b id="tasks-out">8</b></label>
           <input id="tasks" type="range" min="1" max="25" value="8">
           <label for="wait">Minutes you'd sit watching each one: <b id="wait-out">10</b></label>
           <input id="wait" type="range" min="1" max="30" value="10">
           <p class="calc-result" aria-live="polite"><b id="saved">6.7 hours</b> a week back</p>
           <p class="calc-note">Your numbers, over a 5-day week. What would you do with it?</p>
-        </div>
+        </details>
 
         <ul class="meanwhile" aria-label="While Claude works you could">
           <li>&#128231; Clear your inbox</li>
@@ -340,6 +340,7 @@
         </ul>
       </div>
 
+      <div class="get-right">
       <form id="lead-form" class="card quiz" novalidate>
         <div class="quiz-top">
           <p class="quiz-count" id="quiz-count" aria-live="polite">Question 1 of 5</p>
@@ -461,6 +462,7 @@
           <p>Something not connecting? <a href="#by-hand">Connect your browser by hand</a>, or
              <a href="mailto:murtazamustafaa02@gmail.com" data-help>email me</a> and I'll sort it out.</p>
         </div>
+      </div>
       </div>
     </div>
   </section>
