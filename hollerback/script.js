@@ -218,3 +218,17 @@ function calculate() {
 tasks.addEventListener("input", calculate);
 wait.addEventListener("input", calculate);
 calculate();
+
+// ----- the bar that follows you down the page ----------------------------------
+
+const sticky = document.getElementById("sticky-cta");
+const hero = document.querySelector(".hero");
+const getSection = document.getElementById("get");
+const watch = { pastHero: false, atForm: false };
+function showSticky() {
+  sticky.classList.toggle("show", watch.pastHero && !watch.atForm);
+}
+new IntersectionObserver(([entry]) => { watch.pastHero = !entry.isIntersecting; showSticky(); }, { threshold: 0 })
+  .observe(document.querySelector(".hero-copy .button"));
+new IntersectionObserver(([entry]) => { watch.atForm = entry.isIntersecting; showSticky(); }, { threshold: 0.15 })
+  .observe(getSection);
