@@ -251,3 +251,19 @@ if (downloaded) {
     link.href = `mailto:murtazamustafaa02@gmail.com?subject=${subject}&body=${note}`;
   }
 }
+
+// ----- the by-hand guide opens when someone asks for it ---------------------------
+
+const byHand = document.getElementById("by-hand");
+function openGuide() {
+  if (byHand) byHand.open = true;
+}
+document.addEventListener("click", (event) => {
+  const link = event.target.closest('a[href="#by-hand"]');
+  if (link) {
+    openGuide();
+    setTimeout(() => byHand.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
+    event.preventDefault();
+  }
+});
+if (location.hash === "#by-hand") openGuide();
