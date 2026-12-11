@@ -19,10 +19,14 @@
 
 <header class="hero">
   <nav class="wrap nav">
-    <span class="brand"><span class="dot" aria-hidden="true">!</span>Hollerback</span>
+    <div class="brand-block">
+      <span class="brand"><span class="dot" aria-hidden="true">!</span>Hollerback</span>
+      <span class="built-by">Built by <a href="/">Murtaza Mustafa</a></span>
+    </div>
     <div class="nav-links">
+      <a class="nav-help" href="#help">Need help?</a>
       <a class="nav-get" href="#get">Get it free</a>
-      <a class="nav-portfolio" href="/">My portfolio</a>
+      <a class="nav-portfolio" href="/">Portfolio &rarr;</a>
     </div>
   </nav>
 
@@ -48,7 +52,9 @@
     <p>Give it a task and go watch YouTube. When Claude is done or needs you,
        Hollerback pauses your video and takes you straight back.</p>
     <a class="button big" href="#get">Get Hollerback free &rarr;</a>
+    <p class="quick">5 quick questions, then your download. About 30 seconds.</p>
     <p class="spots-pill" data-spots hidden><span class="pulse" aria-hidden="true"></span><span data-spots-text></span></p>
+    <ul class="proof" aria-label="Why people trust it"><li>Free, no card, no account</li><li>Runs on your computer, nothing uploaded</li><li>Built by an automation specialist</li><li data-joined hidden></li></ul>
     <p class="systems"><b>Works with free Claude</b> and paid plans. For Windows, and now Mac (beta).</p>
   </div>
 
@@ -236,20 +242,6 @@
 
     <div class="extra">
       <div>
-        <h3>Peek at Claude from any tab</h3>
-        <p>A tiny window in the corner shows Claude is still busy and for how long. Hover over it
-           to see what each task is doing right now. Click it to jump there.</p>
-        <p class="fine">Running three tasks at once? It lists all of them, and each alert takes you to the right one.</p>
-      </div>
-      <div class="show" aria-hidden="true">
-        <div class="peek"><p class="mini-top"><span class="mini-bot"></span>2 Claudes working<i>2:13</i></p>
-          <p><b>salon-website</b><br>Running the build</p>
-          <p><b>Reply to supplier</b><br>Drafting the reply&hellip;</p></div>
-      </div>
-    </div>
-
-    <div class="extra">
-      <div>
         <h3>Say yes from your phone</h3>
         <p>Claude stops to ask permission while you're on the sofa or out. Your phone shows
            exactly what it wants to run. Tap Allow or Deny and it carries on.</p>
@@ -277,45 +269,9 @@
       </div>
     </div>
 
-    <div class="extra">
-      <div>
-        <h3>It says it out loud</h3>
-        <p>In the kitchen with your back to the screen? A voice tells you what happened
-           and which project, so you know whether it can wait.</p>
-      </div>
-      <div class="show" aria-hidden="true">
-        <p class="says">&ldquo;Claude finished in salon website.&rdquo;</p>
-      </div>
-    </div>
+    </section>
 
-    <div class="extra">
-      <div>
-        <h3>See how long Claude worked for you</h3>
-        <p>A weekly scorecard adds up the hours Claude spent working while you did something
-           else. Save it as a picture and show it off.</p>
-        <p class="fine">Counted on your computer. Nothing is uploaded.</p>
-      </div>
-      <div class="show" aria-hidden="true">
-        <div class="score">
-          <p>This week, Claude worked</p>
-          <b>6h 20m</b>
-          <span class="bars"><i style="height:35%"></i><i style="height:60%"></i><i style="height:20%"></i><i style="height:85%"></i><i style="height:50%"></i><i style="height:100%"></i><i style="height:70%"></i></span>
-          <p class="example">Example</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="cta-band cta-blue" aria-label="Get Hollerback">
-    <div class="wrap">
-      <h2>Free Claude or Pro, it works for you.</h2>
-      <p>No account, no card, nothing to pay.</p>
-      <a class="button big" href="#get">Get it free in a minute &rarr;</a>
-      <p class="spots-pill" data-spots hidden><span class="pulse" aria-hidden="true"></span><span data-spots-text></span></p>
-    </div>
-  </section>
-
-  <section class="setup-band">
+    <section class="setup-band">
     <div class="wrap setup">
       <div>
         <p class="tag">Pro or higher</p>
@@ -337,16 +293,7 @@
     </div>
   </section>
 
-  <section class="cta-band cta-light" aria-label="Get Hollerback">
-    <div class="wrap">
-      <h2>Take your time back.</h2>
-      <p>The hours you spend watching Claude add up fast. Try the calculator below, then grab it.</p>
-      <a class="button big" href="#get">Show me my download &rarr;</a>
-      <p class="spots-pill" data-spots hidden><span class="pulse" aria-hidden="true"></span><span data-spots-text></span></p>
-    </div>
-  </section>
-
-  <section class="wrap maker" aria-labelledby="maker-title">
+    <section class="wrap maker" aria-labelledby="maker-title">
     <img src="/assets/murtaza-mustafa-340.webp" width="340" height="340" alt="Murtaza Mustafa" loading="lazy">
     <div>
       <h2 id="maker-title">Hi, I'm Murtaza. I built Hollerback.</h2>
@@ -393,56 +340,81 @@
         </ul>
       </div>
 
-      <form id="lead-form" class="card" novalidate>
-        <label for="name">Your name</label>
-        <input id="name" name="name" autocomplete="name" maxlength="120" required>
-
-        <label for="email">Email</label>
-        <input id="email" name="email" type="email" autocomplete="email" maxlength="200" required>
-
-        <label for="phone">Phone number</label>
-        <div class="phone-row">
-          <div class="code">
-            <span id="dial" aria-hidden="true">Code</span>
-            <select id="country" name="country" aria-label="Country code" autocomplete="country" required>
-              <option value="">Choose your country</option>
-            </select>
-          </div>
-          <input id="phone" name="phone" type="tel" autocomplete="tel-national" maxlength="24" required>
+      <form id="lead-form" class="card quiz" novalidate>
+        <div class="quiz-top">
+          <p class="quiz-count" id="quiz-count" aria-live="polite">Question 1 of 5</p>
+          <div class="quiz-bar" aria-hidden="true"><i id="quiz-fill"></i></div>
         </div>
 
-        <label for="use">What do you use Claude for?</label>
-        <textarea id="use" name="use_case" rows="3" maxlength="1000" required placeholder="For example: building my website, writing emails, research"></textarea>
+        <fieldset class="q" data-step="0">
+          <legend>Which sounds most like you?</legend>
+          <div class="chips" id="role-chips" role="group" aria-label="Your role"></div>
+          <select id="role" name="role" required hidden>
+            <option value="">Choose one</option>
+            <option>Founder or business owner</option>
+            <option>Student</option>
+            <option>Freelancer</option>
+            <option>Developer</option>
+            <option>Designer</option>
+            <option>Marketer or content creator</option>
+            <option>Agency owner</option>
+            <option>Employee</option>
+            <option>Other</option>
+          </select>
+        </fieldset>
 
-        <label for="role">Your role</label>
-        <select id="role" name="role" required>
-          <option value="">Choose one</option>
-          <option>Founder or business owner</option>
-          <option>Student</option>
-          <option>Freelancer</option>
-          <option>Developer</option>
-          <option>Designer</option>
-          <option>Marketer or content creator</option>
-          <option>Agency owner</option>
-          <option>Employee</option>
-          <option>Other</option>
-        </select>
+        <fieldset class="q" data-step="1" hidden>
+          <legend>What do you use Claude for?</legend>
+          <label for="use" class="sr">What do you use Claude for?</label>
+          <textarea id="use" name="use_case" rows="3" maxlength="1000" required placeholder="For example: building my website, writing emails, research"></textarea>
+        </fieldset>
 
-        <label for="company">Company name <span class="optional">(optional)</span></label>
-        <input id="company" name="company_name" autocomplete="organization" maxlength="160">
+        <fieldset class="q" data-step="2" hidden>
+          <legend>Where should I send your download?</legend>
+          <label for="name">Your name</label>
+          <input id="name" name="name" autocomplete="name" maxlength="120" required>
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" maxlength="200" required>
+        </fieldset>
 
-        <label for="website">Website <span class="optional">(optional)</span></label>
-        <input id="website" name="company_website" autocomplete="url" maxlength="300" placeholder="yourcompany.com">
+        <fieldset class="q" data-step="3" hidden>
+          <legend>And your phone number?</legend>
+          <label for="phone">Phone number</label>
+          <div class="phone-row">
+            <div class="code">
+              <span id="dial" aria-hidden="true">Code</span>
+              <select id="country" name="country" aria-label="Country code" autocomplete="country" required>
+                <option value="">Choose your country</option>
+              </select>
+            </div>
+            <input id="phone" name="phone" type="tel" autocomplete="tel-national" maxlength="24" required>
+          </div>
+        </fieldset>
 
-        <!-- Left empty by people; bots fill it in. -->
-        <div class="trap" aria-hidden="true"><label>Fax <input name="fax" tabindex="-1" autocomplete="off"></label></div>
+        <fieldset class="q" data-step="4" hidden>
+          <legend>Last one. Anything to add?</legend>
+          <label for="company">Company name <span class="optional">(optional)</span></label>
+          <input id="company" name="company_name" autocomplete="organization" maxlength="160">
+          <label for="website">Website <span class="optional">(optional)</span></label>
+          <input id="website" name="company_website" autocomplete="url" maxlength="300" placeholder="yourcompany.com">
+          <!-- Left empty by people; bots fill it in. -->
+          <div class="trap" aria-hidden="true"><label>Fax <input name="fax" tabindex="-1" autocomplete="off"></label></div>
+          <label class="check"><input type="checkbox" name="consent"> Contact me when there are updates</label>
+        </fieldset>
 
-        <label class="check"><input type="checkbox" name="consent"> Contact me when there are updates</label>
-
-        <button type="submit" class="button">Show my download</button>
+        <div class="quiz-nav">
+          <button type="button" class="button quiet" id="quiz-back" hidden>Back</button>
+          <button type="button" class="button" id="quiz-next">Next</button>
+          <button type="submit" class="button" id="quiz-submit" hidden>Show my download</button>
+        </div>
         <p id="form-message" role="alert"></p>
         <p class="note">Your details are only used to understand who uses Hollerback and, if you ticked the box, to send updates.</p>
       </form>
+
+      <aside class="warn" aria-label="What Windows will say">
+        <b>Heads up: Windows will show a warning.</b>
+        <p>When you open the installer you may see a blue "Windows protected your PC" screen. That is normal for a new free app. Click <b>More info</b>, then <b>Run anyway</b>.</p>
+      </aside>
 
       <div id="download" class="card" hidden tabindex="-1">
         <h3>Your download is ready</h3>
@@ -584,7 +556,30 @@
   <a class="button" href="#get" tabindex="-1">Get it free</a>
 </div>
 
-<footer class="wrap">Built by <a href="/">Murtaza Mustafa</a>, AI automation for businesses.</footer>
+<footer class="site-footer" id="help">
+  <div class="wrap foot-grid">
+    <div>
+      <p class="foot-brand"><span class="dot" aria-hidden="true">!</span>Hollerback</p>
+      <p>A free tool that calls you back when Claude is done. Independent, not made by Anthropic.</p>
+    </div>
+    <div>
+      <h4>Hit an error? Need help?</h4>
+      <p>Tell me what you see and I'll sort it out personally.</p>
+      <p><a class="foot-link" href="mailto:murtazamustafaa02@gmail.com?subject=Hollerback%20help">Email me about an error</a></p>
+      <p><a class="foot-link" href="#by-hand">Connect your browser by hand</a></p>
+    </div>
+    <div>
+      <h4>Want something automated?</h4>
+      <p>I'm Murtaza, based in Karachi. I build automations that stop businesses losing hours to manual work.</p>
+      <p><a class="foot-link" href="/free-process-review">Get a free process review</a></p>
+      <p><a class="foot-link" href="/">See my portfolio</a></p>
+    </div>
+  </div>
+  <div class="wrap foot-base">
+    <span>&copy; 2026 Murtaza Mustafa. Built by <a href="/">murtazamustafa.vercel.app</a></span>
+    <span><a href="mailto:murtazamustafaa02@gmail.com">murtazamustafaa02@gmail.com</a></span>
+  </div>
+</footer>
 
 <script src="/hollerback/config.js"></script>
 <script src="/hollerback/countries.js"></script>

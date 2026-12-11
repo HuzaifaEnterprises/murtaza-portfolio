@@ -93,6 +93,98 @@ function problem(lead) {
   return null;
 }
 
+
+// ----- the quiz: one question at a time -----------------------------------------
+
+const quiz = (() => {
+  const steps = [...form.querySelectorAll(".q")];
+  const count = document.getElementById("quiz-count");
+  const fill = document.getElementById("quiz-fill");
+  const back = document.getElementById("quiz-back");
+  const nextButton = document.getElementById("quiz-next");
+  const submit = document.getElementById("quiz-submit");
+  const roleSelect = document.getElementById("role");
+  const chips = document.getElementById("role-chips");
+  const api = { step: 0, last: steps.length - 1 };
+
+  // Role answers become big buttons. The hidden select still holds the value.
+  for (const option of [...roleSelect.options].filter((o) => o.value || o.text !== "Choose one")) {
+    if (!option.text || option.text === "Choose one") continue;
+    const chip = document.createElement("button");
+    chip.type = "button";
+    chip.className = "chip";
+    chip.textContent = option.text;
+    chip.setAttribute("aria-pressed", "false");
+    chip.addEventListener("click", () => {
+      roleSelect.value = option.text;
+      for (const c of chips.children) c.setAttribute("aria-pressed", String(c === chip));
+      message.textContent = "";
+      setTimeout(() => api.next(), 180);
+    });
+    chips.append(chip);
+  }
+
+  // Which of this step's fields still needs an answer? Returns a message or "".
+  function missing(index) {
+    const lead = readLead();
+    const wanted = [
+      [["role"], ""],
+      [["use"], ""],
+      [["name", "email"], ""],
+      [["country", "phone"], ""],
+      [["website"], ""],
+    ][index][0];
+    const found = problem(lead);
+    // problem() reports the first issue overall, so check only fields in this step
+    const checks = { role: lead.role, use: lead.use_case, name: lead.name, country: lead.country, phone: lead.phone };
+    for (const id of wanted) {
+      if (id === "email") {
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(lead.email)) return ["email", "Type your email, like you@company.com."];
+      } else if (id === "website") {
+        if (lead.company_website && !/^\S+\.\S{2,}$/.test(lead.company_website)) return ["website", "Type a website like yourcompany.com, or leave it empty."];
+      } else if (!checks[id]) {
+        const texts = { role: "Pick the one that fits you best.", use: "Tell me what you use Claude for.", name: "Type your name.", country: "Pick your country code.", phone: "Type your phone number, using digits only." };
+        return [id, texts[id]];
+      }
+    }
+    void found;
+    return null;
+  }
+
+  api.stepOf = (field) => Math.max(0, steps.findIndex((s) => s.contains(field)));
+
+  api.show = (index) => {
+    api.step = index;
+    steps.forEach((s, i) => { s.hidden = i !== index; });
+    count.textContent = `Question ${index + 1} of ${steps.length}`;
+    fill.style.width = `${((index + 1) / steps.length) * 100}%`;
+    back.hidden = index === 0;
+    nextButton.hidden = index === api.last || index === 0; // question 1 moves on when a button is tapped
+    submit.hidden = index !== api.last;
+    const first = steps[index].querySelector("input:not([tabindex]), textarea");
+    if (first && index > 0) first.focus();
+  };
+
+  api.next = () => {
+    message.textContent = "";
+    for (const field of form.querySelectorAll("[aria-invalid]")) field.removeAttribute("aria-invalid");
+    const bad = missing(api.step);
+    if (bad) {
+      const field = document.getElementById(bad[0]);
+      field.setAttribute("aria-invalid", "true");
+      if (!field.hidden) field.focus();
+      message.textContent = bad[1];
+      return;
+    }
+    if (api.step < api.last) api.show(api.step + 1);
+  };
+
+  nextButton.addEventListener("click", api.next);
+  back.addEventListener("click", () => { message.textContent = ""; api.show(api.step - 1); });
+  api.show(0);
+  return api;
+})();
+
 async function save(lead) {
   const response = await fetch(`${supabaseUrl}/rest/v1/hollerback_leads`, {
     method: "POST",
@@ -132,12 +224,16 @@ form.addEventListener("submit", async (event) => {
   message.textContent = "";
   for (const field of form.querySelectorAll("[aria-invalid]")) field.removeAttribute("aria-invalid");
 
+  // Enter on a middle question means "next", not "send".
+  if (quiz.step < quiz.last) return quiz.next();
+
   const lead = readLead();
   const found = problem(lead);
   if (found) {
     const field = document.getElementById(found[0]);
+    quiz.show(quiz.stepOf(field));
     field.setAttribute("aria-invalid", "true");
-    field.focus();
+    if (!field.hidden) field.focus();
     message.textContent = found[1];
     return;
   }
@@ -195,6 +291,9 @@ async function showSpots() {
     const text = left ? `${left} of ${FOUNDING} founding spots left` : "Founding spots are full. Still free!";
     for (const el of document.querySelectorAll("[data-spots-text]")) el.textContent = text;
     for (const el of document.querySelectorAll("[data-spots]")) el.hidden = false;
+    for (const el of document.querySelectorAll("[data-joined]")) {
+      if (joined >= 10) { el.textContent = `${joined} people have joined`; el.hidden = false; }
+    }
     for (const el of document.querySelectorAll("[data-spots-bar]")) {
       el.style.width = `${Math.max(3, Math.min(100, (joined / FOUNDING) * 100))}%`;
     }
