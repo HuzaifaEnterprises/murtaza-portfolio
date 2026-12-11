@@ -320,18 +320,19 @@
       <div>
         <p class="tag">Pro or higher</p>
         <h2>Claude can set it up for you</h2>
-        <p>Paste one sentence into Claude Code. Claude downloads it, installs it and
-           connects the browser profiles you pick. It asks before every step.</p>
-        <p>Your browser still wants three clicks from you for each profile. Claude
-           tells you exactly which three.</p>
+        <p>Paste one sentence into Claude Code. It asks you one thing: which Chrome
+           profiles to use (pick one, or all). Then it downloads and installs
+           Hollerback, and opens each profile in turn with a short guide. It gives you
+           a single summary at the end.</p>
+        <p>Chrome doesn't let anything add an extension for you. That protects you.
+           In each profile you do four quick clicks, and Claude tells you which.</p>
         <p>On free Claude? Just download the installer. It takes about a minute.</p>
       </div>
-      <div class="chatlog" aria-label="Example of Claude asking permission">
+      <div class="chatlog" aria-label="Example of Claude setting it up">
         <p class="bubble mine">Set up Hollerback for me.</p>
-        <p class="bubble">Can I download the installer to your Downloads folder?</p>
-        <p class="bubble mine">Yes</p>
-        <p class="bubble">I found 3 browser profiles. Which ones do you use claude.ai in?</p>
-        <p class="bubble mine">Work and Personal</p>
+        <p class="bubble">I found 3 Chrome profiles. Which ones do you use claude.ai in?</p>
+        <p class="bubble mine">All of them.</p>
+        <p class="bubble">Installed. Now I'll open each profile. In each one, switch on Developer mode, click Load unpacked, press Ctrl+V and Enter, then Select Folder.</p>
       </div>
     </div>
   </section>
@@ -473,8 +474,50 @@
         <p>If you have Claude Code, paste this into it. On free Claude, use the download above.</p>
         <p class="prompt" id="prompt"></p>
         <button type="button" class="button quiet" data-copy="prompt">Copy sentence</button>
+
+        <div class="help-row">
+          <button type="button" class="button" id="did-download">Yes, I downloaded it &#10003;</button>
+          <a class="button quiet" id="had-issue" href="mailto:murtazamustafaa02@gmail.com">I ran into an issue</a>
+        </div>
+        <div class="next-steps" id="next-steps" hidden>
+          <h4>Great! Here's what happens next</h4>
+          <ol>
+            <li>Open the file. If Windows says &ldquo;unknown publisher&rdquo;, click <b>More info</b>, then <b>Run anyway</b>.</li>
+            <li>Tick the browser profiles you use for Claude. Leave &ldquo;Connect Claude Code&rdquo; ticked.</li>
+            <li>Open claude.ai, send a message, and switch to another window. Hollerback will call you when Claude is done.</li>
+          </ol>
+          <p>Something not connecting? <a href="#by-hand">Connect your browser by hand</a>, or
+             <a href="mailto:murtazamustafaa02@gmail.com" data-help>email me</a> and I'll sort it out.</p>
+        </div>
       </div>
     </div>
+  </section>
+
+  <section class="wrap by-hand" id="by-hand" aria-labelledby="hand-title">
+    <h2 id="hand-title">Browser not connecting? Do it by hand</h2>
+    <p class="lede">Most people never need this. The installer connects your browser for you. If Claude in your browser
+      doesn't ring, these three steps fix it, and they take about a minute.</p>
+    <ol class="guide">
+      <li>
+        <div><h3>Find the Hollerback icon near your clock</h3>
+          <p>Click the little arrow at the right of the taskbar if you can't see it. <b>Right-click</b> the round bot icon
+             and choose <b>Copy token</b>. Nothing visible happens. It's now copied.</p></div>
+        <img src="guide/step1-tray.png" alt="The Windows taskbar with the hidden icons open and the Hollerback bot icon circled" loading="lazy" width="745" height="332">
+      </li>
+      <li>
+        <div><h3>Paste it into the extension</h3>
+          <p>In Chrome, click the Hollerback bot in the toolbar (the puzzle piece lists it if hidden). On the page that opens,
+             open <b>Connect by hand</b>, paste into <b>Token</b>, leave the port as it is, then press <b>Save and test</b>.</p></div>
+        <img src="guide/step2-paste.png" alt="The Hollerback settings page with the Token box and the Save and test button circled" loading="lazy" width="612" height="570">
+      </li>
+      <li>
+        <div><h3>Look for &ldquo;Connected&rdquo;</h3>
+          <p>You should see the green &ldquo;Connected&rdquo; message. Refresh your claude.ai tabs and you're done.
+             If you use several Chrome profiles, repeat this in each one.</p></div>
+        <img src="guide/step3-connected.png" alt="The green Connected message on the Hollerback settings page" loading="lazy" width="612" height="174">
+      </li>
+    </ol>
+    <p class="still">Still stuck? <a href="mailto:murtazamustafaa02@gmail.com" data-help>Email me what you see</a> and I'll help you personally.</p>
   </section>
 
   <section class="wrap faq">
@@ -505,7 +548,7 @@
     </details>
     <details>
       <summary>Why do I have to click to add the browser extension?</summary>
-      <p>Chrome and Edge don't let any app add an extension like this on its own. That protects you. It takes three clicks per profile.</p>
+      <p>Chrome and Edge don't let an app add an extension quietly. That protects you. The installer opens each profile for you, and it takes a few clicks. Or paste the sentence into Claude Code, and it opens each profile and tells you the clicks.</p>
     </details>
     <details>
       <summary>Is it really free?</summary>

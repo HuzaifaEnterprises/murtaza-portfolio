@@ -110,7 +110,7 @@ function showDownload() {
   pickSystem(mac ? "mac" : "windows");
   document.getElementById("mac-command").textContent = `curl -fsSL ${site}/mac.sh | bash`;
   document.getElementById("prompt").textContent =
-    `Download ${site}/downloads/hollerback-skill.zip, unzip it into the .claude/skills folder in my home folder, then use the setup-hollerback skill to set up Hollerback. Ask my permission before every step.`;
+    `Download ${site}/downloads/hollerback-skill.zip, unzip it into the .claude/skills folder in my home folder, then use the setup-hollerback skill to set up Hollerback, including opening each of my Chrome profiles so I can add the browser extension. Ask me only which profiles to use, then do everything in one go and give me one summary at the end.`;
   download.focus();
 }
 
@@ -232,3 +232,22 @@ new IntersectionObserver(([entry]) => { watch.pastHero = !entry.isIntersecting; 
   .observe(document.querySelector(".hero-copy .button"));
 new IntersectionObserver(([entry]) => { watch.atForm = entry.isIntersecting; showSticky(); }, { threshold: 0.15 })
   .observe(getSection);
+
+// ----- "I downloaded it" and "I ran into an issue" ------------------------------
+
+const downloaded = document.getElementById("did-download");
+if (downloaded) {
+  downloaded.addEventListener("click", () => {
+    document.getElementById("next-steps").hidden = false;
+    downloaded.textContent = "Downloaded \u2713";
+    downloaded.disabled = true;
+  });
+  // A ready-to-send email: the person only has to say what went wrong.
+  const note = encodeURIComponent(
+    "Hi Murtaza,\n\nI had a problem with Hollerback.\n\nWhat I was doing:\n\nWhat happened:\n\n" +
+    "(Helpful details, filled in for you)\nComputer: " + navigator.platform + "\nBrowser: " + navigator.userAgent + "\n");
+  const subject = encodeURIComponent("Hollerback: I need help");
+  for (const link of document.querySelectorAll("#had-issue, [data-help]")) {
+    link.href = `mailto:murtazamustafaa02@gmail.com?subject=${subject}&body=${note}`;
+  }
+}
