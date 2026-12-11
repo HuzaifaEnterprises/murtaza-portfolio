@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buzzback: stop babysitting Claude</title>
+<meta name="description" content="Give Claude a task and go watch YouTube. Buzzback pauses your video and calls you back when Claude is done or needs you. For Windows.">
+<meta property="og:title" content="Buzzback: stop babysitting Claude">
+<meta property="og:description" content="Give Claude a task and go watch YouTube. Buzzback calls you back when Claude needs you.">
+<meta property="og:url" content="https://murtazamustafa.vercel.app/claudepager">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%232433c4'/%3E%3Cpath d='M28 14h8v24h-8zM28 43h8v8h-8z' fill='%23ffb520'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;600&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/claudepager/style.css">
+<link rel="stylesheet" href="/claudepager/demo.css">
+</head>
+<body>
+
+<header class="hero">
+  <nav class="wrap nav">
+    <span class="brand"><span class="dot" aria-hidden="true">!</span>Buzzback</span>
+    <a href="#get">Get it for Windows</a>
+  </nav>
+
+  <div class="wrap hero-copy">
+    <h1>Stop babysitting Claude.</h1>
+    <p>Give it a task and go watch YouTube. When Claude is done or needs you,
+       Buzzback pauses your video and takes you straight back.</p>
+    <a class="button" href="#get">Get Buzzback</a>
+  </div>
+
+  <div class="wrap demo" id="demo">
+    <div class="stage" id="stage" data-scene="ask" aria-label="Demo of Buzzback">
+
+      <!-- Claude -->
+      <div class="win claude">
+        <div class="titlebar"><span>Claude</span><span class="winbtns" aria-hidden="true">&#8211; &#9723; &#10005;</span></div>
+        <div class="c-body">
+          <aside class="c-side" aria-hidden="true">
+            <span class="c-new">+ New chat</span>
+            <span class="c-label">Recents</span>
+            <span class="c-item active">Salon booking website</span>
+            <span class="c-item">Reply to supplier</span>
+            <span class="c-item">Price list clean-up</span>
+            <span class="c-item">Instagram captions</span>
+          </aside>
+          <div class="c-main">
+            <div class="c-greeting"><span class="spark" aria-hidden="true">&#10043;</span> What can I help you build?</div>
+            <div class="c-thread">
+              <p class="c-user">Build a booking website for my salon. Add a calendar, a price list and a contact form.</p>
+              <div class="c-working">
+                <p>I'll build it. This will take about 30 minutes, so feel free to step away.</p>
+                <ul>
+                  <li data-at="500">Planning the pages</li>
+                  <li data-at="1400">Writing the home page</li>
+                  <li data-at="2300">Building the booking calendar</li>
+                  <li data-at="3200">Adding the price list and contact form</li>
+                </ul>
+                <p class="c-busy"><span class="spark spin" aria-hidden="true">&#10043;</span> Working</p>
+              </div>
+              <div class="c-answer">
+                <p>Done. Your booking website is ready, with the calendar, price list and contact form.</p>
+                <div class="c-site" aria-hidden="true">
+                  <b>Glow Salon</b>
+                  <span class="c-site-btn">Book now</span>
+                  <span class="c-cal"><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                </div>
+                <p>Do you want me to put it online?</p>
+              </div>
+            </div>
+            <div class="c-composer">
+              <span class="c-input"><span class="c-typed"></span><span class="c-placeholder">Reply to Claude</span></span>
+              <span class="c-tools" aria-hidden="true"><span>+</span><span class="c-send">&#8593;</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- YouTube -->
+      <div class="win yt">
+        <div class="titlebar tabs"><span class="tab">YouTube</span><span class="winbtns" aria-hidden="true">&#8211; &#9723; &#10005;</span></div>
+        <div class="address">youtube.com/watch</div>
+        <div class="yt-head" aria-hidden="true"><span class="yt-logo"><i></i>YouTube</span><span class="yt-search">Search</span></div>
+        <div class="yt-body">
+          <div class="yt-main">
+            <div class="video">
+              <div class="sun"></div>
+              <div class="hills"></div>
+              <div class="paused-badge" aria-hidden="true"></div>
+              <div class="controls" aria-hidden="true">
+                <span class="play-icon"></span>
+                <span class="track"><span class="progress"></span></span>
+                <span class="time">0:00</span>
+              </div>
+            </div>
+            <p class="yt-title">Sunset in the mountains, relaxing 3 hour mix</p>
+            <p class="yt-channel">Slow Evenings</p>
+          </div>
+          <div class="yt-list" aria-hidden="true">
+            <span><i></i><b></b></span><span><i></i><b></b></span><span><i></i><b></b></span><span><i></i><b></b></span>
+          </div>
+        </div>
+        <div class="elsewhere">Claude is still working: <b class="minutes">0</b> min</div>
+      </div>
+
+      <!-- Buzzback popup -->
+      <div class="buzz" role="group" aria-label="Buzzback alert">
+        <p class="buzz-from"><span class="dot" aria-hidden="true">!</span>Buzzback</p>
+        <p class="buzz-title">Claude finished</p>
+        <p class="buzz-detail">Your booking website is ready. Do you want me to put it online?</p>
+        <p class="buzz-paused">Paused your YouTube video</p>
+        <div class="buzz-buttons">
+          <button type="button" id="take-me">Take me there</button>
+          <span aria-hidden="true">Snooze 2 min</span>
+        </div>
+      </div>
+
+      <div class="taskbar" aria-hidden="true">
+        <span class="start">&#8862;</span>
+        <span class="app app-claude">Claude</span>
+        <span class="app app-yt">YouTube</span>
+        <span class="tray"><span class="tray-dot">!</span><span class="clock">2:00 PM</span></span>
+      </div>
+    </div>
+
+    <div class="demo-bar">
+      <p class="lcd" id="caption" aria-live="polite">YOU ASK CLAUDE</p>
+      <div class="steps" role="group" aria-label="Demo steps">
+        <button type="button" data-step="0">Ask</button>
+        <button type="button" data-step="1">Claude works</button>
+        <button type="button" data-step="2">You watch</button>
+        <button type="button" data-step="3">Buzz</button>
+        <button type="button" data-step="4">You're back</button>
+        <button type="button" id="pause" class="pause">Pause</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="wrap how">
+    <h2>How it works</h2>
+    <ol>
+      <li>
+        <h3>You give Claude a task</h3>
+        <p>In Claude Code, the Claude desktop app, or claude.ai in your browser.</p>
+      </li>
+      <li>
+        <h3>You walk away</h3>
+        <p>Watch YouTube, answer emails, work on something else. A small icon by your clock keeps watch.</p>
+      </li>
+      <li>
+        <h3>It buzzes you back</h3>
+        <p>A popup tells you whether Claude is done, stuck, or waiting for a yes. Press the button and you're there.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="setup-band">
+    <div class="wrap setup">
+      <div>
+        <h2>Claude can set it up for you</h2>
+        <p>Paste one sentence into Claude Code. Claude downloads it, installs it and
+           connects the browser profiles you pick. It asks before every step.</p>
+        <p>Your browser still wants three clicks from you for each profile. Claude
+           tells you exactly which three.</p>
+      </div>
+      <div class="chatlog" aria-label="Example of Claude asking permission">
+        <p class="bubble mine">Set up Buzzback for me.</p>
+        <p class="bubble">Can I download the installer to your Downloads folder?</p>
+        <p class="bubble mine">Yes</p>
+        <p class="bubble">I found 3 browser profiles. Which ones do you use claude.ai in?</p>
+        <p class="bubble mine">Work and Personal</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="get" id="get">
+    <div class="wrap get-grid">
+      <div>
+        <h2>Get Buzzback</h2>
+        <p>Tell me a little about you and the download appears right here.</p>
+      </div>
+
+      <form id="lead-form" class="card" novalidate>
+        <label for="name">Your name</label>
+        <input id="name" name="name" autocomplete="name" maxlength="120" required>
+
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" maxlength="200" required>
+
+        <label for="website">Company website</label>
+        <input id="website" name="company_website" autocomplete="url" maxlength="300" placeholder="yourcompany.com" required>
+
+        <label for="use">What do you use Claude for?</label>
+        <textarea id="use" name="use_case" rows="3" maxlength="1000" required placeholder="For example: building my website, writing emails, research"></textarea>
+
+        <!-- Left empty by people; bots fill it in. -->
+        <div class="trap" aria-hidden="true"><label>Fax <input name="fax" tabindex="-1" autocomplete="off"></label></div>
+
+        <label class="check"><input type="checkbox" name="consent"> Email me when there are updates</label>
+
+        <button type="submit" class="button">Show my download</button>
+        <p id="form-message" role="alert"></p>
+        <p class="note">Your details are only used to understand who uses Buzzback and, if you ticked the box, to send updates.</p>
+      </form>
+
+      <div id="download" class="card" hidden tabindex="-1">
+        <h3>Your download is ready</h3>
+        <a class="button" href="/claudepager/downloads/BuzzbackSetup.exe" download>Download for Windows</a>
+        <ol class="after">
+          <li>Open the file you downloaded.</li>
+          <li>If Windows says "unknown publisher", click <b>More info</b>, then <b>Run anyway</b>.</li>
+          <li>Pick your browser profiles when it asks.</li>
+        </ol>
+        <h4>Or let Claude do it</h4>
+        <p>Paste this into Claude Code:</p>
+        <p class="prompt" id="prompt"></p>
+        <button type="button" class="button quiet" id="copy-prompt">Copy sentence</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap faq">
+    <h2>Questions</h2>
+    <details>
+      <summary>Does anything leave my computer?</summary>
+      <p>The alerts work entirely on your PC and no passwords are stored. If you turn on phone alerts, a short notification is sent through ntfy.sh.</p>
+    </details>
+    <details>
+      <summary>Why do I have to click to add the browser extension?</summary>
+      <p>Chrome and Edge don't let any app add an extension like this on its own. That protects you. It takes three clicks per profile.</p>
+    </details>
+    <details>
+      <summary>Why does Windows warn me about the installer?</summary>
+      <p>The installer isn't signed with a paid publisher certificate yet, so Windows doesn't recognise it.</p>
+    </details>
+    <details>
+      <summary>Does it work on a Mac?</summary>
+      <p>Not yet. It's Windows only for now.</p>
+    </details>
+    <details>
+      <summary>Is this made by Anthropic?</summary>
+      <p>No. Buzzback is an independent tool that works alongside Claude.</p>
+    </details>
+  </section>
+</main>
+
+<footer class="wrap">Built by <a href="/">Murtaza Mustafa</a>, AI automation for businesses.</footer>
+
+<script src="/claudepager/config.js"></script>
+<script src="/claudepager/script.js"></script>
+<script src="/claudepager/demo.js"></script>
+</body>
+</html>
