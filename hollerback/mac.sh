@@ -1,10 +1,10 @@
 #!/bin/bash
-# Installs Hollerback on a Mac (beta). Everything goes in ~/.claude-pager.
+# Installs Hollerback on a Mac (beta). Everything goes in ~/.hollerback.
 set -euo pipefail
 
 URL="https://murtazamustafa.vercel.app/hollerback/downloads/hollerback-mac.zip"
-SHA256="45367658871316c6db11747292de6c5846685581c796507c9536b7681bddcd93"
-APP="$HOME/.claude-pager/app"
+SHA256="950593d7071e52c62d7413aa7602a6fe3aba2a8a283840fa1e465a4cb53a3282"
+APP="$HOME/.hollerback/app"
 
 if [ "$(uname)" != "Darwin" ]; then
   echo "This installer is for Mac. On Windows, use the download button on the website."
