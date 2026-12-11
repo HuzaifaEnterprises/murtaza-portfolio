@@ -342,8 +342,11 @@ details.calc > summary { cursor: pointer; list-style: none; padding: 16px 20px; 
 details.calc > summary::-webkit-details-marker { display: none; }
 details.calc > summary::after { content: "+"; font-size: 1.5rem; color: var(--amber); }
 details.calc[open] > summary::after { content: "\2212"; }
-details.calc > :not(summary) { margin-left: 20px; margin-right: 20px; }
-details.calc > .calc-note { margin-bottom: 18px; }
+details.calc > :not(summary) { margin-left: 0; margin-right: 0; padding-inline: 20px; box-sizing: border-box; }
+details.calc input[type="range"] { width: calc(100% - 40px); margin-inline: 20px; padding: 0; }
+details.calc, details.calc p, details.calc label { color: #fff; }
+details.calc > .calc-note { margin-bottom: 18px; opacity: .85; }
+details.calc .calc-result { color: #fff; }
 .meanwhile { margin-top: 14px; }
 
 @media (max-width: 860px) {
