@@ -27,11 +27,29 @@
   </nav>
 
   <div class="wrap hero-copy">
+    <button type="button" class="bot" id="bot" aria-label="Make the bot do a flip">
+      <span class="bot-says" aria-hidden="true">Psst! Claude's done!</span>
+      <span class="bot-jump" aria-hidden="true">
+        <svg viewBox="0 0 120 120" width="104" height="104">
+          <g class="bot-antenna"><path d="M60 30V13" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="11" r="7" fill="#ffb520"/></g>
+          <g class="bot-wave"><rect x="97" y="52" width="13" height="30" rx="6.5" fill="#d97757"/></g>
+          <rect x="10" y="62" width="13" height="30" rx="6.5" fill="#d97757"/>
+          <rect x="34" y="96" width="14" height="20" rx="6" fill="#b95f43"/>
+          <rect x="72" y="96" width="14" height="20" rx="6" fill="#b95f43"/>
+          <rect x="19" y="30" width="82" height="74" rx="24" fill="#d97757"/>
+          <rect x="30" y="44" width="60" height="36" rx="15" fill="#121739"/>
+          <g class="bot-eyes" fill="#fff"><rect x="43" y="53" width="9" height="15" rx="4.5"/><rect x="68" y="53" width="9" height="15" rx="4.5"/></g>
+          <path d="M51 89q9 8 18 0" fill="none" stroke="#121739" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="bot-shadow" aria-hidden="true"></span>
+    </button>
     <h1>Stop babysitting Claude.</h1>
     <p>Give it a task and go watch YouTube. When Claude is done or needs you,
        Hollerback pauses your video and takes you straight back.</p>
-    <a class="button" href="#get">Get Hollerback free</a>
-    <p class="systems">For Windows, and now Mac (beta)</p>
+    <a class="button big" href="#get">Get Hollerback free &rarr;</a>
+    <p class="spots-pill" data-spots hidden><span class="pulse" aria-hidden="true"></span><span data-spots-text></span></p>
+    <p class="systems"><b>Works with free Claude</b> and paid plans. For Windows, and now Mac (beta).</p>
   </div>
 
   <div class="wrap demo" id="demo">
@@ -54,12 +72,12 @@
             <div class="c-thread">
               <p class="c-user">Build a booking website for my salon. Add a calendar, a price list and a contact form.</p>
               <div class="c-working">
-                <p>I'll build it. This will take about 30 minutes, so feel free to step away.</p>
+                <p>I'll build it. This will take about 15 minutes, so feel free to step away.</p>
                 <ul>
-                  <li data-at="500">Planning the pages</li>
-                  <li data-at="1400">Writing the home page</li>
-                  <li data-at="2300">Building the booking calendar</li>
-                  <li data-at="3200">Adding the price list and contact form</li>
+                  <li data-at="250">Planning the pages</li>
+                  <li data-at="700">Writing the home page</li>
+                  <li data-at="1150">Building the booking calendar</li>
+                  <li data-at="1600">Adding the price list and contact form</li>
                 </ul>
                 <p class="c-busy"><span class="spark spin" aria-hidden="true">&#10043;</span> Working</p>
               </div>
@@ -105,7 +123,7 @@
             <span><i></i><b></b></span><span><i></i><b></b></span><span><i></i><b></b></span><span><i></i><b></b></span>
           </div>
         </div>
-        <div class="elsewhere">Claude is still working: <b class="minutes">0</b> min</div>
+        <div class="elsewhere">&#9193; Claude is still working: <b class="minutes">0</b> min</div>
       </div>
 
       <!-- Hollerback popup -->
@@ -148,17 +166,43 @@
     <ol>
       <li>
         <h3>You give Claude a task</h3>
-        <p>In Claude Code, the Claude desktop app, or claude.ai in your browser.</p>
+        <p>On claude.ai in your browser, in the Claude desktop app, or in Claude Code.</p>
       </li>
       <li>
         <h3>You walk away</h3>
-        <p>Watch YouTube, answer emails, work on something else. A small icon by your clock keeps watch.</p>
+        <p>The moment you press Enter, Hollerback nudges you to go do something else. In Claude Code it can even tuck the window away for you.</p>
       </li>
       <li>
         <h3>It hollers you back</h3>
         <p>A popup tells you whether Claude is done, stuck, or waiting for a yes. Press the button and you're there.</p>
       </li>
     </ol>
+  </section>
+
+  <section class="wrap plans" aria-labelledby="plans-title">
+    <h2 id="plans-title">Free Claude or Pro? Both work.</h2>
+    <p>Hollerback costs nothing either way. A paid Claude plan just gives it more to watch.</p>
+    <div class="plan-grid">
+      <div class="plan">
+        <h3>On free Claude</h3>
+        <ul>
+          <li>Alerts when Claude finishes on claude.ai in your browser</li>
+          <li>Alerts for chats in the Claude desktop app (Windows)</li>
+          <li>Pop-up, sound, voice and phone alerts</li>
+          <li>A call when your message limit is back</li>
+          <li>Weekly scorecard, and Break Mode on Windows</li>
+        </ul>
+      </div>
+      <div class="plan paid">
+        <h3>On Pro or higher</h3>
+        <ul>
+          <li><b>Everything on the left, plus:</b></li>
+          <li>Alerts from Claude Code, the Claude that builds things on your computer</li>
+          <li>Allow or Deny what it asks, from your phone</li>
+          <li>Claude Code can install Hollerback for you</li>
+        </ul>
+      </div>
+    </div>
   </section>
 
   <section class="wrap extras" aria-labelledby="extras-title">
@@ -169,7 +213,7 @@
         <h3>Say yes from your phone</h3>
         <p>Claude stops to ask permission while you're on the sofa or out. Your phone shows
            exactly what it wants to run. Tap Allow or Deny and it carries on.</p>
-        <p class="fine">For Claude Code. Off until you turn it on.</p>
+        <p class="fine">Needs Claude Code (Pro or higher). Off until you turn it on.</p>
       </div>
       <div class="show phone-show" aria-hidden="true">
         <div class="push">
@@ -184,7 +228,7 @@
     <div class="extra">
       <div>
         <h3>It tells you when your limit is back</h3>
-        <p>Hit Claude's usage limit? Stop checking the clock. Hollerback reads the reset
+        <p>Run out of messages? Stop checking the clock. Hollerback reads the reset
            time and calls you the moment you can carry on.</p>
       </div>
       <div class="show" aria-hidden="true">
@@ -225,11 +269,13 @@
   <section class="setup-band">
     <div class="wrap setup">
       <div>
+        <p class="tag">Pro or higher</p>
         <h2>Claude can set it up for you</h2>
         <p>Paste one sentence into Claude Code. Claude downloads it, installs it and
            connects the browser profiles you pick. It asks before every step.</p>
         <p>Your browser still wants three clicks from you for each profile. Claude
            tells you exactly which three.</p>
+        <p>On free Claude? Just download the installer. It takes about a minute.</p>
       </div>
       <div class="chatlog" aria-label="Example of Claude asking permission">
         <p class="bubble mine">Set up Hollerback for me.</p>
@@ -260,8 +306,32 @@
   <section class="get" id="get">
     <div class="wrap get-grid">
       <div>
-        <h2>Get Hollerback</h2>
-        <p>It's free. Tell me a little about you and the download appears right here.</p>
+        <h2>Stop watching.<br><span class="hl">Start doing.</span></h2>
+        <p>It's free. Takes 30 seconds, and the download appears right here.</p>
+
+        <div class="founding" data-spots hidden>
+          <p class="founding-top"><b>Founding 100</b><span data-spots-text></span></p>
+          <div class="meter" aria-hidden="true"><i data-spots-bar></i></div>
+          <p class="founding-note">Early users decide what gets built next.</p>
+        </div>
+
+        <div class="calc">
+          <h3>How much time could you get back?</h3>
+          <label for="tasks">Claude tasks you run in a day: <b id="tasks-out">8</b></label>
+          <input id="tasks" type="range" min="1" max="25" value="8">
+          <label for="wait">Minutes you'd sit watching each one: <b id="wait-out">10</b></label>
+          <input id="wait" type="range" min="1" max="30" value="10">
+          <p class="calc-result" aria-live="polite"><b id="saved">6.7 hours</b> a week back</p>
+          <p class="calc-note">Your numbers, over a 5-day week. What would you do with it?</p>
+        </div>
+
+        <ul class="meanwhile" aria-label="While Claude works you could">
+          <li>&#128231; Clear your inbox</li>
+          <li>&#127916; Finish an episode</li>
+          <li>&#128222; Call a client</li>
+          <li>&#9749; Take a real break</li>
+          <li>&#128640; Start a second task</li>
+        </ul>
       </div>
 
       <form id="lead-form" class="card" novalidate>
@@ -341,8 +411,8 @@
           <p class="note">The Mac version is new. If something doesn't work, please tell me.</p>
         </div>
 
-        <h4>Or let Claude do it</h4>
-        <p>Paste this into Claude Code:</p>
+        <h4>Or let Claude do it <span class="tag">Pro or higher</span></h4>
+        <p>If you have Claude Code, paste this into it. On free Claude, use the download above.</p>
         <p class="prompt" id="prompt"></p>
         <button type="button" class="button quiet" data-copy="prompt">Copy sentence</button>
       </div>
@@ -351,6 +421,26 @@
 
   <section class="wrap faq">
     <h2>Questions</h2>
+    <details>
+      <summary>Does it work with free Claude?</summary>
+      <p>Yes. It works with claude.ai in your browser, and on Windows with chats in the Claude desktop app. You don't need to pay for Claude.</p>
+    </details>
+    <details>
+      <summary>What do I miss on free Claude?</summary>
+      <p>Only the things that need Claude Code, which comes with paid Claude plans: alerts from Claude Code, Allow and Deny from your phone, and having Claude install Hollerback for you.</p>
+    </details>
+    <details>
+      <summary>I'm on free Claude. How do I set it up?</summary>
+      <p>Download Hollerback, open it, and follow the steps to add it to your browser. If the installer asks about Claude Code, leave the box ticked. It does no harm if you don't have it.</p>
+    </details>
+    <details>
+      <summary>What happens if I upgrade to Pro later?</summary>
+      <p>Usually nothing to do. If you left the Claude Code box ticked when you installed, just start using Claude Code and the alerts begin. If you unticked it, run the installer again and tick it.</p>
+    </details>
+    <details>
+      <summary>Is the browser extension enough on its own?</summary>
+      <p>No. The extension watches claude.ai, and the Hollerback app on your computer shows the alert. You need both.</p>
+    </details>
     <details>
       <summary>Does anything leave my computer?</summary>
       <p>The alerts work entirely on your computer and no passwords are stored. If you turn on phone alerts, a short notification is sent through ntfy.sh. If you also turn on Allow and Deny from your phone, the command Claude wants to run goes through ntfy.sh too, to a private channel only you know.</p>
@@ -361,7 +451,7 @@
     </details>
     <details>
       <summary>Is it really free?</summary>
-      <p>Yes. There's nothing to pay and no account to make.</p>
+      <p>Yes. Hollerback is free whether you use free Claude or a paid plan. There's nothing to pay and no account to make.</p>
     </details>
     <details>
       <summary>Why does Windows warn me about the installer?</summary>

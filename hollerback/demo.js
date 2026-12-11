@@ -13,11 +13,11 @@
   const prompt = find(".c-user").textContent;
 
   const SCENES = [
-    { name: "ask", length: 4800, caption: "YOU ASK CLAUDE" },
-    { name: "work", length: 4600, caption: "CLAUDE GETS BUSY..." },
-    { name: "video", length: 7000, caption: "YOU GO WATCH YOUTUBE" },
-    { name: "buzz", length: 5200, caption: "HEY! CLAUDE IS DONE" },
-    { name: "done", length: 6000, caption: "ONE CLICK, YOU'RE BACK" },
+    { name: "ask", length: 2800, caption: "YOU ASK CLAUDE" },
+    { name: "work", length: 2200, caption: "CLAUDE GETS BUSY..." },
+    { name: "video", length: 3500, caption: ">> 15 MIN OF YOUTUBE" },
+    { name: "buzz", length: 4200, caption: "HEY! CLAUDE IS DONE" },
+    { name: "done", length: 4000, caption: "ONE CLICK, YOU'RE BACK" },
   ];
 
   let scene = 0;
@@ -33,24 +33,24 @@
     stage.dataset.scene = name;
 
     // typing, then send
-    const sent = name !== "ask" || time > 3700;
+    const sent = name !== "ask" || time > 2100;
     stage.classList.toggle("sent", sent);
-    typed.textContent = sent ? "" : prompt.slice(0, Math.floor(clamp(time / 3200) * prompt.length));
+    typed.textContent = sent ? "" : prompt.slice(0, Math.floor(clamp(time / 1800) * prompt.length));
 
     for (const item of items) {
       item.classList.toggle("on", scene > 1 || (name === "work" && time >= Number(item.dataset.at)));
     }
 
-    // 30 minutes pass while the video plays
-    const passed = scene < 2 ? 0 : scene > 2 ? 1 : clamp(time / 6600);
-    const minutes = Math.round(passed * 30);
+    // 15 minutes fly by while the video plays
+    const passed = scene < 2 ? 0 : scene > 2 ? 1 : clamp(time / 3200);
+    const minutes = Math.round(passed * 15);
     find(".minutes").textContent = minutes;
-    find(".clock").textContent = minutes === 30 ? "2:30 PM" : `2:${String(minutes).padStart(2, "0")} PM`;
+    find(".clock").textContent = `2:${String(minutes).padStart(2, "0")} PM`;
     find(".progress").style.transform = `scaleX(${0.05 + passed * 0.4})`;
-    const seconds = Math.round(passed * 1800);
+    const seconds = Math.round(passed * 900);
     find(".time").textContent = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
 
-    takeMe.classList.toggle("pressed", name === "buzz" && time > 4600);
+    takeMe.classList.toggle("pressed", name === "buzz" && time > 3600);
   }
 
   function setScene(next) {
@@ -84,7 +84,7 @@
   // Show a step as it looks when finished (used when paused).
   function showFinished(index) {
     setScene(index);
-    time = SCENES[index].length - 700;
+    time = SCENES[index].length - 400;
     render();
   }
 

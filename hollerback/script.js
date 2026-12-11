@@ -148,6 +148,7 @@ form.addEventListener("submit", async (event) => {
   try {
     await save(lead);
     showDownload();
+    showSpots();
   } catch (error) {
     console.warn(error);
     message.textContent = "That didn't send. Check your internet and press the button again.";
@@ -168,3 +169,52 @@ for (const button of document.querySelectorAll("[data-copy]")) {
     }
   });
 }
+
+// Tap the bot and it does a flip.
+const bot = document.getElementById("bot");
+bot.addEventListener("click", () => bot.classList.add("flip"));
+bot.addEventListener("animationend", (event) => {
+  if (event.animationName === "bot-flip") bot.classList.remove("flip");
+});
+
+// ----- founding spots: the real number of sign-ups ---------------------------
+
+const FOUNDING = 100;
+
+async function showSpots() {
+  try {
+    const response = await fetch(`${supabaseUrl}/rest/v1/rpc/hollerback_signups`, {
+      method: "POST",
+      headers: { apikey: supabaseKey, "Content-Type": "application/json" },
+      body: "{}",
+    });
+    if (!response.ok) return;
+    const joined = Number(await response.json());
+    if (!Number.isFinite(joined)) return;
+    const left = Math.max(0, FOUNDING - joined);
+    const text = left ? `${left} of ${FOUNDING} founding spots left` : "Founding spots are full. Still free!";
+    for (const el of document.querySelectorAll("[data-spots-text]")) el.textContent = text;
+    for (const el of document.querySelectorAll("[data-spots]")) el.hidden = false;
+    for (const el of document.querySelectorAll("[data-spots-bar]")) {
+      el.style.width = `${Math.max(3, Math.min(100, (joined / FOUNDING) * 100))}%`;
+    }
+  } catch (error) {
+    console.warn(error); // no number is better than a made-up one
+  }
+}
+showSpots();
+
+// ----- the time calculator ----------------------------------------------------
+
+const tasks = document.getElementById("tasks");
+const wait = document.getElementById("wait");
+function calculate() {
+  const hours = (tasks.value * wait.value * 5) / 60;
+  document.getElementById("tasks-out").textContent = tasks.value;
+  document.getElementById("wait-out").textContent = wait.value;
+  document.getElementById("saved").textContent =
+    hours < 1 ? `${Math.round(hours * 60)} minutes` : `${Math.round(hours * 10) / 10} hours`;
+}
+tasks.addEventListener("input", calculate);
+wait.addEventListener("input", calculate);
+calculate();
