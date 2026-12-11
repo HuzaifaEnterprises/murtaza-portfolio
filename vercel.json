@@ -108,6 +108,10 @@
     }
   ],
   "redirects": [
+    { "source": "/claudepager", "destination": "/hollerback", "permanent": true },
+    { "source": "/claudepager/downloads/BuzzbackSetup.exe", "destination": "/hollerback/downloads/HollerbackSetup.exe", "permanent": true },
+    { "source": "/claudepager/downloads/buzzback-skill.zip", "destination": "/hollerback/downloads/hollerback-skill.zip", "permanent": true },
+    { "source": "/claudepager/:path*", "destination": "/hollerback/:path*", "permanent": true },
     {
       "source": "/her",
       "destination": "/scaleco",

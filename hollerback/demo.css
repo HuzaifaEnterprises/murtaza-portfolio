@@ -1,4 +1,4 @@
-/* The demo: a pretend desktop with Claude, YouTube and the Buzzback popup. */
+/* The demo: a pretend desktop with Claude, YouTube and the Hollerback popup. */
 .demo { margin-top: 44px; }
 .stage { position: relative; height: 580px; border-radius: 18px; border: 8px solid var(--ink); overflow: hidden; background: linear-gradient(140deg, #5866d8, #232a6e); color: #1f1e1d; font: 14px/1.45 "Segoe UI", "Instrument Sans", sans-serif; text-align: left; box-shadow: 0 30px 70px #0007; }
 .stage p { margin: 0; max-width: none; }
@@ -92,7 +92,7 @@
 .stage[data-scene="buzz"] .play-icon { background: none; width: 0; height: 0; border-left: 12px solid #fff; border-block: 7px solid transparent; }
 .stage[data-scene="buzz"] .elsewhere { display: none; }
 
-/* ---- Buzzback popup ---- */
+/* ---- Hollerback popup ---- */
 .buzz { position: absolute; left: 50%; top: 47%; width: min(390px, 88%); background: #fff; border-radius: 14px; border-top: 7px solid var(--amber); padding: 16px 22px 20px; box-shadow: 0 28px 70px #000b; opacity: 0; visibility: hidden; transform: translate(-50%, -50%) scale(.85); transition: opacity .2s, transform .35s cubic-bezier(.2, 1.7, .4, 1), visibility .2s; }
 .stage[data-scene="buzz"] .buzz { opacity: 1; visibility: visible; transform: translate(-50%, -50%) scale(1); }
 .stage .buzz p { margin-bottom: 6px; }

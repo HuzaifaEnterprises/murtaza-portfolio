@@ -3,25 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Buzzback: stop babysitting Claude</title>
-<meta name="description" content="Give Claude a task and go watch YouTube. Buzzback pauses your video and calls you back when Claude is done or needs you. For Windows.">
-<meta property="og:title" content="Buzzback: stop babysitting Claude">
-<meta property="og:description" content="Give Claude a task and go watch YouTube. Buzzback calls you back when Claude needs you.">
-<meta property="og:url" content="https://murtazamustafa.vercel.app/claudepager">
+<title>Hollerback: stop babysitting Claude</title>
+<meta name="description" content="Give Claude a task and go watch YouTube. Hollerback pauses your video and calls you back when Claude is done or needs you. Free, for Windows and Mac.">
+<meta property="og:title" content="Hollerback: stop babysitting Claude">
+<meta property="og:description" content="Give Claude a task and go watch YouTube. Hollerback calls you back when Claude needs you.">
+<meta property="og:url" content="https://murtazamustafa.vercel.app/hollerback">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%232433c4'/%3E%3Cpath d='M28 14h8v24h-8zM28 43h8v8h-8z' fill='%23ffb520'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;600&family=VT323&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/claudepager/style.css">
-<link rel="stylesheet" href="/claudepager/demo.css">
+<link rel="stylesheet" href="/hollerback/style.css">
+<link rel="stylesheet" href="/hollerback/demo.css">
 </head>
 <body>
 
 <header class="hero">
   <nav class="wrap nav">
-    <span class="brand"><span class="dot" aria-hidden="true">!</span>Buzzback</span>
+    <span class="brand"><span class="dot" aria-hidden="true">!</span>Hollerback</span>
     <div class="nav-links">
-      <a class="nav-get" href="#get">Get it for Windows</a>
+      <a class="nav-get" href="#get">Get it free</a>
       <a class="nav-portfolio" href="/">My portfolio</a>
     </div>
   </nav>
@@ -29,12 +29,13 @@
   <div class="wrap hero-copy">
     <h1>Stop babysitting Claude.</h1>
     <p>Give it a task and go watch YouTube. When Claude is done or needs you,
-       Buzzback pauses your video and takes you straight back.</p>
-    <a class="button" href="#get">Get Buzzback</a>
+       Hollerback pauses your video and takes you straight back.</p>
+    <a class="button" href="#get">Get Hollerback free</a>
+    <p class="systems">For Windows, and now Mac (beta)</p>
   </div>
 
   <div class="wrap demo" id="demo">
-    <div class="stage" id="stage" data-scene="ask" aria-label="Demo of Buzzback">
+    <div class="stage" id="stage" data-scene="ask" aria-label="Demo of Hollerback">
 
       <!-- Claude -->
       <div class="win claude">
@@ -107,9 +108,9 @@
         <div class="elsewhere">Claude is still working: <b class="minutes">0</b> min</div>
       </div>
 
-      <!-- Buzzback popup -->
-      <div class="buzz" role="group" aria-label="Buzzback alert">
-        <p class="buzz-from"><span class="dot" aria-hidden="true">!</span>Buzzback</p>
+      <!-- Hollerback popup -->
+      <div class="buzz" role="group" aria-label="Hollerback alert">
+        <p class="buzz-from"><span class="dot" aria-hidden="true">!</span>Hollerback</p>
         <p class="buzz-title">Claude finished</p>
         <p class="buzz-detail">Your booking website is ready. Do you want me to put it online?</p>
         <p class="buzz-paused">Paused your YouTube video</p>
@@ -133,7 +134,7 @@
         <button type="button" data-step="0">Ask</button>
         <button type="button" data-step="1">Claude works</button>
         <button type="button" data-step="2">You watch</button>
-        <button type="button" data-step="3">Buzz</button>
+        <button type="button" data-step="3">Holler</button>
         <button type="button" data-step="4">You're back</button>
         <button type="button" id="pause" class="pause">Pause</button>
       </div>
@@ -154,10 +155,71 @@
         <p>Watch YouTube, answer emails, work on something else. A small icon by your clock keeps watch.</p>
       </li>
       <li>
-        <h3>It buzzes you back</h3>
+        <h3>It hollers you back</h3>
         <p>A popup tells you whether Claude is done, stuck, or waiting for a yes. Press the button and you're there.</p>
       </li>
     </ol>
+  </section>
+
+  <section class="wrap extras" aria-labelledby="extras-title">
+    <h2 id="extras-title">You don't even need to be at your desk</h2>
+
+    <div class="extra">
+      <div>
+        <h3>Say yes from your phone</h3>
+        <p>Claude stops to ask permission while you're on the sofa or out. Your phone shows
+           exactly what it wants to run. Tap Allow or Deny and it carries on.</p>
+        <p class="fine">For Claude Code. Off until you turn it on.</p>
+      </div>
+      <div class="show phone-show" aria-hidden="true">
+        <div class="push">
+          <p class="push-app">ntfy, now</p>
+          <p class="push-title">Claude needs permission in salon-website</p>
+          <p class="push-command">Bash: npm run deploy</p>
+          <p class="push-buttons"><span class="yes">Allow</span><span>Deny</span></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="extra">
+      <div>
+        <h3>It tells you when your limit is back</h3>
+        <p>Hit Claude's usage limit? Stop checking the clock. Hollerback reads the reset
+           time and calls you the moment you can carry on.</p>
+      </div>
+      <div class="show" aria-hidden="true">
+        <p class="lcd big">LIMIT RESETS 3:00 PM</p>
+        <p class="lcd big on">HEY! YOUR LIMIT IS BACK</p>
+      </div>
+    </div>
+
+    <div class="extra">
+      <div>
+        <h3>It says it out loud</h3>
+        <p>In the kitchen with your back to the screen? A voice tells you what happened
+           and which project, so you know whether it can wait.</p>
+      </div>
+      <div class="show" aria-hidden="true">
+        <p class="says">&ldquo;Claude finished in salon website.&rdquo;</p>
+      </div>
+    </div>
+
+    <div class="extra">
+      <div>
+        <h3>See how long Claude worked for you</h3>
+        <p>A weekly scorecard adds up the hours Claude spent working while you did something
+           else. Save it as a picture and show it off.</p>
+        <p class="fine">Counted on your computer. Nothing is uploaded.</p>
+      </div>
+      <div class="show" aria-hidden="true">
+        <div class="score">
+          <p>This week, Claude worked</p>
+          <b>6h 20m</b>
+          <span class="bars"><i style="height:35%"></i><i style="height:60%"></i><i style="height:20%"></i><i style="height:85%"></i><i style="height:50%"></i><i style="height:100%"></i><i style="height:70%"></i></span>
+          <p class="example">Example</p>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section class="setup-band">
@@ -170,7 +232,7 @@
            tells you exactly which three.</p>
       </div>
       <div class="chatlog" aria-label="Example of Claude asking permission">
-        <p class="bubble mine">Set up Buzzback for me.</p>
+        <p class="bubble mine">Set up Hollerback for me.</p>
         <p class="bubble">Can I download the installer to your Downloads folder?</p>
         <p class="bubble mine">Yes</p>
         <p class="bubble">I found 3 browser profiles. Which ones do you use claude.ai in?</p>
@@ -182,7 +244,7 @@
   <section class="wrap maker" aria-labelledby="maker-title">
     <img src="/assets/murtaza-mustafa-340.webp" width="340" height="340" alt="Murtaza Mustafa" loading="lazy">
     <div>
-      <h2 id="maker-title">Hi, I'm Murtaza. I built Buzzback.</h2>
+      <h2 id="maker-title">Hi, I'm Murtaza. I built Hollerback.</h2>
       <p>I'm a business operations and AI automation specialist based in Karachi,
          working with clients in the US, Canada and Europe. I find where a business
          loses hours and money, and build the system that stops it.</p>
@@ -198,8 +260,8 @@
   <section class="get" id="get">
     <div class="wrap get-grid">
       <div>
-        <h2>Get Buzzback</h2>
-        <p>Tell me a little about you and the download appears right here.</p>
+        <h2>Get Hollerback</h2>
+        <p>It's free. Tell me a little about you and the download appears right here.</p>
       </div>
 
       <form id="lead-form" class="card" novalidate>
@@ -209,34 +271,80 @@
         <label for="email">Email</label>
         <input id="email" name="email" type="email" autocomplete="email" maxlength="200" required>
 
-        <label for="website">Company website</label>
-        <input id="website" name="company_website" autocomplete="url" maxlength="300" placeholder="yourcompany.com" required>
+        <label for="phone">Phone number</label>
+        <div class="phone-row">
+          <div class="code">
+            <span id="dial" aria-hidden="true">Code</span>
+            <select id="country" name="country" aria-label="Country code" autocomplete="country" required>
+              <option value="">Choose your country</option>
+            </select>
+          </div>
+          <input id="phone" name="phone" type="tel" autocomplete="tel-national" maxlength="24" required>
+        </div>
 
         <label for="use">What do you use Claude for?</label>
         <textarea id="use" name="use_case" rows="3" maxlength="1000" required placeholder="For example: building my website, writing emails, research"></textarea>
 
+        <label for="role">Your role</label>
+        <select id="role" name="role" required>
+          <option value="">Choose one</option>
+          <option>Founder or business owner</option>
+          <option>Student</option>
+          <option>Freelancer</option>
+          <option>Developer</option>
+          <option>Designer</option>
+          <option>Marketer or content creator</option>
+          <option>Agency owner</option>
+          <option>Employee</option>
+          <option>Other</option>
+        </select>
+
+        <label for="company">Company name <span class="optional">(optional)</span></label>
+        <input id="company" name="company_name" autocomplete="organization" maxlength="160">
+
+        <label for="website">Website <span class="optional">(optional)</span></label>
+        <input id="website" name="company_website" autocomplete="url" maxlength="300" placeholder="yourcompany.com">
+
         <!-- Left empty by people; bots fill it in. -->
         <div class="trap" aria-hidden="true"><label>Fax <input name="fax" tabindex="-1" autocomplete="off"></label></div>
 
-        <label class="check"><input type="checkbox" name="consent"> Email me when there are updates</label>
+        <label class="check"><input type="checkbox" name="consent"> Contact me when there are updates</label>
 
         <button type="submit" class="button">Show my download</button>
         <p id="form-message" role="alert"></p>
-        <p class="note">Your details are only used to understand who uses Buzzback and, if you ticked the box, to send updates.</p>
+        <p class="note">Your details are only used to understand who uses Hollerback and, if you ticked the box, to send updates.</p>
       </form>
 
       <div id="download" class="card" hidden tabindex="-1">
         <h3>Your download is ready</h3>
-        <a class="button" href="/claudepager/downloads/BuzzbackSetup.exe" download>Download for Windows</a>
-        <ol class="after">
-          <li>Open the file you downloaded.</li>
-          <li>If Windows says "unknown publisher", click <b>More info</b>, then <b>Run anyway</b>.</li>
-          <li>Pick your browser profiles when it asks.</li>
-        </ol>
+        <div class="system-pick" role="group" aria-label="Your computer">
+          <button type="button" data-system="windows" aria-pressed="true">Windows</button>
+          <button type="button" data-system="mac" aria-pressed="false">Mac (beta)</button>
+        </div>
+
+        <div data-panel="windows">
+          <a class="button" href="/hollerback/downloads/HollerbackSetup.exe" download>Download for Windows</a>
+          <ol class="after">
+            <li>Open the file you downloaded.</li>
+            <li>If Windows says "unknown publisher", click <b>More info</b>, then <b>Run anyway</b>.</li>
+            <li>Pick your browser profiles when it asks.</li>
+          </ol>
+        </div>
+
+        <div data-panel="mac" hidden>
+          <ol class="after">
+            <li>Press <b>Command + Space</b>, type <b>Terminal</b> and press Return.</li>
+            <li>Copy this line, paste it there and press Return.</li>
+          </ol>
+          <p class="prompt code-line" id="mac-command"></p>
+          <button type="button" class="button quiet" data-copy="mac-command">Copy line</button>
+          <p class="note">The Mac version is new. If something doesn't work, please tell me.</p>
+        </div>
+
         <h4>Or let Claude do it</h4>
         <p>Paste this into Claude Code:</p>
         <p class="prompt" id="prompt"></p>
-        <button type="button" class="button quiet" id="copy-prompt">Copy sentence</button>
+        <button type="button" class="button quiet" data-copy="prompt">Copy sentence</button>
       </div>
     </div>
   </section>
@@ -245,11 +353,15 @@
     <h2>Questions</h2>
     <details>
       <summary>Does anything leave my computer?</summary>
-      <p>The alerts work entirely on your PC and no passwords are stored. If you turn on phone alerts, a short notification is sent through ntfy.sh.</p>
+      <p>The alerts work entirely on your computer and no passwords are stored. If you turn on phone alerts, a short notification is sent through ntfy.sh. If you also turn on Allow and Deny from your phone, the command Claude wants to run goes through ntfy.sh too, to a private channel only you know.</p>
     </details>
     <details>
       <summary>Why do I have to click to add the browser extension?</summary>
       <p>Chrome and Edge don't let any app add an extension like this on its own. That protects you. It takes three clicks per profile.</p>
+    </details>
+    <details>
+      <summary>Is it really free?</summary>
+      <p>Yes. There's nothing to pay and no account to make.</p>
     </details>
     <details>
       <summary>Why does Windows warn me about the installer?</summary>
@@ -257,19 +369,20 @@
     </details>
     <details>
       <summary>Does it work on a Mac?</summary>
-      <p>Not yet. It's Windows only for now.</p>
+      <p>Yes, as a beta for Claude Code and claude.ai in Chrome, with pop-ups, sound, voice, phone approval and the limit alert. It pauses Music and Spotify but not videos in your browser, and Break Mode is Windows only for now.</p>
     </details>
     <details>
       <summary>Is this made by Anthropic?</summary>
-      <p>No. Buzzback is an independent tool that works alongside Claude.</p>
+      <p>No. Hollerback is an independent tool that works alongside Claude.</p>
     </details>
   </section>
 </main>
 
 <footer class="wrap">Built by <a href="/">Murtaza Mustafa</a>, AI automation for businesses.</footer>
 
-<script src="/claudepager/config.js"></script>
-<script src="/claudepager/script.js"></script>
-<script src="/claudepager/demo.js"></script>
+<script src="/hollerback/config.js"></script>
+<script src="/hollerback/countries.js"></script>
+<script src="/hollerback/script.js"></script>
+<script src="/hollerback/demo.js"></script>
 </body>
 </html>

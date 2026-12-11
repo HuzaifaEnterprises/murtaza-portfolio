@@ -1,4 +1,4 @@
-// Plays the story: ask Claude, it works, you watch YouTube, Buzzback calls you.
+// Plays the story: ask Claude, it works, you watch YouTube, Hollerback calls you.
 // Everything on screen is worked out from (scene, time), so jumping and pausing
 // are easy.
 (() => {
@@ -16,7 +16,7 @@
     { name: "ask", length: 4800, caption: "YOU ASK CLAUDE" },
     { name: "work", length: 4600, caption: "CLAUDE GETS BUSY..." },
     { name: "video", length: 7000, caption: "YOU GO WATCH YOUTUBE" },
-    { name: "buzz", length: 5200, caption: "BZZT! CLAUDE IS DONE" },
+    { name: "buzz", length: 5200, caption: "HEY! CLAUDE IS DONE" },
     { name: "done", length: 6000, caption: "ONE CLICK, YOU'RE BACK" },
   ];
 
