@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="author" content="Murtaza Mustafa">
+<meta name="description" content="A selection system to pick 50 serious students from about 500 applicants for a free Facebook marketing course. A proposal by Murtaza Mustafa for theecomdude.">
+<title>Picking 50 from 500: a selection system for theecomdude, by Murtaza Mustafa</title>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="/ecomdude/style.css">
+</head>
+<body>
+
+<header class="top pad">
+  <div class="col">
+    <a class="wm" href="https://murtazamustafa.vercel.app">Murtaza <span>Mustafa</span></a>
+    <nav aria-label="Page">
+      <a class="hide-s" href="#funnel">The funnel</a>
+      <a class="hide-s" href="#brain">The brain</a>
+      <a class="hide-s" href="/ecomdude/form">Application form</a>
+      <a class="btn btn-b" href="https://murtazamustafa.vercel.app" target="_blank" rel="noopener">My portfolio</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero pad" aria-labelledby="h1">
+  <div class="col">
+    <p class="kicker">A selection plan for @theecomdude</p>
+    <h1 id="h1">450 people applied for 50 free seats. Here is how to find the <em>50 who will finish.</em></h1>
+    <p class="lede">You offered 50 free seats in your Facebook marketing course, got around 450 applications, and asked for suggestions on how to choose. Picking by gut, or by who replied first, wastes the seats. This page lays out a full system: four gates, a 100 point score built from what applicants do (not only what they say), and automations that do the sorting, so you only look at the final 60 names.</p>
+    <div class="cta">
+      <a class="btn btn-b" href="#funnel">See the funnel</a>
+      <a class="btn btn-o" href="#try">Try the scoring brain</a>
+      <a class="btn btn-o" href="/ecomdude/form">Read the application form</a>
+    </div>
+
+    <div class="funnel" id="funnel" role="img" aria-label="Funnel: 500 apply, 400 pass the application check, 100 finish the free track, 50 are selected">
+      <div class="fl"><div class="bar" style="--w:100%"><b class="num">500</b><span>apply</span></div><div class="why"><b>Gate 1, the application.</b> Basic info and three life questions. Auto checks remove about 100.</div></div>
+      <div class="fl"><div class="bar" style="--w:84%"><b class="num">400</b><span>start the free track</span></div><div class="why"><b>Gate 2, behaviour.</b> 5 free videos and one live demo. Only people who watch to the end move on.</div></div>
+      <div class="fl"><div class="bar" style="--w:52%"><b class="num">100</b><span>take the test</span></div><div class="why"><b>Gate 3, skill.</b> A timed mock test and a real ad plan project.</div></div>
+      <div class="fl"><div class="bar" style="--w:36%"><b class="num">50</b><span>selected</span></div><div class="why"><b>Final rank.</b> Top 50 by total score get seats. Ranks 51 to 60 are the waitlist.</div></div>
+    </div>
+    <p class="note">The system is sized for 500 so it has room. The drop at each gate is a projection based on how free courses usually go, not a promise; the exact numbers come from the scores.</p>
+  </div>
+</section>
+
+<section class="alt pad" aria-labelledby="h-idea">
+  <div class="col">
+    <p class="kicker">The idea behind it</p>
+    <h2 id="h-idea">Words show intent. Behaviour shows commitment. Work shows skill.</h2>
+    <p class="sub">Most selection is done on the application form alone, and everybody writes "I am very passionate". So each gate tests a different thing, and the hardest to fake gets the most points.</p>
+    <div class="grid3">
+      <div class="card"><span class="k">20 points</span><h3>What they say</h3><p>The application and three life questions. Shows who has a real reason and a real plan. Easy to fake, so it carries the least weight.</p></div>
+      <div class="card"><span class="k">30 points</span><h3>What they do when nobody is watching</h3><p>Do they watch all 5 free videos, on time, and stay till the last minute of a live demo? This is the best signal of who will finish a 6 week course.</p></div>
+      <div class="card"><span class="k">50 points</span><h3>What they can produce</h3><p>A short test on what you taught, then a small practical ad plan for a real product. This is the closest thing to the course itself.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="pad" aria-labelledby="h-stages">
+  <div class="col">
+    <p class="kicker">The funnel, stage by stage</p>
+    <h2 id="h-stages">Four gates, each with a clear rule for who moves on</h2>
+    <p class="sub">Every stage records data into one sheet. Nothing is decided by mood. Each applicant ends with a score and a reason.</p>
+
+    <div class="stages">
+      <article class="stage">
+        <div class="side"><span class="g">Gate 1 · Days 1 to 3</span><div class="io num">500 → 400<small>about 100 removed</small></div></div>
+        <div class="main">
+          <h3>The application form</h3>
+          <p>One short form: basic information, three life questions and a few commitment checks. It takes a serious person 10 minutes. <a href="/ecomdude/form">Read every question and how it is scored.</a></p>
+          <div class="cols">
+            <div><h4>What we ask</h4><ul>
+              <li>Name, city, WhatsApp, email, current status (student, job, business)</li>
+              <li>Device they will use and whether they have a Facebook account</li>
+              <li>Hours per week they can give for the next 6 weeks</li>
+              <li>3 life questions: their 90 day plan, something hard they finished, why this seat should be theirs</li>
+              <li>Optional 30 second WhatsApp voice note</li>
+            </ul></div>
+            <div><h4>What the brain does</h4><ul>
+              <li>Removes duplicates by phone and email</li>
+              <li>Removes incomplete forms and anyone who cannot give 6 hours a week</li>
+              <li>AI reads each life answer against a fixed rubric and scores it 0 to 3</li>
+              <li>Flags copied or template answers (same text across applicants)</li>
+              <li>Passes everyone with no knockout and an application score of 8 or more out of 20</li>
+            </ul></div>
+          </div>
+          <div class="out"><span class="chip">~45 incomplete or duplicate</span><span class="chip">~30 can't commit the hours</span><span class="chip">~25 low effort answers</span><span class="chip ok">~400 move on</span></div>
+        </div>
+      </article>
+
+      <article class="stage">
+        <div class="side"><span class="g">Gate 2 · Days 4 to 9</span><div class="io num">400 → 100<small>behaviour decides</small></div></div>
+        <div class="main">
+          <h3>Free track: 5 videos and a live demo session</h3>
+          <p>Everyone who passed gets 5 short free videos, one a day, then one live demo session. This is a free gift to all 400 and a test at the same time: people who skip now will skip in the real course too.</p>
+          <div class="cols">
+            <div><h4>How watching is tracked</h4><ul>
+              <li>Each video shows a code word near the end. They type it into a check form with 3 quick questions</li>
+              <li>A video counts only with the right code word and 2 of 3 answers right</li>
+              <li>Each video is open 48 hours for full on time points</li>
+              <li>Live demo: the meeting tool's attendance report gives join and leave times per person</li>
+              <li>A second code word is said in the last 5 minutes of the demo</li>
+            </ul></div>
+            <div><h4>Who moves on</h4><ul>
+              <li>Must finish all 5 videos</li>
+              <li>Must stay in the demo till the end and submit the closing code word</li>
+              <li>Then ranked by application score plus behaviour score (out of 50)</li>
+              <li>Top 100 are invited to Gate 3</li>
+              <li>If fewer than 100 qualify, all who qualify go through</li>
+            </ul></div>
+          </div>
+          <div class="out"><span class="chip am">~170 finish all 5 videos</span><span class="chip am">~130 stay to the end of the demo</span><span class="chip ok">top 100 invited</span></div>
+        </div>
+      </article>
+
+      <article class="stage">
+        <div class="side"><span class="g">Gate 3 · Days 10 to 12</span><div class="io num">100 → 60<small>ranked by skill</small></div></div>
+        <div class="main">
+          <h3>Mock test and a practical project</h3>
+          <p>Two pieces of work. The test checks that they understood what you taught. The project checks whether they can use it.</p>
+          <div class="cols">
+            <div><h4>Mock test, 15 points</h4><ul>
+              <li>20 multiple choice questions from the 5 videos and the demo</li>
+              <li>25 minute timer, questions in random order for each person</li>
+              <li>Graded automatically the moment they submit</li>
+            </ul></div>
+            <div><h4>Practical project, 35 points</h4><ul>
+              <li>Each person gets one of 10 product briefs at random</li>
+              <li>They submit a Facebook ad plan in 72 hours: audience, 2 ad copies, 1 creative mock up, a 7 day budget and what they would test</li>
+              <li>AI does a first pass with your rubric; you or your team confirm the top 70</li>
+            </ul></div>
+          </div>
+          <div class="out"><span class="chip am">~85 submit both on time</span><span class="chip ok">top 60 go to the final rank</span></div>
+        </div>
+      </article>
+
+      <article class="stage">
+        <div class="side"><span class="g">Final · Day 13 to 14</span><div class="io num">60 → 50<small>+10 waitlist</small></div></div>
+        <div class="main">
+          <h3>Final rank and your 30 minute review</h3>
+          <p>The sheet adds up all three parts into one score out of 100 and sorts it. You open one dashboard, read the top 60 with their scores and project links, and confirm. You can remove anyone, but the sheet asks for a reason, so the list stays fair.</p>
+          <div class="cols">
+            <div><h4>Selected</h4><ul>
+              <li>Ranks 1 to 50 get the seats and a welcome message</li>
+              <li>They confirm within 24 hours or the seat goes to the waitlist</li>
+            </ul></div>
+            <div><h4>Waitlist and the rest</h4><ul>
+              <li>Ranks 51 to 60 are told they are next in line</li>
+              <li>Everyone else gets a kind message and keeps the 5 free videos</li>
+            </ul></div>
+          </div>
+          <div class="out"><span class="chip ok">50 selected</span><span class="chip am">10 on the waitlist</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="alt pad" id="brain" aria-labelledby="h-brain">
+  <div class="col">
+    <p class="kicker">The brain</p>
+    <h2 id="h-brain">How every answer and every action turns into a score</h2>
+    <p class="sub">One score sheet, 100 points, fixed before anyone applies. Points marked Auto are filled by the system. Points marked You are a human check.</p>
+
+    <div class="wrap">
+      <table>
+        <thead><tr><th>What is scored</th><th>How it is measured</th><th>Filled by</th><th style="text-align:right">Points</th></tr></thead>
+        <tbody>
+          <tr class="grp"><td colspan="4">A · Application, 20 points (Gate 1)</td></tr>
+          <tr><td>90 day plan</td><td>Rubric 0 to 3: vague wish (0), general goal (1), clear goal (2), clear goal with a product, client or job named (3)</td><td><span class="who a">Auto (AI)</span></td><td class="p">3</td></tr>
+          <tr><td>Something hard they finished</td><td>Rubric 0 to 3: nothing (0), generic (1), real example (2), real example with what they did when it got hard (3)</td><td><span class="who a">Auto (AI)</span></td><td class="p">3</td></tr>
+          <tr><td>Why this seat should be theirs</td><td>Rubric 0 to 3 on how specific and honest it is. Sob stories or flattery score no extra</td><td><span class="who a">Auto (AI)</span></td><td class="p">3</td></tr>
+          <tr><td>Effort across answers</td><td>Rubric 0 to 3: copied or template text (0) up to thoughtful, in their own words (3)</td><td><span class="who a">Auto (AI)</span></td><td class="p">3</td></tr>
+          <tr><td>Hours per week</td><td>10 or more hours: 4 points. 6 to 9 hours: 2 points. Under 6 is a knockout</td><td><span class="who a">Auto</span></td><td class="p">4</td></tr>
+          <tr><td>Clear use for the skill</td><td>Has a product, store, client or job target they named</td><td><span class="who a">Auto (AI)</span></td><td class="p">2</td></tr>
+          <tr><td>Voice note</td><td>Sent the optional 30 second voice note on WhatsApp</td><td><span class="who a">Auto</span></td><td class="p">2</td></tr>
+          <tr class="grp"><td colspan="4">E · Behaviour, 30 points (Gate 2)</td></tr>
+          <tr><td>Videos completed</td><td>3 points per video with the right code word and 2 of 3 check answers right</td><td><span class="who a">Auto</span></td><td class="p">15</td></tr>
+          <tr><td>On time</td><td>1 point per video finished within 48 hours of release</td><td><span class="who a">Auto</span></td><td class="p">5</td></tr>
+          <tr><td>Live demo</td><td>Stayed till the end by the attendance report (7) and submitted the closing code word (3)</td><td><span class="who a">Auto</span></td><td class="p">10</td></tr>
+          <tr class="grp"><td colspan="4">S · Skill, 50 points (Gate 3)</td></tr>
+          <tr><td>Mock test</td><td>20 questions, auto graded, scaled to 15</td><td><span class="who a">Auto</span></td><td class="p">15</td></tr>
+          <tr><td>Project: audience and targeting</td><td>Is the audience specific and matched to the product brief?</td><td><span class="who a">AI first pass</span> <span class="who h">You confirm</span></td><td class="p">10</td></tr>
+          <tr><td>Project: ad copy and creative</td><td>Clear hook, offer and call to action in both ads; creative fits the copy</td><td><span class="who a">AI first pass</span> <span class="who h">You confirm</span></td><td class="p">10</td></tr>
+          <tr><td>Project: budget and test plan</td><td>Sensible daily budget, one clear thing to test, one metric that decides the winner</td><td><span class="who a">AI first pass</span> <span class="who h">You confirm</span></td><td class="p">10</td></tr>
+          <tr><td>Project: clarity and effort</td><td>Easy to follow, on time, their own work</td><td><span class="who h">You</span></td><td class="p">5</td></tr>
+          <tr class="sum"><td colspan="3">Total score</td><td class="p">100</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="rules">
+      <div class="card"><span class="k">Knockouts (out right away)</span><h3>Removed before scoring</h3><ul>
+        <li>Duplicate phone number or email</li>
+        <li>Required fields left empty</li>
+        <li>Can give fewer than 6 hours a week</li>
+        <li>No phone or laptop they can use for the course</li>
+        <li>Did not agree to finish the free track before selection</li>
+        <li>Same answer text as another applicant (copied)</li>
+      </ul></div>
+      <div class="card"><span class="k">Cut offs</span><h3>Who moves forward</h3><ul>
+        <li>Gate 1: no knockout and A of 8 or more out of 20</li>
+        <li>Gate 2: all 5 videos plus demo till the end, then top 100 by A + E</li>
+        <li>Gate 3: test and project submitted on time, then top 60 by total</li>
+        <li>Final: top 50 selected, 51 to 60 waitlist</li>
+      </ul></div>
+      <div class="card"><span class="k">Tie breaks, in order</span><h3>When two scores are equal</h3><ul>
+        <li>Higher project score wins</li>
+        <li>Then longer time in the live demo</li>
+        <li>Then the earlier project submission</li>
+      </ul></div>
+      <div class="card"><span class="k">Fairness</span><h3>What never adds or removes points</h3><ul>
+        <li>Income, city, gender, age or how many followers they have</li>
+        <li>Whether they can spend money on ads now</li>
+        <li>English level: answers in Urdu or Roman Urdu are scored the same</li>
+        <li>Anti cheating: random product briefs, random question order, code words that change every video</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="pad" id="try" aria-labelledby="h-try">
+  <div class="col">
+    <p class="kicker">Try the brain</p>
+    <h2 id="h-try">Move the sliders and watch one applicant go through the gates</h2>
+    <p class="sub">This is a small copy of the scoring logic. The cut off lines for Gate 2 and the final list are examples; in a real run they are set by rank once everyone's scores are in.</p>
+
+    <div class="sim">
+      <form class="ctl" id="sim" onsubmit="return false">
+        <div class="presets" role="group" aria-label="Sample applicants">
+          <button type="button" data-p="talker">Great answers, skips videos</button>
+          <button type="button" data-p="quiet">Short answers, does all the work</button>
+          <button type="button" data-p="star">Strong all round</button>
+        </div>
+        <fieldset><legend>A · Application</legend>
+          <div class="row"><label for="la">Life answers (AI rubric, 0 to 12)</label><output id="ola" for="la" class="num"></output><input type="range" id="la" min="0" max="12" value="7"></div>
+          <div class="row"><label for="hr">Hours per week</label><output id="ohr" for="hr" class="num"></output><input type="range" id="hr" min="2" max="20" value="8"></div>
+          <label class="chk"><input type="checkbox" id="use" checked> Named a product, client or job target</label>
+          <label class="chk"><input type="checkbox" id="vn"> Sent the voice note</label>
+        </fieldset>
+        <fieldset><legend>E · Behaviour</legend>
+          <div class="row"><label for="vd">Videos completed</label><output id="ovd" for="vd" class="num"></output><input type="range" id="vd" min="0" max="5" value="5"></div>
+          <div class="row"><label for="ot">Videos done on time</label><output id="oot" for="ot" class="num"></output><input type="range" id="ot" min="0" max="5" value="4"></div>
+          <label class="chk"><input type="checkbox" id="dm" checked> Stayed in the demo till the end</label>
+          <label class="chk"><input type="checkbox" id="cw" checked> Submitted the closing code word</label>
+        </fieldset>
+        <fieldset><legend>S · Skill</legend>
+          <div class="row"><label for="ts">Mock test (0 to 15)</label><output id="ots" for="ts" class="num"></output><input type="range" id="ts" min="0" max="15" value="11"></div>
+          <div class="row"><label for="pj">Practical project (0 to 35)</label><output id="opj" for="pj" class="num"></output><input type="range" id="pj" min="0" max="35" value="24"></div>
+        </fieldset>
+      </form>
+
+      <div class="res" aria-live="polite">
+        <div class="tot num" id="tot">0<small> / 100</small></div>
+        <div class="verdict" id="verdict">...</div>
+        <div class="bars">
+          <div>Application <span class="num" id="ta"></span><i><b id="ba"></b></i></div>
+          <div>Behaviour <span class="num" id="te"></span><i><b id="be"></b></i></div>
+          <div>Skill <span class="num" id="tsk"></span><i><b id="bs"></b></i></div>
+        </div>
+        <ul class="trail" id="trail"></ul>
+        <p class="fine">Example cut offs used here: Gate 2 needs A + E of 38 or more; selected at 72 or more; waitlist at 66 to 71.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt pad" aria-labelledby="h-auto">
+  <div class="col">
+    <p class="kicker">What runs on its own</p>
+    <h2 id="h-auto">You run the course. The system does the sorting.</h2>
+    <p class="sub">Every step below runs automatically and writes into one sheet. Your part is the content, the live demo and a final 30 minute review.</p>
+    <div class="flow">
+      <div class="step"><span class="n">1</span><div><h3>Application comes in</h3><p>Checked for duplicates and empty fields, knockouts applied, then saved as one row.</p></div><p class="tool"><b>Form + sheet.</b> Google Forms or Tally into Google Sheets.</p></div>
+      <div class="step"><span class="n">2</span><div><h3>AI reads the life answers</h3><p>Each answer is scored on the fixed rubric with a one line reason, so you can see why someone got 1 or 3.</p></div><p class="tool"><b>AI scorer.</b> An n8n or Make workflow sends each row to an AI model with your rubric.</p></div>
+      <div class="step"><span class="n">3</span><div><h3>Pass or not, everyone hears back</h3><p>Passed applicants get the first video link on WhatsApp and email. Others get a polite message.</p></div><p class="tool"><b>Messages.</b> WhatsApp and email sent from the same workflow.</p></div>
+      <div class="step"><span class="n">4</span><div><h3>Videos released and tracked</h3><p>One video a day. Code word and check answers update each person's row. Anyone who falls behind gets one reminder.</p></div><p class="tool"><b>Tracking.</b> Unlisted videos or a course area, plus a check form per video.</p></div>
+      <div class="step"><span class="n">5</span><div><h3>Demo attendance imported</h3><p>The attendance report is matched to each applicant by email, and the closing code word is checked.</p></div><p class="tool"><b>Live demo.</b> Zoom or Google Meet attendance export.</p></div>
+      <div class="step"><span class="n">6</span><div><h3>Top 100 invited, test graded</h3><p>Ranks are calculated, invitations go out, product briefs are assigned at random and the test grades itself.</p></div><p class="tool"><b>Test.</b> A timed quiz form with auto grading.</p></div>
+      <div class="step"><span class="n">7</span><div><h3>Projects pre scored, final list built</h3><p>AI scores each project on your rubric. You confirm the top 70. The sheet produces the final 50 and the waitlist, then sends the results.</p></div><p class="tool"><b>Dashboard.</b> One ranked view with scores, reasons and project links.</p></div>
+    </div>
+
+    <div class="time">
+      <div class="card"><b class="num">~22 hrs</b><p>To read 450 applications by hand at about 3 minutes each, and that is only the first step.</p></div>
+      <div class="card good"><b class="num">~1 hr</b><p>Your review time with the system: the top 60, already scored, with a reason next to every number.</p></div>
+    </div>
+    <p class="note">Time figures are estimates based on the assumptions shown.</p>
+  </div>
+</section>
+
+<section class="pad" aria-labelledby="h-tl">
+  <div class="col">
+    <p class="kicker">Timeline</p>
+    <h2 id="h-tl">From applications to a final list in 14 days</h2>
+    <div class="tl">
+      <div class="card"><span class="d">Days 1 to 3</span><h3>Applications</h3><p>Form open, auto checks run, 400 invited.</p></div>
+      <div class="card"><span class="d">Days 4 to 8</span><h3>5 free videos</h3><p>One a day, tracked by code words and checks.</p></div>
+      <div class="card"><span class="d">Day 9</span><h3>Live demo</h3><p>Attendance and closing code word recorded. Top 100 invited.</p></div>
+      <div class="card"><span class="d">Days 10 to 12</span><h3>Test and project</h3><p>25 minute test, 72 hours for the ad plan.</p></div>
+      <div class="card"><span class="d">Days 13 to 14</span><h3>Final 50</h3><p>Your 30 minute review, results sent, waitlist ready.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt pad" aria-labelledby="h-msg">
+  <div class="col">
+    <p class="kicker">What applicants see</p>
+    <h2 id="h-msg">Clear messages keep it fair and protect your name</h2>
+    <p class="sub">With 450 people watching, how you say no matters as much as who you pick. Sample messages:</p>
+    <div class="msgs">
+      <div><span class="lab">Passed Gate 1</span><div class="bubble">You're through to the next step. Video 1 of 5 is live now. Watch till the end, note the code word and submit it here within 48 hours. Only people who complete all 5 and the live demo move on.</div></div>
+      <div><span class="lab">Reminder (sent once)</span><div class="bubble">Video 3 closes for full points tonight at 11 pm. You've done 2 of 5 so far. Keep going.</div></div>
+      <div><span class="lab">Not selected</span><div class="bubble r">Thank you for doing the work. The 50 seats went by score, and yours was close. The 5 videos stay open for you, and you're on our list for the next batch.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="close pad" aria-labelledby="h-close">
+  <div class="col">
+    <p class="kicker" style="color:#aebcff">Next step</p>
+    <h2 id="h-close">I can help you set this up.</h2>
+    <p class="sub">I'm Murtaza, a business graduate from Karachi. I've run marketing, operations and finance in real businesses and then built the systems behind them. This selection system is the kind of thing I build: a form, a scoring sheet, a few automations and a dashboard that saves you from reading hundreds of answers one by one.</p>
+    <div class="proof">
+      <div><b class="num">20,000+</b><span>affiliate creators in a TikTok Shop network I built and managed for a Malaysian brand</span></div>
+      <div><b class="num">15+</b><span>automated workflows built for 5 US clinics, cutting client onboarding from 1 hour to 5 minutes</span></div>
+      <div><b class="num">10x</b><span>TikTok Shop revenue growth, RM 50K to RM 500K, in 6 months</span></div>
+    </div>
+    <div class="offer">I can build the first piece, the application form with automatic checks and AI scoring, as a free working demo. You see your current applicants sorted and scored before you decide anything else.</div>
+    <div class="cta">
+      <a class="btn btn-b" href="https://wa.me/923181253085" target="_blank" rel="noopener">Message me on WhatsApp</a>
+      <a class="btn btn-o" href="mailto:murtazamustafaa02@gmail.com?subject=Student%20selection%20system">Email me</a>
+      <a class="btn btn-o" href="https://murtazamustafa.vercel.app" target="_blank" rel="noopener">See my portfolio</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="pad">Built by Murtaza Mustafa · A proposal for @theecomdude · Projected numbers and sample messages are illustrative.</footer>
+
+<script>
+(function(){
+  var $ = function(id){return document.getElementById(id);};
+  var ids = ['la','hr','vd','ot','ts','pj'];
+  var presets = {
+    talker:{la:12,hr:12,use:true,vn:true,vd:2,ot:1,dm:false,cw:false,ts:12,pj:28},
+    quiet:{la:6,hr:7,use:false,vn:false,vd:5,ot:5,dm:true,cw:true,ts:13,pj:27},
+    star:{la:10,hr:12,use:true,vn:true,vd:5,ot:5,dm:true,cw:true,ts:13,pj:29}
+  };
+  function calc(){
+    var la=+$('la').value, hr=+$('hr').value, vd=+$('vd').value, ot=Math.min(+$('ot').value, vd), ts=+$('ts').value, pj=+$('pj').value;
+    if (+$('ot').value > vd) $('ot').value = vd;
+    var use=$('use').checked, vn=$('vn').checked, dm=$('dm').checked, cw=$('cw').checked;
+    $('ola').textContent=la; $('ohr').textContent=hr; $('ovd').textContent=vd; $('oot').textContent=ot; $('ots').textContent=ts; $('opj').textContent=pj;
+
+    var hrPts = hr>=10?4:(hr>=6?2:0);
+    var A = la + hrPts + (use?2:0) + (vn?2:0);
+    var E = vd*3 + ot + (dm?7:0) + (cw?3:0);
+    var S = ts + pj;
+    var trail = [], verdict, cls, shown;
+
+    if (hr < 6){
+      trail.push('Knockout at Gate 1: under 6 hours a week.');
+      verdict='Out at Gate 1 (knockout)'; cls='out'; E=0; S=0;
+    } else if (A < 8){
+      trail.push('Gate 1: application score '+A+' of 20, below the 8 needed.');
+      verdict='Out at Gate 1'; cls='out'; E=0; S=0;
+    } else {
+      trail.push('Gate 1 passed with '+A+' of 20.');
+      if (vd < 5 || !dm || !cw){
+        var miss=[];
+        if (vd<5) miss.push((5-vd)+' video'+(5-vd===1?'':'s')+' not done');
+        if (!dm) miss.push('left the demo early');
+        if (dm && !cw) miss.push('no closing code word');
+        trail.push('Gate 2 not met: '+miss.join(', ')+'.');
+        verdict='Out at Gate 2 (did not finish the free track)'; cls='out'; S=0;
+      } else if (A+E < 38){
+        trail.push('Gate 2: A + E is '+(A+E)+', under the example top 100 line of 38.');
+        verdict='Out at Gate 2 (outside the top 100)'; cls='out'; S=0;
+      } else {
+        trail.push('Gate 2 passed: A + E is '+(A+E)+' of 50.');
+        var T=A+E+S;
+        trail.push('Gate 3: test '+ts+' of 15, project '+pj+' of 35.');
+        if (T>=72){verdict='Selected (in the top 50)'; cls='sel';}
+        else if (T>=66){verdict='Waitlist (ranks 51 to 60)'; cls='wait';}
+        else {verdict='Not selected'; cls='out';}
+      }
+    }
+    var total=A+E+S;
+    $('tot').innerHTML = total+'<small> / 100</small>';
+    $('verdict').textContent = verdict;
+    $('verdict').className = 'verdict '+cls;
+    $('ta').textContent = A+' / 20'; $('te').textContent = E+' / 30'; $('tsk').textContent = S+' / 50';
+    $('ba').style.width = (A/20*100)+'%'; $('be').style.width = (E/30*100)+'%'; $('bs').style.width = (S/50*100)+'%';
+    $('trail').innerHTML = trail.map(function(t){return '<li>'+t+'</li>';}).join('');
+  }
+  ids.forEach(function(i){$(i).addEventListener('input',calc);});
+  ['use','vn','dm','cw'].forEach(function(i){$(i).addEventListener('change',calc);});
+  Array.prototype.forEach.call(document.querySelectorAll('[data-p]'),function(b){
+    b.addEventListener('click',function(){
+      var p=presets[b.getAttribute('data-p')];
+      Object.keys(p).forEach(function(k){ if(typeof p[k]==='boolean') $(k).checked=p[k]; else $(k).value=p[k]; });
+      calc();
+    });
+  });
+  calc();
+})();
+</script>
+</body>
+</html>
