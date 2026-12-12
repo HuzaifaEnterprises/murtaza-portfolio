@@ -3,7 +3,7 @@
 set -euo pipefail
 
 URL="https://murtazamustafa.vercel.app/hollerback/downloads/hollerback-mac.zip"
-SHA256="5b1e58bbaa5a68313f33bc43fe544ae4af2e745cad2d4d6d2e0c2243ec67ae2f"
+SHA256="68ec021d9729c8aac00c7e95b8b7844744a8e45a40208ab3311692d0ef37ecbc"
 APP="$HOME/.hollerback/app"
 
 if [ "$(uname)" != "Darwin" ]; then

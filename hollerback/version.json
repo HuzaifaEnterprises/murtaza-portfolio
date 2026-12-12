@@ -1,8 +1,8 @@
 {
-  "version": "4.5.1",
+  "version": "4.5.2",
   "url": "https://murtazamustafa.vercel.app/hollerback/downloads/HollerbackSetup.exe",
-  "sha256": "27762E8856B23DFA2E500F21EE4D2B3D5EC6F8D76998826C7FBC899C13ED7B1B",
+  "sha256": "32D500AF9758EC22889B615F96DFD1F78EB0D6B1AA5734573C4C7F11BB5F7AB8",
   "mac_url": "https://murtazamustafa.vercel.app/hollerback/downloads/hollerback-mac.zip",
-  "mac_sha256": "5B1E58BBAA5A68313F33BC43FE544AE4AF2E745CAD2D4D6D2E0C2243EC67AE2F",
+  "mac_sha256": "68EC021D9729C8AAC00C7E95B8B7844744A8E45A40208AB3311692D0EF37ECBC",
   "notes": ""
 }
