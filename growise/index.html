@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="author" content="Murtaza Mustafa">
+<meta name="description" content="A working MCA bank-statement scrub and underwriting model, built by Murtaza Mustafa for the Growise Consultants Financial Analyst role.">
+<title>Murtaza Mustafa, for Growise Consultants</title>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#f6f7f4; --paper:#ffffff; --ink:#0d1b2a; --muted:#5a6676; --faint:#8a95a3; --line:#e2e6e9;
+  --navy:#0d1b2a; --green:#0f7b5a; --green-soft:#e3f3ec; --amber:#b26a00; --amber-soft:#fdf1dc; --red:#b42318; --red-soft:#fde8e6;
+  --display:"Space Grotesk","Segoe UI",system-ui,sans-serif; --body:"Inter","Segoe UI",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.6 var(--body)}
+a{color:var(--green)}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:3px}
+.pad{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.col{max-width:1080px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);margin:0;letter-spacing:-.02em;line-height:1.08;text-wrap:balance}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.eyebrow{font:600 12px/1.4 var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--green)}
+
+/* top */
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:18px;border-bottom:1px solid var(--line);background:var(--paper)}
+.wm{font:700 18px/1 var(--display)}
+.wm span{color:var(--green)}
+.top nav{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;font-weight:500}
+.top nav a{color:var(--muted);text-decoration:none}
+.top nav a:hover{color:var(--ink)}
+
+/* hero */
+.hero{background:var(--navy);color:#fff;padding-block:clamp(48px,8vw,96px)}
+.hero .eyebrow{color:#6ee7b7}
+.hero h1{font-size:clamp(34px,5.4vw,62px);font-weight:600;max-width:19ch;margin-top:16px}
+.hero h1 em{font-style:normal;color:#6ee7b7}
+.hero p.lede{max-width:60ch;color:#c9d3df;font-size:clamp(16.5px,1.8vw,19px);margin:22px 0 0}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:10px;font:600 15px/1 var(--body);text-decoration:none;border:1px solid transparent}
+.btn-g{background:#10b981;color:#04120c}
+.btn-g:hover{background:#34d399}
+.btn-o{border-color:#3b4b5e;color:#fff}
+.btn-o:hover{border-color:#6ee7b7}
+.hero .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#22344a;border:1px solid #22344a;border-radius:12px;overflow:hidden;margin-top:44px}
+.hero .facts div{background:#112438;padding:16px 18px}
+.hero .facts b{display:block;font:600 22px/1.1 var(--mono);color:#fff}
+.hero .facts span{font-size:13px;color:#9fb0c3}
+
+section{padding-block:clamp(48px,7vw,84px)}
+section h2{font-size:clamp(27px,3.6vw,40px);margin-top:10px;max-width:24ch}
+section p.sub{color:var(--muted);max-width:66ch;margin:14px 0 0}
+
+/* understood */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card h3{font-size:18px;margin-bottom:8px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+
+/* model */
+.model{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.deal{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:22px;font-size:14px;color:var(--muted)}
+.deal b{color:var(--ink);font-weight:600}
+.tag{display:inline-block;font:600 11px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;padding:5px 8px;border-radius:6px;background:var(--amber-soft);color:var(--amber)}
+.wrap{overflow-x:auto;margin-top:22px;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:860px;font-size:14px}
+th,td{padding:9px 12px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead th{background:#f1f4f2;font:600 12px/1.3 var(--body);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+tfoot td{background:#f8faf9;font-weight:600}
+td input{width:100%;min-width:84px;border:1px solid transparent;background:transparent;font:500 14px var(--mono);text-align:right;padding:4px 6px;border-radius:6px;color:var(--ink)}
+td input:hover{border-color:var(--line)}
+td input:focus{border-color:var(--green);background:#fff;outline:none}
+td.calc{font-family:var(--mono)}
+.hint{font-size:13px;color:var(--faint);margin-top:10px}
+.two{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;margin-top:28px}
+.panel{border:1px solid var(--line);border-radius:14px;padding:22px;background:#fbfcfb}
+.panel h3{font-size:17px;margin-bottom:14px}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.row:last-child{border-bottom:0}
+.row span{color:var(--muted)}
+.row b{font:600 15px var(--mono)}
+.assume{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.assume label{font-size:12.5px;color:var(--muted);font-weight:500;display:flex;flex-direction:column;gap:5px}
+.assume input{font:500 15px var(--mono);padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.assume input:focus{border-color:var(--green);outline:none}
+.offer{margin-top:16px;border-radius:12px;padding:18px;background:var(--navy);color:#fff}
+.offer small{color:#9fb0c3;font-size:12.5px;text-transform:uppercase;letter-spacing:.1em;font-weight:600}
+.offer .big{font:600 34px/1.1 var(--mono);margin:6px 0 4px}
+.offer .meta{font-size:14px;color:#c9d3df}
+.verdict{display:flex;align-items:center;gap:14px;border-radius:12px;padding:16px 18px;margin-bottom:14px}
+.verdict .score{font:600 30px/1 var(--mono)}
+.verdict b{display:block;font:600 17px var(--display)}
+.verdict span{font-size:13.5px}
+.v-ok{background:var(--green-soft);color:var(--green)}
+.v-warn{background:var(--amber-soft);color:var(--amber)}
+.v-bad{background:var(--red-soft);color:var(--red)}
+.flags{list-style:none;margin:0;padding:0;font-size:14.5px}
+.flags li{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.flags li:last-child{border-bottom:0}
+.dot{flex:0 0 9px;height:9px;border-radius:50%;margin-top:7px}
+.d-ok{background:var(--green)} .d-warn{background:var(--amber)} .d-bad{background:var(--red)}
+.bars{display:flex;align-items:flex-end;gap:10px;height:120px;margin:6px 0 4px}
+.bars div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px}
+.bars i{display:block;width:100%;border-radius:6px 6px 2px 2px;background:#9fd8c2}
+.bars i.last{background:var(--green)}
+.bars span{font-size:11.5px;color:var(--faint)}
+.xl{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:24px;padding:16px 18px;border:1px dashed #b9c6bf;border-radius:12px;background:#f7fbf9;font-size:15px}
+.xl a{font-weight:600}
+
+/* automation */
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:32px;counter-reset:s}
+.step{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;position:relative}
+.step::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font:600 13px var(--mono);margin-bottom:12px}
+.step h3{font-size:15.5px;margin-bottom:6px}
+.step p{margin:0;font-size:13.8px;color:var(--muted)}
+.step code{font:500 12px var(--mono);background:#eef2f0;padding:1px 5px;border-radius:4px}
+.note{margin-top:22px;font-size:15px;color:var(--muted);max-width:70ch}
+
+/* proof */
+.proof{background:var(--navy);color:#fff}
+.proof .eyebrow{color:#6ee7b7}
+.proof h2{color:#fff}
+.plist{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:30px}
+.p{border:1px solid #22344a;background:#112438;border-radius:14px;padding:20px}
+.p b{display:block;font:600 26px/1.1 var(--mono);color:#6ee7b7}
+.p h3{font-size:16px;margin:10px 0 6px;color:#fff}
+.p p{margin:0;font-size:14.5px;color:#b9c6d4}
+.p a{color:#6ee7b7}
+
+/* close */
+.close .box{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:clamp(24px,4vw,40px);display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center}
+.close h2{max-width:20ch}
+.close ul{list-style:none;padding:0;margin:0;font-size:15.5px}
+.close li{padding:8px 0;border-bottom:1px solid var(--line)}
+.close li:last-child{border-bottom:0}
+.close li span{color:var(--muted);display:inline-block;min-width:88px}
+footer{padding-block:28px;color:var(--faint);font-size:13px;text-align:center}
+
+@media (max-width:900px){
+  .grid3,.two,.close .box{grid-template-columns:1fr}
+  .flow{grid-template-columns:1fr 1fr}
+  .hero .facts{grid-template-columns:1fr 1fr}
+  .plist{grid-template-columns:1fr}
+}
+@media (max-width:520px){
+  .flow{grid-template-columns:1fr}
+  .assume{grid-template-columns:1fr}
+  .top nav{display:none}
+}
+@media print{
+  .top nav,.hero .cta,.xl{display:none}
+  body{background:#fff}
+}
+</style>
+</head>
+<body>
+
+<header class="top pad">
+  <div class="wm">Murtaza Mustafa <span>/ for Growise</span></div>
+  <nav aria-label="Page sections">
+    <a href="#model">The model</a>
+    <a href="#automation">The automation</a>
+    <a href="#proof">Proof</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<div class="hero pad">
+  <div class="col">
+    <div class="eyebrow">Application · Financial Analyst · Remote, US shift</div>
+    <h1>I scrubbed a merchant's bank statements and priced the deal. <em>Then I automated the scrub.</em></h1>
+    <p class="lede">Growise runs scrubbing, underwriting and back-office work for MCA and business lenders. So instead of a cover letter, here is a working deal model built the way an analyst on your team would build it in Excel, plus the automation that would take the copy-paste out of it.</p>
+    <div class="cta">
+      <a class="btn btn-g" href="#model">Open the live model</a>
+      <a class="btn btn-o" href="/growise/growise-mca-scrub-model.xlsx" download>Download the Excel version</a>
+      <a class="btn btn-o" href="/growise/cv.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+    </div>
+    <div class="facts">
+      <div><b>~$15K</b><span>untracked receivables surfaced by a ledger system I built</span></div>
+      <div><b>20+ hrs</b><span>a week of manual work removed at an importer</span></div>
+      <div><b>15+</b><span>automation workflows shipped for US clients</span></div>
+      <div><b>US shift</b><span>Karachi based, available to start now</span></div>
+    </div>
+  </div>
+</div>
+
+<section class="pad">
+  <div class="col">
+    <div class="eyebrow">What I understood about Growise</div>
+    <h2>You are the team behind the lender's team.</h2>
+    <p class="sub">From your site: Growise places finance, tech and back-office staff with US and Canadian businesses, and for MCA companies and business lenders it runs the whole deal desk, from the first bank-statement scrub to funding and renewals. A Financial Analyst there keeps client data clean, builds the reports and spreadsheets, and supports the analysis that decides deals.</p>
+    <div class="grid3">
+      <div class="card"><h3>Scrubbing</h3><p>Reading bank statements line by line for true revenue, NSFs, negative days and other funders' debits before a deal moves forward.</p></div>
+      <div class="card"><h3>Underwriting support</h3><p>Turning that scrub into a risk view and an offer: how much the merchant can carry, at what factor rate and holdback, and on what conditions.</p></div>
+      <div class="card"><h3>Reporting for US clients</h3><p>Accurate spreadsheets and summaries that a lender can trust at a glance, delivered on US hours.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="model pad" id="model">
+  <div class="col">
+    <div class="eyebrow">The model · edit any number</div>
+    <h2>Six months of statements, scrubbed and priced.</h2>
+    <p class="sub">A sample merchant file. Change any cell or assumption and the scrub, the risk score and the offer recalculate, the same way the Excel version does with formulas.</p>
+    <div class="deal">
+      <div><span class="tag">Sample data</span></div>
+      <div>Merchant: <b>Corner Bistro LLC</b> (fictional)</div>
+      <div>Industry: <b>Restaurant, Queens NY</b></div>
+      <div>Request: <b>Working capital, 2nd position</b></div>
+      <div>Statements: <b>Jun to Nov 2026</b></div>
+    </div>
+
+    <div class="wrap">
+      <table id="stmt">
+        <thead>
+          <tr>
+            <th>Month</th><th>Total deposits</th><th>Non-revenue deposits</th><th>True revenue</th><th>Deposit count</th>
+            <th>Avg daily balance</th><th>NSFs</th><th>Negative days</th><th>Other MCA debits</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+        <tfoot>
+          <tr><td>6-month average</td><td class="calc" id="f-dep"></td><td class="calc" id="f-non"></td><td class="calc" id="f-rev"></td><td class="calc" id="f-cnt"></td><td class="calc" id="f-adb"></td><td class="calc" id="f-nsf"></td><td class="calc" id="f-neg"></td><td class="calc" id="f-mca"></td></tr>
+        </tfoot>
+      </table>
+    </div>
+    <p class="hint">Non-revenue deposits are transfers between the merchant's own accounts and loan or advance funding. They are removed so the offer is sized on real sales only. NSF and negative-day columns show the 6-month totals in the bottom row.</p>
+
+    <div class="two">
+      <div class="panel">
+        <h3>Scrub findings</h3>
+        <div id="verdict" class="verdict"></div>
+        <ul class="flags" id="flags"></ul>
+        <h3 style="margin-top:22px">True revenue by month</h3>
+        <div class="bars" id="bars"></div>
+      </div>
+      <div class="panel">
+        <h3>Pricing assumptions</h3>
+        <div class="assume">
+          <label>Max total holdback (% of revenue)<input id="a-hold" type="number" step="0.5" value="15"></label>
+          <label>Factor rate<input id="a-factor" type="number" step="0.01" value="1.35"></label>
+          <label>Term (business days)<input id="a-term" type="number" step="5" value="120"></label>
+          <label>Cap (x monthly true revenue)<input id="a-cap" type="number" step="0.1" value="1.0"></label>
+        </div>
+        <div class="row"><span>Avg monthly true revenue</span><b id="o-rev"></b></div>
+        <div class="row"><span>Revenue trend (last 3 vs first 3 months)</span><b id="o-trend"></b></div>
+        <div class="row"><span>Existing holdback already taken</span><b id="o-exist"></b></div>
+        <div class="row"><span>Room left under the holdback limit</span><b id="o-room"></b></div>
+        <div class="row"><span>Daily payment the merchant can carry</span><b id="o-daily"></b></div>
+        <div class="row"><span>Payback (daily payment × term)</span><b id="o-payback"></b></div>
+        <div class="offer">
+          <small>Indicative offer</small>
+          <div class="big" id="o-offer"></div>
+          <div class="meta" id="o-meta"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="xl">
+      <span>The same model as a real spreadsheet, with every number driven by formulas you can audit:</span>
+      <a href="/growise/growise-mca-scrub-model.xlsx" download>growise-mca-scrub-model.xlsx</a>
+    </div>
+  </div>
+</section>
+
+<section class="pad" id="automation">
+  <div class="col">
+    <div class="eyebrow">Where AI automation comes in</div>
+    <h2>The scrub above, without the copy-paste.</h2>
+    <p class="sub">Most of a scrubber's hour goes into reading PDFs and typing numbers into a sheet. That part can run on its own, so the analyst's time goes to judgement. This is the workflow I would build with the tools I already use (n8n, Make, Zapier, Claude, Google Sheets or Excel).</p>
+    <div class="flow">
+      <div class="step"><h3>Catch the file</h3><p>A broker's email or portal upload arrives. n8n saves the application and statement PDFs to the deal folder and opens a row in the pipeline.</p></div>
+      <div class="step"><h3>Read the statements</h3><p>Each PDF is turned into transactions with OCR and an AI parser. Totals are checked against the statement's own opening and closing balance.</p></div>
+      <div class="step"><h3>Flag the risks</h3><p>Rules mark transfers, loan funding, NSF fees, negative days and recurring debits from known funders, so stacking shows up straight away.</p></div>
+      <div class="step"><h3>Fill the model</h3><p>The monthly figures land in this exact model. Risk score, holdback room and an indicative offer are ready before anyone opens the file.</p></div>
+      <div class="step"><h3>Human decides</h3><p>The underwriter gets a one-screen summary in the CRM or Slack, checks the flags, and approves, conditions or declines. Nothing is funded by a bot.</p></div>
+    </div>
+    <p class="note">The aim is simple: a first-pass scrub ready in minutes instead of typed by hand, with every number traceable back to a line on the statement. I would build it alongside the analyst work, not instead of it.</p>
+  </div>
+</section>
+
+<section class="proof pad" id="proof">
+  <div class="col">
+    <div class="eyebrow">Why this is not just a demo</div>
+    <h2>I already do this kind of work for real businesses.</h2>
+    <div class="plist">
+      <div class="p"><b>~$15K</b><h3>Receivables nobody was tracking</h3><p>At Huzaifa Enterprises, a timber importer, I built a business management system for invoicing, receipts and customer ledgers. Opening up every ledger surfaced about $15K in unpaid balances and saved 20+ hours a week. <a href="https://importdeskpro.vercel.app" target="_blank" rel="noopener">See the demo</a></p></div>
+      <div class="p"><b>DSO · CCC</b><h3>Credit and cash-flow reporting</h3><p>I introduced monthly profitability, cash conversion cycle and customer payment-days reporting there, giving management a view of credit risk it did not have before.</p></div>
+      <div class="p"><b>P&amp;L</b><h3>Monthly books for a Malaysian brand</h3><p>At Alzo Home I own the monthly P&amp;L, income statements, expense recording and COGS reporting, and use them to drive pricing decisions.</p></div>
+      <div class="p"><b>1 hr → 5 min</b><h3>Automation for US clients</h3><p>For Orien Systems I built 15+ GoHighLevel, n8n, Make and Zapier workflows for five US clinics and cut client onboarding from an hour to five minutes.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="close pad" id="contact">
+  <div class="col">
+    <div class="box">
+      <div>
+        <div class="eyebrow">Next step</div>
+        <h2>An analyst who keeps your numbers right and makes the work faster.</h2>
+        <p class="sub">BA (Hons) Business Management, Buckinghamshire New University (74%). Comfortable on US hours and ready to start now. I would be glad to walk you through this model on a call.</p>
+        <div class="cta" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:22px">
+          <a class="btn btn-g" href="mailto:murtazamustafaa02@gmail.com?subject=Financial%20Analyst%20role%20at%20Growise">Email me</a>
+          <a class="btn" style="border-color:var(--line);color:var(--ink)" href="/growise/cv.pdf" target="_blank" rel="noopener">Download CV</a>
+        </div>
+      </div>
+      <ul>
+        <li><span>Email</span><a href="mailto:murtazamustafaa02@gmail.com">murtazamustafaa02@gmail.com</a></li>
+        <li><span>Phone</span><a href="tel:+923181253085">+92 318 1253085</a></li>
+        <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/murtaza-mustafa2911" target="_blank" rel="noopener">murtaza-mustafa2911</a></li>
+        <li><span>Portfolio</span><a href="https://murtazamustafa.vercel.app" target="_blank" rel="noopener">murtazamustafa.vercel.app</a></li>
+        <li><span>Location</span>Karachi, Pakistan</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer class="pad">Built by Murtaza Mustafa for Growise Consultants. The merchant and its figures are made up to show the method.</footer>
+
+<script>
+(function(){
+  var data = [
+    {m:'Jun 2026', dep:98400,  non:12000, cnt:41, adb:14200, nsf:0, neg:0, mca:0},
+    {m:'Jul 2026', dep:91200,  non:0,     cnt:38, adb:11800, nsf:1, neg:2, mca:0},
+    {m:'Aug 2026', dep:104900, non:25000, cnt:44, adb:16900, nsf:0, neg:0, mca:6300},
+    {m:'Sep 2026', dep:87300,  non:0,     cnt:36, adb:9100,  nsf:2, neg:3, mca:9450},
+    {m:'Oct 2026', dep:95600,  non:5000,  cnt:40, adb:10400, nsf:1, neg:1, mca:9900},
+    {m:'Nov 2026', dep:101800, non:0,     cnt:43, adb:12600, nsf:0, neg:0, mca:9450}
+  ];
+  var cols = ['dep','non','rev','cnt','adb','nsf','neg','mca'];
+  var BD = 21; // business days in a month
+  var $ = function(id){return document.getElementById(id);};
+  var usd = function(n){return (n<0?'-':'')+'$'+Math.round(Math.abs(n)).toLocaleString('en-US');};
+  var pct = function(n){return (n*100).toFixed(1)+'%';};
+  var tbody = document.querySelector('#stmt tbody');
+
+  data.forEach(function(r,i){
+    var tr = document.createElement('tr');
+    var h = '<td>'+r.m+'</td>';
+    cols.forEach(function(c){
+      if(c==='rev'){ h += '<td class="calc" id="rev-'+i+'"></td>'; }
+      else { h += '<td><input type="number" min="0" data-i="'+i+'" data-k="'+c+'" value="'+r[c]+'" aria-label="'+r.m+' '+c+'"></td>'; }
+    });
+    tr.innerHTML = h; tbody.appendChild(tr);
+  });
+  tbody.addEventListener('input', function(e){
+    var t=e.target; if(!t.dataset.k) return;
+    data[+t.dataset.i][t.dataset.k] = parseFloat(t.value)||0; calc();
+  });
+  ['a-hold','a-factor','a-term','a-cap'].forEach(function(id){ $(id).addEventListener('input', calc); });
+
+  function calc(){
+    var n = data.length, sum = {dep:0,non:0,rev:0,cnt:0,adb:0,nsf:0,neg:0,mca:0};
+    data.forEach(function(r,i){
+      r.rev = r.dep - r.non;
+      $('rev-'+i).textContent = usd(r.rev);
+      cols.forEach(function(c){ sum[c]+=r[c]; });
+    });
+    $('f-dep').textContent = usd(sum.dep/n); $('f-non').textContent = usd(sum.non/n);
+    $('f-rev').textContent = usd(sum.rev/n); $('f-cnt').textContent = Math.round(sum.cnt/n);
+    $('f-adb').textContent = usd(sum.adb/n); $('f-nsf').textContent = sum.nsf+' total';
+    $('f-neg').textContent = sum.neg+' total'; $('f-mca').textContent = usd(sum.mca/n);
+
+    var avgRev = sum.rev/n, avgAdb = sum.adb/n;
+    var first = data.slice(0,3).reduce(function(a,r){return a+r.rev;},0)/3;
+    var last = data.slice(-3).reduce(function(a,r){return a+r.rev;},0)/3;
+    var trend = first ? (last-first)/first : 0;
+    var curMca = data[n-1].mca;
+    var exist = avgRev ? curMca/avgRev : 0;
+    var maxHold = (parseFloat($('a-hold').value)||0)/100;
+    var factor = parseFloat($('a-factor').value)||1;
+    var term = parseFloat($('a-term').value)||1;
+    var cap = parseFloat($('a-cap').value)||0;
+    var room = Math.max(0, maxHold - exist);
+    var daily = avgRev*room/BD;
+    var payback = daily*term;
+    var advance = Math.min(payback/factor, avgRev*cap);
+    var capped = payback/factor > avgRev*cap;
+    if(capped){ payback = advance*factor; daily = payback/term; }
+    var positions = data[n-1].mca>0 ? 1 : 0;
+    var lowAdbMonths = data.filter(function(r){return r.rev && r.adb/r.rev < 0.10;}).length;
+
+    // risk score out of 100
+    var s = 100;
+    s -= Math.min(30, sum.nsf*5);
+    s -= Math.min(20, sum.neg*3);
+    s -= positions*12;
+    s -= trend < -0.10 ? 15 : (trend < 0 ? 6 : 0);
+    s -= lowAdbMonths*3;
+    s = Math.max(0, Math.round(s));
+
+    var v = $('verdict'), cls, title, line;
+    if(s>=70){cls='v-ok';title='Approve';line='Clean enough to fund at standard terms.';}
+    else if(s>=50){cls='v-warn';title='Approve with conditions';line='Fund smaller or shorter, and clear the flags below first.';}
+    else {cls='v-bad';title='Decline or refer';line='Too much risk in the statements for this request.';}
+    if(advance<=0){cls='v-bad';title='No room to fund';line='Existing holdback already uses the limit.';}
+    v.className='verdict '+cls;
+    v.innerHTML='<div class="score">'+s+'</div><div><b>'+title+'</b><span>Risk score out of 100. '+line+'</span></div>';
+
+    var f = [];
+    var bigNon = data.reduce(function(a,r){return r.non>a.non?r:a;}, data[0]);
+    f.push([sum.non>0?'warn':'ok', usd(sum.non)+' of non-revenue deposits removed ('+pct(sum.non/(sum.dep||1))+' of all deposits)'+(bigNon.non>0?'. Largest: '+usd(bigNon.non)+' in '+bigNon.m.slice(0,3)+', worth checking for another funder.':'.')]);
+    var nsfMonths = data.filter(function(r){return r.nsf>0;}).map(function(r){return r.m.slice(0,3);});
+    f.push([sum.nsf>3?'bad':(sum.nsf>0?'warn':'ok'), sum.nsf+' NSF'+(sum.nsf===1?'':'s')+' in six months'+(nsfMonths.length?' ('+nsfMonths.join(', ')+').':'.')]);
+    f.push([sum.neg>4?'bad':(sum.neg>0?'warn':'ok'), sum.neg+' negative-balance day'+(sum.neg===1?'':'s')+'.']);
+    f.push([positions?'warn':'ok', positions?'Existing MCA position found: '+usd(curMca)+' a month in debits, about '+usd(curMca/BD)+' a day. This deal would be a 2nd position.':'No other funder debits found.']);
+    f.push([trend<-0.10?'bad':(trend<0?'warn':'ok'), 'True revenue '+(trend>=0?'up ':'down ')+pct(Math.abs(trend))+' (last 3 months vs first 3).']);
+    f.push([lowAdbMonths>1?'warn':'ok', 'Average daily balance is '+pct(avgAdb/(avgRev||1))+' of monthly revenue'+(lowAdbMonths?'; '+lowAdbMonths+' month'+(lowAdbMonths===1?' runs':'s run')+' thin.':'.')]);
+    $('flags').innerHTML = f.map(function(x){return '<li><i class="dot d-'+x[0]+'"></i><span>'+x[1]+'</span></li>';}).join('');
+
+    var max = Math.max.apply(null, data.map(function(r){return r.rev;}))||1;
+    $('bars').innerHTML = data.map(function(r,i){
+      return '<div><i class="'+(i===n-1?'last':'')+'" style="height:'+Math.max(4,(r.rev/max)*92)+'%" title="'+r.m+': '+usd(r.rev)+'"></i><span>'+r.m.slice(0,3)+'</span></div>';
+    }).join('');
+
+    $('o-rev').textContent = usd(avgRev);
+    $('o-trend').textContent = (trend>=0?'+':'')+pct(trend);
+    $('o-exist').textContent = pct(exist)+' ('+usd(curMca)+'/mo)';
+    $('o-room').textContent = pct(room);
+    $('o-daily').textContent = usd(daily);
+    $('o-payback').textContent = usd(payback);
+    $('o-offer').textContent = usd(advance);
+    $('o-meta').textContent = advance>0
+      ? 'Factor '+factor.toFixed(2)+', '+term+' business days, '+usd(daily)+' a day'+(capped?', capped at '+cap+'x monthly revenue':'')+'. Combined holdback '+pct(exist+(avgRev?daily*BD/avgRev:0))+'.'
+      : 'No new payment fits under the holdback limit.';
+  }
+  calc();
+})();
+</script>
+</body>
+</html>
