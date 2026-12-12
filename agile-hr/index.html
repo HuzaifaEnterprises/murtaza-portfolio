@@ -482,7 +482,7 @@ footer{padding-block:28px;color:var(--faint);font-size:13px;text-align:center}
       var cover=late.filter(function(x){return x.o>=held})[0];
       v='<div class="verdict v-warn" style="margin-top:0"><b>'+fmt(held)+' held for next week</b>'+heldList.map(function(r){return esc(r.s)}).join(', ')+' wait. Statutory dues and raw material are paid first.'+
         (lostDisc?' Holding Prime Packaging gives up a discount of about '+fmt(lostDisc)+'.':'')+
-        (cover?' Collecting '+esc(cover.c)+'’s overdue '+fmt(cover.o)+' this week would cover all of it.':(late.length?' Chasing the overdue receivables would close the gap.':''))+'</div>';
+        (cover?' Collecting the overdue '+fmt(cover.o)+' from '+esc(cover.c)+' this week would cover all of it.':(late.length?' Chasing the overdue receivables would close the gap.':''))+'</div>';
     }
     $('ap-verdict').innerHTML=v;
 
@@ -511,6 +511,7 @@ footer{padding-block:28px;color:var(--faint);font-size:13px;text-align:center}
       if(f==='d'){if(!t.value)return;arr[i].d=t.value}else{arr[i][f]=Math.max(0,+t.value||0)}}
     calc();
   }
+  AP.sort(function(x,y){return x.p-y.p||dt(x.d)-dt(y.d)});
   buildAR();buildAP();buildREC();calc();
   document.addEventListener('input',onInput);document.addEventListener('change',onInput);
 
