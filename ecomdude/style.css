@@ -32,6 +32,7 @@ h1,h2,h3{font-family:var(--display);margin:0;letter-spacing:-.025em;line-height:
 .btn-o{border-color:var(--line);color:var(--ink);background:var(--paper)}
 .btn-o:hover{border-color:var(--ink)}
 .top .btn{padding:9px 14px;font-size:14px}
+.top nav a.btn-b,.top nav a.btn-b:hover{color:#fff}
 
 /* hero */
 .hero{padding-block:clamp(44px,7vw,88px) clamp(36px,5vw,60px)}
