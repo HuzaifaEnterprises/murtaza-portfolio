@@ -207,6 +207,7 @@ ${card('05', 'Bubble Bath Bars', v[4], arrow('Read the case study', CS + 'bubble
   thumb('bbb-stall-1.webp', 1200, 900, 'The Bubble Bath Bars stall at an event', '50% 40%'))}
 ${card('06', 'TikTok Shop growth', v[5], arrow('Read the case study', CS + 'tiktok-shop-growth'), h,
   thumb('thumb-tiktok.webp', 800, 500, 'The Alzo Home TikTok Shop analytics chart with amounts hidden', '50% 0'))}
+<article class="card feature">${thumb('thumb-hollerback.webp', 820, 512, 'The Hollerback home page: Stop babysitting Claude', '50% 50%')}<div class="feature-body"><span class="label">07 · My own product</span><${h || 'h3'} class="card-title">Hollerback</${h || 'h3'}><p>A free tool I built. Give Claude a task and walk away: Hollerback pauses your video and calls you back when Claude is done or needs you. <strong>For Windows, and Mac (beta).</strong></p><div class="links">${arrow('See Hollerback', '/hollerback')}</div></div></article>
 </div>`;
 
 const ericFull = quote(
@@ -641,6 +642,7 @@ ${sec('What I bring', 'Business judgement first, then the build', `
 <p>I understand pricing, suppliers and margins because I've worked with them: buying timber from sawmills in Finland and Sweden, owning a monthly profit and loss, running my own business. So I automate where it saves real time and money, and leave alone what works.</p>`)}
 
 ${wide('Experience', null, `<ul class="timeline">
+${job('Dec 2026 to present', 'Creator, Hollerback', '(my own free product)', `I built a free tool for Windows and Mac (beta) that pauses your video and calls you back when Claude finishes a task or needs your answer. ${arrow('See Hollerback', '/hollerback')}`)}
 ${job('Jul 2026 to present', 'Procurement &amp; Operations Executive, Huzaifa Enterprises', '(softwood timber importer, Karachi)', 'I source softwood from sawmills in Finland and Sweden and onboarded 2 new sawmill suppliers. I handle import documentation and customs clearance. I built Import Desk Pro and introduced reporting on monthly profitability, cash conversion cycle and average customer payment days.')}
 ${job('May to Jul 2026', 'AI Automation Specialist', '(contract, US clients)', 'Built 15+ GoHighLevel, n8n, Make and Zapier workflows for US chiropractic clinics, working under Eric Smith. Client onboarding went from 1 hour to 5 minutes.')}
 ${job('Dec 2025 to present', 'Account Manager, Alzo Home', '(Malaysia, part-time)', 'I own monthly profit and loss and cost of goods reporting. Influencer livestream contracts lifted sales 20 to 30%.')}

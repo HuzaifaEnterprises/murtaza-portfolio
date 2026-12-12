@@ -330,6 +330,15 @@ main p a,main li a,main figcaption a{text-decoration:underline;text-decoration-t
 .card-thumb{margin:calc(var(--card-pad) * -1) calc(var(--card-pad) * -1) 24px;aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid var(--line);background:var(--bg-alt)}
 .card-thumb img{width:100%;height:100%;object-fit:cover;object-position:50% 0;transition:transform .3s ease}
 .card:hover .card-thumb img{transform:scale(1.04)}
+.card.feature{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--card-pad)}
+.feature .card-thumb{position:relative;aspect-ratio:auto;min-height:320px;margin:calc(var(--card-pad) * -1) 0 calc(var(--card-pad) * -1) calc(var(--card-pad) * -1);border-bottom:0;border-right:1px solid var(--line)}
+.feature .card-thumb img{position:absolute;inset:0}
+.feature-body{display:flex;flex-direction:column;justify-content:center}
+.feature-body .links{margin-top:8px}
+@media (max-width:767px){
+  .card.feature{grid-template-columns:minmax(0,1fr);gap:0}
+  .feature .card-thumb{aspect-ratio:16/10;min-height:0;margin:calc(var(--card-pad) * -1) calc(var(--card-pad) * -1) 24px;border-right:0;border-bottom:1px solid var(--line)}
+}
 
 /* Fit and FAQ */
 .fit{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
