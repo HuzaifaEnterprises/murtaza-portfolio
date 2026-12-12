@@ -202,6 +202,13 @@ function showDownload() {
   const site = new URL("/hollerback", location.origin).href;
   const mac = /Mac/i.test(navigator.platform || navigator.userAgent);
   pickSystem(mac ? "mac" : "windows");
+  // A download is no use on a phone: help them get the page to their computer.
+  if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+    document.getElementById("on-phone").hidden = false;
+    document.getElementById("page-link").textContent = site;
+    document.getElementById("mail-link").href =
+      `mailto:?subject=${encodeURIComponent("Install Hollerback on my computer")}&body=${encodeURIComponent(site)}`;
+  }
   document.getElementById("mac-command").textContent = `curl -fsSL ${site}/mac.sh | bash`;
   document.getElementById("prompt").textContent =
     `Download ${site}/downloads/hollerback-skill.zip, unzip it into the .claude/skills folder in my home folder, then use the setup-hollerback skill to set up Hollerback, including opening each of my Chrome profiles so I can add the browser extension. Ask me only which profiles to use, then do everything in one go and give me one summary at the end.`;

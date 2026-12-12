@@ -3,7 +3,7 @@
 set -euo pipefail
 
 URL="https://murtazamustafa.vercel.app/hollerback/downloads/hollerback-mac.zip"
-SHA256="6b37d6dc05f3e174b93db530b2eddef8ee49595a7264554cc889b271666875eb"
+SHA256="7ec588410c8cc17608798817066dc4c7a0ec788625a6176c3e0d5039a12a5e3d"
 APP="$HOME/.hollerback/app"
 
 if [ "$(uname)" != "Darwin" ]; then
@@ -28,14 +28,27 @@ echo "$SHA256  $TEMP/hollerback.zip" | shasum -a 256 -c - >/dev/null || {
   exit 1
 }
 
-# Close an older copy before replacing it.
+# Unpack and check the new copy before touching the old one.
+NEW="$APP.new"
+OLD="$APP.old"
+rm -rf "$NEW"
+mkdir -p "$NEW"
+unzip -q "$TEMP/hollerback.zip" -d "$NEW"
+if ! (cd "$NEW" && python3 -m pager.mac_app --selftest >/dev/null); then
+  echo "The new copy wouldn't start on this Mac, so nothing was changed."
+  echo "Please send the lines above to the person who shared Hollerback with you."
+  rm -rf "$NEW"
+  exit 1
+fi
+
+# Close an older copy, then swap the folders.
 if [ -d "$APP" ]; then
   (cd "$APP" && python3 -m pager.mac_app --quit) >/dev/null 2>&1 || true
   sleep 1
-  rm -rf "$APP"
+  rm -rf "$OLD"
+  mv "$APP" "$OLD"
 fi
-mkdir -p "$APP"
-unzip -q "$TEMP/hollerback.zip" -d "$APP"
+mv "$NEW" "$APP"
 
 cd "$APP"
 python3 -m pager.mac_app --install

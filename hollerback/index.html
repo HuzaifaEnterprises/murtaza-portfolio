@@ -424,6 +424,15 @@
           <button type="button" data-system="mac" aria-pressed="false">Mac (beta)</button>
         </div>
 
+        <div class="on-phone" id="on-phone" hidden>
+          <p><b>You're on a phone.</b> Hollerback runs on your computer, so send yourself this page and open it there.</p>
+          <p class="on-phone-buttons">
+            <a class="button" id="mail-link" href="mailto:?subject=Hollerback">Email me the link</a>
+            <button type="button" class="button quiet" data-copy="page-link">Copy link</button>
+          </p>
+          <p class="prompt code-line" id="page-link"></p>
+        </div>
+
         <div data-panel="windows">
           <a class="button" href="/hollerback/downloads/HollerbackSetup.exe" download>Download for Windows</a>
           <ol class="after">
@@ -437,6 +446,7 @@
           <ol class="after">
             <li>Press <b>Command + Space</b>, type <b>Terminal</b> and press Return.</li>
             <li>Copy this line, paste it there and press Return.</li>
+            <li>If your Mac offers to install developer tools, click <b>Install</b>, wait for it to finish, then paste the line again.</li>
           </ol>
           <p class="prompt code-line" id="mac-command"></p>
           <button type="button" class="button quiet" data-copy="mac-command">Copy line</button>
@@ -531,6 +541,18 @@
     <details>
       <summary>Why does Windows warn me about the installer?</summary>
       <p>The installer isn't signed with a paid publisher certificate yet, so Windows doesn't recognise it.</p>
+    </details>
+    <details>
+      <summary>Does it update itself?</summary>
+      <p>Yes. Hollerback looks for a new version a few times a day and installs it when Claude isn't working, so you don't have to download it again. You can turn this off in the settings.</p>
+    </details>
+    <details>
+      <summary>Windows blocked it and there's no "Run anyway"</summary>
+      <p>Some Windows 11 computers have Smart App Control switched on, which blocks every new app that isn't signed. Hollerback can't be installed on those yet. Please don't switch your protection off for it. <a href="mailto:murtazamustafaa02@gmail.com?subject=Hollerback%20blocked">Tell me</a>, so I know how many people need a signed version.</p>
+    </details>
+    <details>
+      <summary>How do I remove it?</summary>
+      <p>On Windows: Settings, Apps, Hollerback, Uninstall. On a Mac: open Hollerback in your Applications folder and choose Remove Hollerback. Then remove the extension on your browser's extensions page.</p>
     </details>
     <details>
       <summary>Does it work on a Mac?</summary>
