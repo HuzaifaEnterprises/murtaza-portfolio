@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Tarot Times with Heidi: Instagram and blogs proposal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"Ttwh";src:url("/tarottimes-social-blogs/img/ttwh.otf") format("opentype");font-display:swap}
+:root{--paper:#FBF9F6;--ink:#0E2523;--green:#73C074;--orange:#D5560F;--yellow:#FFBF31;--purple:#9851C5;--line:#E4DFD5;--soft:#F2EEE6;
+--hand:"Ttwh","Figtree",sans-serif;--body:"Figtree",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:17px/1.55 var(--body);overflow-x:hidden}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--purple);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--hand);font-weight:400;line-height:1.15}
+h1{font-size:clamp(40px,7vw,68px)}
+h2{font-size:clamp(30px,4.5vw,44px);margin-bottom:14px}
+h3{font-size:25px;margin-bottom:6px}
+p{max-width:66ch}
+mark{background:var(--yellow);color:inherit;padding:0 .12em;border-radius:6px}
+section{padding:56px 0;border-top:1px solid var(--line)}
+header.top{padding:22px 0;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px}
+header.top strong{font-family:var(--hand);font-weight:400;font-size:21px}
+.btn{display:inline-block;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:700;padding:14px 24px;border-radius:40px;border:2px solid var(--ink)}
+.btn.alt{background:transparent;color:var(--ink)}
+
+.hero{display:grid;grid-template-columns:1fr 390px;gap:48px;align-items:start;padding:28px 0 64px}
+.hero h1{margin-bottom:20px}
+.hero p{margin-bottom:18px;font-size:19px}
+.price-line{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:26px 0 22px}
+.price-line b{font-size:34px}
+.price-line s{opacity:.6;font-size:20px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+
+.phone{border:2px solid var(--ink);border-radius:34px;background:#fff;padding:10px;box-shadow:12px 14px 0 var(--yellow)}
+.switch{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--soft);border-radius:30px;padding:5px;margin-bottom:10px}
+.switch button{font:700 14px var(--body);color:var(--ink);background:transparent;border:0;border-radius:26px;padding:10px;cursor:pointer}
+.switch button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.screen{border-radius:22px;overflow:hidden}
+.screen>img{width:100%}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.tile{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--soft)}
+.tile img{width:100%;height:100%;object-fit:cover}
+.tile i{position:absolute;top:5px;right:5px;font:700 10px var(--body);font-style:normal;background:rgba(14,37,35,.78);color:#fff;border-radius:4px;padding:1px 5px}
+.tile.new{display:none}
+.after .tile.new{display:block}
+.after .tile.fall{display:none}
+.note{font-size:13px;opacity:.75;margin-top:14px;text-align:center}
+
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:2px solid var(--ink);border-radius:18px;overflow:hidden;margin:26px 0 30px}
+.facts div{padding:22px}
+.facts div+div{border-left:2px solid var(--ink)}
+.facts b{display:block;font-size:44px;line-height:1.1}
+.facts div:nth-child(1){background:var(--yellow)}
+.facts div:nth-child(2){background:var(--green)}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--soft)}
+
+ol.steps{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:28px}
+ol.steps li{counter-increment:s;border-top:5px solid var(--ink);padding-top:12px}
+ol.steps li::before{content:counter(s);font-weight:700;font-size:28px;display:block}
+ol.steps li:nth-child(1){border-color:var(--yellow)}
+ol.steps li:nth-child(2){border-color:var(--purple)}
+ol.steps li:nth-child(3){border-color:var(--orange)}
+ol.steps li:nth-child(4){border-color:var(--green)}
+
+.reels{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin:28px 0 48px}
+.reels video{width:100%;aspect-ratio:9/16;border-radius:18px;border:2px solid var(--ink);background:var(--soft);margin-bottom:12px}
+.reels p{font-size:15px}
+.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 16px;margin-bottom:34px}
+.strip img{width:240px;flex:0 0 auto;scroll-snap-align:start;border:1px solid var(--line);border-radius:12px}
+.strip.tall img{width:200px}
+
+.blogs{background:var(--soft);border-radius:18px;padding:28px}
+.cost{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;background:var(--ink);color:var(--paper);border-radius:24px;padding:40px}
+.cost b{font-size:clamp(46px,8vw,72px);line-height:1;display:block;color:var(--yellow)}
+.cost s{font-size:24px;opacity:.7}
+.cost ul{padding-left:20px}
+.cost li{margin:6px 0}
+footer{padding:34px 0 50px;border-top:1px solid var(--line);font-size:14px}
+
+@media (max-width:860px){
+ .hero{grid-template-columns:1fr}
+ .phone{max-width:390px;width:100%;margin:0 auto}
+ ol.steps{grid-template-columns:1fr 1fr}
+ .reels{grid-template-columns:1fr;max-width:340px}
+ .cost{grid-template-columns:1fr;padding:28px 22px}
+}
+@media (max-width:560px){
+ .facts{grid-template-columns:1fr}
+ .facts div+div{border-left:0;border-top:2px solid var(--ink)}
+ ol.steps{grid-template-columns:1fr}
+ table{font-size:14px}
+ th,td{padding:9px 6px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <strong>tarot times with heidi</strong>
+  <span>A proposal for Heidi from Murtaza, December 2026</span>
+</header>
+
+<div class="hero">
+  <div>
+    <h1>your instagram, planned <mark>two weeks ahead</mark></h1>
+    <p>Your newest grid post is from 9 June 2026, and more than 2,300 people still follow you. Your course videos already hold plenty to say.</p>
+    <p>I turn them into reels and posts, you approve them two weeks before they go out, and your feed stays alive while you teach.</p>
+    <div class="price-line"><b>300 CAD</b> <s aria-label="previously 500 CAD">500 CAD</s> <span>per month, discounted</span></div>
+    <div class="actions">
+      <a class="btn" href="mailto:murtazamustafaa02@gmail.com?subject=Tarot%20Times%20Instagram%3A%20yes%2C%20let%27s%20start">Say yes by email</a>
+      <a class="btn alt" href="#samples">See sample posts</a>
+    </div>
+  </div>
+
+  <div>
+    <div class="phone" id="phone">
+      <div class="switch" role="group" aria-label="Compare your profile">
+        <button type="button" data-v="now" aria-pressed="false">Your grid today</button>
+        <button type="button" data-v="after" aria-pressed="true">With 6 new posts</button>
+      </div>
+      <div class="screen">
+        <img src="/tarottimes-social-blogs/img/profile.jpg" alt="The tarottimeswithheidi profile header and highlights">
+        <div class="grid after" id="grid">
+          <div class="tile new"><img src="/tarottimes-social-blogs/img/tile-sat.jpg" alt="New reel: you don't have to figure it all out by yourself"><i>Reel</i></div>
+          <div class="tile new"><img src="/tarottimes-social-blogs/img/tile-fri.jpg" alt="New carousel: psychic training school"><i>Slides</i></div>
+          <div class="tile new"><img src="/tarottimes-social-blogs/img/tile-thu.jpg" alt="New reel: psychic training can bring up personal stuff"><i>Reel</i></div>
+          <div class="tile new"><img src="/tarottimes-social-blogs/img/tile-wed.jpg" alt="New carousel: you might be a baby psychic if"><i>Slides</i></div>
+          <div class="tile new"><img src="/tarottimes-social-blogs/img/tile-tue.jpg" alt="New reel: think you should already understand it?"><i>Reel</i></div>
+          <div class="tile new"><img src="/tarottimes-social-blogs/img/tile-mon.jpg" alt="New post: hi, i'm back"></div>
+          <div class="tile"><img src="/tarottimes-social-blogs/img/old1.jpg" alt="Existing post"></div>
+          <div class="tile"><img src="/tarottimes-social-blogs/img/old2.jpg" alt="Existing post"></div>
+          <div class="tile"><img src="/tarottimes-social-blogs/img/old3.jpg" alt="Existing post"></div>
+          <div class="tile fall"><img src="/tarottimes-social-blogs/img/old4.jpg" alt="Existing post"></div>
+          <div class="tile fall"><img src="/tarottimes-social-blogs/img/old5.jpg" alt="Existing post"></div>
+          <div class="tile fall"><img src="/tarottimes-social-blogs/img/old6.jpg" alt="Existing post"></div>
+        </div>
+      </div>
+    </div>
+    <p class="note">A preview built on a screenshot of your profile. Nothing has been posted.</p>
+  </div>
+</div>
+
+<section>
+  <h2>what you get every month</h2>
+  <div class="facts">
+    <div><b>8</b>reels, cut from your own videos, with captions on screen</div>
+    <div><b>12</b>posts: carousels and single images, in your colours and handwriting</div>
+    <div><b>Free</b>stories to support the posts, at no extra cost</div>
+  </div>
+  <h3>a normal week</h3>
+  <table>
+    <tr><th>Day</th><th>Feed</th><th>Stories (free)</th></tr>
+    <tr><td>Monday</td><td>Post</td><td>Poll or hello</td></tr>
+    <tr><td>Tuesday</td><td>Reel</td><td>Question box</td></tr>
+    <tr><td>Wednesday</td><td>Post (carousel)</td><td>Share the post</td></tr>
+    <tr><td>Thursday</td><td>Reel</td><td>Answers to questions</td></tr>
+    <tr><td>Friday</td><td>Post (carousel)</td><td>Link to the course page</td></tr>
+    <tr><td>Weekend</td><td>Rest</td><td>Behind the scenes, recap</td></tr>
+  </table>
+  <p style="margin-top:14px">5 feed posts a week, 20 a month. The words are written in your voice, and each one gets a caption and hashtags.</p>
+</section>
+
+<section>
+  <h2>you approve it first</h2>
+  <p>Posts are prepared and scheduled 14 days ahead, so there is time to read, watch and change anything before it is public.</p>
+  <ol class="steps">
+    <li><b>I prepare</b><br>Two weeks of reels, posts and captions, made from your lessons and your site.</li>
+    <li><b>You review</b><br>You get everything in one place, 14 days before it is due.</li>
+    <li><b>You decide</b><br>Approve it, or tell me what to change. Your wording wins.</li>
+    <li><b>It goes out</b><br>Only approved posts publish, on the agreed days.</li>
+  </ol>
+</section>
+
+<section id="samples">
+  <h2>sample posts, already made for you</h2>
+  <p>This is a first week made from your Psychic Training School lessons. It has three reels so you can see the range.</p>
+
+  <div class="reels">
+    <div>
+      <video controls playsinline preload="none" poster="/tarottimes-social-blogs/img/poster-tue.jpg" src="/tarottimes-social-blogs/video/reel-tue.mp4"></video>
+      <h3>should already get it?</h3>
+      <p>Asking for help before three months of struggling.</p>
+    </div>
+    <div>
+      <video controls playsinline preload="none" poster="/tarottimes-social-blogs/img/poster-thu.jpg" src="/tarottimes-social-blogs/video/reel-thu.mp4"></video>
+      <h3>personal stuff comes up</h3>
+      <p>What psychic training can make visible.</p>
+    </div>
+    <div>
+      <video controls playsinline preload="none" poster="/tarottimes-social-blogs/img/poster-sat.jpg" src="/tarottimes-social-blogs/video/reel-sat.mp4"></video>
+      <h3>not by yourself</h3>
+      <p>Free tutoring, in your own words.</p>
+    </div>
+  </div>
+
+  <h3>carousel: you might be a baby psychic</h3>
+  <div class="strip" tabindex="0" aria-label="Six slides, scroll sideways">
+    <img loading="lazy" src="/tarottimes-social-blogs/img/wed1.jpg" alt="Slide 1 of 6"><img loading="lazy" src="/tarottimes-social-blogs/img/wed2.jpg" alt="Slide 2 of 6"><img loading="lazy" src="/tarottimes-social-blogs/img/wed3.jpg" alt="Slide 3 of 6"><img loading="lazy" src="/tarottimes-social-blogs/img/wed4.jpg" alt="Slide 4 of 6"><img loading="lazy" src="/tarottimes-social-blogs/img/wed5.jpg" alt="Slide 5 of 6"><img loading="lazy" src="/tarottimes-social-blogs/img/wed6.jpg" alt="Slide 6 of 6">
+  </div>
+
+  <h3>carousel: the whole training school path</h3>
+  <div class="strip" tabindex="0" aria-label="Six slides, scroll sideways">
+    <img loading="lazy" src="/tarottimes-social-blogs/img/fri1.jpg" alt="Slide 1 of 6"><img loading="lazy" src="/tarottimes-social-blogs/img/fri2.jpg" alt="Slide 2 of 6"><img loading="lazy" src="/tarottimes-social-blogs/img/fri3.jpg" alt="Slide 3 of 6"><img loading="lazy" src="/tarottimes-social-blogs/img/fri4.jpg" alt="Slide 4 of 6"><img loading="lazy" src="/tarottimes-social-blogs/img/fri5.jpg" alt="Slide 5 of 6"><img loading="lazy" src="/tarottimes-social-blogs/img/fri6.jpg" alt="Slide 6 of 6">
+  </div>
+
+  <h3>photo post and stories</h3>
+  <div class="strip tall" tabindex="0" aria-label="Photo post and stories, scroll sideways">
+    <img loading="lazy" src="/tarottimes-social-blogs/img/post-photo.jpg" alt="Photo post: hi, i'm back" style="align-self:flex-start;width:260px">
+    <img loading="lazy" src="/tarottimes-social-blogs/img/story1.jpg" alt="Story with a poll">
+    <img loading="lazy" src="/tarottimes-social-blogs/img/story2.jpg" alt="Story with a question box">
+    <img loading="lazy" src="/tarottimes-social-blogs/img/story3.jpg" alt="Story answering a question">
+    <img loading="lazy" src="/tarottimes-social-blogs/img/story4.jpg" alt="Story linking to the course page">
+    <img loading="lazy" src="/tarottimes-social-blogs/img/story5.jpg" alt="Behind the scenes story: knitting while teaching">
+    <img loading="lazy" src="/tarottimes-social-blogs/img/story6.jpg" alt="Invitation story">
+  </div>
+</section>
+
+<section>
+  <div class="blogs">
+    <h2>blogs, coming next</h2>
+    <p>Blogs for your website will be added to this proposal later, with what is included and what it costs. The monthly price below covers Instagram only.</p>
+  </div>
+</section>
+
+<section>
+  <div class="cost">
+    <div>
+      <h2>the monthly price</h2>
+      <b>300 CAD</b>
+      <p>per month, discounted from <s>500 CAD</s></p>
+    </div>
+    <ul>
+      <li>8 reels and 12 posts each month</li>
+      <li>Stories included free</li>
+      <li>Captions and hashtags written for you</li>
+      <li>Everything sent 14 days ahead for your approval</li>
+      <li>No filming needed to start: we use videos you already have</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>to start</h2>
+  <p>Reply and say yes. In your reply, tell me one thing: would you like me to schedule the approved posts on your account, or send them for you to publish?</p>
+  <p style="margin-top:20px"><a class="btn" href="mailto:murtazamustafaa02@gmail.com?subject=Tarot%20Times%20Instagram%3A%20yes%2C%20let%27s%20start">Say yes by email</a></p>
+</section>
+
+<footer>Built by Murtaza Mustafa</footer>
+</div>
+
+<script>
+document.querySelectorAll('.switch button').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.getElementById('grid').classList.toggle('after',b.dataset.v==='after');
+    document.querySelectorAll('.switch button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});
+  });
+});
+document.querySelectorAll('video').forEach(function(v){
+  v.addEventListener('play',function(){document.querySelectorAll('video').forEach(function(o){if(o!==v)o.pause()})});
+});
+</script>
+</body>
+</html>
