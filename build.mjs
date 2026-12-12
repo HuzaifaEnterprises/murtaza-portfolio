@@ -199,15 +199,15 @@ ${card('01', 'Import Desk Pro: Huzaifa Enterprises', v[0],
   thumb('app-dashboard-720.webp', 720, 457, 'Import Desk Pro dashboard showing what customers owe'))}
 ${card('02', 'Tarot Times With Heidi', v[1], arrow('Read the case study', CS + 'tarot-times-with-heidi'), h,
   thumb('ttwh-app-1.webp', 1080, 1350, 'The Tarot Times With Heidi app announcement graphic', '50% 12%'))}
-${card('03', 'GoHighLevel automations for chiropractors', v[2], arrow('Read the case study', CS + 'gohighlevel-chiropractors'), h,
+${card('03', 'Hollerback', 'A free tool I built. Give Claude a task and walk away: Hollerback pauses your video and calls you back when Claude is done or needs you. <strong>For Windows, and Mac (beta).</strong>', arrow('See Hollerback', '/hollerback'), h,
+  thumb('thumb-hollerback.webp', 820, 512, 'The Hollerback home page: Stop babysitting Claude', '50% 50%'))}
+${card('04', 'GoHighLevel automations for chiropractors', v[2], arrow('Read the case study', CS + 'gohighlevel-chiropractors'), h,
   thumb('ghl-dr-branches.webp', 1160, 908, 'A branching reactivation workflow in GoHighLevel'))}
-${card('04', 'Automated client onboarding: Gnrich Studios', v[3], arrow('Read the case study', CS + 'automated-client-onboarding'), h,
+${card('05', 'Automated client onboarding: Gnrich Studios', v[3], arrow('Read the case study', CS + 'automated-client-onboarding'), h,
   thumb('thumb-onboarding.webp', 696, 435, 'The Gnrich Studios onboarding dashboard in Google Sheets', '50% 0'))}
-${card('05', 'Bubble Bath Bars', v[4], arrow('Read the case study', CS + 'bubble-bath-bars'), h,
+${card('06', 'Bubble Bath Bars', v[4], arrow('Read the case study', CS + 'bubble-bath-bars'), h,
   thumb('bbb-stall-1.webp', 1200, 900, 'The Bubble Bath Bars stall at an event', '50% 40%'))}
-${card('06', 'TikTok Shop growth', v[5], arrow('Read the case study', CS + 'tiktok-shop-growth'), h,
-  thumb('thumb-tiktok.webp', 800, 500, 'The Alzo Home TikTok Shop analytics chart with amounts hidden', '50% 0'))}
-<article class="card feature">${thumb('thumb-hollerback.webp', 820, 512, 'The Hollerback home page: Stop babysitting Claude', '50% 50%')}<div class="feature-body"><span class="label">07 · My own product</span><${h || 'h3'} class="card-title">Hollerback</${h || 'h3'}><p>A free tool I built. Give Claude a task and walk away: Hollerback pauses your video and calls you back when Claude is done or needs you. <strong>For Windows, and Mac (beta).</strong></p><div class="links">${arrow('See Hollerback', '/hollerback')}</div></div></article>
+<article class="card feature">${thumb('thumb-tiktok.webp', 800, 500, 'The Alzo Home TikTok Shop analytics chart with amounts hidden', '50% 0')}<div class="feature-body"><span class="label">07</span><${h || 'h3'} class="card-title">TikTok Shop growth</${h || 'h3'}><p>${v[5]}</p><div class="links">${arrow('Read the case study', CS + 'tiktok-shop-growth')}</div></div></article>
 </div>`;
 
 const ericFull = quote(
