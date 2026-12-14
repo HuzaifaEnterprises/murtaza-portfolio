@@ -95,6 +95,30 @@ function problem(lead) {
   return null;
 }
 
+// ----- what happened: half-filled forms and download clicks ----------------------
+
+// A random id for this browser tab, so one visitor's steps line up.
+const visitor = (() => {
+  try {
+    let id = sessionStorage.getItem("hb-visitor");
+    if (!id) sessionStorage.setItem("hb-visitor", (id = crypto.randomUUID()));
+    return id;
+  } catch (error) {
+    return crypto.randomUUID();
+  }
+})();
+
+// Never gets in the visitor's way: a failed record is only logged.
+function track(event, details = {}) {
+  const source = (location.search || document.referrer || "").slice(0, 300) || null;
+  fetch(`${supabaseUrl}/rest/v1/hollerback_events`, {
+    method: "POST",
+    keepalive: true, // still sends if the click leaves the page
+    headers: { apikey: supabaseKey, "Content-Type": "application/json", Prefer: "return=minimal" },
+    body: JSON.stringify({ visitor, event, source, ...details }),
+  }).catch((error) => console.warn(error));
+}
+
 // ----- the quiz: one question at a time -----------------------------------------
 
 const quiz = (() => {
@@ -152,6 +176,9 @@ const quiz = (() => {
       message.textContent = bad[1];
       return;
     }
+    const lead = readLead();
+    if (api.step === 0) track("answered_role", { role: lead.role });
+    if (api.step === 1) track("answered_contact", { role: lead.role, name: lead.name, email: lead.email, phone: lead.phone });
     if (api.step < api.last) api.show(api.step + 1);
   };
 
@@ -228,6 +255,7 @@ form.addEventListener("submit", async (event) => {
   button.disabled = true;
   try {
     await save(lead);
+    track("submitted", { role: lead.role, name: lead.name, email: lead.email, phone: lead.phone });
     showDownload();
     showSpots();
   } catch (error) {
@@ -240,6 +268,7 @@ form.addEventListener("submit", async (event) => {
 
 for (const button of document.querySelectorAll("[data-copy]")) {
   button.addEventListener("click", async () => {
+    track(button.dataset.copy === "prompt" ? "copied_claude_code" : "copied_mac_line");
     const source = document.getElementById(button.dataset.copy);
     try {
       await navigator.clipboard.writeText(source.textContent);
@@ -335,6 +364,10 @@ if (downloaded) {
     link.href = `mailto:murtazamustafaa02@gmail.com?subject=${subject}&body=${note}`;
   }
 }
+
+document.querySelector('a[href$="HollerbackSetup.exe"]').addEventListener("click", () => track("clicked_windows"));
+document.getElementById("did-download").addEventListener("click", () => track("said_downloaded"));
+document.getElementById("had-issue").addEventListener("click", () => track("reported_issue"));
 
 // ----- the by-hand guide opens when someone asks for it ---------------------------
 
