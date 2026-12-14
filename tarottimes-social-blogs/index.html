@@ -72,7 +72,7 @@ ol.steps li:nth-child(2){border-color:var(--purple)}
 ol.steps li:nth-child(3){border-color:var(--orange)}
 ol.steps li:nth-child(4){border-color:var(--green)}
 
-.reels{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin:28px 0 48px}
+.reels{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin:28px 0 48px}
 .reels video{width:100%;aspect-ratio:9/16;border-radius:18px;border:2px solid var(--ink);background:var(--soft);margin-bottom:12px}
 .reels p{font-size:15px}
 .strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 16px;margin-bottom:34px}
@@ -125,10 +125,11 @@ footer{padding:34px 0 50px;border-top:1px solid var(--line);font-size:14px}
  .hero{grid-template-columns:1fr}
  .phone{max-width:390px;width:100%;margin:0 auto}
  ol.steps{grid-template-columns:1fr 1fr}
- .reels{grid-template-columns:1fr;max-width:340px}
+ .reels{grid-template-columns:1fr 1fr;gap:18px}
  .cost{grid-template-columns:1fr;padding:28px 22px}
 }
 @media (max-width:560px){
+ .reels{grid-template-columns:1fr;max-width:340px}
  .facts{grid-template-columns:1fr}
  .facts div+div{border-left:0;border-top:2px solid var(--ink)}
  ol.steps{grid-template-columns:1fr}
@@ -167,12 +168,12 @@ footer{padding:34px 0 50px;border-top:1px solid var(--line);font-size:14px}
       <div class="screen">
         <img src="/tarottimes-social-blogs/img/profile.jpg" alt="The tarottimeswithheidi profile header and highlights">
         <div class="grid after" id="grid">
-          <div class="tile new"><img src="/tarottimes-social-blogs/img/tile-sat.jpg" alt="New reel: you don't have to figure it all out by yourself"><i>Reel</i></div>
+          <div class="tile new"><img src="/tarottimes-social-blogs/img/tile-c.jpg" alt="New reel: do i need a real problem to book tutoring?"><i>Reel</i></div>
           <div class="tile new"><img src="/tarottimes-social-blogs/img/tile-fri.jpg" alt="New carousel: psychic training school"><i>Slides</i></div>
-          <div class="tile new"><img src="/tarottimes-social-blogs/img/tile-thu.jpg" alt="New reel: psychic training can bring up personal stuff"><i>Reel</i></div>
+          <div class="tile new"><img src="/tarottimes-social-blogs/img/tile-b.jpg" alt="New reel: bring it all to free tutoring"><i>Reel</i></div>
           <div class="tile new"><img src="/tarottimes-social-blogs/img/tile-wed.jpg" alt="New carousel: you might be a baby psychic if"><i>Slides</i></div>
+          <div class="tile new"><img src="/tarottimes-social-blogs/img/tile-a.jpg" alt="New reel: something isn't clicking?"><i>Reel</i></div>
           <div class="tile new"><img src="/tarottimes-social-blogs/img/tile-tue.jpg" alt="New reel: think you should already understand it?"><i>Reel</i></div>
-          <div class="tile new"><img src="/tarottimes-social-blogs/img/tile-mon.jpg" alt="New post: hi, i'm back"></div>
           <div class="tile"><img src="/tarottimes-social-blogs/img/old1.jpg" alt="Existing post"></div>
           <div class="tile"><img src="/tarottimes-social-blogs/img/old2.jpg" alt="Existing post"></div>
           <div class="tile"><img src="/tarottimes-social-blogs/img/old3.jpg" alt="Existing post"></div>
@@ -277,7 +278,7 @@ footer{padding:34px 0 50px;border-top:1px solid var(--line);font-size:14px}
 
 <section id="samples">
   <h2>sample posts, already made for you</h2>
-  <p>This is a first week made from your Psychic Training School lessons. It has three reels so you can see the range.</p>
+  <p>This is a first week made from your Psychic Training School lessons. It has four reels, each in a different design, so you can see the range.</p>
 
   <div class="reels">
     <div>
@@ -286,14 +287,19 @@ footer{padding:34px 0 50px;border-top:1px solid var(--line);font-size:14px}
       <p>Asking for help before three months of struggling.</p>
     </div>
     <div>
-      <video controls playsinline preload="none" poster="/tarottimes-social-blogs/img/poster-thu.jpg" src="/tarottimes-social-blogs/video/reel-thu.mp4"></video>
-      <h3>personal stuff comes up</h3>
-      <p>What psychic training can make visible.</p>
+      <video controls playsinline preload="none" poster="/tarottimes-social-blogs/img/poster-a.jpg" src="/tarottimes-social-blogs/video/reel-a.mp4"></video>
+      <h3>something isn't clicking?</h3>
+      <p>A cover page that zooms into you, then a closing card.</p>
     </div>
     <div>
-      <video controls playsinline preload="none" poster="/tarottimes-social-blogs/img/poster-sat.jpg" src="/tarottimes-social-blogs/video/reel-sat.mp4"></video>
-      <h3>not by yourself</h3>
-      <p>Free tutoring, in your own words.</p>
+      <video controls playsinline preload="none" poster="/tarottimes-social-blogs/img/poster-b.jpg" src="/tarottimes-social-blogs/video/reel-b.mp4"></video>
+      <h3>bring it all</h3>
+      <p>A notebook checklist that ticks as you say each thing.</p>
+    </div>
+    <div>
+      <video controls playsinline preload="none" poster="/tarottimes-social-blogs/img/poster-c.jpg" src="/tarottimes-social-blogs/video/reel-c.mp4"></video>
+      <h3>a real problem?</h3>
+      <p>A question in a chat, answered by you on video.</p>
     </div>
   </div>
 
