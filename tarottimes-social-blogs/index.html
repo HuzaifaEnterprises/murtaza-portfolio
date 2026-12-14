@@ -79,19 +79,23 @@ ol.steps li:nth-child(4){border-color:var(--green)}
 .strip img{width:240px;flex:0 0 auto;scroll-snap-align:start;border:1px solid var(--line);border-radius:12px}
 .strip.tall img{width:200px}
 
-.packs{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:26px 0 24px}
-.pack{border:2px solid var(--ink);border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:16px;background:#fff}
-.pack.social{box-shadow:8px 10px 0 var(--yellow)}
-.pack.blog{box-shadow:8px 10px 0 var(--green)}
-.pack ul{padding-left:20px;flex:1}
-.pack li{margin:6px 0}
-.pack a{font-weight:700}
-.amt b{font-size:44px;line-height:1.1}
-.amt s{opacity:.6;margin-left:8px}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:30px 0 28px;align-items:stretch}
+.tier{border:2px solid var(--ink);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:14px;background:#fff}
+.tier.mid{box-shadow:8px 10px 0 var(--green)}
+.tier.gold{border:3px solid #A87A12;background:linear-gradient(160deg,#FFF6D6 0%,#F7D978 45%,#FFF1BF 70%,#E9BE4B 100%);box-shadow:0 14px 36px rgba(168,122,18,.35)}
+.tag{align-self:flex-start;font-size:13px;font-weight:700;border:2px solid var(--ink);border-radius:30px;padding:2px 12px}
+.gold .tag{background:var(--ink);color:#F7D978;border-color:var(--ink)}
+.tier ul{padding-left:20px;flex:1}
+.tier li{margin:6px 0;font-size:15.5px}
+.tier a{font-weight:700}
+.plus-line{font-weight:700;font-size:15.5px}
+.amt b{font-size:42px;line-height:1.1}
+.amt s{opacity:.6;margin-left:8px;white-space:nowrap}
+.tier .amt b{white-space:nowrap}
 .amt span{display:block;font-size:15px}
-.pack.plus{box-shadow:8px 10px 0 var(--purple);margin-top:28px}
-.total{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;justify-content:center;background:var(--ink);color:var(--paper);border-radius:18px;padding:18px 22px;max-width:none}
-.total b{font-size:40px;color:var(--yellow);line-height:1.1}
+.terms{border:2px solid #A87A12;border-radius:18px;padding:22px 24px;background:#FFF9E6}
+.terms ul{padding-left:20px}
+.terms li{margin:6px 0;font-size:15.5px}
 .posts{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:26px 0 34px}
 .post{display:flex;flex-direction:column;gap:10px;text-decoration:none;border:2px solid var(--ink);border-radius:18px;overflow:hidden;background:#fff;padding-bottom:20px}
 .post img{width:100%;aspect-ratio:3/2;object-fit:cover}
@@ -117,7 +121,7 @@ button.btn:disabled{opacity:.45;cursor:default}
 footer{padding:34px 0 50px;border-top:1px solid var(--line);font-size:14px}
 
 @media (max-width:860px){
- .packs,.posts{grid-template-columns:1fr}
+ .tiers,.posts{grid-template-columns:1fr}
  .hero{grid-template-columns:1fr}
  .phone{max-width:390px;width:100%;margin:0 auto}
  ol.steps{grid-template-columns:1fr 1fr}
@@ -147,7 +151,7 @@ footer{padding:34px 0 50px;border-top:1px solid var(--line);font-size:14px}
     <h1>your instagram and blog, planned <mark>two weeks ahead</mark></h1>
     <p>Your newest grid post is from 9 June 2026, and more than 2,300 people still follow you. Your course videos already hold plenty to say.</p>
     <p>I turn them into reels, posts and blogs, you approve them two weeks before they go out, and your feed and website stay alive while you teach.</p>
-    <div class="price-line"><b>620 CAD</b> <span>per month for Instagram + blogs, or 900 CAD with YouTube Shorts</span></div>
+    <div class="price-line"><span>from</span> <b>300 CAD</b> <span>per month. Three packages, up to premium.</span></div>
     <div class="actions">
       <a class="btn" href="mailto:murtazamustafaa02@gmail.com?subject=Tarot%20Times%3A%20yes%2C%20let%27s%20start">Say yes by email</a>
       <a class="btn alt" href="#packages">See all options</a>
@@ -183,10 +187,11 @@ footer{padding:34px 0 50px;border-top:1px solid var(--line);font-size:14px}
 </div>
 
 <section id="packages">
-  <h2>your package options</h2>
-  <p>Start with one, take both, or add YouTube.</p>
-  <div class="packs">
-    <article class="pack social">
+  <h2>choose your package</h2>
+  <p>Three steps. Each one includes the one before it.</p>
+  <div class="tiers">
+    <article class="tier">
+      <p class="tag">simple</p>
       <h3>instagram</h3>
       <p class="amt"><b>300 CAD</b> <s aria-label="previously 500 CAD">500 CAD</s><span>per month, discounted</span></p>
       <ul>
@@ -198,30 +203,44 @@ footer{padding:34px 0 50px;border-top:1px solid var(--line);font-size:14px}
       </ul>
       <a href="#samples">See sample posts</a>
     </article>
-    <article class="pack blog">
-      <h3>blogs</h3>
-      <p class="amt"><b>320 CAD</b><span>per month</span></p>
+    <article class="tier mid">
+      <p class="tag">growing</p>
+      <h3>instagram + blogs</h3>
+      <p class="amt"><b>620 CAD</b><span>per month</span></p>
+      <p class="plus-line">Everything in Instagram, plus:</p>
       <ul>
-        <li>8 blogs a month for your website</li>
-        <li>2 every week, on the days you pick</li>
+        <li>8 blogs a month, 2 every week, on the days you pick</li>
         <li>Written in your voice, from your courses and your site</li>
         <li>I post every approved blog on your website for you</li>
         <li>Website and SEO care: search titles and descriptions, broken links and small page updates</li>
-        <li>Sent 14 days ahead for your approval</li>
       </ul>
       <a href="#blogs">Read 2 sample blogs and pick your days</a>
     </article>
+    <article class="tier gold">
+      <p class="tag">&#9733; premium</p>
+      <h3>grow your school</h3>
+      <p class="amt"><b>900 CAD</b><span>per month + 10% of the sales I bring in</span></p>
+      <p class="plus-line">Everything in Instagram + blogs, plus:</p>
+      <ul>
+        <li>A guest profile made for you: who you are, what you can speak on</li>
+        <li>8 pitches a month to podcasts, local media and events</li>
+        <li>10 emails a month to possible partners, such as wellness studios, shops and community groups</li>
+        <li>Invitations to past students and enquirers who have agreed to hear from you</li>
+        <li>Follow-ups and a monthly report: who replied, what is booked, new students</li>
+        <li>You approve every email and contact list before anything is sent</li>
+      </ul>
+      <a href="#commission">How the 10% works</a>
+    </article>
   </div>
-  <p class="total"><span>both together</span><b>620 CAD</b><span>per month</span></p>
-  <article class="pack plus">
-    <h3>both, plus youtube shorts</h3>
-    <p class="amt"><b>900 CAD</b><span>per month</span></p>
+  <div class="terms" id="commission">
+    <h3>how the 10% works</h3>
     <ul>
-      <li>Everything in the 620 CAD option: Instagram, blogs, website and SEO care</li>
-      <li>10 YouTube Shorts a month, cut from your Psychic Training School and Relationships + Regulation lessons</li>
-      <li>Posted on your YouTube channel by me, after you approve them</li>
+      <li>Only on new people I bring to you, noted in a shared list before I contact them. No commission on your current or past students and clients.</li>
+      <li>The sale happens within 90 days of my first contact.</li>
+      <li>I am paid only on money you actually receive. On payment plans, 10% of each instalment as it arrives, for up to 12 months. Refunds are taken off.</li>
+      <li>I promise the outreach work and the report. I cannot promise who says yes.</li>
     </ul>
-  </article>
+  </div>
 </section>
 
 <section>
@@ -332,14 +351,14 @@ footer{padding:34px 0 50px;border-top:1px solid var(--line);font-size:14px}
   <div class="cost">
     <div>
       <h2>the monthly price</h2>
-      <b>620 CAD</b>
-      <p>per month</p>
+      <b>900 CAD</b>
+      <p>premium, per month, + 10% of the sales I bring in</p>
     </div>
     <ul>
-      <li>Instagram, 300 CAD (discounted from 500): 8 reels, 12 posts, free stories</li>
-      <li>Blogs, 320 CAD: 8 blogs, 2 each week, posted on your website by me, with website and SEO care</li>
-      <li>Everything sent 14 days ahead for your approval</li>
-      <li>Add 10 YouTube Shorts a month: 900 CAD for everything</li>
+      <li>Simple: Instagram, 300 CAD (discounted from 500)</li>
+      <li>Growing: Instagram + blogs, website and SEO care, 620 CAD</li>
+      <li>Premium: all of that plus outreach to bring you students, 900 CAD + 10%</li>
+      <li>Everything sent to you for approval first</li>
       <li>No filming needed to start: we use videos you already have</li>
     </ul>
   </div>
@@ -347,7 +366,7 @@ footer{padding:34px 0 50px;border-top:1px solid var(--line);font-size:14px}
 
 <section>
   <h2>to start</h2>
-  <p>Reply and say yes, and tell me which you want: Instagram, blogs, both, or both plus YouTube Shorts. I post the approved blogs on your website. For Instagram, tell me whether I should publish the approved posts, or send them for you to publish.</p>
+  <p>Reply and say yes, and tell me which you want: simple, growing or premium. I post the approved blogs on your website. For Instagram, tell me whether I should publish the approved posts, or send them for you to publish.</p>
   <p style="margin-top:20px"><a class="btn" href="mailto:murtazamustafaa02@gmail.com?subject=Tarot%20Times%3A%20yes%2C%20let%27s%20start">Say yes by email</a></p>
 </section>
 
