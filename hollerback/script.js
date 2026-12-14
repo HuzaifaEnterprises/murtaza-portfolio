@@ -67,10 +67,9 @@ function readLead() {
   const digits = dial ? phoneNumber(text("phone"), dial) : "";
   return {
     name: text("name"),
-    email: text("email"),
-    country: countrySelect.value,
-    phone: digits ? `+${dial} ${digits}` : "",
-    use_case: text("use_case"),
+    email: text("email") || null,
+    country: digits ? countrySelect.value : null,
+    phone: digits ? `+${dial} ${digits}` : null,
     role: text("role"),
     company_name: text("company_name") || null,
     company_website: text("company_website") || null,
@@ -80,19 +79,21 @@ function readLead() {
 }
 
 // Returns [field id, what to do] for the first problem, or null.
+// Email or phone is enough, but whatever is typed has to be right.
 function problem(lead) {
-  if (!lead.name) return ["name", "Type your name."];
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(lead.email)) return ["email", "Type your email, like you@company.com."];
-  if (!lead.country) return ["country", "Pick your country code."];
-  if (!lead.phone) return ["phone", "Type your phone number, using digits only."];
-  if (!lead.use_case) return ["use", "Tell me what you use Claude for."];
+  const typedPhone = document.getElementById("phone").value.trim();
   if (!lead.role) return ["role", "Pick the role that fits you best."];
+  if (!lead.name) return ["name", "Type your name."];
+  if (lead.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(lead.email)) return ["email", "Type your email, like you@company.com."];
+  if (typedPhone && !lead.country) {
+    return countrySelect.value ? ["phone", "Type your phone number, using digits only."] : ["country", "Pick your country code."];
+  }
+  if (!lead.email && !lead.phone) return ["email", "Add your email or your phone number."];
   if (lead.company_website && !/^\S+\.\S{2,}$/.test(lead.company_website)) {
     return ["website", "Type a website like yourcompany.com, or leave it empty."];
   }
   return null;
 }
-
 
 // ----- the quiz: one question at a time -----------------------------------------
 
@@ -124,33 +125,6 @@ const quiz = (() => {
     chips.append(chip);
   }
 
-  // Which of this step's fields still needs an answer? Returns a message or "".
-  function missing(index) {
-    const lead = readLead();
-    const wanted = [
-      [["role"], ""],
-      [["use"], ""],
-      [["name", "email"], ""],
-      [["country", "phone"], ""],
-      [["website"], ""],
-    ][index][0];
-    const found = problem(lead);
-    // problem() reports the first issue overall, so check only fields in this step
-    const checks = { role: lead.role, use: lead.use_case, name: lead.name, country: lead.country, phone: lead.phone };
-    for (const id of wanted) {
-      if (id === "email") {
-        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(lead.email)) return ["email", "Type your email, like you@company.com."];
-      } else if (id === "website") {
-        if (lead.company_website && !/^\S+\.\S{2,}$/.test(lead.company_website)) return ["website", "Type a website like yourcompany.com, or leave it empty."];
-      } else if (!checks[id]) {
-        const texts = { role: "Pick the one that fits you best.", use: "Tell me what you use Claude for.", name: "Type your name.", country: "Pick your country code.", phone: "Type your phone number, using digits only." };
-        return [id, texts[id]];
-      }
-    }
-    void found;
-    return null;
-  }
-
   api.stepOf = (field) => Math.max(0, steps.findIndex((s) => s.contains(field)));
 
   api.show = (index) => {
@@ -161,14 +135,16 @@ const quiz = (() => {
     back.hidden = index === 0;
     nextButton.hidden = index === api.last || index === 0; // question 1 moves on when a button is tapped
     submit.hidden = index !== api.last;
-    const first = steps[index].querySelector("input:not([tabindex]), textarea");
+    const first = steps[index].querySelector("input:not([tabindex])");
     if (first && index > 0) first.focus();
   };
 
   api.next = () => {
     message.textContent = "";
     for (const field of form.querySelectorAll("[aria-invalid]")) field.removeAttribute("aria-invalid");
-    const bad = missing(api.step);
+    // problem() reports the first issue in form order; only stop for this step's.
+    const found = problem(readLead());
+    const bad = found && api.stepOf(document.getElementById(found[0])) === api.step ? found : null;
     if (bad) {
       const field = document.getElementById(bad[0]);
       field.setAttribute("aria-invalid", "true");

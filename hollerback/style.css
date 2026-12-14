@@ -360,3 +360,9 @@ details.calc .calc-result { color: #fff; }
   .quiz .chips { grid-template-columns: 1fr; }
 }
 .founding-top b { white-space: nowrap; }
+
+/* ---- email or phone ---- */
+.quiz .either { margin: 18px 0 0; font-size: .95rem; font-weight: 600; color: var(--blue); }
+.quiz .either + label { margin-top: 8px; }
+.quiz .or { margin: 12px 0 0; text-align: center; font-size: .85rem; color: var(--muted); max-width: none; }
+.quiz .or + label { margin-top: 0; }

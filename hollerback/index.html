@@ -52,7 +52,7 @@
     <p>Give it a task and go watch YouTube. When Claude is done or needs you,
        Hollerback pauses your video and takes you straight back.</p>
     <a class="button big" href="#get">Get Hollerback free &rarr;</a>
-    <p class="quick">5 quick questions, then your download. About 30 seconds.</p>
+    <p class="quick">3 quick questions, then your download. About 30 seconds.</p>
     <p class="spots-pill" data-spots hidden><span class="pulse" aria-hidden="true"></span><span data-spots-text></span></p>
     <ul class="proof" aria-label="Why people trust it"><li>Free, no card, no account</li><li>Runs on your computer, nothing uploaded</li><li>Built by an automation specialist</li><li data-joined hidden></li></ul>
     <p class="systems"><b>Works with free Claude</b> and paid plans. For Windows, and now Mac (beta).</p>
@@ -159,7 +159,7 @@
         <button type="button" data-step="1">Claude works</button>
         <button type="button" data-step="2">You watch</button>
         <button type="button" data-step="3">Holler</button>
-        <button type="button" data-step="4">You're back</button>
+        <button type="button" data-step="2">You're back</button>
         <button type="button" id="pause" class="pause">Pause</button>
       </div>
     </div>
@@ -343,7 +343,7 @@
       <div class="get-right">
       <form id="lead-form" class="card quiz" novalidate>
         <div class="quiz-top">
-          <p class="quiz-count" id="quiz-count" aria-live="polite">Question 1 of 5</p>
+          <p class="quiz-count" id="quiz-count" aria-live="polite">Question 1 of 3</p>
           <div class="quiz-bar" aria-hidden="true"><i id="quiz-fill"></i></div>
         </div>
 
@@ -365,34 +365,26 @@
         </fieldset>
 
         <fieldset class="q" data-step="1" hidden>
-          <legend>What do you use Claude for?</legend>
-          <label for="use" class="sr">What do you use Claude for?</label>
-          <textarea id="use" name="use_case" rows="3" maxlength="1000" required placeholder="For example: building my website, writing emails, research"></textarea>
-        </fieldset>
-
-        <fieldset class="q" data-step="2" hidden>
-          <legend>Where should I send your download?</legend>
+          <legend>Where can I reach you?</legend>
           <label for="name">Your name</label>
           <input id="name" name="name" autocomplete="name" maxlength="120" required>
+          <p class="either">Email or phone, one is enough.</p>
           <label for="email">Email</label>
-          <input id="email" name="email" type="email" autocomplete="email" maxlength="200" required>
-        </fieldset>
-
-        <fieldset class="q" data-step="3" hidden>
-          <legend>And your phone number?</legend>
+          <input id="email" name="email" type="email" autocomplete="email" maxlength="200">
+          <p class="or" aria-hidden="true">or</p>
           <label for="phone">Phone number</label>
           <div class="phone-row">
             <div class="code">
               <span id="dial" aria-hidden="true">Code</span>
-              <select id="country" name="country" aria-label="Country code" autocomplete="country" required>
+              <select id="country" name="country" aria-label="Country code" autocomplete="country">
                 <option value="">Choose your country</option>
               </select>
             </div>
-            <input id="phone" name="phone" type="tel" autocomplete="tel-national" maxlength="24" required>
+            <input id="phone" name="phone" type="tel" autocomplete="tel-national" maxlength="24">
           </div>
         </fieldset>
 
-        <fieldset class="q" data-step="4" hidden>
+        <fieldset class="q" data-step="2" hidden>
           <legend>Last one. Anything to add?</legend>
           <label for="company">Company name <span class="optional">(optional)</span></label>
           <input id="company" name="company_name" autocomplete="organization" maxlength="160">
