@@ -79,6 +79,34 @@ ol.steps li:nth-child(4){border-color:var(--green)}
 .strip img{width:240px;flex:0 0 auto;scroll-snap-align:start;border:1px solid var(--line);border-radius:12px}
 .strip.tall img{width:200px}
 
+.packs{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:26px 0 24px}
+.pack{border:2px solid var(--ink);border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:16px;background:#fff}
+.pack.social{box-shadow:8px 10px 0 var(--yellow)}
+.pack.blog{box-shadow:8px 10px 0 var(--green)}
+.pack ul{padding-left:20px;flex:1}
+.pack li{margin:6px 0}
+.pack a{font-weight:700}
+.amt b{font-size:44px;line-height:1.1}
+.amt s{opacity:.6;margin-left:8px}
+.amt span{display:block;font-size:15px}
+.total{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;justify-content:center;background:var(--ink);color:var(--paper);border-radius:18px;padding:18px 22px;max-width:none}
+.total b{font-size:40px;color:var(--yellow);line-height:1.1}
+.posts{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:26px 0 34px}
+.post{display:flex;flex-direction:column;gap:10px;text-decoration:none;border:2px solid var(--ink);border-radius:18px;overflow:hidden;background:#fff;padding-bottom:20px}
+.post img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.post h3,.post p,.post .read{padding:0 20px}
+.post .read{font-weight:700;text-decoration:underline;margin-top:auto}
+.post:hover h3{text-decoration:underline}
+fieldset{border:0;margin:6px 0 18px}
+legend{margin-bottom:14px}
+.days{display:flex;flex-wrap:wrap;gap:10px}
+.days label{display:flex;align-items:center;gap:8px;border:2px solid var(--ink);border-radius:30px;padding:10px 16px;background:#fff;cursor:pointer;min-height:44px}
+.days label:has(input:checked){background:var(--yellow)}
+.days label:has(input:disabled){opacity:.45;cursor:default}
+.days input{width:18px;height:18px;accent-color:var(--ink)}
+button.btn{font:700 16px var(--body);cursor:pointer}
+button.btn:disabled{opacity:.45;cursor:default}
+#daystatus{margin-top:12px;font-weight:700}
 .blogs{background:var(--soft);border-radius:18px;padding:28px}
 .cost{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;background:var(--ink);color:var(--paper);border-radius:24px;padding:40px}
 .cost b{font-size:clamp(46px,8vw,72px);line-height:1;display:block;color:var(--yellow)}
@@ -88,6 +116,7 @@ ol.steps li:nth-child(4){border-color:var(--green)}
 footer{padding:34px 0 50px;border-top:1px solid var(--line);font-size:14px}
 
 @media (max-width:860px){
+ .packs,.posts{grid-template-columns:1fr}
  .hero{grid-template-columns:1fr}
  .phone{max-width:390px;width:100%;margin:0 auto}
  ol.steps{grid-template-columns:1fr 1fr}
@@ -114,13 +143,13 @@ footer{padding:34px 0 50px;border-top:1px solid var(--line);font-size:14px}
 
 <div class="hero">
   <div>
-    <h1>your instagram, planned <mark>two weeks ahead</mark></h1>
+    <h1>your instagram and blog, planned <mark>two weeks ahead</mark></h1>
     <p>Your newest grid post is from 9 June 2026, and more than 2,300 people still follow you. Your course videos already hold plenty to say.</p>
-    <p>I turn them into reels and posts, you approve them two weeks before they go out, and your feed stays alive while you teach.</p>
-    <div class="price-line"><b>300 CAD</b> <s aria-label="previously 500 CAD">500 CAD</s> <span>per month, discounted</span></div>
+    <p>I turn them into reels, posts and blogs, you approve them two weeks before they go out, and your feed and website stay alive while you teach.</p>
+    <div class="price-line"><b>620 CAD</b> <span>per month for both: Instagram 300 + blogs 320</span></div>
     <div class="actions">
-      <a class="btn" href="mailto:murtazamustafaa02@gmail.com?subject=Tarot%20Times%20Instagram%3A%20yes%2C%20let%27s%20start">Say yes by email</a>
-      <a class="btn alt" href="#samples">See sample posts</a>
+      <a class="btn" href="mailto:murtazamustafaa02@gmail.com?subject=Tarot%20Times%3A%20yes%2C%20let%27s%20start">Say yes by email</a>
+      <a class="btn alt" href="#packages">See both packages</a>
     </div>
   </div>
 
@@ -152,8 +181,39 @@ footer{padding:34px 0 50px;border-top:1px solid var(--line);font-size:14px}
   </div>
 </div>
 
+<section id="packages">
+  <h2>two packages, side by side</h2>
+  <p>Take both together, or start with one.</p>
+  <div class="packs">
+    <article class="pack social">
+      <h3>instagram</h3>
+      <p class="amt"><b>300 CAD</b> <s aria-label="previously 500 CAD">500 CAD</s><span>per month, discounted</span></p>
+      <ul>
+        <li>8 reels, cut from your own videos, with captions on screen</li>
+        <li>12 posts: carousels and single images</li>
+        <li>Stories included free</li>
+        <li>Captions and hashtags written for you</li>
+        <li>Sent 14 days ahead for your approval</li>
+      </ul>
+      <a href="#samples">See sample posts</a>
+    </article>
+    <article class="pack blog">
+      <h3>blogs</h3>
+      <p class="amt"><b>320 CAD</b><span>per month</span></p>
+      <ul>
+        <li>8 blogs a month for your website</li>
+        <li>2 every week, on the days you pick</li>
+        <li>Written in your voice, from your courses and your site</li>
+        <li>Sent 14 days ahead for your approval</li>
+      </ul>
+      <a href="#blogs">Read 2 sample blogs and pick your days</a>
+    </article>
+  </div>
+  <p class="total"><span>both together</span><b>620 CAD</b><span>per month</span></p>
+</section>
+
 <section>
-  <h2>what you get every month</h2>
+  <h2>what you get on instagram every month</h2>
   <div class="facts">
     <div><b>8</b>reels, cut from your own videos, with captions on screen</div>
     <div><b>12</b>posts: carousels and single images, in your colours and handwriting</div>
@@ -227,24 +287,45 @@ footer{padding:34px 0 50px;border-top:1px solid var(--line);font-size:14px}
   </div>
 </section>
 
-<section>
-  <div class="blogs">
-    <h2>blogs, coming next</h2>
-    <p>Blogs for your website will be added to this proposal later, with what is included and what it costs. The monthly price below covers Instagram only.</p>
+<section id="blogs">
+  <h2>blogs for your website</h2>
+  <p>8 blogs a month, 2 each week. Here are two drafts to read first. They are not on your website, and you can change any word.</p>
+  <div class="posts">
+    <a class="post" href="/tarottimes-social-blogs/blogs/prove-you-are-psychic">
+      <img loading="lazy" src="https://static.wixstatic.com/media/b8c7c9_24f05af6fadd4961a2b45e373ce15a45~mv2.jpeg/v1/fill/w_640,h_420,al_c,q_85,enc_avif,quality_auto/quilt.jpeg" alt="Patchwork quilt">
+      <h3>do i have to prove i'm psychic before i start?</h3>
+      <p>For the curious, the sensitive, and the not-quite-sure. About 3 minutes.</p>
+      <span class="read">read this blog</span>
+    </a>
+    <a class="post" href="/tarottimes-social-blogs/blogs/is-this-feeling-mine">
+      <img loading="lazy" src="https://static.wixstatic.com/media/b8c7c9_5a336419f2004f01a14e7262ff3faf5e~mv2.jpg/v1/fill/w_640,h_420,al_c,q_85,enc_avif,quality_auto/cards.jpg" alt="Tarot cards">
+      <h3>is this feeling mine, or someone else's?</h3>
+      <p>For people who walk into a room and soak it up. About 3 minutes.</p>
+      <span class="read">read this blog</span>
+    </a>
   </div>
+
+  <form class="blogs" id="dayform">
+    <h3>pick your 2 blog days</h3>
+    <fieldset>
+      <legend>Choose 2 days. Your blogs go out on these days every week.</legend>
+      <div class="days"><label><input type="checkbox" name="day" value="mon"><span>Monday</span></label><label><input type="checkbox" name="day" value="tue"><span>Tuesday</span></label><label><input type="checkbox" name="day" value="wed"><span>Wednesday</span></label><label><input type="checkbox" name="day" value="thu"><span>Thursday</span></label><label><input type="checkbox" name="day" value="fri"><span>Friday</span></label><label><input type="checkbox" name="day" value="sat"><span>Saturday</span></label><label><input type="checkbox" name="day" value="sun"><span>Sunday</span></label></div>
+    </fieldset>
+    <button class="btn" type="submit" disabled>Save my days</button>
+    <p id="daystatus" role="status"></p>
+  </form>
 </section>
 
 <section>
   <div class="cost">
     <div>
-      <h2>the monthly price</h2>
-      <b>300 CAD</b>
-      <p>per month, discounted from <s>500 CAD</s></p>
+      <h2>both packages together</h2>
+      <b>620 CAD</b>
+      <p>per month</p>
     </div>
     <ul>
-      <li>8 reels and 12 posts each month</li>
-      <li>Stories included free</li>
-      <li>Captions and hashtags written for you</li>
+      <li>Instagram, 300 CAD (discounted from 500): 8 reels, 12 posts, free stories</li>
+      <li>Blogs, 320 CAD: 8 blogs, 2 each week</li>
       <li>Everything sent 14 days ahead for your approval</li>
       <li>No filming needed to start: we use videos you already have</li>
     </ul>
@@ -253,8 +334,8 @@ footer{padding:34px 0 50px;border-top:1px solid var(--line);font-size:14px}
 
 <section>
   <h2>to start</h2>
-  <p>Reply and say yes. In your reply, tell me one thing: would you like me to schedule the approved posts on your account, or send them for you to publish?</p>
-  <p style="margin-top:20px"><a class="btn" href="mailto:murtazamustafaa02@gmail.com?subject=Tarot%20Times%20Instagram%3A%20yes%2C%20let%27s%20start">Say yes by email</a></p>
+  <p>Reply and say yes, and tell me which you want: both, Instagram, or blogs. Then tell me whether I should publish the approved work for you, or send it for you to publish.</p>
+  <p style="margin-top:20px"><a class="btn" href="mailto:murtazamustafaa02@gmail.com?subject=Tarot%20Times%3A%20yes%2C%20let%27s%20start">Say yes by email</a></p>
 </section>
 
 <footer>Built by Murtaza Mustafa</footer>
@@ -270,6 +351,34 @@ document.querySelectorAll('.switch button').forEach(function(b){
 document.querySelectorAll('video').forEach(function(v){
   v.addEventListener('play',function(){document.querySelectorAll('video').forEach(function(o){if(o!==v)o.pause()})});
 });
+
+(function(){
+  var URL_='https://qypzizczwdtrzwgirjns.supabase.co/rest/v1/ttwh_blog_schedule?id=eq.1';
+  var KEY='sb_publishable_CvdCOw8OMt3FP9TPMSxAGA_eovSaV2q';
+  var NAMES={mon:'Monday',tue:'Tuesday',wed:'Wednesday',thu:'Thursday',fri:'Friday',sat:'Saturday',sun:'Sunday'};
+  var form=document.getElementById('dayform'),boxes=[].slice.call(form.querySelectorAll('input')),
+      btn=form.querySelector('button'),out=document.getElementById('daystatus'),touched=false;
+  function picked(){return boxes.filter(function(b){return b.checked}).map(function(b){return b.value})}
+  function sync(){var n=picked().length;boxes.forEach(function(b){b.disabled=n>=2&&!b.checked});btn.disabled=n!==2}
+  function names(d){return d.map(function(x){return NAMES[x]}).join(' and ')}
+  form.addEventListener('change',function(){touched=true;sync();var n=picked().length;out.textContent=n===1?'Pick 1 more day.':''});
+  fetch(URL_+'&select=days',{headers:{apikey:KEY}}).then(function(r){return r.ok?r.json():[]}).then(function(rows){
+    var d=rows[0]&&rows[0].days;
+    if(touched||!d||!d.length)return;
+    boxes.forEach(function(b){b.checked=d.indexOf(b.value)>-1});sync();
+    out.textContent='Saved days: '+names(d)+'. You can change them any time.';
+  }).catch(function(){});
+  form.addEventListener('submit',function(e){
+    e.preventDefault();var d=picked();if(d.length!==2)return;
+    btn.disabled=true;out.textContent='Saving...';
+    fetch(URL_,{method:'PATCH',headers:{apikey:KEY,'Content-Type':'application/json',Prefer:'return=representation'},body:JSON.stringify({days:d})})
+      .then(function(r){if(!r.ok)throw 0;return r.json()})
+      .then(function(rows){if(!rows.length)throw 0;out.textContent='Saved. Your blog days are '+names(d)+'.'})
+      .catch(function(){out.textContent='That did not save. Please try again, or email me your 2 days.'})
+      .then(function(){sync()});
+  });
+  sync();
+})();
 </script>
 </body>
 </html>
