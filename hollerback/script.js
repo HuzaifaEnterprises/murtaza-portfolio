@@ -119,6 +119,16 @@ function track(event, details = {}) {
   }).catch((error) => console.warn(error));
 }
 
+// One visit per tab, so a refresh isn't counted twice.
+try {
+  if (!sessionStorage.getItem("hb-viewed")) {
+    sessionStorage.setItem("hb-viewed", "1");
+    track("viewed");
+  }
+} catch (error) {
+  track("viewed");
+}
+
 // ----- the quiz: one question at a time -----------------------------------------
 
 const quiz = (() => {
