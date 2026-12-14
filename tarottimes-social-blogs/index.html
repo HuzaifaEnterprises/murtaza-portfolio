@@ -51,7 +51,7 @@ header.top strong{font-family:var(--hand);font-weight:400;font-size:21px}
 .tile i{position:absolute;top:5px;right:5px;font:700 10px var(--body);font-style:normal;background:rgba(14,37,35,.78);color:#fff;border-radius:4px;padding:1px 5px}
 .tile.new{display:none}
 .after .tile.new{display:block}
-.after .tile.fall{display:none}
+.after .tile:not(.new){display:none}
 .note{font-size:13px;opacity:.75;margin-top:14px;text-align:center}
 
 .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:2px solid var(--ink);border-radius:18px;overflow:hidden;margin:26px 0 30px}
