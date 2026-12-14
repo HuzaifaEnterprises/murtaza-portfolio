@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Tarot Times with Heidi: sample outreach plan</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"Ttwh";src:url("/tarottimes-social-blogs/img/ttwh.otf") format("opentype");font-display:swap}
+:root{--paper:#FBF9F6;--ink:#0E2523;--green:#73C074;--orange:#D5560F;--yellow:#FFBF31;--purple:#9851C5;--line:#E4DFD5;--soft:#F2EEE6;
+--hand:"Ttwh","Figtree",sans-serif;--body:"Figtree",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:17px/1.55 var(--body);overflow-x:hidden}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--purple);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--hand);font-weight:400;line-height:1.15}
+h1{font-size:clamp(40px,7vw,68px)}
+h2{font-size:clamp(30px,4.5vw,44px);margin-bottom:14px}
+h3{font-size:25px;margin-bottom:6px}
+p{max-width:66ch}
+mark{background:var(--yellow);color:inherit;padding:0 .12em;border-radius:6px}
+section{padding:56px 0;border-top:1px solid var(--line)}
+header.top{padding:22px 0;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px}
+header.top strong{font-family:var(--hand);font-weight:400;font-size:21px}
+.btn{display:inline-block;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:700;padding:14px 24px;border-radius:40px;border:2px solid var(--ink)}
+.btn.alt{background:transparent;color:var(--ink)}
+
+.hero{display:grid;grid-template-columns:1fr 390px;gap:48px;align-items:start;padding:28px 0 64px}
+.hero h1{margin-bottom:20px}
+.hero p{margin-bottom:18px;font-size:19px}
+.price-line{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:26px 0 22px}
+.price-line b{font-size:34px}
+.price-line s{opacity:.6;font-size:20px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+
+.phone{border:2px solid var(--ink);border-radius:34px;background:#fff;padding:10px;box-shadow:12px 14px 0 var(--yellow)}
+.switch{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--soft);border-radius:30px;padding:5px;margin-bottom:10px}
+.switch button{font:700 14px var(--body);color:var(--ink);background:transparent;border:0;border-radius:26px;padding:10px;cursor:pointer}
+.switch button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.screen{border-radius:22px;overflow:hidden}
+.screen>img{width:100%}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.tile{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--soft)}
+.tile img{width:100%;height:100%;object-fit:cover}
+.tile i{position:absolute;top:5px;right:5px;font:700 10px var(--body);font-style:normal;background:rgba(14,37,35,.78);color:#fff;border-radius:4px;padding:1px 5px}
+.tile.new{display:none}
+.after .tile.new{display:block}
+.after .tile:not(.new){display:none}
+.note{font-size:13px;opacity:.75;margin-top:14px;text-align:center}
+
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:2px solid var(--ink);border-radius:18px;overflow:hidden;margin:26px 0 30px}
+.facts div{padding:22px}
+.facts div+div{border-left:2px solid var(--ink)}
+.facts b{display:block;font-size:44px;line-height:1.1}
+.facts div:nth-child(1){background:var(--yellow)}
+.facts div:nth-child(2){background:var(--green)}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--soft)}
+
+ol.steps{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:28px}
+ol.steps li{counter-increment:s;border-top:5px solid var(--ink);padding-top:12px}
+ol.steps li::before{content:counter(s);font-weight:700;font-size:28px;display:block}
+ol.steps li:nth-child(1){border-color:var(--yellow)}
+ol.steps li:nth-child(2){border-color:var(--purple)}
+ol.steps li:nth-child(3){border-color:var(--orange)}
+ol.steps li:nth-child(4){border-color:var(--green)}
+
+.reels{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin:28px 0 48px}
+.reels video{width:100%;aspect-ratio:9/16;border-radius:18px;border:2px solid var(--ink);background:var(--soft);margin-bottom:12px}
+.reels p{font-size:15px}
+.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 16px;margin-bottom:34px}
+.strip img{width:240px;flex:0 0 auto;scroll-snap-align:start;border:1px solid var(--line);border-radius:12px}
+.strip.tall img{width:200px}
+
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:30px 0 28px;align-items:stretch}
+.tier{border:2px solid var(--ink);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:14px;background:#fff}
+.tier.mid{box-shadow:8px 10px 0 var(--green)}
+.tier.gold{border:3px solid #A87A12;background:linear-gradient(160deg,#FFF6D6 0%,#F7D978 45%,#FFF1BF 70%,#E9BE4B 100%);box-shadow:0 14px 36px rgba(168,122,18,.35)}
+.tag{align-self:flex-start;font-size:13px;font-weight:700;border:2px solid var(--ink);border-radius:30px;padding:2px 12px}
+.gold .tag{background:var(--ink);color:#F7D978;border-color:var(--ink)}
+.tier ul{padding-left:20px;flex:1}
+.tier li{margin:6px 0;font-size:15.5px}
+.tier a{font-weight:700}
+.plus-line{font-weight:700;font-size:15.5px}
+.amt b{font-size:42px;line-height:1.1}
+.amt s{opacity:.6;margin-left:8px;white-space:nowrap}
+.tier .amt b{white-space:nowrap}
+.amt span{display:block;font-size:15px}
+.terms{border:2px solid #A87A12;border-radius:18px;padding:22px 24px;background:#FFF9E6}
+.terms ul{padding-left:20px}
+.terms li{margin:6px 0;font-size:15.5px}
+.posts{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:26px 0 34px}
+.post{display:flex;flex-direction:column;gap:10px;text-decoration:none;border:2px solid var(--ink);border-radius:18px;overflow:hidden;background:#fff;padding-bottom:20px}
+.post img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.post h3,.post p,.post .read{padding:0 20px}
+.post .read{font-weight:700;text-decoration:underline;margin-top:auto}
+.post:hover h3{text-decoration:underline}
+fieldset{border:0;margin:6px 0 18px}
+legend{margin-bottom:14px}
+.days{display:flex;flex-wrap:wrap;gap:10px}
+.days label{display:flex;align-items:center;gap:8px;border:2px solid var(--ink);border-radius:30px;padding:10px 16px;background:#fff;cursor:pointer;min-height:44px}
+.days label:has(input:checked){background:var(--yellow)}
+.days label:has(input:disabled){opacity:.45;cursor:default}
+.days input{width:18px;height:18px;accent-color:var(--ink)}
+button.btn{font:700 16px var(--body);cursor:pointer}
+button.btn:disabled{opacity:.45;cursor:default}
+#daystatus{margin-top:12px;font-weight:700}
+.blogs{background:var(--soft);border-radius:18px;padding:28px}
+.cost{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;background:var(--ink);color:var(--paper);border-radius:24px;padding:40px}
+.cost b{font-size:clamp(46px,8vw,72px);line-height:1;display:block;color:var(--yellow)}
+.cost s{font-size:24px;opacity:.7}
+.cost ul{padding-left:20px}
+.cost li{margin:6px 0}
+footer{padding:34px 0 50px;border-top:1px solid var(--line);font-size:14px}
+
+@media (max-width:860px){
+ .tiers,.posts{grid-template-columns:1fr}
+ .hero{grid-template-columns:1fr}
+ .phone{max-width:390px;width:100%;margin:0 auto}
+ ol.steps{grid-template-columns:1fr 1fr}
+ .reels{grid-template-columns:1fr;max-width:340px}
+ .cost{grid-template-columns:1fr;padding:28px 22px}
+}
+@media (max-width:560px){
+ .facts{grid-template-columns:1fr}
+ .facts div+div{border-left:0;border-top:2px solid var(--ink)}
+ ol.steps{grid-template-columns:1fr}
+ table{font-size:14px}
+ th,td{padding:9px 6px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.intro{padding:28px 0 52px}
+.intro p{font-size:19px;margin:14px 0 22px}
+.bizzes{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:28px}
+.biz{border:2px solid var(--ink);border-radius:20px;background:#fff;padding:24px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.biz .kind{font-size:15px;opacity:.75}
+.biz dt{font-weight:700;font-size:13px;margin-top:10px}
+.biz dd{font-size:15.5px;overflow-wrap:anywhere}
+.biz>a{font-weight:700;margin-top:auto}
+.mail{border:2px solid var(--ink);border-radius:20px;background:#fff;padding:28px;max-width:760px;margin-top:24px;white-space:pre-wrap;font:16px/1.6 var(--body);overflow-wrap:anywhere}
+input[type=text],textarea{width:100%;max-width:640px;font:16px var(--body);color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:14px;padding:12px 14px;margin-top:8px}
+fieldset{margin-bottom:28px}
+@media(max-width:760px){.bizzes{grid-template-columns:1fr}ol.steps{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><strong>Tarot Times with Heidi</strong><a href="/tarottimes-social-blogs#packages">Back to the packages</a></header>
+<div class="intro">
+<h1>a sample of your outreach month</h1>
+<p>This is what the premium package would look like if we had started. I researched these 5 businesses for you. <mark>Nobody has been contacted</mark>, and nothing goes out until you say yes to it.</p>
+<a class="btn" href="#questions">Answer 10 questions</a>
+</div>
+<section><h2>how it would work</h2>
+<ol class="steps"><li>You answer the questions below.</li><li>I send you a list of places, like this one.</li><li>You approve each name and each email.</li><li>I send, follow up once and report to you.</li></ol></section>
+<section><h2>5 places to start</h2><p>Checked on 14 December 2026 from public pages. None of them has agreed to anything.</p>
+<div class="bizzes">
+<article class="biz">
+<span class="tag">1</span><h3>Cross &amp; Crows Books</h3><p class="kind">Queer-owned bookstore, East Vancouver</p>
+<dl><dt>Where</dt><dd>2836 Commercial Drive, Vancouver BC V5N 4C6</dd><dt>Contact</dt><dd><a href="mailto:info@crossandcrows.com">info@crossandcrows.com</a><br>604-796-4159</dd><dt>Why it fits</dt><dd>Their December calendar had a Hope Punk Tarot pop-up and a solstice gathering with Rev. Cat Webb, so witchy events already happen there.</dd><dt>What we would ask</dt><dd>A small tarot evening, or a pop-up table.</dd><dt>Good to know</dt><dd>Room size and any fee are not published.</dd></dl>
+<a href="https://crossandcrows.com/events" target="_blank" rel="noopener">See their page</a></article>
+<article class="biz">
+<span class="tag">2</span><h3>Banyen Books &amp; Sound</h3><p class="kind">Spiritual and metaphysical bookstore, Kitsilano</p>
+<dl><dt>Where</dt><dd>3608 West 4th Avenue, Vancouver BC V6R 1P1</dd><dt>Contact</dt><dd><a href="mailto:thefolks@banyen.com">thefolks@banyen.com</a><br>604-732-7912</dd><dt>Why it fits</dt><dd>Trading since 1970, it runs workshops and free webinars. A free author webinar is listed for 16 December and a sound journey for 7 January.</dd><dt>What we would ask</dt><dd>A free intro talk or webinar first, then a paid workshop.</dd><dt>Good to know</dt><dd>They often host published authors, so this may take longer.</dd></dl>
+<a href="https://www.banyen.com/events" target="_blank" rel="noopener">See their page</a></article>
+<article class="biz">
+<span class="tag">3</span><h3>The Oracle</h3><p class="kind">Metaphysical shop with evening classes, West Vancouver</p>
+<dl><dt>Where</dt><dd>115-1425 Marine Drive, West Vancouver BC V7T 1B9</dd><dt>Contact</dt><dd><a href="mailto:hello@oraclelove.ca">hello@oraclelove.ca</a><br>604-984-9098</dd><dt>Why it fits</dt><dd>It has a running workshop programme, with classes already scheduled into February 2027.</dd><dt>What we would ask</dt><dd>A guest workshop on relationships and regulation.</dd><dt>Good to know</dt><dd>They teach their own tarot levels, so we should not offer beginner tarot. No facilitator application is listed.</dd></dl>
+<a href="https://oraclelove.ca/workshops/" target="_blank" rel="noopener">See their page</a></article>
+<article class="biz">
+<span class="tag">4</span><h3>The Neurodiversity Voices Podcast</h3><p class="kind">Podcast based in Vancouver, recorded online</p>
+<dl><dt>Where</dt><dd>Online</dd><dt>Contact</dt><dd><a href="mailto:info@neurodiversityvoices.com">info@neurodiversityvoices.com</a></dd><dt>Why it fits</dt><dd>It invites professionals, educators and allies to apply as guests through a form.</dd><dt>What we would ask</dt><dd>A guest episode on tarot as a gentle self check-in.</dd><dt>Good to know</dt><dd>The form shows a donation choice of $10, $20 or $30. You would decide about that.</dd></dl>
+<a href="https://www.neurodiversityvoices.com/be-our-podcast-guest" target="_blank" rel="noopener">See their page</a></article>
+<article class="biz">
+<span class="tag">5</span><h3>UnShaming AuDHD</h3><p class="kind">Podcast for autistic ADHDers, online, host Jes Diverges</p>
+<dl><dt>Where</dt><dd>Online</dd><dt>Contact</dt><dd><a href="mailto:jes@jesdiverges.com">jes@jesdiverges.com</a></dd><dt>Why it fits</dt><dd>A two-part episode covered spirituality, witchcraft and tarot. The newest episode we found is from 11 September 2026.</dd><dt>What we would ask</dt><dd>A guest episode on spiritual practice without shame.</dd><dt>Good to know</dt><dd>Jes does not say whether guests are being accepted, so we would ask politely once.</dd></dl>
+<a href="https://podcasts.apple.com/us/podcast/unshaming-audhd/id1739646792" target="_blank" rel="noopener">See their page</a></article>
+</div></section>
+<section><h2>a demo email</h2><p>Written in your voice for the first place on the list. Items in [brackets] are yours to fill in. Change any words you like.</p>
+<div class="mail">Subject: A small tarot evening at Cross &amp; Crows?
+
+Hi Cross &amp; Crows team,
+
+I'm Heidi, from Tarot Times With Heidi, here in Vancouver. I saw Hope Punk Tarot and the solstice gathering on your December calendar, and I wondered if you would be open to a small tarot evening with me.
+
+What I have in mind:
+- "Checking in with yourself through tarot"
+- 90 minutes, up to 10 people, beginners welcome
+- Nobody has to share anything, and breaks are always fine
+- [Ticket price or fee split, to agree together]
+
+It is a spiritual practice and not a replacement for medical or mental health care.
+
+Would a weekday evening in [month] be worth a quick chat? If it is not a fit, that is completely OK.
+
+All the love,
+Heidi
+tarottimeswithheidi.ca
+[mailing address]
+If you would rather I did not email again, just reply "no thanks".</div></section>
+<section id="questions"><h2>10 questions for you</h2><p>Answer what you can and skip the rest. Only I can read your answers.</p>
+<form id="qform" style="margin-top:26px"><fieldset><legend><b>1. Can you teach or appear in person?</b></legend><div class="days"><label><input type="radio" name="in_person" value="Yes, around Vancouver"> Yes, around Vancouver</label><label><input type="radio" name="in_person" value="Yes, and I can travel"> Yes, and I can travel</label><label><input type="radio" name="in_person" value="Online only"> Online only</label><label><input type="radio" name="in_person" value="Not sure yet"> Not sure yet</label></div></fieldset><fieldset><legend><b>2. If in person, how far can you travel, and how would you get there?</b></legend><input type="text" name="travel" maxlength="300" aria-label="For example: transit, up to 45 minutes" placeholder="For example: transit, up to 45 minutes"></fieldset><fieldset><legend><b>3. Can you run live sessions online?</b></legend><div class="days"><label><input type="radio" name="online" value="Yes, on Zoom"> Yes, on Zoom</label><label><input type="radio" name="online" value="Yes, on another app"> Yes, on another app</label><label><input type="radio" name="online" value="Only recorded"> Only recorded</label><label><input type="radio" name="online" value="Not right now"> Not right now</label></div></fieldset><fieldset><legend><b>4. Which days work for you?</b></legend><div class="days"><label><input type="checkbox" name="days" value="Monday"> Monday</label><label><input type="checkbox" name="days" value="Tuesday"> Tuesday</label><label><input type="checkbox" name="days" value="Wednesday"> Wednesday</label><label><input type="checkbox" name="days" value="Thursday"> Thursday</label><label><input type="checkbox" name="days" value="Friday"> Friday</label><label><input type="checkbox" name="days" value="Saturday"> Saturday</label><label><input type="checkbox" name="days" value="Sunday"> Sunday</label></div></fieldset><fieldset><legend><b>5. What time of day, Vancouver time?</b></legend><div class="days"><label><input type="checkbox" name="times" value="Morning"> Morning</label><label><input type="checkbox" name="times" value="Afternoon"> Afternoon</label><label><input type="checkbox" name="times" value="Evening"> Evening</label></div></fieldset><fieldset><legend><b>6. What would you enjoy teaching or talking about?</b></legend><div class="days"><label><input type="checkbox" name="topics" value="Beginner tarot"> Beginner tarot</label><label><input type="checkbox" name="topics" value="Relationships and regulation"> Relationships and regulation</label><label><input type="checkbox" name="topics" value="Baby Witch"> Baby Witch</label><label><input type="checkbox" name="topics" value="A taste of PTS"> A taste of PTS</label><label><input type="checkbox" name="topics" value="Community circle"> Community circle</label><label><input type="checkbox" name="topics" value="Guest talk or interview"> Guest talk or interview</label></div><input type="text" name="topics_other" maxlength="300" aria-label="Something else" placeholder="Something else"></fieldset><fieldset><legend><b>7. How long a session, and how many people, feels good?</b></legend><input type="text" name="size" maxlength="300" aria-label="For example: 90 minutes, up to 10 people" placeholder="For example: 90 minutes, up to 10 people"></fieldset><fieldset><legend><b>8. How many events or interviews a month could you do?</b></legend><div class="days"><label><input type="radio" name="per_month" value="1"> 1</label><label><input type="radio" name="per_month" value="2"> 2</label><label><input type="radio" name="per_month" value="3 or more"> 3 or more</label><label><input type="radio" name="per_month" value="It depends on the month"> It depends on the month</label></div></fieldset><fieldset><legend><b>9. What fee do you want, and are free talks OK?</b></legend><input type="text" name="fee" maxlength="300" aria-label="For example: ticket split, or free for a first talk" placeholder="For example: ticket split, or free for a first talk"></fieldset><fieldset><legend><b>10. Is there anyone we should not contact, or anything we should plan around?</b></legend><textarea name="notes" maxlength="1500" rows="4" aria-label="Notes" placeholder="Places, topics, access needs, busy dates"></textarea></fieldset>
+<button class="btn" type="submit" id="send">Send my answers</button>
+<p id="qstatus" role="status" style="margin-top:12px;font-weight:700"></p>
+</form></section>
+</div>
+<script>
+const URL_='https://qypzizczwdtrzwgirjns.supabase.co/rest/v1/ttwh_outreach_answers';
+const KEY='sb_publishable_CvdCOw8OMt3FP9TPMSxAGA_eovSaV2q';
+const form=document.getElementById('qform'),status_=document.getElementById('qstatus'),send=document.getElementById('send');
+form.addEventListener('submit',async ev=>{
+  ev.preventDefault();
+  const a={};
+  for(const [k,v] of new FormData(form)){ if(!v.trim())continue; a[k]=a[k]?a[k]+', '+v.trim():v.trim(); }
+  if(!Object.keys(a).length){status_.textContent='Please answer at least one question first.';return;}
+  send.disabled=true;status_.textContent='Sending…';
+  try{
+    const r=await fetch(URL_,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({answers:a})});
+    if(!r.ok)throw new Error(r.status);
+    status_.textContent='Sent. Thank you, I will read these and come back to you.';
+  }catch(err){
+    send.disabled=false;
+    const body=Object.entries(a).map(([k,v])=>k.replace('_',' ')+': '+v).join('\n');
+    status_.innerHTML='That did not save. Your answers are still here. <a>Email them to me instead</a>.';
+    status_.querySelector('a').href='mailto:murtazamustafaa02@gmail.com?subject='+encodeURIComponent('Tarot Times: my outreach answers')+'&body='+encodeURIComponent(body);
+  }
+});
+</script>
+</body>
+</html>
