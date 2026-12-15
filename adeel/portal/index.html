@@ -128,7 +128,7 @@ details.dd summary{cursor:pointer;font-weight:700;color:var(--teal2)}
 @media(max-width:700px){.picks{grid-template-columns:1fr}.dl{grid-template-columns:1fr}#tour .pop{left:12px!important;right:12px;bottom:12px;top:auto!important;width:auto}}
 @media(prefers-reduced-motion:reduce){#tour .ring{animation:none}}
 .plat{display:inline-flex;border:1px solid var(--line);border-radius:99px;overflow:hidden}.plat button{border:0;background:#fff;padding:6px 16px;font-weight:700;color:var(--mute)}.plat button.on{background:var(--teal);color:#fff}
-.bars{display:flex;align-items:flex-end;gap:3px;height:150px;border-bottom:1px solid var(--line)}.bar{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}.bar i{display:block;width:100%;background:var(--teal);border-radius:3px 3px 0 0}.bar.neg i{background:var(--red)}.bar small{font-size:.62rem;color:var(--mute);margin-top:2px}
+.tbars{display:flex;align-items:flex-end;gap:10px;height:170px;border-bottom:1px solid var(--line)}.bar{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}.bar i{display:block;width:100%;background:var(--teal);border-radius:3px 3px 0 0}.bar.neg i{background:var(--red)}.bar small{font-size:.75rem;text-align:center;color:var(--mute);margin-top:2px}
 tr.tot td{font-weight:800;border-top:2px solid var(--line)}
 </style>
 </head>
@@ -165,7 +165,7 @@ const SPILL=['grey','amber','violet','blue','green','green'];
 let sb=null;
 const S={pick:null,err:'',user:null,realRole:null,preview:false,tab:'today',day:'2026-08-15',stageFilter:null,edit:null,
  orders:[],payouts:[],pos:[],inv:[],closing:null,prod:{},
- plat:(location.search.indexOf('p=temu')>-1?'tm':'wm'),tmTab:'month',tmStore:'ALL',tm:{daily:[],orders:[],events:[]},pmode:'simple',share:'',basis:'system',oq:'',ost:'',opage:0,week:0,loading:false,busy:false};
+ plat:(location.search.indexOf('p=temu')>-1?'tm':'wm'),tmTab:'month',tmStore:'ALL',tmDay:'ALL',tm:{daily:[],orders:[],events:[]},pmode:'simple',share:'',basis:'system',oq:'',ost:'',opage:0,week:0,loading:false,busy:false};
 const view=()=>S.realRole==='client'||S.preview?'client':'agency';
 const isAgency=()=>view()==='agency';
 
@@ -238,7 +238,7 @@ function renderApp(){
   if(S.loading){$('#root').innerHTML='<div class="login"><h1>Loading August 2026…</h1><p class="lead">Fetching orders, payouts and invoices.</p></div>';return}
   const ag=isAgency(),tm=S.plat==='tm';
   $('#root').innerHTML=`<header class="top"><div class="top-in">
-   <div class="brand">${tm?'Temu Operations Portal':'Walmart Operations Portal'}<small>${tm?'November 2026 · real reports':'August 2026 · real data'}</small></div>
+   <div class="brand">${tm?'Temu Operations Portal':'Walmart Operations Portal'}<small>${tm?'1–5 November 2026 · real reports':'August 2026 · real data'}</small></div>
    <div class="plat"><button class="${tm?'':'on'}" data-act="plat" data-v="wm">Walmart</button><button class="${tm?'on':''}" data-act="plat" data-v="tm">Temu</button></div>
    <span class="pill ${ag?'':'blue'}" id="rolepill">${ag?'Agency view':'Client view'}${S.preview?' (preview)':''}</span>
    <div class="sp"></div>
@@ -458,68 +458,68 @@ function vProfit(){
 
 /* ---------- TEMU ---------- */
 const STN={INF:'Infinity Trend',JUP:'Jupiter Mart'};
-const TMT=[['month','November overview'],['orders','Orders'],['issues','Refunds & issues'],['cash','Money from Temu'],['import','How data arrives']];
-const tmSel=()=>{const f=x=>S.tmStore==='ALL'||x.store===S.tmStore;return{d:S.tm.daily.filter(f),o:S.tm.orders.filter(f),e:S.tm.events.filter(f)}};
+const TMT=[['month','1–5 Nov overview'],['orders','Orders'],['issues','Refunds & issues'],['cash','Money from Temu'],['import','How data arrives']];
+const TMEND='2026-11-05 23:59';
+const tmSel=()=>{const f=x=>S.tmStore==='ALL'||x.store===S.tmStore;return{o:S.tm.orders.filter(f),e:S.tm.events.filter(x=>f(x)&&String(x.at)<=TMEND)}};
 const tmChips=()=>`<div class="row" style="margin-bottom:14px">${[['ALL','Both stores'],['INF','Infinity Trend'],['JUP','Jupiter Mart']].map(c=>`<button class="btn sm ${S.tmStore===c[0]?'pri':''}" data-act="tmstore" data-v="${c[0]}">${c[1]}</button>`).join('')}</div>`;
 const OCT={INF:{o:733,s:10663.11,inv:3923.46,w:1784.5,l:2854.56,p:2100.59,r:302.75,g:1761.96},JUP:{o:1306,s:16634.85,inv:4974.22,w:3169.5,l:4666.41,p:3826.48,r:161.44,g:3665.04}};
-function vTmMonth(){
-  const {d}=tmSel(),t=k=>r2(sum(d,x=>x[k])),mx=Math.max(...[...new Set(d.map(x=>x.day))].map(dy=>sum(d.filter(x=>x.day===dy),x=>x.net)),1);
-  const days=[...new Set(d.map(x=>x.day))].sort();
-  const bars=days.map(dy=>{const n=r2(sum(d.filter(x=>x.day===dy),x=>x.net)),h=Math.max(2,Math.round(Math.abs(n)/mx*100));return `<div class="bar ${n<0?'neg':''}" title="${D(dy)}: ${money(n)}"><i style="height:${Math.round(h*1.2)}px"></i><small>${Number(dy.slice(8))}</small></div>`}).join('');
-  const col=(k)=>{const x=S.tm.daily.filter(r=>k==='ALL'||r.store===k),f=a=>r2(sum(x,r=>r[a]));return{o:f('orders'),s:f('sales'),fe:f('fees'),l:f('labels'),r:f('refunds'),n:f('net')}};
-  const A=col('INF'),B=col('JUP'),C=col('ALL');
-  const row=(a,k,neg,b)=>`<tr${b?' class="tot"':''}><td>${a}</td>${[A,B,C].map(c=>`<td class="n ${neg&&c[k]?'neg':''}">${k==='o'?c[k].toLocaleString():money(neg?-c[k]:c[k])}</td>`).join('')}</tr>`;
-  const oc=(k)=>OCT[k];
-  return `${tmChips()}
-  <div class="card"><h2>November 2026: what Temu actually paid</h2><p class="sub">Read straight from the two Temu transaction reports (Nov 1–30). Every figure below ties to the report totals.</p>
-  <div class="grid"><div class="kpi"><small>Orders paid</small><b>${t('orders').toLocaleString()}</b></div><div class="kpi"><small>Sales received</small><b>${money(t('sales'))}</b></div><div class="kpi bad"><small>Shipping labels</small><b>${money(-t('labels'))}</b></div><div class="kpi bad"><small>Refunds</small><b>${money(-t('refunds'))}</b></div><div class="kpi good"><small>Net from Temu</small><b>${money(t('net'))}</b></div></div></div>
-  <div class="card"><h2>Net money per day</h2><p class="sub">Days that dip below the line are days when label costs were bigger than that day's sales.</p><div class="bars">${bars}</div></div>
-  <div class="card"><h2>November closing, per store</h2><p class="sub">Same layout as your Closing Reports tab. Product cost and 3PL fees are added from Tasmia's sheet and the warehouse invoices as they are entered.</p><div class="tw"><table style="min-width:0"><thead><tr><th></th><th class="n">Infinity Trend</th><th class="n">Jupiter Mart</th><th class="n">Both stores</th></tr></thead><tbody>
-  ${row('Orders paid','o')}${row('Sales received (after Temu fee)','s')}${row('Shipping labels','l',1)}${row('Refunds','r',1)}${row('Net from Temu','n',0,1)}
-  <tr><td>Product cost and 3PL</td><td class="n" colspan="3" style="color:var(--amber)">Waiting for November costs. ${S.tm.orders.filter(o=>o.sourcing!=null).length} of ${A.o+B.o} orders already have one (3 Nov).</td></tr></tbody></table></div></div>
-  <div class="card"><h2>October 2026, fully closed (from your sheet)</h2><p class="sub">What the complete closing looks like once costs are in.</p><div class="tw"><table style="min-width:0"><thead><tr><th></th><th class="n">Infinity Trend</th><th class="n">Jupiter Mart</th></tr></thead><tbody>
-  ${[['Orders','o',1],['Sales','s'],['Inventory cost','inv'],['Warehouse 3PL','w'],['Shipping labels','l'],['Profit','p'],['Refunds and label adjustments','r'],['Gross profit','g']].map(r=>`<tr${r[0]==='Gross profit'?' class="tot"':''}><td>${r[0]}</td>${['INF','JUP'].map(k=>`<td class="n">${r[2]?oc(k)[r[1]].toLocaleString():money(oc(k)[r[1]])}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`;
-}
 const lblOf=o=>num(o.label_cost)>0?{v:num(o.label_cost),est:0}:{v:num(o.sheet_label),est:1};
+const hasCost=o=>o.sourcing!=null;
 const tmProfit=o=>num(o.total)-lblOf(o).v-num(o.sourcing)-num(o.prep)-num(o.refund);
-function vTmOrders(){
-  const {o}=tmSel(),L=o.filter(x=>x.sourcing!=null);
-  const cost=sum(L,x=>num(x.sourcing)+num(x.prep)),paid=sum(L,x=>x.total),lab=sum(L,x=>lblOf(x).v),ref=sum(L,x=>x.refund),pr=r2(sum(L,tmProfit));
-  const mis=o.filter(x=>num(x.label_cost)>0&&x.sheet_label!=null&&Math.abs(num(x.label_cost)-num(x.sheet_label))>0.005).length;
+const tmDay=o=>Number(String(o.paid_at).slice(8,10));
+function tmAgg(L){const C=L.filter(hasCost);return{n:L.length,nc:C.length,s:r2(sum(L,x=>x.total)),l:r2(sum(L,x=>lblOf(x).v)),p:r2(sum(L,x=>x.sourcing)),pr:r2(sum(L,x=>x.prep)),r:r2(sum(L,x=>x.refund)),pf:r2(sum(C,tmProfit))}}
+function vTmMonth(){
+  const {o}=tmSel(),a=tmAgg(o),by=k=>tmAgg(S.tm.orders.filter(x=>k==='ALL'||x.store===k)),A=by('INF'),B=by('JUP'),C=by('ALL');
+  const days=[1,2,3,4,5].map(d=>({d,n:r2(sum(o.filter(x=>tmDay(x)===d&&hasCost(x)),tmProfit))})),mx=Math.max(...days.map(x=>Math.abs(x.n)),1);
+  const bars=days.map(x=>`<div class="bar ${x.n<0?'neg':''}" title="${x.d} Nov: ${money(x.n)}"><i style="height:${Math.max(2,Math.round(Math.abs(x.n)/mx*110))}px"></i><small>${x.d} Nov · ${money(x.n)}</small></div>`).join('');
+  const row=(t,k,neg,b)=>`<tr${b?' class="tot"':''}><td>${t}</td>${[A,B,C].map(c=>`<td class="n ${neg&&c[k]?'neg':''}">${k==='n'?c[k].toLocaleString():money(neg?-c[k]:c[k])}</td>`).join('')}</tr>`;
   return `${tmChips()}
-  <div class="card"><h2>Orders on 3 November 2026</h2><p class="sub">${o.length} orders pulled in automatically, with everything Temu paid for each one and the costs from Tasmia's sheet matched by Order ID. No buyer names are shown.</p>
-  <div class="grid"><div class="kpi"><small>Orders</small><b>${o.length}</b></div><div class="kpi"><small>Temu paid</small><b>${money(sum(o,x=>x.total))}</b></div><div class="kpi"><small>Product + prep cost</small><b>${money(cost)}</b></div><div class="kpi ${pr>=0?'good':'bad'}"><small>Profit before 3PL fee</small><b>${money(pr)}</b></div><div class="kpi ${mis?'bad':''}"><small>Label cost differs from sheet</small><b>${mis}</b></div></div></div>
+  <div class="card"><h2>1–5 November 2026, fully costed</h2><p class="sub">The first five days of November are the one stretch where Temu's transaction report and Tasmia's cost sheet both cover every order. Each order below is matched by its Order ID.</p>
+  <div class="grid"><div class="kpi"><small>Orders</small><b>${a.n}</b></div><div class="kpi"><small>Temu paid</small><b>${money(a.s)}</b></div><div class="kpi bad"><small>Labels</small><b>${money(-a.l)}</b></div><div class="kpi bad"><small>Product and prep cost</small><b>${money(-(a.p+a.pr))}</b></div><div class="kpi bad"><small>Refunds</small><b>${money(-a.r)}</b></div><div class="kpi ${a.pf>=0?'good':'bad'}"><small>Profit</small><b>${money(a.pf)}</b></div></div></div>
+  <div class="card"><h2>Profit per day</h2><p class="sub">Each day's orders, after labels, product cost, prep and refunds.</p><div class="tbars">${bars}</div></div>
+  <div class="card"><h2>Closing report, 1–5 November</h2><p class="sub">Same lines as your Closing Reports tab, per store. ${C.n-C.nc} of ${C.n} orders have no cost in the sheet yet and are left out of profit.</p><div class="tw"><table style="min-width:0"><thead><tr><th></th><th class="n">Infinity Trend</th><th class="n">Jupiter Mart</th><th class="n">Both stores</th></tr></thead><tbody>
+  ${row('Orders','n')}${row('Sales received from Temu','s')}${row('Shipping labels','l',1)}${row('Product cost (sourcing)','p',1)}${row('Prep and warehouse','pr',1)}${row('Refunds','r',1)}${row('Profit','pf',0,1)}</tbody></table></div>
+  <p class="small">A full month would be built the same way. October (below) shows what a complete month looks like once every cost is in.</p></div>
+  <div class="card"><h2>October 2026, fully closed (from your sheet)</h2><div class="tw"><table style="min-width:0"><thead><tr><th></th><th class="n">Infinity Trend</th><th class="n">Jupiter Mart</th></tr></thead><tbody>
+  ${[['Orders','o',1],['Sales','s'],['Inventory cost','inv'],['Warehouse 3PL','w'],['Shipping labels','l'],['Profit','p'],['Refunds and label adjustments','r'],['Gross profit','g']].map(r=>`<tr${r[0]==='Gross profit'?' class="tot"':''}><td>${r[0]}</td>${['INF','JUP'].map(k=>`<td class="n">${r[2]?OCT[k][r[1]].toLocaleString():money(OCT[k][r[1]])}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`;
+}
+function vTmOrders(){
+  const {o}=tmSel(),dy=S.tmDay,L=o.filter(x=>dy==='ALL'||tmDay(x)===dy),a=tmAgg(L);
+  const mis=L.filter(x=>num(x.label_cost)>0&&x.sheet_label!=null&&Math.abs(num(x.label_cost)-num(x.sheet_label))>0.005).length;
+  const dchips=`<div class="row" style="margin-bottom:14px">${['ALL',1,2,3,4,5].map(d=>`<button class="btn sm ${dy===d?'pri':''}" data-act="tmday" data-v="${d}">${d==='ALL'?'All 5 days':d+' Nov'}</button>`).join('')}</div>`;
+  return `${tmChips()}${dchips}
+  <div class="card"><h2>${dy==='ALL'?'Orders, 1–5 November 2026':dy+' November 2026'}</h2><p class="sub">${a.n} orders pulled in automatically, with everything Temu paid for each one and the costs from Tasmia's sheet matched by Order ID. No buyer names are shown.</p>
+  <div class="grid"><div class="kpi"><small>Orders</small><b>${a.n}</b></div><div class="kpi"><small>Temu paid</small><b>${money(a.s)}</b></div><div class="kpi"><small>Product + prep cost</small><b>${money(a.p+a.pr)}</b></div><div class="kpi ${a.pf>=0?'good':'bad'}"><small>Profit</small><b>${money(a.pf)}</b></div><div class="kpi ${mis?'bad':''}"><small>Label differs from sheet</small><b>${mis}</b></div></div></div>
   <div class="card"><div class="tw"><table><thead><tr><th>Order</th><th>Store</th><th>Product</th><th>To</th><th class="n">Temu paid</th><th class="n">Label</th><th class="n">Product</th><th class="n">Prep</th><th class="n">Profit</th><th>Flags</th></tr></thead><tbody>
-  ${o.map(x=>{const l=lblOf(x),fl=[];if(num(x.refund)>0)fl.push('<span class="pill red">Refunded</span>');if(num(x.label_cost)>0&&x.sheet_label!=null&&Math.abs(num(x.label_cost)-num(x.sheet_label))>0.005)fl.push(`<span class="pill amber">Label ${money(x.label_cost)} vs sheet ${money(x.sheet_label)}</span>`);if(x.sourcing==null)fl.push('<span class="pill">Cost not entered</span>');
-   return `<tr><td style="white-space:nowrap"><code>…${esc(x.order_id.slice(-6))}</code></td><td>${x.store==='INF'?'Infinity':'Jupiter'}</td><td>${esc(x.product)}${x.qty>1?` ×${x.qty}`:''}</td><td>${esc(x.state)}</td><td class="n">${money(x.total)}</td><td class="n">${l.v?money(l.v)+(l.est?' <small>(sheet)</small>':''):'—'}</td><td class="n">${x.sourcing==null?'—':money(x.sourcing)}</td><td class="n">${x.prep==null?'—':money(x.prep)}</td><td class="n ${tmProfit(x)<0?'neg':''}">${x.sourcing==null?'—':money(tmProfit(x))}</td><td>${fl.join(' ')}</td></tr>`}).join('')}
+  ${L.map(x=>{const l=lblOf(x),fl=[];if(num(x.refund)>0)fl.push('<span class="pill red">Refunded</span>');if(num(x.label_cost)>0&&x.sheet_label!=null&&Math.abs(num(x.label_cost)-num(x.sheet_label))>0.005)fl.push(`<span class="pill amber">Label ${money(x.label_cost)} vs sheet ${money(x.sheet_label)}</span>`);if(!hasCost(x))fl.push('<span class="pill">Cost not entered</span>');
+   return `<tr><td style="white-space:nowrap"><code>…${esc(x.order_id.slice(-6))}</code></td><td>${x.store==='INF'?'Infinity':'Jupiter'}</td><td>${esc(x.product)}${x.qty>1?` ×${x.qty}`:''}</td><td>${esc(x.state)}</td><td class="n">${money(x.total)}</td><td class="n">${l.v?money(l.v)+(l.est?' <small>(sheet)</small>':''):'—'}</td><td class="n">${hasCost(x)?money(x.sourcing):'—'}</td><td class="n">${hasCost(x)?money(x.prep):'—'}</td><td class="n ${hasCost(x)&&tmProfit(x)<0?'neg':''}">${hasCost(x)?money(tmProfit(x)):'—'}</td><td>${fl.join(' ')}</td></tr>`}).join('')}
   </tbody></table></div></div>`;
 }
 function vTmIssues(){
-  const {e}=tmSel(),R=e.filter(x=>x.kind==='refund').sort((a,b)=>num(a.amount)-num(b.amount)),unm=R.filter(x=>x.note);
-  const adj=e.filter(x=>x.kind==='label_adjustment'||x.kind==='deduction'||x.kind==='reimbursement');
-  const lab={refund:'Refund',label_adjustment:'Label adjustment',deduction:'Temu deduction',reimbursement:'Temu reimbursement'};
+  const {o,e}=tmSel(),R=o.filter(x=>num(x.refund)>0).sort((a,b)=>num(b.refund)-num(a.refund));
+  const adj=e.filter(x=>x.kind!=='transfer'&&x.kind!=='refund');
+  const lab={label_adjustment:'Label adjustment',deduction:'Temu deduction',reimbursement:'Temu reimbursement'};
   return `${tmChips()}
-  <div class="card"><h2>Refunds your sheet does not show yet</h2><p class="sub">Temu refunded these orders in November, but the sheet's Refund Status is empty. In the October sheet this is where profit quietly leaks. Checking all of November: 20 of 49 refunded Infinity orders and 33 of 113 refunded Jupiter orders that are in the sheet have no mark. The biggest ones are listed here.</p>
-  <div class="tw"><table><thead><tr><th>Date</th><th>Store</th><th>Order</th><th class="n">Refunded</th><th></th></tr></thead><tbody>${R.map(x=>`<tr><td>${D(x.at)}</td><td>${x.store==='INF'?'Infinity':'Jupiter'}</td><td><code>…${esc(String(x.order_id).slice(-6))}</code></td><td class="n neg">${money(x.amount)}</td><td>${x.note?'<span class="pill red">Not marked in sheet</span>':'<span class="pill green">Matches</span>'}</td></tr>`).join('')}</tbody></table></div></div>
-  <div class="card"><h2>Label corrections, deductions and reimbursements</h2><p class="sub">Temu corrects label prices after the fact and sometimes reimburses or deducts. The system lists every one so nothing is missed. Checking the orders that are in the sheet, the label cost in the sheet differs from what Temu charged on most of them (for example sheet $2.40 vs Temu $2.38).</p>
-  <div class="tw"><table><thead><tr><th>Date</th><th>Store</th><th>Type</th><th>Order</th><th class="n">Amount</th></tr></thead><tbody>${adj.sort((a,b)=>String(a.at)<String(b.at)?-1:1).map(x=>`<tr><td>${D(x.at)}</td><td>${x.store==='INF'?'Infinity':'Jupiter'}</td><td>${lab[x.kind]}</td><td><code>…${esc(String(x.order_id).slice(-6))}</code></td><td class="n ${mcls(x.amount)}">${money(x.amount)}</td></tr>`).join('')}</tbody></table></div></div>`;
+  <div class="card"><h2>Refunds your sheet does not show</h2><p class="sub">Temu refunded ${R.length} orders in these five days, worth ${money(sum(R,x=>x.refund))}. None of them has a Refund Status in the sheet, so the sheet's profit is overstated until someone marks them. The system finds them by itself.</p>
+  <div class="tw"><table><thead><tr><th>Order</th><th>Store</th><th>Product</th><th class="n">Temu paid</th><th class="n">Refunded</th><th></th></tr></thead><tbody>${R.map(x=>`<tr><td><code>…${esc(x.order_id.slice(-6))}</code></td><td>${x.store==='INF'?'Infinity':'Jupiter'}</td><td>${esc(x.product)}</td><td class="n">${money(x.total)}</td><td class="n neg">${money(-x.refund)}</td><td>${x.refund_marked===false?'<span class="pill red">Not marked in sheet</span>':'<span class="pill green">Marked</span>'}</td></tr>`).join('')}</tbody></table></div></div>
+  <div class="card"><h2>Label cost: Temu vs your sheet</h2><p class="sub">Temu's label price and the sheet's label cost differ on every order where both exist (for example Temu $2.04 vs sheet $2.06). A few cents per order adds up over thousands of orders, and the system lists each one.</p></div>
+  ${adj.length?`<div class="card"><h2>Label corrections and reimbursements</h2><div class="tw"><table style="min-width:0"><thead><tr><th>Date</th><th>Store</th><th>Type</th><th class="n">Amount</th></tr></thead><tbody>${adj.map(x=>`<tr><td>${D(x.at)}</td><td>${x.store==='INF'?'Infinity':'Jupiter'}</td><td>${lab[x.kind]||x.kind}</td><td class="n ${mcls(x.amount)}">${money(x.amount)}</td></tr>`).join('')}</tbody></table></div></div>`:''}`;
 }
 function vTmCash(){
   const {e}=tmSel(),T=e.filter(x=>x.kind==='transfer').sort((a,b)=>String(a.at)<String(b.at)?-1:1);
-  return `${tmChips()}<div class="card"><h2>Money Temu sent to the bank</h2><p class="sub">Each transfer in November's reports, per store. Total sent: <b>${money(sum(T,x=>x.amount))}</b>.</p>
-  <div class="tw"><table style="min-width:0"><thead><tr><th>Date</th><th>Store</th><th class="n">Sent to bank</th></tr></thead><tbody>${T.map(x=>`<tr><td>${DL(x.at)}</td><td>${x.store==='INF'?'Infinity Trend':'Jupiter Mart'}</td><td class="n">${money(x.amount)}</td></tr>`).join('')}</tbody></table></div>
-  <p class="small">Matching each transfer to the exact orders it paid is part of the Growth package's payout matching and bank reconciliation.</p></div>`;
+  return `${tmChips()}<div class="card"><h2>Money Temu sent to the bank</h2><p class="sub">Transfers in the first five days of November: <b>${money(sum(T,x=>x.amount))}</b>. A transfer pays out earlier sales too, so matching each one to its orders is what the Growth package's payout matching and bank reconciliation do.</p>
+  <div class="tw"><table style="min-width:0"><thead><tr><th>Date</th><th>Store</th><th class="n">Sent to bank</th></tr></thead><tbody>${T.map(x=>`<tr><td>${DL(x.at)}</td><td>${x.store==='INF'?'Infinity Trend':'Jupiter Mart'}</td><td class="n">${money(x.amount)}</td></tr>`).join('')}</tbody></table></div></div>`;
 }
 function vTmImport(){
-  return `<div class="card"><h2>How Temu data reaches the system</h2><p class="sub">Orders, for both Temu stores and Walmart, come in automatically with no typing. Temu's money details (fees, labels, refunds, transfers) come from the transaction report Temu already produces for every store.</p>
+  return `<div class="card"><h2>How Temu data reaches the system</h2><p class="sub">Orders, for every Temu store and Walmart, come in automatically with no typing. Temu's money details (fees, labels, refunds, transfers) come from the transaction report Temu already produces for each store.</p>
   <div class="grid">
-  <div class="kpi"><small>Step 1 · Orders</small><b style="font-size:1rem">Pulled in automatically from Temu Seller Center access, every day, for all 8 stores</b></div>
-  <div class="kpi"><small>Step 2 · Transaction report</small><b style="font-size:1rem">The system reads Temu's monthly transaction report for each store and matches it to the orders by Order ID</b></div>
+  <div class="kpi"><small>Step 1 · Orders</small><b style="font-size:1rem">Pulled in automatically from your Temu Seller Center access, every day, for all 8 stores</b></div>
+  <div class="kpi"><small>Step 2 · Transaction report</small><b style="font-size:1rem">The system reads Temu's transaction report for each store and matches it to the orders by Order ID</b></div>
   <div class="kpi"><small>Step 3 · Costs</small><b style="font-size:1rem">Product and prep costs from Tasmia's sheet join each order automatically</b></div>
   <div class="kpi"><small>Step 4 · Checks</small><b style="font-size:1rem">Missed refunds, wrong label costs and unpaid orders are flagged on their own</b></div></div></div>
   <div class="card"><h2>Tested on your real November files</h2><div class="tw"><table style="min-width:0"><thead><tr><th></th><th class="n">Infinity Trend</th><th class="n">Jupiter Mart</th></tr></thead><tbody>
-  <tr><td>Rows read</td><td class="n">3,608</td><td class="n">4,006</td></tr><tr><td>Orders paid</td><td class="n">1,556</td><td class="n">1,923</td></tr><tr><td>Net from Temu, matches the report to the cent</td><td class="n">$15,379.78</td><td class="n">$16,127.99</td></tr></tbody></table></div>
-  <p class="small">Only 3 November is shown with product costs, because that is the part of November Tasmia's sheet already covers.</p></div>`;
+  <tr><td>Report rows read (whole month)</td><td class="n">3,608</td><td class="n">4,006</td></tr><tr><td>Orders paid in November</td><td class="n">1,556</td><td class="n">1,923</td></tr><tr><td>Net from Temu, matches the report to the cent</td><td class="n">$15,379.78</td><td class="n">$16,127.99</td></tr></tbody></table></div>
+  <p class="small">This demo shows 1–5 November, the days where every order also has its cost in your sheet. The rest of November needs the costs filled in before profit can be shown.</p></div>`;
 }
 
 /* ---------- events ---------- */
@@ -532,6 +532,7 @@ document.addEventListener('click',async e=>{
     case 'out':signOut();break;
     case 'tab':if(S.plat==='tm')S.tmTab=v;else S.tab=v;S.edit=null;rerender();break;
     case 'plat':if(T)endTour();S.plat=v;window.scrollTo(0,0);rerender();break;
+    case 'tmday':S.tmDay=v==='ALL'?'ALL':Number(v);rerender();break;
     case 'tmstore':S.tmStore=v;rerender();break;
     case 'preview':S.preview=!S.preview;if(S.preview&&S.tab==='profit')S.share='';rerender();break;
     case 'guide':startTour();break;
