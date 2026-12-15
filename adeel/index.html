@@ -117,12 +117,26 @@ td.n,th.n{text-align:right}tr.tot td{font-weight:700;border-top:2px solid var(--
 @media(max-width:760px){.hero-in{grid-template-columns:1fr;padding:44px 20px;gap:36px}main{padding:0 16px 64px}h2{margin-top:60px}.box,.guar,.demo{padding:20px}.pay-box{padding:24px 18px}.opts.two{grid-template-columns:1fr}.how{grid-template-columns:1fr}.qr{margin:auto}.inv-h .from{text-align:left}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{body>*:not(#pay){display:none!important}#pay{position:static;background:#fff;padding:0;overflow:visible}.pay-box{max-width:none;padding:0;border-radius:0}.noprint,.pay-x{display:none!important}body{font-size:15px}}
+.fa{display:grid;grid-template-columns:190px 1fr;border:1px solid #E4DFD2;border-radius:14px;overflow:hidden;background:#FBF9F4;font-family:Inter,system-ui,sans-serif;min-height:420px}
+.fa-side{background:#0E0E10;padding:16px 10px;display:flex;flex-direction:column;gap:4px}.fa-logo{display:flex;gap:10px;align-items:center;color:#F7F2E7;font-weight:700;margin:0 6px 14px}.fa-logo i{font-style:normal;display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:#C6A15B;color:#0E0E10;font-weight:800}.fa-logo small{display:block;font-weight:500;font-size:.7rem;color:#C6A15B}
+.fa-side button{border:0;background:none;color:#cfc8b8;text-align:left;padding:9px 12px;border-radius:9px;font:inherit;font-size:.9rem;cursor:pointer}.fa-side button.on{background:#1d1d21;color:#C6A15B;font-weight:700}
+.fa-main{padding:20px;min-width:0}.fa-main h3{font-family:Georgia,serif;font-size:1.3rem;margin:0 0 12px}
+.fa-k{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:16px}.fa-k div{background:#fff;border:1px solid #E4DFD2;border-radius:12px;padding:12px}.fa-k small{display:block;color:#6b6759;font-size:.74rem}.fa-k b{font-size:1.2rem}.fa-k .g b{color:#1b7a3d}
+.fa-t{width:100%;border-collapse:collapse;background:#fff;border:1px solid #E4DFD2;border-radius:10px;overflow:hidden}.fa-t th,.fa-t td{padding:9px 11px;border-bottom:1px solid #eee9dc;font-size:.88rem;text-align:left}.fa-t th{background:#F7F2E7;font-size:.72rem;text-transform:uppercase;color:#6b6759}.fa-t .n{text-align:right}
+.fa-b{border:0;border-radius:8px;background:#C6A15B;color:#0E0E10;font-weight:700;padding:8px 14px;cursor:pointer;font:inherit;font-weight:700}.fa-b.o{background:#fff;border:1px solid #C6A15B}.fa-f{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:0 0 14px}.fa-f label{font-size:.76rem;color:#6b6759;display:block}.fa-f input,.fa-f select{width:100%;font:inherit;padding:8px 10px;border:1px solid #D8D2C2;border-radius:8px;background:#fff}
+.fa-pill{display:inline-block;border-radius:99px;padding:2px 9px;font-size:.74rem;font-weight:700;background:#fff3dc;color:#b86e00}.fa-pill.p{background:#e2f5e8;color:#1b7a3d}
+.fa-doc{position:fixed;inset:0;background:rgba(10,10,12,.6);z-index:80;overflow:auto;padding:20px}.fa-doc[hidden]{display:none}.fa-bar{max-width:760px;margin:0 auto 10px;display:flex;gap:8px;justify-content:flex-end}
+.dc{max-width:760px;margin:0 auto;background:#fff;padding:34px 38px;font-family:Arial,sans-serif;color:#152a4e;border-top:8px solid #152a4e}.dc h1{margin:0;font-size:2rem;letter-spacing:.06em}.dc .hd{display:flex;justify-content:space-between;gap:16px;border-bottom:3px solid #c9a24b;padding-bottom:14px;margin-bottom:18px}.dc .hd div:last-child{text-align:right;font-size:.85rem}.dc .two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}.dc .bx{border:1px solid #d6dbe5;border-radius:6px;padding:10px 12px;font-size:.85rem}.dc .bx b.l{display:block;font-size:.68rem;letter-spacing:.1em;color:#1b9aa0;margin-bottom:4px}
+.dc table{width:100%;border-collapse:collapse}.dc th{background:#152a4e;color:#fff;font-size:.72rem;text-align:left;padding:8px}.dc td{padding:9px 8px;border-bottom:1px solid #e3e7ee;font-size:.88rem}.dc .r{text-align:right}.dc .tt{background:#152a4e;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:12px 14px;margin-top:12px;font-weight:700;font-size:1.05rem}.dc .paid{display:inline-block;background:#1b9aa0;color:#fff;border-radius:4px;padding:2px 8px;font-size:.72rem;margin-right:8px}
+.dc .pay{display:flex;gap:14px;align-items:center;margin-top:16px;font-size:.84rem}.dc .qr{width:78px;height:78px;border:2px dashed #1b9aa0;display:grid;place-items:center;font-size:.62rem;color:#1b9aa0;text-align:center}.dc .sg{margin-top:26px;font:italic 1.5rem Georgia,serif;color:#152a4e}.dc .ft{margin-top:18px;border-top:1px solid #d6dbe5;padding-top:8px;font-size:.72rem;color:#6b7a99}.dc .ph{background:#fff6d6;padding:0 3px;border-radius:2px}
+@media(max-width:700px){.fa{grid-template-columns:1fr}.fa-side{flex-direction:row;overflow-x:auto}.fa-logo{display:none}.dc{padding:20px 16px}.dc .two{grid-template-columns:1fr}}
+@media print{body.fa-printing>*:not(.fa-printwrap){display:none!important}body.fa-printing .fa-bar{display:none}body.fa-printing .fa-doc{position:static;background:none;padding:0}}
 </style></head><body>
 <header class="hero"><div class="hero-in"><div>
 <p class="when">Prepared for Adeel by Murtaza Mustafa</p>
 <h1>Your Walmart and Temu stores on one screen</h1>
 <p>Every order, fee, refund, payout and profit worked out for you, from 1 January 2027. Try the working demo first, then pick the package that fits and pay in dollars or rupees.</p>
-<button type="button" class="cta" data-open="">Pay now</button><a class="cta alt" href="/adeel/portal">Open the live demo</a>
+<button type="button" class="cta" data-open="">Pay now</button><a class="cta alt" href="/adeel/portal">Open the live demo</a><a class="cta alt" href="/adeel/portal?p=temu">Open the Temu demo</a>
 <p class="sub"><a href="#packages">Read the packages first</a> &nbsp;·&nbsp; <a href="#premium-demos">See the Premium demos</a></p></div>
 <div class="slip"><h3>Fixed prices, one time</h3><dl><dt>Starter</dt><dd>PKR 120,000 <small>or $425</small></dd><dt>Growth</dt><dd>PKR 160,000 <small>or $580</small></dd><dt>Premium</dt><dd>PKR 240,000 <small>or $870</small></dd></dl><small>Covers your 1 Walmart and 8 Temu stores. Pay in rupees or dollars. Monthly maintenance is shown below. First month is free.</small></div></div></header>
 <main>
@@ -131,12 +145,12 @@ td.n,th.n{text-align:right}tr.tot td{font-weight:700;border-top:2px solid var(--
 <p class="lede">All prices are one-time. You can pay in Pakistani rupees (PKR) or US dollars (USD), and both prices are shown. All three packages cover your 1 Walmart and 8 Temu accounts and work on laptop and desktop. Premium also adds the Android and iPhone app, the employee hours tracker and the finance system. The cards show exactly what each package leaves out.</p>
 
 <div class="cards">
-<div class="card"><h3>Starter</h3><p class="for">The full system, with automatic order pulling. You upload the payout reports yourself.</p><div class="price">PKR 120,000</div><p class="usd">or $425</p><p class="once">One-time price</p>
+<div class="card"><h3>Starter</h3><p class="for">The full system for Walmart and Temu, with automatic order pulling.</p><div class="price">PKR 120,000</div><p class="usd">or $425</p><p class="once">One-time price</p>
 <ul>
 <li><b>Walmart and Temu</b> in one portal, on laptop and desktop</li>
 <li>Starts from <b>January 2027</b> data</li>
-<li><b>Walmart orders pulled in automatically</b> every day</li>
-<li>You upload the Walmart and Temu payout reports in the portal. Step-by-step instructions are included</li>
+<li><b>Walmart and Temu orders pulled in automatically</b>, every day, for every store</li>
+<li>Walmart payouts and Temu transaction reports are read by the system, with step-by-step instructions included</li>
 <li>Profit per order, payouts, weekly and monthly reports</li>
 <li>Two shared logins: one for your team, one view-only for your clients</li>
 </ul>
@@ -202,11 +216,11 @@ Android: you download an APK file and install it. It is not on the Play Store, a
 <div><h3>This week</h3><div class="wrap"><table id="hr-tbl"></table></div><div class="actions" style="margin-top:12px"><button type="button" id="hr-appr">Approve the week</button></div><div id="hr-msg"></div></div></div></div>
 
 <div class="pd box" id="pd-fin" hidden>
-<div class="fin-grid"><div><h3>Profit and loss, August 2026</h3><div class="wrap"><table id="fin-pl"></table></div><p class="note">Sales, fees and costs are your August 2026 totals. The expense entries are samples.</p></div>
-<div><h3>Record an expense</h3><form id="fin-ef" class="row"><select id="fin-cat" aria-label="Expense type"><option>Subscriptions</option><option>Salaries</option><option>Software and tools</option><option>Internet and office</option><option>Other</option></select><input id="fin-amt" type="number" step="0.01" min="0.01" placeholder="Amount in $" aria-label="Amount in dollars" required><button type="submit" class="payb" style="width:auto;margin:0">Add</button></form><div class="wrap"><table id="fin-ex"></table></div></div></div>
-<h3 style="margin-top:26px">Invoice a client, then record the receipt</h3>
-<form id="fin-if" class="row"><select id="fin-cl" aria-label="Client"><option>Client store A</option><option>Client store B</option><option>Client store C</option></select><label class="inl">Profit share <input id="fin-pct" type="number" min="1" max="100" value="20">%</label><span id="fin-calc" class="muted"></span><button type="submit" class="payb" style="width:auto;margin:0">Create invoice</button></form>
-<div class="wrap"><table id="fin-inv"></table></div><div id="fin-rec"></div></div>
+<div class="fa"><aside class="fa-side"><div class="fa-logo"><i>Y</i><span>Your Company<small>Finance</small></span></div>
+<button type="button" class="on" data-v="dash">Dashboard</button><button type="button" data-v="inv">Invoices and receipts</button><button type="button" data-v="exp">Expenses</button><button type="button" data-v="set">Settings</button></aside>
+<div class="fa-main" id="fa-main"></div></div>
+<p class="note">Same look and feel as the finance app I built for Huzaifa Enterprises. The figures are examples built on your August 2026 totals, and the company name, address and payment details in the documents are placeholders you fill in once under Settings. Nothing here is saved.</p>
+<div class="fa-doc" id="fa-doc" hidden></div></div>
 
 <h2>Monthly maintenance</h2>
 <p class="lede">Keeps the system running, safe and up to date. Your first month is free.</p>
@@ -233,7 +247,7 @@ A free update means a change that takes me a short while and uses data the syste
 <h2>How we start</h2>
 <ol class="steps">
 <li><div><h3>Choose a package and pay the 50% advance</h3><p>Press Pay now, choose your package, then choose dollars or rupees. You get an invoice with a QR code to pay. The other 50% is paid before delivery, after you have seen it working.</p></div></li>
-<li><div><h3>You give me access</h3><p>Your Walmart API keys, and read-only access to your Walmart Seller Center. I will send you a private, safe way to share them. Please do not send keys by chat or email.</p></div></li>
+<li><div><h3>You give me access</h3><p>Your Walmart API keys, plus access for your Temu stores (Temu Seller Center and its partner API token), so orders can be pulled in automatically. I will send you a private, safe way to share them. Please do not send keys by chat or email.</p></div></li>
 <li><div><h3>I build it, you see it working</h3><p>Delivery takes 10 to 15 working days after the advance, the access and your reports are with me. Training for Tasmia and Imran follows.</p></div></li>
 </ol>
 
@@ -343,22 +357,40 @@ $('hr-btn').onclick=()=>{if(runs[who]){done[who]+=(Date.now()-runs[who])/1000/6;
 $('hr-appr').onclick=()=>{approved=true;$('hr-msg').innerHTML='<div class="thanks"><b>Week approved.</b> The hours are locked and ready to export.</div>'};
 setInterval(()=>{if(!$('pd-hours').hidden&&Object.keys(runs).length)hrDraw()},500);hrDraw();
 
-/* 3. finance system */
+/* 3. finance system (invoice and receipt layout) */
+const FS={co:'Your Company Name',addr:'Street address, City, Country',em:'billing@yourcompany.com',pay:'PayPal: paypal.me/yourname  |  Bank: account details'};
 const B={sales:10298.15,fees:4169.96,product:3751.49,wh:1035.30};
 const gross=B.sales-B.fees-B.product-B.wh;
-const ex=[['Subscriptions',44.39],['Salaries',450],['Internet and office',60]],inv=[];let rc=null;
-const net=()=>gross-ex.reduce((a,x)=>a+x[1],0);
-const invd=()=>inv.reduce((a,x)=>a+x.amt,0),recd=()=>inv.filter(x=>x.st==='Paid').reduce((a,x)=>a+x.amt,0);
-function finDraw(){const n=net();
-$('fin-pl').innerHTML=`<tr><td>Sales</td><td class="n">${usd(B.sales)}</td></tr><tr><td>Walmart fees, labels and refunds</td><td class="n">${usd(-B.fees)}</td></tr><tr><td>Product cost</td><td class="n">${usd(-B.product)}</td></tr><tr><td>Warehouse (3PL)</td><td class="n">${usd(-B.wh)}</td></tr><tr class="sub"><td>Profit before expenses</td><td class="n">${usd(gross)}</td></tr><tr><td>Company expenses</td><td class="n">${usd(-ex.reduce((a,x)=>a+x[1],0))}</td></tr><tr class="tot"><td>Net profit</td><td class="n">${usd(n)}</td></tr><tr><td class="muted">Invoiced to clients</td><td class="n muted">${usd(invd())}</td></tr><tr><td class="muted">Received from clients</td><td class="n muted">${usd(recd())}</td></tr>`;
-$('fin-ex').innerHTML=ex.map(x=>`<tr><td>${esc(x[0])}</td><td class="n">${usd(x[1])}</td></tr>`).join('');
-const p=Math.min(100,Math.max(1,Number($('fin-pct').value)||0));$('fin-calc').textContent='= '+usd(Math.round(n*p)/100*1)+' on net profit of '+usd(n);
-$('fin-inv').innerHTML=inv.length?`<tr><th>Invoice</th><th>Client</th><th class="n">Amount</th><th>Status</th><th></th></tr>`+inv.map((x,i)=>`<tr><td>${x.no}</td><td>${esc(x.cl)} <span class="muted">(${x.pct}%)</span></td><td class="n">${usd(x.amt)}</td><td><span class="pl2 ${x.st==='Paid'?'g':''}">${x.st}</span></td><td>${x.st==='Paid'?'':`<button type="button" class="btn2" data-pay="${i}">Record payment</button>`}</td></tr>`).join(''):'<tr><td class="muted">No invoices yet. Create one above.</td></tr>';
-$('fin-rec').innerHTML=rc?`<div class="rcpt"><h3>Receipt ${rc.no}</h3><p style="margin:0">Received from <b>${esc(rc.cl)}</b><br>Amount: <b>${usd(rc.amt)}</b><br>For invoice ${rc.inv}<br>Date: ${rc.d}</p></div>`:''}
-$('fin-pct').oninput=finDraw;
-$('fin-ef').onsubmit=e=>{e.preventDefault();const a=Number($('fin-amt').value);if(!(a>0))return;ex.push([$('fin-cat').value,Math.round(a*100)/100]);$('fin-amt').value='';finDraw()};
-$('fin-if').onsubmit=e=>{e.preventDefault();const p=Math.min(100,Math.max(1,Number($('fin-pct').value)||0)),amt=Math.round(net()*p)/100;if(!(amt>0))return;inv.push({no:'INV-'+String(inv.length+1).padStart(3,'0'),cl:$('fin-cl').value,pct:p,amt,st:'Sent'});finDraw()};
-$('fin-inv').onclick=e=>{const b=e.target.closest('[data-pay]');if(!b)return;const x=inv[b.dataset.pay];x.st='Paid';rc={no:'REC-'+String(inv.filter(y=>y.st==='Paid').length).padStart(3,'0'),cl:x.cl,amt:x.amt,inv:x.no,d:new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})};finDraw()};
-finDraw();
+const ex=[['Subscriptions',44.39],['Salaries',450],['Internet and office',60]];
+const inv=[{no:'INV-001',cl:'Client Store A',d:'Profit share, August 2026',amt:142.30,st:'Paid',rno:'REC-001'},{no:'INV-002',cl:'Client Store B',d:'Monthly service, August 2026',amt:300,st:'Due'}];
+let tab='dash',nextI=3,nextR=2;
+const fu=n=>'$'+Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const exT=()=>ex.reduce((a,x)=>a+x[1],0),recd=()=>inv.filter(x=>x.st==='Paid').reduce((a,x)=>a+x.amt,0);
+const inc=()=>recd(),prof=()=>inc()-exT();
+function faDraw(){const m=$('fa-main');[...document.querySelectorAll('.fa-side button')].forEach(b=>b.classList.toggle('on',b.dataset.v===tab));
+if(tab==='dash')m.innerHTML=`<h3>Dashboard</h3><div class="fa-k"><div><small>Received</small><b>${fu(inc())}</b></div><div><small>Invoiced</small><b>${fu(inv.reduce((a,x)=>a+x.amt,0))}</b></div><div><small>Company expenses</small><b>${fu(exT())}</b></div><div class="g"><small>Company profit</small><b>${fu(prof())}</b></div></div>
+<h3 style="font-size:1.05rem">Profit and loss</h3><table class="fa-t"><tr><td>Received from clients</td><td class="n">${fu(inc())}</td></tr>${ex.map(x=>`<tr><td>${esc(x[0])}</td><td class="n">−${fu(x[1])}</td></tr>`).join('')}<tr><th>Company profit</th><th class="n">${fu(prof())}</th></tr></table>
+<p class="note">Client store sales for August 2026 were ${fu(B.sales)}, with ${fu(gross)} left after Walmart, product and warehouse costs. Your invoices to clients are what count as your company's income here.</p>`;
+else if(tab==='inv')m.innerHTML=`<h3>Invoices and receipts</h3><div class="fa-f"><div><label>Client</label><input id="fa-cl" value="Client Store C"></div><div><label>Description</label><input id="fa-ds" value="Profit share, August 2026"></div><div><label>Amount (USD)</label><input id="fa-am" type="number" value="250" min="1"></div><div style="align-self:end"><button class="fa-b" id="fa-new" type="button">Create invoice</button></div></div>
+<table class="fa-t"><tr><th>No.</th><th>Client</th><th class="n">Amount</th><th>Status</th><th></th></tr>${inv.map((x,i)=>`<tr><td>${x.no}</td><td>${esc(x.cl)}</td><td class="n">${fu(x.amt)}</td><td><span class="fa-pill ${x.st==='Paid'?'p':''}">${x.st}</span></td><td class="n"><button class="fa-b o" data-i="${i}" data-a="inv" type="button">Invoice</button> ${x.st==='Paid'?`<button class="fa-b o" data-i="${i}" data-a="rec" type="button">Receipt</button>`:`<button class="fa-b" data-i="${i}" data-a="pay" type="button">Mark paid</button>`}</td></tr>`).join('')}</table>`;
+else if(tab==='exp')m.innerHTML=`<h3>Company expenses</h3><div class="fa-f"><div><label>Type</label><select id="fa-ct"><option>Subscriptions</option><option>Salaries</option><option>Software and tools</option><option>Internet and office</option></select></div><div><label>Amount (USD)</label><input id="fa-ea" type="number" value="25" min="1"></div><div style="align-self:end"><button class="fa-b" id="fa-ae" type="button">Add expense</button></div></div><table class="fa-t"><tr><th>Expense</th><th class="n">Amount</th></tr>${ex.map(x=>`<tr><td>${esc(x[0])}</td><td class="n">${fu(x[1])}</td></tr>`).join('')}<tr><th>Total</th><th class="n">${fu(exT())}</th></tr></table>`;
+else m.innerHTML=`<h3>Settings</h3><p class="note" style="margin-top:0">These details fill the top and bottom of every invoice and receipt. Change them here once.</p><div class="fa-f"><div><label>Company name</label><input id="fs-co" value="${esc(FS.co)}"></div><div><label>Address</label><input id="fs-ad" value="${esc(FS.addr)}"></div><div><label>Email</label><input id="fs-em" value="${esc(FS.em)}"></div><div><label>Payment details</label><input id="fs-pa" value="${esc(FS.pay)}"></div></div>`}
+function doc(i,kind){const x=inv[i],rec=kind==='rec',d=new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+return `<div class="fa-bar"><button class="fa-b" id="fa-pr" type="button">Print or save as PDF</button><button class="fa-b o" id="fa-cl2" type="button">Close</button></div><div class="dc"><div class="hd"><div><h1>${rec?'RECEIPT':'INVOICE'}</h1><div>${esc(FS.co)}</div></div><div><b>${rec?'RC-':''}${x.no.replace('INV-','2026-')}</b><br>Date: ${d}<br>${rec?'Paid in full':'Due: within 3 days'}</div></div>
+<div class="two"><div class="bx"><b class="l">FROM</b>${esc(FS.co)}<br>${esc(FS.addr)}<br>${esc(FS.em)}</div><div class="bx"><b class="l">BILLED TO</b>${esc(x.cl)}<br>Client address line<br>client@email.com</div></div>
+<table><tr><th>PART</th><th>DESCRIPTION</th><th class="r">AMOUNT</th></tr><tr><td>1</td><td>${esc(x.d)}</td><td class="r">${fu(x.amt)}</td></tr></table>
+<div class="tt"><span>${rec?'<span class="paid">PAID</span>TOTAL RECEIVED':'TOTAL DUE'}</span><span>${fu(x.amt)}</span></div>
+${rec?'':`<div class="pay"><div class="qr">Payment QR code here</div><div><b>Payment details</b><br>${esc(FS.pay)}</div></div>`}
+<div class="sg">${esc(FS.co)}</div><div class="ft">Thank you for your business. ${esc(FS.co)}, ${esc(FS.em)}. Placeholder details are replaced with yours in Settings.</div></div>`}
+function faOpen(h){const e=$('fa-doc');e.innerHTML=h;e.hidden=false;$('fa-cl2').onclick=()=>{e.hidden=true};$('fa-pr').onclick=()=>{document.body.classList.add('fa-printing');e.classList.add('fa-printwrap');window.print();setTimeout(()=>{document.body.classList.remove('fa-printing');e.classList.remove('fa-printwrap')},500)}}
+document.querySelector('.fa-side').onclick=e=>{const b=e.target.closest('button');if(b){tab=b.dataset.v;faDraw()}};
+$('fa-main').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+if(b.id==='fa-new'){const a=Number($('fa-am').value);if(!(a>0))return;inv.push({no:'INV-'+String(nextI++).padStart(3,'0'),cl:$('fa-cl').value||'Client',d:$('fa-ds').value||'Services',amt:Math.round(a*100)/100,st:'Due'});faDraw();return}
+if(b.id==='fa-ae'){const a=Number($('fa-ea').value);if(!(a>0))return;ex.push([$('fa-ct').value,Math.round(a*100)/100]);faDraw();return}
+const i=b.dataset.i;if(b.dataset.a==='inv')faOpen(doc(i,'inv'));
+if(b.dataset.a==='pay'){inv[i].st='Paid';inv[i].rno='REC-'+String(nextR++).padStart(3,'0');faDraw();faOpen(doc(i,'rec'))}
+if(b.dataset.a==='rec')faOpen(doc(i,'rec'))};
+$('fa-main').oninput=e=>{const m={'fs-co':'co','fs-ad':'addr','fs-em':'em','fs-pa':'pay'}[e.target.id];if(m)FS[m]=e.target.value};
+faDraw();
 })();
 </script></body></html>
