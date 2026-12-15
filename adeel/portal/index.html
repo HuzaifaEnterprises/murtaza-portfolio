@@ -304,11 +304,11 @@ function editRow(o,cols){
 
 /* ---------- workflow writes ---------- */
 const nowIso=()=>new Date().toISOString();
-const NULLS={cost_entered:false,invoice_ref:null,tracking_no:null,carrier:null,purchased_at:null,at_3pl_at:null,shipped_at:null,delivered_at:null};
+const NULLS={cost_entered:null,invoice_ref:null,tracking_no:null,carrier:null,purchased_at:null,at_3pl_at:null,shipped_at:null,delivered_at:null};
 function nextPatch(o,x){
   x=x||{};
   switch(o.stage){
-    case 'unshipped':return {stage:'purchased',cost_entered:true,invoice_ref:x.inv||sampleInv(o),purchased_at:nowIso()};
+    case 'unshipped':return {stage:'purchased',cost_entered:num(o.inventory_cost),invoice_ref:x.inv||sampleInv(o),purchased_at:nowIso()};
     case 'purchased':return {stage:'at_3pl',at_3pl_at:nowIso()};
     case 'at_3pl':return {stage:'shipped',carrier:x.car||'UPS',tracking_no:x.trk||sampleTrack(o),shipped_at:nowIso()};
     case 'shipped':return {stage:'delivered',delivered_at:nowIso()};
