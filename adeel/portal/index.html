@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Walmart Operations Portal</title>
+<style>
+:root{--ink:#14233a;--mute:#5b6b80;--line:#dde4ec;--bg:#f4f7fa;--card:#fff;--teal:#0e7c86;--teal2:#0a5f67;--tealbg:#e3f3f4;--amber:#b86e00;--amberbg:#fff3dc;--red:#b3261e;--redbg:#fde8e6;--green:#1b7a3d;--greenbg:#e2f5e8;--blue:#1f56c4;--bluebg:#e6eefc;--violet:#6b3fb5;--violetbg:#efe8fa}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3{line-height:1.2;margin:0}
+.hide{display:none!important}
+/* header */
+.top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.top-in{max-width:1280px;margin:auto;padding:12px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:1.05rem;letter-spacing:-.01em}
+.brand small{display:block;font-weight:500;color:var(--mute);font-size:.75rem}
+.sp{flex:1}
+.pill{display:inline-block;border-radius:99px;padding:2px 10px;font-size:.78rem;font-weight:700;background:var(--tealbg);color:var(--teal2);white-space:nowrap}
+.pill.amber{background:var(--amberbg);color:var(--amber)}.pill.red{background:var(--redbg);color:var(--red)}.pill.green{background:var(--greenbg);color:var(--green)}.pill.blue{background:var(--bluebg);color:var(--blue)}.pill.violet{background:var(--violetbg);color:var(--violet)}.pill.grey{background:#eceff3;color:var(--mute)}
+.btn{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 14px;font-weight:650}
+.btn:hover{border-color:var(--teal)}
+.btn.pri{background:var(--teal);border-color:var(--teal);color:#fff}.btn.pri:hover{background:var(--teal2)}
+.btn.sm{padding:5px 11px;font-size:.85rem;white-space:nowrap}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #6aa9ff;outline-offset:2px}
+/* tabs */
+.tabs{max-width:1280px;margin:auto;padding:0 20px;display:flex;gap:4px;overflow-x:auto}
+.tab{border:0;background:none;padding:11px 16px;font-weight:650;color:var(--mute);border-bottom:3px solid transparent;white-space:nowrap}
+.tab.on{color:var(--teal2);border-color:var(--teal)}
+main{max-width:1280px;margin:auto;padding:22px 20px 80px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:18px}
+.card h2{font-size:1.1rem;margin-bottom:4px}
+.sub{color:var(--mute);font-size:.9rem;margin:0 0 12px}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kpi small{color:var(--mute);display:block;font-size:.78rem}
+.kpi b{font-size:1.35rem;letter-spacing:-.01em}
+.kpi.good b{color:var(--green)}.kpi.bad b{color:var(--red)}
+/* login */
+.login{max-width:900px;margin:0 auto;padding:40px 20px}
+.login h1{font-size:1.8rem;margin-bottom:6px}
+.login .lead{color:var(--mute);margin:0 0 22px}
+.steps3{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 20px;color:var(--mute);font-size:.9rem}
+.steps3 b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--teal);color:#fff;font-size:.8rem;margin-right:6px}
+.steps3 svg{width:34px;height:14px}
+.picks{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pick{border:2px solid var(--line);border-radius:16px;background:#fff;padding:22px;text-align:left;transition:.15s}
+.pick:hover{border-color:var(--teal)}
+.pick.on{border-color:var(--teal);box-shadow:0 0 0 4px var(--tealbg)}
+.pick h3{font-size:1.15rem;margin:8px 0 4px}
+.pick p{margin:0;color:var(--mute);font-size:.9rem}
+.pick .ic{font-size:1.7rem}
+.form{margin-top:18px;max-width:420px}
+.form label{display:block;font-weight:650;margin:10px 0 4px;font-size:.9rem}
+.form input{width:100%;border:1px solid #c5d0dc;border-radius:9px;padding:10px 12px;background:#fff}
+.err{color:var(--red);font-weight:600;margin-top:10px;min-height:1.4em}
+.fine{color:var(--mute);font-size:.82rem;margin-top:16px}
+/* pipeline */
+.pipe{display:flex;align-items:stretch;gap:0;overflow-x:auto;padding:4px 2px 10px}
+.stg{flex:1;min-width:128px;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;text-align:left}
+.stg.on{border-color:var(--teal);background:var(--tealbg)}
+.stg b{font-size:1.5rem;display:block}
+.stg small{color:var(--mute);display:block;line-height:1.25}
+.stg .who{font-size:.7rem;font-weight:700;margin-top:4px;text-transform:uppercase;letter-spacing:.04em;color:var(--teal2)}
+.arr{flex:0 0 30px;display:grid;place-items:center;color:#9aa8b8}
+.arr svg{width:26px;height:16px}
+/* tables */
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+table{border-collapse:collapse;width:100%;min-width:640px}
+th,td{padding:8px 10px;border-bottom:1px solid #edf1f5;text-align:left;vertical-align:top;font-size:.88rem}
+th{background:#f8fafc;font-size:.74rem;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);position:sticky;top:0;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td{font-weight:800;background:#f8fafc}
+.neg{color:var(--red)}.pos{color:var(--green)}
+.src{display:inline-block;font-size:.62rem;border-radius:5px;padding:1px 5px;margin-left:4px;font-weight:800;letter-spacing:.02em;vertical-align:middle}
+.s-api{background:var(--bluebg);color:var(--blue)}.s-tas{background:var(--amberbg);color:var(--amber)}.s-3pl{background:var(--violetbg);color:var(--violet)}.s-pay{background:var(--greenbg);color:var(--green)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.8rem;color:var(--mute);margin:6px 0 12px;align-items:center}
+.ed td{background:#fbfdff}
+.ed .row{gap:10px}
+.ed input,.ed select,.in{border:1px solid #c5d0dc;border-radius:8px;padding:7px 10px;background:#fff}
+.small{font-size:.8rem;color:var(--mute)}
+.pager{display:flex;gap:10px;align-items:center;justify-content:flex-end;padding:10px 0}
+/* modal / toast */
+.mask{position:fixed;inset:0;background:rgba(10,20,35,.5);z-index:60;display:grid;place-items:center;padding:16px}
+.modal{background:#fff;border-radius:16px;max-width:720px;width:100%;max-height:90vh;overflow:auto;padding:22px}
+.dl{display:grid;grid-template-columns:150px 1fr;gap:4px 14px;font-size:.9rem;margin:6px 0 14px}
+.dl dt{color:var(--mute)}.dl dd{margin:0}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#14233a;color:#fff;padding:10px 18px;border-radius:10px;z-index:90;font-weight:600;max-width:90vw}
+.toast.bad{background:var(--red)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.seg button{border:0;background:#fff;padding:7px 14px;font-weight:650;color:var(--mute)}
+.seg button.on{background:var(--teal);color:#fff}
+.payc{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.payc .card{margin:0}
+.big{font-size:2rem;font-weight:800;letter-spacing:-.02em}
+.share{border:2px dashed var(--teal);background:var(--tealbg)}
+.share input.in{width:110px;font-size:1.2rem;font-weight:800}
+.bars{display:flex;align-items:flex-end;gap:4px;height:150px;padding:6px 2px 0}
+.bars div{flex:1;background:var(--teal);border-radius:4px 4px 0 0;position:relative;min-width:6px}
+.bars div:hover{background:var(--teal2)}
+.bars div.hi{background:var(--amber)}
+.bl{display:flex;gap:4px;font-size:.62rem;color:var(--mute);text-align:center}
+.bl span{flex:1}
+details.dd{margin-top:10px}
+details.dd summary{cursor:pointer;font-weight:700;color:var(--teal2)}
+/* tour */
+#tour{position:fixed;inset:0;z-index:80;pointer-events:none}
+#tour .m{position:fixed;background:rgba(8,18,32,.62);pointer-events:auto}
+#tour .ring{position:fixed;border:3px solid #ffd24a;border-radius:12px;pointer-events:none;box-shadow:0 0 0 0 rgba(255,210,74,.7);animation:pulse 1.4s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 14px rgba(255,210,74,0)}100%{box-shadow:0 0 0 0 rgba(255,210,74,0)}}
+#tour .click{position:fixed;background:#ffd24a;color:#3a2b00;font-weight:800;font-size:.8rem;padding:3px 10px;border-radius:99px;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+#tour svg.ar{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#tour .pop{position:fixed;width:350px;max-width:calc(100vw - 24px);background:#fff;border-radius:14px;padding:16px 18px;pointer-events:auto;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+#tour .pop h3{font-size:1.05rem;margin-bottom:4px}
+#tour .pop p{margin:0 0 10px;color:#35465c;font-size:.92rem}
+#tour .pop .ft{display:flex;gap:8px;align-items:center}
+#tour .dots{font-size:.78rem;color:var(--mute);flex:1}
+@media(max-width:700px){.picks{grid-template-columns:1fr}.dl{grid-template-columns:1fr}#tour .pop{left:12px!important;right:12px;bottom:12px;top:auto!important;width:auto}}
+@media(prefers-reduced-motion:reduce){#tour .ring{animation:none}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<div id="tour" class="hide"></div>
+<div id="toast" class="toast hide" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+'use strict';
+const U='https://qypzizczwdtrzwgirjns.supabase.co',A='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InF5cHppemN6d2R0cnp3Z2lyam5zIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQyMTg0MzgsImV4cCI6MjEwOTc5NDQzOH0.WVeFqO4iU6B-s49lKuFPtdLmBliHSfSt9VPMXOacRGs';
+const $=s=>document.querySelector(s);
+const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>v==null||v===''?0:Number(v);
+const money=(v,sign)=>{const n=num(v),a=Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});return (n<0?'−$':(sign&&n>0?'+$':'$'))+a};
+const mcls=v=>num(v)<0?'neg':'';
+const D=s=>{if(!s)return '';const d=new Date(String(s).slice(0,10)+'T12:00:00Z');return d.toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'})};
+const DL=s=>{const d=new Date(String(s).slice(0,10)+'T12:00:00Z');return d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric',timeZone:'UTC'})};
+const sum=(a,f)=>a.reduce((t,x)=>t+num(f(x)),0);
+const r2=n=>Math.round(n*100)/100;
+
+const STAGES=[
+ {k:'unshipped',t:'Unshipped',s:'Order arrived from Walmart',w:'Walmart API'},
+ {k:'purchased',t:'Purchased',s:'Bought from the sourcing platform',w:'Tasmia'},
+ {k:'at_3pl',t:'At 3PL',s:'Warehouse is packing it',w:'3PL warehouse'},
+ {k:'shipped',t:'Shipped',s:'Tracking number added',w:'3PL warehouse'},
+ {k:'delivered',t:'Delivered',s:'Customer received it',w:'Carrier'},
+ {k:'settled',t:'Paid out',s:'Matched to a Walmart payout',w:'Walmart payout'}];
+const SI=Object.fromEntries(STAGES.map((s,i)=>[s.k,i]));
+const stg=k=>STAGES[SI[k]];
+const SPILL=['grey','amber','violet','blue','green','green'];
+
+let sb=null;
+const S={pick:null,err:'',user:null,realRole:null,preview:false,tab:'today',day:'2026-08-15',stageFilter:null,edit:null,
+ orders:[],payouts:[],pos:[],inv:[],closing:null,prod:{},
+ pmode:'simple',share:'',basis:'system',oq:'',ost:'',opage:0,week:0,loading:false,busy:false};
+const view=()=>S.realRole==='client'||S.preview?'client':'agency';
+const isAgency=()=>view()==='agency';
+
+/* ---------- boot ---------- */
+async function boot(){
+  if(!window.supabase){$('#root').innerHTML='<div class="login"><h1>Could not load</h1><p class="lead">The page could not reach its data library. Please check your internet connection and reload.</p></div>';return}
+  sb=supabase.createClient(U,A,{auth:{persistSession:true,autoRefreshToken:true}});
+  const {data}=await sb.auth.getSession();
+  if(data&&data.session){S.user=data.session.user;const ok=await enter();if(ok)return}
+  renderLogin();startLoginTour();
+}
+async function enter(){
+  const {data,error}=await sb.rpc('wm_role');
+  if(error||!data){await sb.auth.signOut();S.user=null;S.err='This account does not have access to the portal.';return false}
+  S.realRole=data;
+  if(S.pick==='client'&&data==='agency')S.preview=true;
+  S.loading=true;renderApp();
+  try{await loadAll()}catch(e){S.loading=false;toast('Could not load the data. Please reload.',1);return true}
+  S.loading=false;renderApp();
+  setTimeout(()=>maybeTour(),400);
+  return true;
+}
+async function loadAll(){
+  const q=(t,o)=>{let x=sb.from(t).select('*');if(o)x=x.order(o);return x};
+  const [o,p,po,iv,cl,pr]=await Promise.all([q('wm_orders','id'),q('wm_payouts','id'),q('wm_payout_orders','payout_id'),q('wm_3pl_invoices','id'),q('wm_closing'),q('wm_products')]);
+  for(const r of [o,p,po,iv,cl,pr])if(r.error)throw r.error;
+  S.orders=o.data;S.payouts=p.data;S.pos=po.data;S.inv=iv.data;S.closing=(cl.data.find(x=>x.period==='Aug 2026')||cl.data[0]||{}).lines||null;
+  S.prod=Object.fromEntries(pr.data.map(x=>[x.sku,x.product_name]));
+}
+async function signOut(){await sb.auth.signOut();Object.assign(S,{user:null,realRole:null,preview:false,pick:null,err:'',orders:[],payouts:[],pos:[],inv:[],closing:null,edit:null,share:''});endTour();renderLogin()}
+
+/* ---------- login ---------- */
+function renderLogin(){
+  const arrow='<svg viewBox="0 0 34 14"><path d="M1 7h28M24 2l6 5-6 5" fill="none" stroke="#0e7c86" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  $('#root').innerHTML=`<div class="login">
+  <h1>Walmart Operations Portal</h1>
+  <p class="lead">One screen for every order: from unshipped on Walmart, through the sourcing platform and the 3PL warehouse, to delivered and paid out.</p>
+  <div class="steps3"><span><b>1</b>Choose your view</span>${arrow}<span><b>2</b>Sign in</span>${arrow}<span><b>3</b>Follow the guided tour</span></div>
+  <div class="picks">
+   <button class="pick ${S.pick==='agency'?'on':''}" data-act="pick" data-v="agency"><div class="ic">\u{1F3E2}</div><h3>Agency view</h3><p>For the agency team. Move orders through each step, enter costs, see payouts and your profit share.</p></button>
+   <button class="pick ${S.pick==='client'?'on':''}" data-act="pick" data-v="client"><div class="ic">\u{1F6D2}</div><h3>Client view</h3><p>For the store owner. A read-only view of orders, weekly reports, payouts and profit.</p></button>
+  </div>
+  <form class="form ${S.pick?'':'hide'}" id="lf" autocomplete="on">
+   <label for="em">Username</label><input id="em" type="text" required autocomplete="username" autocapitalize="none" spellcheck="false">
+   <label for="pw">Password</label><input id="pw" type="password" required autocomplete="current-password">
+   <p style="margin:14px 0 0"><button class="btn pri" id="lb" type="submit">Sign in to ${S.pick==='agency'?'Agency':'Client'} view</button></p>
+   <div class="err" id="le" role="alert">${esc(S.err)}</div>
+  </form>
+  <p class="fine">This is a private working prototype. It uses real August 2026 data and needs a login. Product costs, tracking numbers and the workflow buttons are live, so the demo can be replayed.</p>
+  </div>`;
+}
+const toEmail=u=>{u=u.trim().toLowerCase();return u.includes('@')?u:u+'@demo.portal.test'};
+async function doLogin(e){
+  e.preventDefault();if(T&&T.login)endTour();const b=$('#lb'),le=$('#le');b.disabled=true;le.textContent='';
+  const {data,error}=await sb.auth.signInWithPassword({email:toEmail($('#em').value),password:$('#pw').value});
+  if(error){le.textContent='That username or password did not work. Please try again.';b.disabled=false;return}
+  S.user=data.user;
+  const r=await sb.rpc('wm_role');
+  if(r.error||!r.data){await sb.auth.signOut();le.textContent='This account does not have access to the portal.';b.disabled=false;return}
+  if(S.pick==='agency'&&r.data==='client'){await sb.auth.signOut();le.textContent='This is a client account. Please choose Client view.';b.disabled=false;return}
+  const ok=await enter();
+  if(!ok){S.err='This account does not have access to the portal.';renderLogin()}
+}
+
+/* ---------- shell ---------- */
+const TABS=[['today','Today'],['orders','All orders'],['weekly','Weekly report'],['payouts','Payouts'],['profit','Profit & share']];
+function renderApp(){
+  if(S.loading){$('#root').innerHTML='<div class="login"><h1>Loading August 2026…</h1><p class="lead">Fetching orders, payouts and invoices.</p></div>';return}
+  const ag=isAgency();
+  $('#root').innerHTML=`<header class="top"><div class="top-in">
+   <div class="brand">Walmart Operations Portal<small>August 2026 · real data</small></div>
+   <span class="pill ${ag?'':'blue'}" id="rolepill">${ag?'Agency view':'Client view'}${S.preview?' (preview)':''}</span>
+   <div class="sp"></div>
+   ${S.realRole==='agency'?`<button class="btn sm" data-act="preview" data-t="preview">${S.preview?'Back to agency view':'Preview as client'}</button>`:''}
+   <button class="btn sm" data-act="guide" data-t="guide">❓ Guide</button>
+   <button class="btn sm" data-act="out">Sign out</button></div>
+   <nav class="tabs" aria-label="Sections">${TABS.map(t=>`<button class="tab ${S.tab===t[0]?'on':''}" data-act="tab" data-v="${t[0]}" data-t="tab-${t[0]}">${t[1]}</button>`).join('')}</nav></header>
+  <main id="main"></main><div id="modal"></div>`;
+  renderTab();
+}
+function renderTab(){
+  const f={today:vToday,orders:vOrders,weekly:vWeekly,payouts:vPayouts,profit:vProfit}[S.tab];
+  $('#main').innerHTML=f();
+}
+const rerender=()=>{const y=window.scrollY;renderApp();window.scrollTo(0,y)};
+
+/* ---------- derived ---------- */
+const prodName=o=>S.prod[o.sku]||o.sku;
+const oProfit=o=>num(o.pay_net)-num(o.inventory_cost)-num(o.sheet_warehouse);
+const srcTag=(c,t)=>`<span class="src s-${c}">${t}</span>`;
+const legend=`<div class="legend"><b>Where each column comes from:</b> ${srcTag('api','WALMART API')} order data ${srcTag('tas','TASMIA')} product cost &amp; invoice ${srcTag('3pl','3PL')} warehouse fee &amp; tracking ${srcTag('pay','PAYOUT')} Walmart's settlement</div>`;
+const stagePill=k=>`<span class="pill ${SPILL[SI[k]]}">${stg(k).t}</span>`;
+
+/* ---------- TODAY ---------- */
+function vToday(){
+  const day=S.day,list=S.orders.filter(o=>o.order_date===day),ag=isAgency();
+  const counts=Object.fromEntries(STAGES.map(s=>[s.k,0]));list.forEach(o=>counts[o.stage]++);
+  const shown=S.stageFilter?list.filter(o=>o.stage===S.stageFilter):list;
+  const arr='<div class="arr"><svg viewBox="0 0 26 16"><path d="M1 8h20M16 3l6 5-6 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>';
+  const pipe=STAGES.map((s,i)=>`<button class="stg ${S.stageFilter===s.k?'on':''}" data-act="sf" data-v="${s.k}" title="Show only ${s.t}"><small>Step ${i+1}</small><b>${counts[s.k]}</b><strong>${s.t}</strong><small>${s.s}</small><div class="who">${s.w}</div></button>`).join(arr);
+  const tot=sum(list,o=>o.total_sale);
+  const nextable=list.filter(o=>o.stage!=='settled').length;
+  let first=true;
+  const rows=shown.map(o=>{
+    const ed=S.edit&&S.edit.id===o.id;
+    const act=ag?actionCell(o,first):'';first=false;
+    return `<tr><td><b>${esc(o.order_id)}</b><div class="small">PO ${esc(o.po_number)}</div></td>
+     <td>${esc(o.customer_name)}<div class="small">${esc(o.city)}, ${esc(o.state)} ${esc(o.zip)}</div></td>
+     <td>${esc(prodName(o))}<div class="small">${esc(o.sku)} × ${o.qty}</div></td>
+     <td class="n">${o.sheet_status==='Refund'?'<span class="pill red">Refund</span>':money(o.total_sale)}</td>
+     <td class="n">${o.stage==='unshipped'?'<span class="small">not entered</span>':money(o.inventory_cost)}${o.invoice_ref?`<div class="small">${esc(o.invoice_ref)}</div>`:''}</td>
+     <td class="n">${SI[o.stage]>=SI.at_3pl?money(o.sheet_warehouse):'<span class="small">—</span>'}</td>
+     <td>${o.tracking_no?`<b>${esc(o.carrier||'')}</b><div class="small">${esc(o.tracking_no)}</div>`:'<span class="small">—</span>'}</td>
+     <td>${stagePill(o.stage)}${o.stage==='settled'&&o.settled_on?`<div class="small">${money(o.pay_net)} on ${D(o.settled_on)}</div>`:''}</td>
+     ${ag?`<td>${act}</td>`:''}</tr>${ed?editRow(o,ag?9:8):''}`}).join('');
+  return `<div class="card"><div class="row"><div><h2>Orders for ${DL(day)}</h2><p class="sub" style="margin:0">${list.length} orders · ${money(tot)} in sales. Each order moves left to right through the six steps below.</p></div><div class="sp"></div>
+   <div class="row" data-t="date"><button class="btn sm" data-act="day" data-v="-1" aria-label="Previous day">◀</button><input class="in" type="date" id="dp" value="${day}" min="2026-08-01" max="2026-08-31"><button class="btn sm" data-act="day" data-v="1" aria-label="Next day">▶</button></div></div></div>
+  <div class="pipe" data-t="pipeline">${pipe}</div>
+  ${legend}
+  ${ag?`<div class="row" style="margin:0 0 12px"><button class="btn pri" data-act="bulk" data-t="bulk" ${nextable?'':'disabled'}>Move all ${nextable} orders forward one step</button><button class="btn" data-act="replay" data-t="replay">↺ Replay this day</button><span class="small">Replay puts all of this day's orders back to "Unshipped" so you can run the demo again.</span></div>`:'<p class="small">You are viewing this day read-only. Your agency moves each order through the steps and everything updates here.</p>'}
+  ${S.stageFilter?`<p class="small">Showing only <b>${stg(S.stageFilter).t}</b> orders. <button class="btn sm" data-act="sf" data-v="${S.stageFilter}">Show all</button></p>`:''}
+  <div class="tw"><table><thead><tr><th>Order ${srcTag('api','API')}</th><th>Customer ${srcTag('api','API')}</th><th>Product ${srcTag('api','API')}</th><th class="n">Sale ${srcTag('api','API')}</th><th class="n">Product cost ${srcTag('tas','TASMIA')}</th><th class="n">Warehouse ${srcTag('3pl','3PL')}</th><th>Tracking ${srcTag('3pl','3PL')}</th><th>Status</th>${ag?'<th>Next step</th>':''}</tr></thead><tbody>${rows||`<tr><td colspan="9" class="small">No orders on this day.</td></tr>`}</tbody></table></div>`;
+}
+function actionCell(o,isFirst){
+  const t=isFirst?' data-t="firstact"':'';
+  const b=(a,label)=>`<button class="btn pri sm" data-act="${a}" data-id="${o.id}"${t}>${label}</button>`;
+  switch(o.stage){
+    case 'unshipped':return S.edit&&S.edit.id===o.id?'<span class="small">editing…</span>':b('open-cost','Enter product cost');
+    case 'purchased':return b('to3pl','Send to 3PL');
+    case 'at_3pl':return S.edit&&S.edit.id===o.id?'<span class="small">editing…</span>':b('open-track','3PL adds tracking');
+    case 'shipped':return b('deliver','Mark delivered');
+    case 'delivered':return b('settle','Match to payout');
+    default:return '<span class="pill green">Complete</span>';
+  }
+}
+const sampleInv=o=>'SRC-'+String(o.order_id).slice(-6);
+const sampleTrack=o=>'SAMPLE'+String(o.order_id).slice(-10)+'US';
+function editRow(o,cols){
+  if(S.edit.kind==='cost')return `<tr class="ed"><td colspan="${cols}"><div class="row"><b>Product cost</b><span>${o.qty} × ${money(o.unit_cost)} = <b>${money(o.inventory_cost)}</b> <span class="small">(from Tasmia's sheet)</span></span><label class="small">Invoice reference <input class="in" id="inv" value="${esc(sampleInv(o))}" maxlength="40"></label><button class="btn pri sm" data-act="save-cost" data-id="${o.id}" data-t="save">Save &amp; mark purchased</button><button class="btn sm" data-act="cancel">Cancel</button></div><div class="small">The invoice reference is a sample value. In the live system Tasmia types the real sourcing-platform invoice number here.</div></td></tr>`;
+  return `<tr class="ed"><td colspan="${cols}"><div class="row"><b>3PL tracking</b><label class="small">Carrier <select class="in" id="car"><option>UPS</option><option>USPS</option><option>FedEx</option></select></label><label class="small">Tracking number <input class="in" id="trk" value="${esc(sampleTrack(o))}" maxlength="40"></label><button class="btn pri sm" data-act="save-track" data-id="${o.id}" data-t="save">Save &amp; mark shipped</button><button class="btn sm" data-act="cancel">Cancel</button></div><div class="small">August data from the 3PL had no tracking numbers, so this is a labelled sample value.</div></td></tr>`;
+}
+
+/* ---------- workflow writes ---------- */
+const nowIso=()=>new Date().toISOString();
+const NULLS={cost_entered:false,invoice_ref:null,tracking_no:null,carrier:null,purchased_at:null,at_3pl_at:null,shipped_at:null,delivered_at:null};
+function nextPatch(o,x){
+  x=x||{};
+  switch(o.stage){
+    case 'unshipped':return {stage:'purchased',cost_entered:true,invoice_ref:x.inv||sampleInv(o),purchased_at:nowIso()};
+    case 'purchased':return {stage:'at_3pl',at_3pl_at:nowIso()};
+    case 'at_3pl':return {stage:'shipped',carrier:x.car||'UPS',tracking_no:x.trk||sampleTrack(o),shipped_at:nowIso()};
+    case 'shipped':return {stage:'delivered',delivered_at:nowIso()};
+    case 'delivered':return {stage:'settled'};
+  }
+  return null;
+}
+async function write(items){ // items: [{id,patch}]
+  if(S.busy)return false;S.busy=true;
+  try{
+    const res=await Promise.all(items.map(it=>sb.from('wm_orders').update(it.patch).eq('id',it.id).select('id')));
+    const bad=res.find(r=>r.error||!r.data||!r.data.length);
+    if(bad){toast(bad.error?'Could not save. Please try again.':'You do not have permission to change orders.',1);return false}
+    items.forEach(it=>{const o=S.orders.find(x=>x.id===it.id);if(o)Object.assign(o,it.patch)});
+    return true;
+  }finally{S.busy=false}
+}
+async function stepOrder(id,extra){
+  const o=S.orders.find(x=>x.id==id);if(!o)return;const p=nextPatch(o,extra);if(!p)return;
+  if(await write([{id:o.id,patch:p}])){S.edit=null;rerender();tourAfterAction()}
+}
+
+/* ---------- ORDERS ---------- */
+function vOrders(){
+  const q=S.oq.trim().toLowerCase();
+  let list=S.orders.filter(o=>(!S.ost||o.stage===S.ost)&&(!q||[o.order_id,o.po_number,o.customer_name,o.sku,prodName(o),o.city,o.state].join(' ').toLowerCase().includes(q)));
+  const per=50,pages=Math.max(1,Math.ceil(list.length/per));if(S.opage>=pages)S.opage=0;
+  const page=list.slice(S.opage*per,S.opage*per+per);
+  return `<div class="card"><h2>All August orders</h2><p class="sub">Every order with its full cost chain. Click a row for every detail.</p>
+  <div class="row"><input class="in" id="oq" placeholder="Search order, customer, product, state…" value="${esc(S.oq)}" style="min-width:260px"><select class="in" id="ost"><option value="">All steps</option>${STAGES.map(s=>`<option value="${s.k}" ${S.ost===s.k?'selected':''}>${s.t}</option>`).join('')}</select><span class="small">${list.length} orders</span></div></div>
+  ${legend}
+  <div class="tw"><table><thead><tr><th>Date</th><th>Order</th><th>Customer</th><th>Product</th><th class="n">Sale</th><th class="n">Product cost</th><th class="n">Warehouse</th><th class="n">Walmart paid (net)</th><th class="n">Profit</th><th>Status</th></tr></thead><tbody>
+  ${page.map(o=>`<tr data-act="detail" data-id="${o.id}" style="cursor:pointer"><td>${D(o.order_date)}</td><td><b>${esc(o.order_id)}</b></td><td>${esc(o.customer_name)}<div class="small">${esc(o.state)}</div></td><td>${esc(prodName(o))}<div class="small">× ${o.qty}</div></td><td class="n">${money(o.total_sale)}</td><td class="n">${money(o.inventory_cost)}</td><td class="n">${money(o.sheet_warehouse)}</td><td class="n ${mcls(o.pay_net)}">${money(o.pay_net)}</td><td class="n ${mcls(oProfit(o))}">${money(oProfit(o))}</td><td>${stagePill(o.stage)}${o.sheet_status==='Refund'?' <span class="pill red">Refund</span>':''}</td></tr>`).join('')||'<tr><td colspan="10" class="small">No orders match.</td></tr>'}
+  </tbody></table></div>
+  <div class="pager"><button class="btn sm" data-act="pg" data-v="-1" ${S.opage?'':'disabled'}>◀ Previous</button><span class="small">Page ${S.opage+1} of ${pages}</span><button class="btn sm" data-act="pg" data-v="1" ${S.opage<pages-1?'':'disabled'}>Next ▶</button></div>`;
+}
+function detail(id){
+  const o=S.orders.find(x=>x.id==id);if(!o)return;
+  const dl=a=>`<dl class="dl">${a.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl>`;
+  $('#modal').innerHTML=`<div class="mask" data-act="closem"><div class="modal" role="dialog" aria-modal="true" aria-label="Order details" data-stop="1"><div class="row"><h2>Order ${esc(o.order_id)}</h2><div class="sp"></div>${stagePill(o.stage)}<button class="btn sm" data-act="closem">Close</button></div>
+  <h3 style="margin-top:12px">From Walmart ${srcTag('api','API')}</h3>${dl([['PO number',esc(o.po_number)],['Order date',DL(o.order_date)],['Ship by',D(o.ship_date)],['Customer',esc(o.customer_name)],['Ship to',esc([o.address1,o.address2,o.city,o.state+' '+o.zip].filter(Boolean).join(', '))],['Product',esc(prodName(o))+' ('+esc(o.sku)+')'],['Quantity / price',o.qty+' × '+money(o.unit_price)+' = '+money(o.total_sale)],['Order status',esc(o.sheet_status)]])}
+  <h3>Costs ${srcTag('tas','TASMIA')} ${srcTag('3pl','3PL')}</h3>${dl([['Unit cost',money(o.unit_cost)],['Product cost',money(o.inventory_cost)],['Invoice ref',esc(o.invoice_ref||'—')],['Warehouse fee',money(o.sheet_warehouse)],['Carrier / tracking',o.tracking_no?esc((o.carrier||'')+' '+o.tracking_no):'—'],['Label (sheet)',money(o.sheet_labels)]])}
+  <h3>Walmart payout ${srcTag('pay','PAYOUT')}</h3>${dl([['Paid on',o.settled_on?DL(o.settled_on):'Not yet'],['Payout #',o.payout_id||'—'],['Product sale',money(o.pay_sale)],['Shipping',money(o.pay_ship)],['Commission',money(o.pay_comm)],['Label charge',money(o.pay_label)],['Refund',money(o.pay_refund)],['Other',money(o.pay_other)],['<b>Net received</b>','<b>'+money(o.pay_net)+'</b>'],['<b>Profit</b>','<b class="'+mcls(oProfit(o))+'">'+money(oProfit(o))+'</b> <span class="small">(net received − product cost − warehouse)</span>']])}
+  </div></div>`;
+}
+
+/* ---------- WEEKLY ---------- */
+const WEEKS=[['Aug 1–7','2026-08-01','2026-08-07'],['Aug 8–14','2026-08-08','2026-08-14'],['Aug 15–21','2026-08-15','2026-08-21'],['Aug 22–28','2026-08-22','2026-08-28'],['Aug 29–31','2026-08-29','2026-08-31']];
+function agg(list){
+  const sales=sum(list,o=>o.total_sale),net=sum(list,o=>o.pay_net),cost=sum(list,o=>o.inventory_cost),wh=sum(list,o=>o.sheet_warehouse);
+  return {n:list.length,units:sum(list,o=>o.qty),refunds:list.filter(o=>o.sheet_status==='Refund').length,sales,net,cost,wh,profit:net-cost-wh,fees:sum(list,o=>o.pay_comm),labels:sum(list,o=>o.pay_label),refund$:sum(list,o=>o.pay_refund)};
+}
+function vWeekly(){
+  const rows=WEEKS.map(w=>({w,a:agg(S.orders.filter(o=>o.order_date>=w[1]&&o.order_date<=w[2]))}));
+  const tot=agg(S.orders);
+  const sel=WEEKS[S.week];
+  const days=[];for(let d=new Date(sel[1]+'T12:00:00Z');d<=new Date(sel[2]+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+1))days.push(d.toISOString().slice(0,10));
+  const dayRows=days.map(d=>({d,a:agg(S.orders.filter(o=>o.order_date===d))}));
+  const all=[];for(let i=1;i<=31;i++)all.push('2026-08-'+String(i).padStart(2,'0'));
+  const cnt=Object.fromEntries(all.map(d=>[d,S.orders.filter(o=>o.order_date===d).length]));
+  const dmax=Math.max(1,...Object.values(cnt));
+  const tr=(l,a,cls)=>`<tr class="${cls||''}" ${cls?'':`data-act="week" data-v="${l[3]}" style="cursor:pointer"`}><td>${l[0]}</td><td class="n">${a.n}</td><td class="n">${a.units}</td><td class="n">${money(a.sales)}</td><td class="n">${money(a.net)}</td><td class="n">${money(-a.cost)}</td><td class="n">${money(-a.wh)}</td><td class="n ${mcls(a.profit)}"><b>${money(a.profit)}</b></td><td class="n">${a.sales?(a.profit/a.sales*100).toFixed(1)+'%':'—'}</td><td class="n">${a.refunds}</td></tr>`;
+  return `<div class="card"><h2>Weekly report — August 2026</h2><p class="sub">Weeks run by order date. "Walmart paid" is the net amount from the payout reports after commission, labels and refunds. Profit = Walmart paid − product cost − warehouse.</p>
+  <div class="grid"><div class="kpi"><small>Orders</small><b>${tot.n}</b></div><div class="kpi"><small>Sales</small><b>${money(tot.sales)}</b></div><div class="kpi"><small>Walmart paid (net)</small><b>${money(tot.net)}</b></div><div class="kpi ${tot.profit>=0?'good':'bad'}"><small>Profit before subscriptions</small><b>${money(tot.profit)}</b></div></div></div>
+  <div class="tw"><table><thead><tr><th>Week</th><th class="n">Orders</th><th class="n">Units</th><th class="n">Sales</th><th class="n">Walmart paid</th><th class="n">Product cost</th><th class="n">Warehouse</th><th class="n">Profit</th><th class="n">Margin</th><th class="n">Refunds</th></tr></thead><tbody>
+  ${rows.map((r,i)=>tr([r.w[0],0,0,i],r.a)).join('')}${tr(['August total'],tot,'tot')}</tbody></table></div>
+  <div class="card" style="margin-top:18px"><h2>Orders per day</h2><p class="sub">The highlighted bars are the week you selected (${sel[0]}). Click a week above to change it.</p>
+  <div class="bars">${all.map(d=>`<div class="${d>=sel[1]&&d<=sel[2]?'hi':''}" style="height:${Math.max(3,cnt[d]/dmax*100)}%" title="${D(d)}: ${cnt[d]} orders"></div>`).join('')}</div>
+  <div class="bl">${all.map(d=>`<span>${+d.slice(8)}</span>`).join('')}</div></div>
+  <h3 style="margin:18px 0 8px">Daily detail — ${sel[0]}</h3>
+  <div class="tw"><table><thead><tr><th>Day</th><th class="n">Orders</th><th class="n">Sales</th><th class="n">Walmart paid</th><th class="n">Product cost</th><th class="n">Warehouse</th><th class="n">Profit</th></tr></thead><tbody>
+  ${dayRows.map(r=>`<tr><td>${DL(r.d)}</td><td class="n">${r.a.n}</td><td class="n">${money(r.a.sales)}</td><td class="n">${money(r.a.net)}</td><td class="n">${money(-r.a.cost)}</td><td class="n">${money(-r.a.wh)}</td><td class="n ${mcls(r.a.profit)}">${money(r.a.profit)}</td></tr>`).join('')}</tbody></table></div>`;
+}
+
+/* ---------- PAYOUTS ---------- */
+function payAgg(p){
+  const l=S.pos.filter(x=>x.payout_id===p.id);
+  return {n:l.length,sale:sum(l,x=>x.sale),ship:sum(l,x=>x.ship),comm:sum(l,x=>x.comm),label:sum(l,x=>x.label),refund:sum(l,x=>x.refund),other:sum(l,x=>x.other),net:sum(l,x=>x.net),lines:l};
+}
+function vPayouts(){
+  const ps=S.payouts,aug=agg(S.orders);
+  const settledAug=S.orders.filter(o=>o.settled_on&&o.settled_on<='2026-08-31').length,settledSep=S.orders.filter(o=>o.settled_on&&o.settled_on>'2026-08-31').length,pend=S.orders.filter(o=>!o.settled_on).length;
+  const head=`<div class="card"><div class="row"><div><h2>Payouts</h2><p class="sub" style="margin:0">What Walmart actually paid you, and which orders it was for.</p></div><div class="sp"></div><div class="seg" data-t="ptoggle"><button class="${S.pmode==='simple'?'on':''}" data-act="pmode" data-v="simple">Simple</button><button class="${S.pmode==='detail'?'on':''}" data-act="pmode" data-v="detail">Detailed</button></div></div></div>`;
+  const kp=`<div class="grid" style="margin-bottom:18px"><div class="kpi"><small>August orders sold</small><b>${aug.n} · ${money(aug.sales)}</b></div><div class="kpi good"><small>Paid out for them (net)</small><b>${money(aug.net)}</b></div><div class="kpi"><small>Paid in August</small><b>${settledAug} orders</b></div><div class="kpi"><small>Paid 1–5 September</small><b>${settledSep} orders</b></div><div class="kpi ${pend?'bad':''}"><small>Still waiting for payment</small><b>${pend} orders</b></div></div>`;
+  const bank=`<p class="small">Bank check: payout deposits have not been matched to a bank statement yet (statement not received).</p>`;
+  if(S.pmode==='simple'){
+    return head+kp+`<div class="payc">${ps.map(p=>{const a=payAgg(p);return `<div class="card"><span class="pill green">Payout ${p.id}</span><div class="big" style="margin:8px 0 2px">${money(p.total_payable)}</div><div class="small">${D(p.period_start)} – ${D(p.period_end)}, deposited ${D(p.deposit_date)}</div>
+     <p style="margin:12px 0 0">${p.orders_settled} orders were paid in this deposit. <b>${money(a.net)}</b> of it was for <b>${a.n} August orders</b>${p.non_aug_orders?`; <b>${money(p.non_aug_net)}</b> was for ${p.non_aug_orders} older orders from July`:''}${num(p.no_order_fees)?`; ${money(p.no_order_fees)} was other account fees`:''}.</p></div>`}).join('')}</div>${bank}`;
+  }
+  const th=`<tr><th>Line</th>${ps.map(p=>`<th class="n">Payout ${p.id}</th>`).join('')}<th class="n">Total</th></tr>`;
+  const A=ps.map(payAgg);
+  const line=(lbl,f,b)=>{const v=A.map(f);return `<tr><td>${b?'<b>'+lbl+'</b>':lbl}</td>${v.map(x=>`<td class="n ${mcls(x)}">${b?'<b>'+money(x)+'</b>':money(x)}</td>`).join('')}<td class="n ${mcls(sum(v,x=>x))}">${b?'<b>'+money(sum(v,x=>x))+'</b>':money(sum(v,x=>x))}</td></tr>`};
+  const recon=`<div class="tw"><table><thead>${th}</thead><tbody>
+   ${line('Product sales',a=>a.sale)}${line('Shipping collected',a=>a.ship)}${line('Walmart commission',a=>a.comm)}${line('Shipping labels',a=>a.label)}${line('Refunds',a=>a.refund)}${line('Other adjustments',a=>a.other)}
+   ${line('August orders, net',a=>a.net,1)}
+   <tr><td>Older (July) orders, net</td>${ps.map(p=>`<td class="n">${money(p.non_aug_net)}</td>`).join('')}<td class="n">${money(sum(ps,p=>p.non_aug_net))}</td></tr>
+   <tr><td>Account fees not tied to an order</td>${ps.map(p=>`<td class="n ${mcls(p.no_order_fees)}">${money(p.no_order_fees)}</td>`).join('')}<td class="n">${money(sum(ps,p=>p.no_order_fees))}</td></tr>
+   <tr class="tot"><td>Deposit from Walmart</td>${ps.map(p=>`<td class="n">${money(p.total_payable)}</td>`).join('')}<td class="n">${money(sum(ps,p=>p.total_payable))}</td></tr></tbody></table></div>`;
+  const chk=ps.every((p,i)=>Math.abs(A[i].net+num(p.non_aug_net)+num(p.no_order_fees)-num(p.total_payable))<0.011);
+  return head+kp+`<h3 style="margin:0 0 8px">How each deposit adds up</h3>${recon}<p class="small">${chk?'✓ For every payout, August orders + older orders + account fees equal the deposit to the cent.':'Check: the lines do not add up to the deposit for at least one payout.'} Walmart's "Other adjustments" include reimbursements and corrections.</p>
+  ${ps.map((p,i)=>`<details class="dd"><summary>Payout ${p.id}: the ${A[i].n} August orders inside it</summary><div class="tw" style="margin-top:8px"><table><thead><tr><th>Posted</th><th>Order</th><th class="n">Sale</th><th class="n">Ship</th><th class="n">Commission</th><th class="n">Label</th><th class="n">Refund</th><th class="n">Other</th><th class="n">Net</th></tr></thead><tbody>${A[i].lines.map(x=>`<tr><td>${D(x.posted_on)}</td><td>${esc(x.order_id)}</td><td class="n">${money(x.sale)}</td><td class="n">${money(x.ship)}</td><td class="n ${mcls(x.comm)}">${money(x.comm)}</td><td class="n ${mcls(x.label)}">${money(x.label)}</td><td class="n ${mcls(x.refund)}">${money(x.refund)}</td><td class="n ${mcls(x.other)}">${money(x.other)}</td><td class="n"><b>${money(x.net)}</b></td></tr>`).join('')}</tbody></table></div></details>`).join('')}
+  <h3 style="margin:22px 0 8px">3PL warehouse invoice</h3><div class="tw"><table><thead><tr><th>Invoice</th><th>Description</th><th class="n">Orders</th><th class="n">Amount</th><th>Invoiced</th><th>Paid</th></tr></thead><tbody>${S.inv.map(v=>`<tr><td>${esc(v.invoice_no)}</td><td>${esc(v.description)}</td><td class="n">${v.orders}</td><td class="n">${money(v.amount)}</td><td>${D(v.invoice_date)}</td><td>${D(v.paid_date)}</td></tr>`).join('')}</tbody></table></div>
+  <p class="small">The invoice equals the warehouse fee on all ${aug.n} orders (${money(aug.wh)}).</p>${bank}`;
+}
+
+/* ---------- PROFIT ---------- */
+const PC={sys:0,manual:0};
+function shareGrid(){
+  const base=S.basis==='manual'?PC.manual:PC.sys,pct=Math.min(100,Math.max(0,parseFloat(S.share)||0)),earn=r2(base*pct/100);
+  return `<div class="kpi"><small>Profit being shared</small><b>${money(base)}</b></div><div class="kpi good"><small>Agency earns${pct?' ('+pct+'%)':''}</small><b>${pct?money(earn):'\u2014'}</b></div><div class="kpi"><small>Client keeps</small><b>${pct?money(r2(base-earn)):'\u2014'}</b></div>`;
+}
+function vProfit(){
+  const o=S.orders,a=agg(o),ag=isAgency();
+  const prodPaid=sum(o,x=>x.pay_sale),shipPaid=sum(o,x=>x.pay_ship),comm=sum(o,x=>x.pay_comm),lab=sum(o,x=>x.pay_label),ref=sum(o,x=>x.pay_refund),oth=sum(o,x=>x.pay_other);
+  const c=S.closing||{};
+  const subs=-(Math.abs(num(c.walmart_plus))+Math.abs(num(c.vps))+Math.abs(num(c.amazon_prime)));
+  const sysProfit=r2(a.profit+subs),manual=num(c.net_profit);
+  PC.sys=sysProfit;PC.manual=manual;
+  const row=(l,v,b,note)=>`<tr class="${b?'tot':''}"><td>${l}${note?`<div class="small">${note}</div>`:''}</td><td class="n ${mcls(v)}">${money(v)}</td></tr>`;
+  const shareBox=ag?`<div class="card share" data-t="share"><h2>Profit share</h2><p class="sub">Type the percentage of profit that goes to the agency. It is blank on purpose and is not saved anywhere. Nothing here is visible to the client.</p>
+   <div class="row"><label>Agency share <input class="in" id="shp" type="number" min="0" max="100" step="0.5" inputmode="decimal" placeholder="__" value="${esc(S.share)}"> <b>%</b></label>
+   <div class="seg"><button class="${S.basis==='system'?'on':''}" data-act="basis" data-v="system">Of system profit</button><button class="${S.basis==='manual'?'on':''}" data-act="basis" data-v="manual">Of manual closing profit</button></div></div>
+   <div class="grid" id="shres" style="margin-top:14px">${shareGrid()}</div></div>`:'';
+  return `<div class="card"><h2>August 2026 profit</h2><p class="sub">Built from Walmart's real payout lines, then the product cost and 3PL invoice. This is the system's version of the monthly closing report.</p>
+  <div class="grid"><div class="kpi"><small>Sales (${a.n} orders)</small><b>${money(a.sales)}</b></div><div class="kpi"><small>Walmart paid (net)</small><b>${money(a.net)}</b></div><div class="kpi ${sysProfit>=0?'good':'bad'}"><small>Net profit after subscriptions</small><b>${money(sysProfit)}</b></div></div></div>
+  ${shareBox}
+  <div class="payc"><div class="card"><h2>System view ${srcTag('pay','PAYOUT')}</h2><p class="sub">From payout reports, product invoices and the 3PL invoice.</p><div class="tw"><table style="min-width:0"><tbody>
+   ${row('Product sales paid by Walmart',prodPaid)}${row('Shipping collected',shipPaid)}${row('Walmart commission',comm)}${row('Shipping labels',lab)}${row('Refunds',ref)}${row('Other adjustments',oth)}
+   ${row('Walmart paid (net)',a.net,1)}${row('Product cost (sourcing)',-a.cost)}${row('Warehouse (3PL invoice)',-a.wh)}${row('Profit before subscriptions',a.profit,1)}
+   ${row('Subscriptions (Walmart+, VPS, Amazon Prime)',subs)}${row('Net profit',sysProfit,1)}</tbody></table></div></div>
+  <div class="card"><h2>Manual closing report ${srcTag('tas','SHEET')}</h2><p class="sub">The figures from the spreadsheet's closing block for the same month.</p><div class="tw"><table style="min-width:0"><tbody>
+   ${row('Sales',num(c.sales))}${row('Walmart fee (flat 15% estimate)',num(c.walmart_fee_15pct))}${row('Warehouse',num(c.warehouse_3pl))}${row('Shipping labels',num(c.labels))}${row('Inventory (product cost)',num(c.inventory_cost))}${row('July return labels',num(c.july_return_labels))}
+   ${row('Gross profit',num(c.gross_profit),1)}${row('Label reimbursement',num(c.label_reimbursement))}${row('Walmart+',num(c.walmart_plus))}${row('VPS',num(c.vps))}${row('Amazon Prime',num(c.amazon_prime))}${row('Net profit',manual,1)}</tbody></table></div></div></div>
+  <p class="small">The two net profits differ by ${money(Math.abs(manual-sysProfit))}. The sheet uses an estimated 15% fee and adds a label reimbursement; the system uses Walmart's actual payout lines, so it only counts money Walmart really paid.</p>`;
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',async e=>{
+  const t=e.target.closest('[data-act]');if(!t)return;
+  if(t.dataset.act==='closem'&&e.target.closest('[data-stop]')&&!e.target.closest('button'))return;
+  const act=t.dataset.act,v=t.dataset.v,id=t.dataset.id;
+  switch(act){
+    case 'pick':S.pick=v;S.err='';renderLogin();if(T&&T.login&&T.i===0)next();break;
+    case 'out':signOut();break;
+    case 'tab':S.tab=v;S.edit=null;rerender();break;
+    case 'preview':S.preview=!S.preview;if(S.preview&&S.tab==='profit')S.share='';rerender();break;
+    case 'guide':startTour();break;
+    case 'sf':S.stageFilter=S.stageFilter===v?null:v;rerender();break;
+    case 'day':{const d=new Date(S.day+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+Number(v));const s=d.toISOString().slice(0,10);if(s>='2026-08-01'&&s<='2026-08-31'){S.day=s;S.edit=null;S.stageFilter=null;rerender()}break}
+    case 'open-cost':S.edit={id:Number(id),kind:'cost'};rerender();tourAfterAction();break;
+    case 'open-track':S.edit={id:Number(id),kind:'track'};rerender();tourAfterAction();break;
+    case 'cancel':S.edit=null;rerender();break;
+    case 'save-cost':stepOrder(id,{inv:($('#inv').value||'').trim()});break;
+    case 'save-track':stepOrder(id,{car:$('#car').value,trk:($('#trk').value||'').trim()});break;
+    case 'to3pl':case 'deliver':case 'settle':stepOrder(id);break;
+    case 'bulk':{
+      const l=S.orders.filter(o=>o.order_date===S.day&&o.stage!=='settled');
+      if(await write(l.map(o=>({id:o.id,patch:nextPatch(o)})))){S.edit=null;rerender();toast('Moved '+l.length+' orders forward one step')}break}
+    case 'replay':{
+      const l=S.orders.filter(o=>o.order_date===S.day);
+      if(await write(l.map(o=>({id:o.id,patch:{stage:'unshipped',...NULLS}})))){S.edit=null;S.stageFilter=null;rerender();toast('Day reset: '+l.length+' orders are unshipped again')}break}
+    case 'detail':detail(id);break;
+    case 'closem':$('#modal').innerHTML='';break;
+    case 'pg':S.opage=Math.max(0,S.opage+Number(v));rerender();break;
+    case 'week':S.week=Number(v);rerender();break;
+    case 'pmode':S.pmode=v;rerender();break;
+    case 'basis':S.basis=v;rerender();break;
+  }
+});
+document.addEventListener('submit',e=>{if(e.target.id==='lf')doLogin(e)});
+document.addEventListener('input',e=>{
+  const id=e.target.id;
+  if(id==='oq'){S.oq=e.target.value;S.opage=0;const p=e.target.selectionStart;renderTab();const x=$('#oq');x.focus();x.setSelectionRange(p,p)}
+  else if(id==='shp'){S.share=e.target.value;const g=$('#shres');if(g)g.innerHTML=shareGrid()}
+});
+document.addEventListener('change',e=>{
+  const id=e.target.id;
+  if(id==='ost'){S.ost=e.target.value;S.opage=0;rerender()}
+  else if(id==='dp'&&e.target.value>='2026-08-01'&&e.target.value<='2026-08-31'){S.day=e.target.value;S.edit=null;S.stageFilter=null;rerender()}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#tour').classList.contains('hide'))endTour(true);else if($('#modal'))$('#modal').innerHTML=''}});
+let tt=0;
+function toast(m,bad){const t=$('#toast');t.textContent=m;t.className='toast'+(bad?' bad':'');clearTimeout(tt);tt=setTimeout(()=>t.className='toast hide',3200)}
+
+/* ---------- guided tour ---------- */
+const TOUR_AG=[
+ {title:'Welcome, this is your daily control room',text:'In about a minute this tour shows how one Walmart order travels from "Unshipped" to "Paid out". Follow the yellow arrows. Use Next, or Esc to leave. You can replay it any time with the Guide button.'},
+ {tab:'today',sel:'[data-t=date]',title:'1. Pick a day',text:'The demo opens on 15 August 2026, a real day with 18 Walmart orders. Use the arrows or the calendar to look at any day in August.'},
+ {tab:'today',sel:'[data-t=pipeline]',title:'2. The six steps every order follows',text:'Unshipped → Purchased → At 3PL → Shipped → Delivered → Paid out. The big number is how many orders are at each step right now. Click a step to show only those orders.'},
+ {tab:'today',sel:'[data-t=firstact]',click:1,optional:1,title:'3. Click here to start the first order',text:'Every order shows a button for its next step. This one opens the product cost: what Tasmia paid on the sourcing platform.'},
+ {tab:'today',sel:'[data-t=save]',click:1,optional:1,title:'4. Click here to save',text:'The cost comes from Tasmia\'s sheet and the invoice reference is a sample. Saving marks the order "Purchased" and records the time.'},
+ {tab:'today',sel:'tbody tr',title:'5. Then the same button moves it on',text:'After "Purchased" the button changes to "Send to 3PL", then "3PL adds tracking", then "Mark delivered", then "Match to payout". Each click is saved, so the client sees it instantly.'},
+ {tab:'today',sel:'[data-t=bulk]',title:'6. Or move the whole day at once',text:'For the demo, this button pushes all of the day\'s orders forward one step. Press it five times and every order reaches "Paid out".'},
+ {tab:'today',sel:'[data-t=replay]',title:'7. Run it again any time',text:'"Replay this day" puts every order on this day back to Unshipped, so you can show the flow again from the start.'},
+ {tab:'weekly',sel:'main .card',title:'8. Weekly report',text:'Orders, sales, what Walmart really paid, product cost, warehouse and profit for each week. Click a week to see its days.'},
+ {tab:'payouts',sel:'[data-t=ptoggle]',title:'9. Payouts: simple or detailed',text:'"Simple" explains each Walmart deposit in plain words. "Detailed" shows every fee line and proves the deposit adds up to the cent.'},
+ {tab:'profit',sel:'[data-t=share]',title:'10. Your profit share',text:'Type the agency\'s percentage here to see what the agency earns and what the client keeps. It is blank on purpose, is not saved, and the client never sees this box.'},
+ {tab:'today',sel:'[data-t=preview]',title:'11. See what your client sees',text:'This switches to the read-only client view, so you can check exactly what the store owner will see.'},
+ {tab:'today',sel:'[data-t=guide]',title:'You are ready',text:'That is the whole flow. Press Guide whenever you want this walkthrough again.'}];
+const TOUR_CL=[
+ {title:'Welcome to your store dashboard',text:'This quick tour shows where to see every order, each week\'s results, your Walmart payouts and your profit. Use Next, or Esc to leave. The Guide button replays it.'},
+ {tab:'today',sel:'[data-t=date]',title:'1. Pick a day',text:'See every Walmart order for any day in August 2026.'},
+ {tab:'today',sel:'[data-t=pipeline]',title:'2. Where your orders are',text:'Each order moves through six steps: Unshipped, Purchased, At the warehouse, Shipped, Delivered, Paid out. The numbers show how many orders are at each step. Click a step to filter.'},
+ {tab:'today',sel:'tbody tr',title:'3. Every detail of each order',text:'The customer, product, sale, what it cost to buy, the warehouse fee and the tracking number. The coloured tags show where each figure comes from.'},
+ {tab:'weekly',sel:'main .card',title:'4. Weekly report',text:'Orders, sales, money received from Walmart, costs and profit, week by week.'},
+ {tab:'payouts',sel:'[data-t=ptoggle]',title:'5. Your Walmart payouts',text:'"Simple" explains each deposit in plain words. "Detailed" shows every fee so you can check it.'},
+ {tab:'profit',sel:'main .card',title:'6. Your profit',text:'Sales, fees, product cost and warehouse cost, ending in your net profit for the month.'},
+ {tab:'today',sel:'[data-t=guide]',title:'You are ready',text:'Press Guide whenever you want this tour again.'}];
+const cred=()=>S.pick==='client'?'client':'adeel';
+const TOUR_LOGIN=[
+ {sel:'.picks',click:1,title:'Step 1: choose your view',text:'Click "Agency view" if you are Adeel, or "Client view" to see what the store owner sees.'},
+ {sel:'#em',type:1,until:()=>$('#em')&&$('#em').value.trim().toLowerCase()===cred(),title:'Step 2: type your username',text:()=>'Type  '+cred()+'  in this box.'},
+ {sel:'#pw',type:1,until:()=>$('#pw')&&$('#pw').value===cred(),title:'Step 3: type your password',text:()=>'Type  '+cred()+'  here too. The password is the same as the username.'},
+ {sel:'#lb',click:1,title:'Step 4: sign in',text:'Click here. A short tour of the screen starts right after you sign in.'}];
+let T=null;
+function startLoginTour(){T={i:0,steps:TOUR_LOGIN,login:true};$('#tour').classList.remove('hide');showStep(0)}
+document.addEventListener('input',()=>{if(T&&T.login){const s=T.steps[T.i];if(s&&s.until&&s.until())next()}});
+const tourKey=()=>'wm_tour_'+view();
+function maybeTour(){if(T&&T.login)endTour();let seen=false;try{seen=localStorage.getItem(tourKey())==='1'}catch(e){}if(!seen)startTour()}
+function startTour(){S.edit=null;T={i:0,steps:isAgency()?TOUR_AG:TOUR_CL,h:null};$('#tour').classList.remove('hide');showStep(0)}
+function endTour(){if(T&&!T.login){try{localStorage.setItem(tourKey(),'1')}catch(e){}}T=null;const t=$('#tour');t.classList.add('hide');t.innerHTML=''}
+function tourAfterAction(){if(!T)return;const s=T.steps[T.i];if(s&&s.click&&T.waiting){clearTimeout(T.adv);T.adv=setTimeout(()=>{if(T&&T.steps[T.i]===s){next()}},250)}}
+function next(){if(!T)return;if(T.i>=T.steps.length-1){endTour();return}showStep(T.i+1)}
+function back(){if(!T||T.i===0)return;showStep(T.i-1,-1)}
+async function showStep(i,dir){
+  T.i=i;T.waiting=false;const s=T.steps[i];
+  if(s.tab&&S.tab!==s.tab){S.tab=s.tab;S.edit=null;renderApp()}
+  if(s.sel){
+    let el=null;for(let k=0;k<20&&!el;k++){el=document.querySelector(s.sel);if(!el)await new Promise(r=>setTimeout(r,100));if(!T||T.i!==i)return}
+    if(!el){if(s.optional){if(dir===-1)return back();return next()}}
+    if(el){el.scrollIntoView({block:'center',behavior:'instant'});await new Promise(r=>setTimeout(r,60));if(!T||T.i!==i)return}
+  }
+  T.waiting=!!s.click;draw();
+}
+function draw(){
+  if(!T)return;const s=T.steps[T.i],root=$('#tour');const el=s.sel?document.querySelector(s.sel):null;
+  const W=innerWidth,H=innerHeight,mob=W<=700,n=T.steps.length;
+  let html='',hole=null;
+  if(el){const r=el.getBoundingClientRect(),p=7;hole={x:Math.max(0,r.left-p),y:Math.max(0,r.top-p),w:Math.min(W,r.width+p*2),h:Math.min(H,r.height+p*2)};
+    const m=(x,y,w,h)=>`<div class="m" style="left:${x}px;top:${y}px;width:${Math.max(0,w)}px;height:${Math.max(0,h)}px"></div>`;
+    html+=m(0,0,W,hole.y)+m(0,hole.y+hole.h,W,H-hole.y-hole.h)+m(0,hole.y,hole.x,hole.h)+m(hole.x+hole.w,hole.y,W-hole.x-hole.w,hole.h);
+    if(!s.click&&!s.type)html+=`<div class="m" style="left:${hole.x}px;top:${hole.y}px;width:${hole.w}px;height:${hole.h}px;background:transparent"></div>`;
+    html+=`<div class="ring" style="left:${hole.x}px;top:${hole.y}px;width:${hole.w}px;height:${hole.h}px"></div>`;
+    if(s.type)html+=`<div class="click" style="left:${Math.min(W-150,hole.x)}px;top:${hole.y>40?hole.y-30:hole.y+hole.h+6}px">Type here \u2193</div>`;
+    if(s.click)html+=`<div class="click" style="left:${Math.min(W-110,hole.x+hole.w/2-45)}px;top:${hole.y>40?hole.y-30:hole.y+hole.h+6}px">Click here ↓</div>`;
+  }else html+=`<div class="m" style="inset:0"></div>`;
+  html+=`<div class="pop" id="pop"><h3>${esc(s.title)}</h3><p>${esc(typeof s.text==='function'?s.text():s.text)}</p><div class="ft"><span class="dots">${T.i+1} of ${n}</span>${T.i?'<button class="btn sm" id="tb">Back</button>':''}<button class="btn sm" id="ts">Skip</button><button class="btn pri sm" id="tn">${T.i===n-1?'Finish':((s.click||s.type)?'Skip this step':'Next')}</button></div></div>`;
+  html+='<svg class="ar" id="ar" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffd24a"/></marker></defs></svg>';
+  root.innerHTML=html;
+  const pop=$('#pop'),pw=pop.offsetWidth,ph=pop.offsetHeight;let px,py;
+  if(!hole){px=(W-pw)/2;py=(H-ph)/2}
+  else{px=Math.min(Math.max(12,hole.x+hole.w/2-pw/2),W-pw-12);
+    if(H-(hole.y+hole.h)>ph+50)py=hole.y+hole.h+46;else if(hole.y>ph+50)py=hole.y-ph-46;else py=Math.max(12,H-ph-14)}
+  if(!mob){pop.style.left=px+'px';pop.style.top=py+'px'}
+  if(hole&&!mob){
+    const below=py>hole.y,ax=Math.min(Math.max(px+30,hole.x+hole.w/2),px+pw-30),ay=below?py:py+ph;
+    const tx=Math.min(Math.max(hole.x+hole.w/2,hole.x+8),hole.x+hole.w-8),ty=below?hole.y+hole.h+3:hole.y-3;
+    if(Math.abs(ay-ty)>8){const cx=(ax+tx)/2+(ax<tx?-40:40),cy=(ay+ty)/2;
+      $('#ar').insertAdjacentHTML('beforeend',`<path d="M${ax} ${ay} Q ${cx} ${cy} ${tx} ${ty}" fill="none" stroke="#ffd24a" stroke-width="3.5" stroke-linecap="round" marker-end="url(#ah)"/>`)}
+  }
+  $('#tn').onclick=()=>next();$('#ts').onclick=()=>endTour();const b=$('#tb');if(b)b.onclick=()=>back();
+  if(s.click&&el){const h=()=>{T&&(T.waiting=true)};el.addEventListener('click',h,{once:true,capture:true})}
+  if(!s.type)$('#tn').focus({preventScroll:true});
+}
+let rz=0;addEventListener('resize',()=>{cancelAnimationFrame(rz);rz=requestAnimationFrame(()=>T&&draw())});
+addEventListener('scroll',()=>{if(!T)return;cancelAnimationFrame(rz);rz=requestAnimationFrame(()=>T&&draw())},{passive:true});
+
+boot();
+</script>
+</body>
+</html>
