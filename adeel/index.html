@@ -131,77 +131,55 @@ td.n,th.n{text-align:right}tr.tot td{font-weight:700;border-top:2px solid var(--
 .dc .pay{display:flex;gap:14px;align-items:center;margin-top:16px;font-size:.84rem}.dc .qr{width:78px;height:78px;border:2px dashed #1b9aa0;display:grid;place-items:center;font-size:.62rem;color:#1b9aa0;text-align:center}.dc .sg{margin-top:26px;font:italic 1.5rem Georgia,serif;color:#152a4e}.dc .ft{margin-top:18px;border-top:1px solid #d6dbe5;padding-top:8px;font-size:.72rem;color:#6b7a99}.dc .ph{background:#fff6d6;padding:0 3px;border-radius:2px}
 @media(max-width:700px){.fa{grid-template-columns:1fr}.fa-side{flex-direction:row;overflow-x:auto}.fa-logo{display:none}.dc{padding:20px 16px}.dc .two{grid-template-columns:1fr}}
 @media print{body.fa-printing>*:not(.fa-printwrap){display:none!important}body.fa-printing .fa-bar{display:none}body.fa-printing .fa-doc{position:static;background:none;padding:0}}
+
+.cards.one{display:block;max-width:560px;margin:0 auto}.perorder{background:#fff7d6;border:1px solid #e6cf7a;border-radius:10px;padding:10px 14px;margin:6px 0 12px;font-size:.95rem}
+.cmpbtns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:22px 0}.alt2{border:2px solid var(--teal);background:#fff;color:var(--teal);border-radius:10px;padding:12px 20px;font:inherit;font-weight:700;cursor:pointer}.alt2:hover{background:var(--teal);color:#fff}
+.cmpw{overflow-x:auto}.cmpt{min-width:640px}.cmpt th,.cmpt td{vertical-align:middle;text-align:center}.cmpt td:first-child,.cmpt th:first-child{text-align:left}.cmpt td.y{color:#1b7a3d;font-weight:800;font-size:1.1rem}.cmpt td.n{color:#9a4b3c;font-size:.8rem}.cmpt .hi{background:#f2f8e4}.cmpt .payb{margin:0;padding:10px 12px;font-size:.9rem}
+.ticks.two1{columns:2;column-gap:28px}.ticks.two1 li{break-inside:avoid}
+.calc .cf{margin:14px 0}.calc label{display:block;font-weight:600;margin-bottom:6px}.calc input[type=range]{width:100%}.calc input[type=number]{font:inherit;padding:10px 12px;border:1px solid #BDB9AC;border-radius:8px;width:140px}.calc small{color:var(--muted)}
+.cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:16px 0}.cg>div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}.cg small{display:block}.cg b{display:block;font-size:1.3rem}.cg span{font-size:.8rem;color:var(--muted)}
+.finalcta{text-align:center;margin:30px 0 0}
+.nudge{position:relative!important;animation:ndp 1.3s infinite}.nudge::after{content:"\261D  Click here";position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:8px;background:#ffd24a;color:#3a2b00;font-weight:800;font-size:.72rem;padding:3px 10px;border-radius:99px;white-space:nowrap;z-index:9;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.3);font-family:Arial,sans-serif;text-transform:none;letter-spacing:0}.nudge.up::after{top:auto;bottom:100%;margin:0 0 8px;content:"Tap here  \261F"}.nudge.rt::after{left:100%;top:50%;transform:translateY(-50%);margin:0 0 0 8px;content:"\261C  Click here"}
+@keyframes ndp{0%{box-shadow:0 0 0 0 rgba(255,210,74,.9)}70%{box-shadow:0 0 0 12px rgba(255,210,74,0)}100%{box-shadow:0 0 0 0 rgba(255,210,74,0)}}
+@media(max-width:760px){.ticks.two1{columns:1}.nudge.rt::after{left:50%;top:100%;transform:translateX(-50%);margin:8px 0 0}}
+@media(prefers-reduced-motion:reduce){.nudge{animation:none}}
 </style></head><body>
 <header class="hero"><div class="hero-in"><div>
 <p class="when">Prepared for Adeel by Murtaza Mustafa</p>
 <h1>Your Walmart and Temu stores on one screen</h1>
-<p>Every order, fee, refund, payout and profit worked out for you, from 1 January 2027. Try the working demo first, then pick the package that fits and pay in dollars or rupees.</p>
-<button type="button" class="cta" data-open="">Pay now</button><a class="cta alt" href="/adeel/portal">Open the live demo</a><a class="cta alt" href="/adeel/portal?p=temu">Open the Temu demo</a>
-<p class="sub"><a href="#packages">Read the packages first</a> &nbsp;·&nbsp; <a href="#premium-demos">See the Premium demos</a></p></div>
-<div class="slip"><h3>Fixed prices, one time</h3><dl><dt>Starter</dt><dd>PKR 120,000 <small>or $425</small></dd><dt>Growth</dt><dd>PKR 160,000 <small>or $580</small></dd><dt>Premium</dt><dd>PKR 240,000 <small>or $870</small></dd></dl><small>Covers your 1 Walmart and 8 Temu stores. Pay in rupees or dollars. Monthly maintenance is shown below. First month is free.</small></div></div></header>
+<p>This is what running your business looks like from 1 January 2027: every order, fee, refund, payout and profit worked out for you, across all 9 stores. Read through a normal day, try the demos, and the price is at the very end.</p>
+<a class="cta" href="#day">See your day with the system</a><a class="cta alt" href="/adeel/portal">Open the Walmart demo</a><a class="cta alt" href="/adeel/portal?p=temu">Open the Temu demo</a>
+<p class="sub"><a href="#features">Everything it does</a> &nbsp;&middot;&nbsp; <a href="#premium-demos">Phone, hours and finance demos</a> &nbsp;&middot;&nbsp; <a href="#pricing">Price</a></p></div>
+<div class="slip"><h3>What changes for you</h3><dl><dt>Orders</dt><dd>Pulled in for you</dd><dt>Refunds</dt><dd>Caught, not missed</dd><dt>Label costs</dt><dd>Checked on every order</dd><dt>Month-end</dt><dd>Closing report ready</dd><dt>Profit</dt><dd>Per order, per store</dd></dl><small>Built and tested on your real August 2026 Walmart orders and your real November 2026 Temu reports.</small></div></div></header>
 <main>
 
-<h2 id="packages">Choose your package</h2>
-<p class="lede">All prices are one-time. You can pay in Pakistani rupees (PKR) or US dollars (USD), and both prices are shown. All three packages cover your 1 Walmart and 8 Temu accounts and work on laptop and desktop. Premium also adds the Android and iPhone app, the employee hours tracker and the finance system. The cards show exactly what each package leaves out.</p>
+<h2 id="day">A normal day, once the system is running</h2>
+<p class="lede">Here is what your day looks like. Every example below comes from your own files.</p>
+<ol class="steps">
+<li><div><h3>8:00 am. You open one screen</h3><p>Yesterday's orders from your Walmart store and all 8 Temu stores are already there. Nobody copied anything. Each order shows where it is: bought, at the warehouse, shipped, delivered or paid out.</p></div></li>
+<li><div><h3>9:00 am. Tasmia and Imran work from the list</h3><p>Tasmia enters what she paid for the product and the order moves on with one click. The warehouse tracking is added the same way. Your clients can watch it on their own read-only screen.</p></div></li>
+<li><div><h3>Midday. The system tells you what went wrong</h3><p>In just the first five days of November, Temu refunded 8 orders worth $105.45, and none of them was marked in your sheet. On those same days Temu's label price differed from the sheet's on every order checked. The system lists each one, so profit is never overstated.</p></div></li>
+<li><div><h3>Afternoon. Money is matched, not guessed</h3><p>When Temu or Walmart sends a payout, it is matched to the orders it paid for. A fee, a refund or a shortfall that does not add up is flagged straight away.</p></div></li>
+<li><div><h3>Evening. You check your phone</h3><p>Profit for today, your team's hours, the invoice you sent a client. All in the app on your phone.</p></div></li>
+<li><div><h3>Month-end. The closing report is already there</h3><p>Your October closing needed orders, 3PL, labels, inventory, refunds and subscriptions put together by hand. With the system it is a screen: Infinity Trend's October gross profit of $1,761.96 and Jupiter Mart's $3,665.04 appear on their own.</p></div></li>
+</ol>
 
-<div class="cards">
-<div class="card"><h3>Starter</h3><p class="for">The full system for Walmart and Temu, with automatic order pulling.</p><div class="price">PKR 120,000</div><p class="usd">or $425</p><p class="once">One-time price</p>
-<ul>
-<li><b>Walmart and Temu</b> in one portal, on laptop and desktop</li>
-<li>Starts from <b>January 2027</b> data</li>
-<li><b>Walmart and Temu orders pulled in automatically</b>, every day, for every store</li>
-<li>Walmart payouts and Temu transaction reports are read by the system, with step-by-step instructions included</li>
-<li>Profit per order, payouts, weekly and monthly reports</li>
-<li>Two shared logins: one for your team, one view-only for your clients</li>
-</ul>
-<div class="miss"><h4>Not in Starter</h4><ul>
-<li><span class="chip">Growth</span> Email alerts for refunds and wrong costs</li>
-<li><span class="chip">Growth</span> Automatic payout matching</li>
-<li><span class="chip">Growth</span> Bank reconciliation</li>
-<li><span class="chip">Growth</span> Individual logins for each team member</li>
-<li><span class="chip">Growth</span> Quarterly and annual reports for each store</li>
-<li><span class="chip p">Premium</span> Android and iPhone app</li>
-<li><span class="chip p">Premium</span> Employee working-hours tracker</li>
-<li><span class="chip p">Premium</span> Invoices, receipts, expenses and company profit and loss</li>
-<li><span class="chip p">Premium</span> Full 2026 backup</li></ul></div>
-<button type="button" class="payb" data-open="starter">Choose Starter</button></div>
-
-<div class="card"><h3>Growth</h3><p class="for">The system checks the work for you and warns you by email when something is wrong.</p><div class="price">PKR 160,000</div><p class="usd">or $580</p><p class="once">One-time price</p>
-<ul>
-<li>Everything in Starter</li>
-<li><b>Email alerts</b> for missed refunds, wrong costs and missing figures</li>
-<li><b>Payout matching</b>: every payout is checked against its orders, so fees, refunds and shortfalls are caught</li>
-<li><b>Bank reconciliation</b>: your payouts matched against your bank statement</li>
-<li><b>Individual login for each team member</b>, each with their own access view</li>
-<li><b>Quarterly and annual report</b> for each store</li>
-<li>Monthly report sent by email</li>
-</ul>
-<div class="miss"><h4>Not in Growth: added in Premium</h4><ul>
-<li><span class="chip p">Premium</span> Android and iPhone app</li>
-<li><span class="chip p">Premium</span> Employee working-hours tracker</li>
-<li><span class="chip p">Premium</span> Invoices, receipts, expenses and company profit and loss</li>
-<li><span class="chip p">Premium</span> Full 2026 backup</li></ul></div>
-<button type="button" class="payb" data-open="growth">Choose Growth</button></div>
-
-<div class="card top"><span class="tag">Most complete</span><h3>Premium</h3><p class="for">Everything in Growth, plus three Premium features.</p><div class="price">PKR 240,000</div><p class="usd">or $870</p><p class="once">One-time price</p>
-<ul>
-<li>Everything in Growth</li>
-<li><b>1. Android and iPhone app</b>: your whole system in your pocket</li>
-<li><b>2. Employee working-hours tracker</b>: clock in, clock out, weekly timesheets</li>
-<li><b>3. Finance system</b>: client invoices, receipts and expense recording, with your company profit and loss</li>
-<li>Full 2026 backup: all your stores' 2026 data loaded into the system</li>
-</ul>
-<p class="seedemo"><a href="#premium-demos">See all three Premium demos &darr;</a></p>
-<button type="button" class="payb" data-open="premium">Choose Premium</button></div>
-</div>
-
+<h2 id="features">Everything you get</h2>
+<p class="lede">This is the complete system. Every item below is part of the top package, and the price section at the end shows the smaller options.</p>
+<div class="box"><h3>Your orders and profit</h3><ul class="ticks two1"><li><b>Walmart and Temu orders pulled in automatically</b>, every day, for every store</li><li>Profit on every order: what the buyer paid, Temu or Walmart's fee, the label, the product cost and the warehouse fee</li><li>The steps every order goes through, from unshipped to paid out</li><li>Weekly and monthly reports, per store and for all stores together</li><li>Quarterly and annual reports for each store</li><li>Monthly report sent to your email</li></ul></div>
+<div class="box"><h3>Checks that protect your money</h3><ul class="ticks two1"><li><b>Email alerts</b> for missed refunds, wrong costs and missing figures</li><li><b>Payout matching</b>: every payout checked against its orders</li><li><b>Bank reconciliation</b>: payouts matched against your bank statement</li><li>Label costs compared with what Temu really charged</li></ul></div>
+<div class="box"><h3>Your team and clients</h3><ul class="ticks two1"><li><b>An individual login for each team member</b>, each with their own access view</li><li>A read-only view for your own clients</li><li>Training for Tasmia and Imran</li></ul></div>
+<div class="box"><h3>The three extras in the top package</h3><ul class="ticks two1"><li><b>Android and iPhone app</b>: your whole system in your pocket</li><li><b>Employee working-hours tracker</b>: clock in, clock out, weekly timesheets</li><li><b>Finance system</b>: client invoices, receipts, expenses and your company profit and loss</li><li><b>Full 2026 backup</b>: all your stores' 2026 data loaded into the system</li></ul></div>
 <div class="disc"><b>How the mobile apps work (Premium only)</b>
 Android: you download an APK file and install it. It is not on the Play Store, and your phone will ask you to allow installing from outside the Play Store. iPhone: it is not on the App Store. You open the portal in Safari, tap Share, then Add to Home Screen, and it sits on your phone like an app. Starter and Growth work on laptop and desktop in the browser.</div>
 
-<div class="box"><h3>Included with every package</h3><div class="two"><ul class="ticks"><li>Setup of your current 1 Walmart and 8 Temu accounts</li><li>Laptop and desktop access in your browser</li><li>Training for Tasmia and Imran</li><li>Read-only access for your own clients</li></ul><ul class="ticks"><li>First month of maintenance is free</li><li>One small free update every month</li><li>14-day money-back guarantee (below)</li></ul></div></div>
 
-<h2 id="premium-demos">See the Premium features</h2>
-<p class="lede">Premium adds three things: the phone app, the employee hours tracker and the finance system. Try each one below. The figures are examples built on your August 2026 totals, and nothing you press here is saved.</p>
+<h2 id="live-demos">Try the working system</h2>
+<p class="lede">These two demos use your real data. Sign in with the details shown on the sign-in screen and a short guided tour starts. Walmart uses your August 2026 orders. Temu uses 1 to 5 November 2026, the days where every order has its cost.</p>
+<div class="box" style="text-align:center"><a class="cta" href="/adeel/portal">Open the Walmart demo</a> <a class="cta" href="/adeel/portal?p=temu">Open the Temu demo</a><p class="note" style="margin-top:12px">A Back to packages button at the top of each demo brings you back here.</p></div>
+
+<h2 id="premium-demos">Try the phone app, hours tracker and finance system</h2>
+<p class="lede">These are the three extras in the top package. Click the glowing buttons to try each one. The figures are examples built on your August 2026 totals, and nothing you press here is saved.</p>
 <div class="tabsx" id="pd-tabs" role="tablist"><button type="button" class="on" data-t="app" role="tab" aria-selected="true">1. Phone app</button><button type="button" data-t="hours" role="tab" aria-selected="false">2. Hours tracker</button><button type="button" data-t="fin" role="tab" aria-selected="false">3. Invoices, receipts and profit and loss</button></div>
 
 <div class="pd box" id="pd-app"><div class="pd-app">
@@ -222,11 +200,17 @@ Android: you download an APK file and install it. It is not on the Play Store, a
 <p class="note">Same look and feel as the finance app I built for Huzaifa Enterprises. The figures are examples built on your August 2026 totals, and the company name, address and payment details in the documents are placeholders you fill in once under Settings. Nothing here is saved.</p>
 <div class="fa-doc" id="fa-doc" hidden></div></div>
 
-<h2>Monthly maintenance</h2>
-<p class="lede">Keeps the system running, safe and up to date. Your first month is free.</p>
-<div class="box"><table><tr><th>Your size</th><th class="r">Per month</th></tr><tr><td>Up to 10 stores</td><td class="r"><b>PKR 20,000</b></td></tr><tr><td>Up to 15 stores</td><td class="r"><b>PKR 30,000</b></td></tr><tr><td>Up to 20 stores</td><td class="r"><b>PKR 40,000</b></td></tr><tr><td>More than 20 stores</td><td class="r">Agreed with you</td></tr></table>
-<p class="note">Maintenance covers watching the system, fixing problems, keeping up when Walmart or Temu change their report formats, and backups.</p></div>
-<div class="box"><h3>Adding a new store later</h3><p style="margin:0">Connecting each new store account to the system costs <b>PKR 10,000 per store</b>, one time.</p></div>
+
+<h2>Our promise: 14 days, 100% refundable</h2>
+<div class="guar"><h3>If it does not work as shown in the demo, you get all your money back.</h3><p>For 14 days after delivery, anything that breaks is fixed within 24 to 48 hours. If the system still does not work the way the demo shows, you get 100% of what you paid back.</p><p style="margin:0;font-size:.95rem;opacity:.85">This applies when the API keys, access and reports I asked for were provided, and the problem is reported within the 14 days.</p></div>
+
+<h2>How we start</h2>
+<ol class="steps">
+<li><div><h3>Pay the 50% advance</h3><p>Press Pay now at the bottom of this page, choose your package, then choose dollars or rupees. You get an invoice with a QR code to pay. The other 50% is paid before delivery, after you have seen it working.</p></div></li>
+<li><div><h3>You give me access</h3><p>Your Walmart API keys, plus access for your Temu stores (Temu Seller Center and its partner API token), so orders can be pulled in automatically. I will send you a private, safe way to share them. Please do not send keys by chat or email.</p></div></li>
+<li><div><h3>I build it, you see it working</h3><p>Delivery takes 10 to 15 working days after the advance, the access and your reports are with me. Training for Tasmia and Imran follows.</p></div></li>
+</ol>
+
 
 <h2>One free update every month</h2>
 <p class="lede">Each month you can ask for one small change, free. Here are six examples of what counts as a small change:</p>
@@ -241,18 +225,41 @@ Android: you download an APK file and install it. It is not on the Play Store, a
 <div class="disc"><b>Please note</b>
 A free update means a change that takes me a short while and uses data the system already has. New screens, new data sources, new store platforms, new automations, or anything that changes how the system works are quoted separately before I start. One free update a month does not carry over if it is not used. I will tell you whether a request is a free update or a new feature before I begin.</div>
 
-<h2>Our promise: 14 days, 100% refundable</h2>
-<div class="guar"><h3>If it does not work as shown in the demo, you get all your money back.</h3><p>For 14 days after delivery, anything that breaks is fixed within 24 to 48 hours. If the system still does not work the way the demo shows, you get 100% of what you paid back.</p><p style="margin:0;font-size:.95rem;opacity:.85">This applies when the API keys, access and reports I asked for were provided, and the problem is reported within the 14 days.</p></div>
 
-<h2>How we start</h2>
-<ol class="steps">
-<li><div><h3>Choose a package and pay the 50% advance</h3><p>Press Pay now, choose your package, then choose dollars or rupees. You get an invoice with a QR code to pay. The other 50% is paid before delivery, after you have seen it working.</p></div></li>
-<li><div><h3>You give me access</h3><p>Your Walmart API keys, plus access for your Temu stores (Temu Seller Center and its partner API token), so orders can be pulled in automatically. I will send you a private, safe way to share them. Please do not send keys by chat or email.</p></div></li>
-<li><div><h3>I build it, you see it working</h3><p>Delivery takes 10 to 15 working days after the advance, the access and your reports are with me. Training for Tasmia and Imran follows.</p></div></li>
-</ol>
+<h2 id="pricing">Your price</h2>
+<p class="lede">Everything you have just seen is one package. You pay once to set it up, there is no monthly maintenance fee, and from the first month you pay 25 cents for each order the system handles.</p>
+<div class="cards one"><div class="card top"><span class="tag">Everything you have seen</span><h3>Premium</h3><p class="for">The complete system: all the checks, the app, the hours tracker and the finance system.</p><div class="price">PKR 120,000</div><p class="usd">or $435</p><p class="once">One-time setup, for your 1 Walmart and 8 Temu stores</p>
+<div class="perorder"><b>+ $0.25 per order</b> (about PKR 70), billed monthly from the first month, for every connected store. No monthly maintenance fee.</div>
+<ul><li>Setup of your 1 Walmart and 8 Temu stores included</li><li>One small free update every month</li><li>14-day money-back guarantee</li><li>Training for Tasmia and Imran</li></ul>
+<button type="button" class="payb" data-open="premium">Choose Premium</button></div></div>
+<div class="cmpbtns"><button type="button" class="alt2" data-cmp="1">Looking for something cheaper?</button><button type="button" class="alt2" data-more="1">Need more than this?</button></div>
+<div class="box" id="more" hidden><h3>Need more than Premium?</h3><p style="margin:0">More stores, another platform such as Amazon or TikTok Shop, or a feature of your own: tell me what you need and I will quote it separately. Adding one more store to the system later costs <b>PKR 10,000</b>, one time.</p></div>
+<div id="cmp" hidden><h3 style="margin:26px 0 8px">Compare the three packages</h3><div class="wrap cmpw"><table class="cmpt"><thead><tr><th></th><th>Starter</th><th>Growth</th><th class="hi">Premium</th></tr></thead><tbody>
+<tr><td>One-time setup</td><td><b>PKR 60,000</b><br><small>or $212.50</small></td><td><b>PKR 80,000</b><br><small>or $290</small></td><td class="hi"><b>PKR 120,000</b><br><small>or $435</small></td></tr>
+<tr><td>Per order, from the first month</td><td>$0.25</td><td>$0.25</td><td class="hi">$0.25</td></tr>
+<tr><td>Walmart and Temu orders pulled in automatically</td><td class="y">&#10003;</td><td class="y">&#10003;</td><td class="y hi">&#10003;</td></tr>
+<tr><td>Profit per order, payouts, weekly and monthly reports</td><td class="y">&#10003;</td><td class="y">&#10003;</td><td class="y hi">&#10003;</td></tr>
+<tr><td>Logins</td><td>2 shared</td><td>One for each person</td><td class="hi">One for each person</td></tr>
+<tr><td>Email alerts for refunds and wrong costs</td><td class="n">Not included</td><td class="y">&#10003;</td><td class="y hi">&#10003;</td></tr>
+<tr><td>Automatic payout matching</td><td class="n">Not included</td><td class="y">&#10003;</td><td class="y hi">&#10003;</td></tr>
+<tr><td>Bank reconciliation</td><td class="n">Not included</td><td class="y">&#10003;</td><td class="y hi">&#10003;</td></tr>
+<tr><td>Quarterly and annual reports for each store</td><td class="n">Not included</td><td class="y">&#10003;</td><td class="y hi">&#10003;</td></tr>
+<tr><td>Monthly report by email</td><td class="n">Not included</td><td class="y">&#10003;</td><td class="y hi">&#10003;</td></tr>
+<tr><td>Android and iPhone app</td><td class="n">Not included</td><td class="n">Not included</td><td class="y hi">&#10003;</td></tr>
+<tr><td>Employee working-hours tracker</td><td class="n">Not included</td><td class="n">Not included</td><td class="y hi">&#10003;</td></tr>
+<tr><td>Invoices, receipts, expenses, company profit and loss</td><td class="n">Not included</td><td class="n">Not included</td><td class="y hi">&#10003;</td></tr>
+<tr><td>Full 2026 backup</td><td class="n">Not included</td><td class="n">Not included</td><td class="y hi">&#10003;</td></tr>
+<tr><td>Laptop and desktop, training, free monthly update, 14-day guarantee</td><td class="y">&#10003;</td><td class="y">&#10003;</td><td class="y hi">&#10003;</td></tr>
+<tr><td></td><td><button type="button" class="payb" data-open="starter">Choose Starter</button></td><td><button type="button" class="payb" data-open="growth">Choose Growth</button></td><td class="hi"><button type="button" class="payb" data-open="premium">Choose Premium</button></td></tr>
+</tbody></table></div></div>
 
-<h2 id="demo">See it working, then start</h2>
-<div class="demo"><p>The demo is built on your real August 2026 orders. Choose Agency view to see what your team does, or Client view to see what your own clients see. The sign-in screen tells you exactly what to type, and a short guided tour starts after you sign in. A Back to packages button at the top brings you here.</p><a class="cta" href="/adeel/portal">Open the live demo</a><button type="button" class="cta lime" data-open="">Pay now</button></div>
+<div class="box calc"><h3>What it costs for your volume</h3><p class="note" style="margin-top:0">Move the slider to your number of orders in a month. The starting figures are your real numbers: about 3,500 Temu orders in November plus a typical Walmart month.</p>
+<div class="cf"><label for="c-o">Orders per month: <b id="c-ov"></b></label><input id="c-o" type="range" min="200" max="10000" step="50" value="3800"></div>
+<div class="cf"><label for="c-p">Profit you make per order, in dollars</label><input id="c-p" type="number" min="0.1" step="0.05" value="2.66"><small>Your real 1 to 5 November Temu profit was $2.66 per order. Walmart in August was $3.76.</small></div>
+<div class="cg"><div><small>Per-order fee each month</small><b id="c-fee"></b><span id="c-feep"></span></div><div><small>Your store profit each month</small><b id="c-prof"></b></div><div><small>The fee is this share of your profit</small><b id="c-pct"></b></div><div><small>One-time setup pays itself back in</small><b id="c-back"></b></div><div><small>Setup spread over your 9 stores</small><b>PKR 13,333 each</b><span>Premium, PKR 120,000 &divide; 9</span></div></div>
+<p class="note" style="margin-bottom:0">Compare with the cost of a mistake: Temu returned $105.45 to buyers in just five days and the sheet did not show it. The per-order fee covers watching the system, fixing problems, keeping up when Walmart or Temu change their reports, backups and your free monthly update.</p></div>
+<div class="box"><h3>Adding a new store later</h3><p style="margin:0">Connecting each new store account costs <b>PKR 10,000 per store</b>, one time. Its orders then count in the per-order fee like the others.</p></div>
+<div class="finalcta"><button type="button" class="cta" data-open="">Pay now and get started</button></div>
 
 </main>
 
@@ -263,7 +270,7 @@ A free update means a change that takes me a short while and uses data the syste
 (()=>{
 const U='https://qypzizczwdtrzwgirjns.supabase.co',A='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InF5cHppemN6d2R0cnp3Z2lyam5zIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQyMTg0MzgsImV4cCI6MjEwOTc5NDQzOH0.WVeFqO4iU6B-s49lKuFPtdLmBliHSfSt9VPMXOacRGs';
 const H={apikey:A,Authorization:'Bearer '+A},MAIL='murtazamustafaa02@gmail.com';
-const PK={starter:{n:'Starter',usd:425,pkr:120000},growth:{n:'Growth',usd:580,pkr:160000},premium:{n:'Premium',usd:870,pkr:240000}};
+const PK={starter:{n:'Starter',usd:212.5,pkr:60000},growth:{n:'Growth',usd:290,pkr:80000},premium:{n:'Premium',usd:435,pkr:120000}};
 const $=i=>document.getElementById(i),ov=$('pay'),box=$('pay-body');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=(n,d)=>n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -299,7 +306,7 @@ show(`<button type="button" class="link noprint" data-act="s2">&larr; Change how
 <tr><td><b>${p.n} package</b><br><span class="muted">Walmart and Temu operations system</span></td><td class="r">${money(cur,tot)}</td></tr>
 <tr><td>50% advance, due now</td><td class="r">${money(cur,due)}</td></tr>
 <tr><td>50% balance, due before delivery</td><td class="r">${money(cur,tot-due)}</td></tr></table>
-<div class="due"><span>Amount due now</span><b>${money(cur,due)}</b></div>${pay}
+<p class="muted" style="margin:10px 0 0">After setup: $0.25 per order handled, billed monthly from the first month. No monthly maintenance fee.</p><div class="due"><span>Amount due now</span><b>${money(cur,due)}</b></div>${pay}
 <p class="muted" style="margin:18px 0 0">After paying, please email a screenshot of the payment to ${MAIL} with invoice number ${esc(st.no)}. I will confirm it and we start.</p></div>
 <div id="paid-msg"></div>
 <div class="actions noprint"><button type="button" class="lime" data-act="paid">I have sent the payment</button><button type="button" class="sec" data-act="print">Print or save as PDF</button></div>`);
@@ -362,7 +369,7 @@ const FS={co:'Your Company Name',addr:'Street address, City, Country',em:'billin
 const B={sales:10298.15,fees:4169.96,product:3751.49,wh:1035.30};
 const gross=B.sales-B.fees-B.product-B.wh;
 const ex=[['Subscriptions',44.39],['Salaries',450],['Internet and office',60]];
-const inv=[{no:'INV-001',cl:'Client Store A',d:'Profit share, August 2026',amt:142.30,st:'Paid',rno:'REC-001'},{no:'INV-002',cl:'Client Store B',d:'Monthly service, August 2026',amt:300,st:'Due'}];
+const inv=[{no:'INV-001',cl:'Client Store A',d:'Profit share, August 2026',amt:1200,st:'Paid',rno:'REC-001'},{no:'INV-002',cl:'Client Store B',d:'Monthly service, August 2026',amt:300,st:'Due'}];
 let tab='dash',nextI=3,nextR=2;
 const fu=n=>'$'+Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 const exT=()=>ex.reduce((a,x)=>a+x[1],0),recd=()=>inv.filter(x=>x.st==='Paid').reduce((a,x)=>a+x.amt,0);
@@ -392,5 +399,24 @@ if(b.dataset.a==='pay'){inv[i].st='Paid';inv[i].rno='REC-'+String(nextR++).padSt
 if(b.dataset.a==='rec')faOpen(doc(i,'rec'))};
 $('fa-main').oninput=e=>{const m={'fs-co':'co','fs-ad':'addr','fs-em':'em','fs-pa':'pay'}[e.target.id];if(m)FS[m]=e.target.value};
 faDraw();
+})();
+
+/* pricing page extras */
+(()=>{const g=i=>document.getElementById(i);
+const cm=document.querySelector('[data-cmp]'),mo=document.querySelector('[data-more]');
+cm.onclick=()=>{const c=g('cmp');c.hidden=!c.hidden;cm.textContent=c.hidden?'Looking for something cheaper?':'Hide the comparison';if(!c.hidden)c.scrollIntoView({behavior:'smooth',block:'start'})};
+mo.onclick=()=>{g('more').hidden=!g('more').hidden};
+const R=282,usd=n=>'$'+n.toLocaleString('en-US',{maximumFractionDigits:0}),pk=n=>'PKR '+Math.round(n).toLocaleString('en-US');
+function calc(){const o=Number(g('c-o').value)||0,p=Number(g('c-p').value)||0,fee=o*0.25,prof=o*p;g('c-ov').textContent=o.toLocaleString('en-US');g('c-fee').textContent=usd(fee);g('c-feep').textContent='about '+pk(fee*R);g('c-prof').textContent=usd(prof);g('c-pct').textContent=prof>0?(fee/prof*100).toFixed(1)+'%':'-';const day=prof/30;g('c-back').textContent=day>0?(435/day<1?'under 1 day':Math.ceil(435/day)+' days')+' of profit':'-'}
+g('c-o').oninput=calc;g('c-p').oninput=calc;calc();
+/* click hints */
+const N=(el,c)=>{if(el){el.classList.add('nudge');if(c)el.classList.add(c)}},C=(sel,root)=>(root||document).querySelectorAll(sel).forEach(e=>e.classList.remove('nudge','up','rt'));
+const app=g('pd-app');N(app.querySelector('#ph-tabs [data-s=orders]'),'up');N(g('ph-dev').querySelector('[data-d=ios]'));
+app.addEventListener('click',e=>{if(e.target.closest('#ph-tabs button,#ph-dev button'))C('.nudge',app)});
+const hb=g('hr-btn'),ha=g('hr-appr');N(hb);hb.addEventListener('click',()=>{C('.nudge',g('pd-hours'));N(ha)});ha.addEventListener('click',()=>C('.nudge',g('pd-hours')));
+const fin=g('pd-fin'),fs={v:0,c:0,p:0};
+function fn(){C('.nudge',fin);if(!fs.v)N(fin.querySelector('.fa-side [data-v=inv]'),'rt');else if(!fs.c)N(g('fa-new'));else if(!fs.p)N(fin.querySelector('[data-a=pay]'))}
+fin.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.v==='inv')fs.v=1;if(b.id==='fa-new')fs.c=1;if(b.dataset.a==='pay')fs.p=1;setTimeout(fn,0)});
+g('pd-tabs').addEventListener('click',()=>setTimeout(fn,0));fn();
 })();
 </script></body></html>
