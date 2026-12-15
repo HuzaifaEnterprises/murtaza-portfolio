@@ -26,6 +26,9 @@ h1,h2,h3{line-height:1.2;margin:0}
 .btn:hover{border-color:var(--teal)}
 .btn.pri{background:var(--teal);border-color:var(--teal);color:#fff}.btn.pri:hover{background:var(--teal2)}
 .btn.sm{padding:5px 11px;font-size:.85rem;white-space:nowrap}
+a.btn{display:inline-block;text-decoration:none;color:var(--ink);line-height:1.4}
+a.btn.back{background:var(--tealbg);border-color:var(--teal);color:var(--teal2)}
+.backrow{margin:0 0 18px}
 .btn:disabled{opacity:.5;cursor:not-allowed}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #6aa9ff;outline-offset:2px}
 /* tabs */
@@ -195,6 +198,7 @@ async function signOut(){await sb.auth.signOut();Object.assign(S,{user:null,real
 function renderLogin(){
   const arrow='<svg viewBox="0 0 34 14"><path d="M1 7h28M24 2l6 5-6 5" fill="none" stroke="#0e7c86" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   $('#root').innerHTML=`<div class="login">
+  <p class="backrow"><a class="btn sm back" href="/adeel#packages">← Back to packages and prices</a></p>
   <h1>Walmart Operations Portal</h1>
   <p class="lead">One screen for every order: from unshipped on Walmart, through the sourcing platform and the 3PL warehouse, to delivered and paid out.</p>
   <div class="steps3"><span><b>1</b>Choose your view</span>${arrow}<span><b>2</b>Sign in</span>${arrow}<span><b>3</b>Follow the guided tour</span></div>
@@ -233,6 +237,7 @@ function renderApp(){
    <div class="brand">Walmart Operations Portal<small>August 2026 · real data</small></div>
    <span class="pill ${ag?'':'blue'}" id="rolepill">${ag?'Agency view':'Client view'}${S.preview?' (preview)':''}</span>
    <div class="sp"></div>
+   <a class="btn sm back" href="/adeel#packages">← Back to packages</a>
    ${S.realRole==='agency'?`<button class="btn sm" data-act="preview" data-t="preview">${S.preview?'Back to agency view':'Preview as client'}</button>`:''}
    <button class="btn sm" data-act="guide" data-t="guide">❓ Guide</button>
    <button class="btn sm" data-act="out">Sign out</button></div>

@@ -1,94 +1,145 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Adeel | Your store on autopilot</title><link rel="icon" href="/assets/favicon.svg"><style>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Adeel | Your stores on autopilot: packages and demo</title><link rel="icon" href="/assets/favicon.svg"><style>
 @font-face{font-family:"Schibsted Grotesk";font-weight:400 900;font-display:swap;src:url(/assets/fonts/schibsted-grotesk.woff2) format("woff2")}
 @font-face{font-family:"Source Sans 3";font-weight:200 900;font-display:swap;src:url(/assets/fonts/source-sans-3.woff2) format("woff2")}
 :root{--teal:#0B3048;--pearl:#F2F0E9;--lime:#B9F12F;--ink:#0B3048;--muted:#4A6475;--line:#DDD9CD}
 *{box-sizing:border-box}[hidden]{display:none!important}html{scroll-behavior:smooth}
 body{margin:0;background:var(--pearl);color:var(--ink);font:400 18px/1.55 "Source Sans 3",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-h1,h2,h3,legend,.s b,.slip b{font-family:"Schibsted Grotesk",system-ui,sans-serif;letter-spacing:-.02em}
+h1,h2,h3,.price,.slip b{font-family:"Schibsted Grotesk",system-ui,sans-serif;letter-spacing:-.02em}
 h1{font-size:clamp(2.1rem,5.2vw,3.5rem);font-weight:600;line-height:1.06;margin:0 0 20px;text-wrap:balance}
-h2{font-size:clamp(1.6rem,3.4vw,2.2rem);font-weight:600;line-height:1.15;margin:88px 0 8px}h3{font-size:1.15rem;margin:0 0 6px}p{margin:0 0 12px;max-width:62ch}a{color:var(--ink)}
-.hero{background:var(--teal);color:var(--pearl)}.hero a{color:var(--teal)}
+h2{font-size:clamp(1.6rem,3.4vw,2.2rem);font-weight:600;line-height:1.15;margin:88px 0 8px;scroll-margin-top:24px}h3{font-size:1.15rem;margin:0 0 6px}p{margin:0 0 12px;max-width:62ch}a{color:var(--ink)}
+.hero{background:var(--teal);color:var(--pearl)}
 .hero-in{max-width:1040px;margin:auto;padding:72px 24px;display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:center}
 .when{font-size:.95rem;font-weight:600;margin:0 0 20px}.hero .when{color:var(--lime)}
-.cta{display:inline-block;margin-top:16px;background:var(--lime);padding:14px 26px;border-radius:8px;font-weight:700;text-decoration:none}
+.cta{display:inline-block;margin:16px 12px 0 0;background:var(--lime);color:var(--teal);padding:14px 26px;border-radius:8px;font-weight:700;text-decoration:none}
+.cta.alt{background:transparent;color:var(--pearl);border:2px solid var(--pearl);padding:12px 24px}
+.cta:hover{filter:brightness(1.08)}
 .slip{background:#fff;color:var(--ink);border-radius:6px;padding:26px 28px;box-shadow:0 30px 60px #0005}
 .slip h3{border-bottom:2px solid var(--ink);padding-bottom:12px}
 .slip dl{margin:0;display:grid;grid-template-columns:1fr auto;font-variant-numeric:tabular-nums}
-.slip dt,.slip dd{margin:0;padding:9px 0;border-bottom:1px solid var(--line)}.slip dd{text-align:right}
-.slip .total{display:flex;justify-content:space-between;align-items:baseline;margin:16px 0 0}.slip b{font-size:2rem;background:var(--lime);padding:0 10px}
+.slip dt,.slip dd{margin:0;padding:9px 0;border-bottom:1px solid var(--line)}.slip dd{text-align:right;font-weight:700}
 .slip small{display:block;color:var(--muted);margin-top:12px}
-main{max-width:880px;margin:auto;padding:0 24px 96px}
-.box,fieldset,#done{background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px}
-#demo{margin-top:20px}.btnrow{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
-button{font:inherit;font-weight:700;border:0;border-radius:8px;padding:13px 26px;background:var(--teal);color:#fff;cursor:pointer}button:hover{filter:brightness(1.25)}button:disabled{opacity:.6;cursor:wait}
-.btnrow button{padding:7px 16px;background:var(--pearl);color:var(--ink);font-weight:600}.btnrow button.on{background:var(--teal);color:#fff}
-.grid{display:grid;gap:12px}#kpi{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:12px 0 20px}
-.s{border:1px solid var(--line);border-radius:10px;padding:14px 16px}.s small{color:var(--muted)}.s b{display:block;font-size:1.65rem;font-variant-numeric:tabular-nums}
-.wrap{overflow-x:auto;margin-bottom:20px}table{width:100%;border-collapse:collapse;font-size:.95rem;font-variant-numeric:tabular-nums}
-th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:600}
-.pill{border-radius:6px;padding:2px 10px;font-size:.85rem;white-space:nowrap;background:#FBEFCB}.pill.ok{background:#E1F0B1}.pill.no{background:#F9DAD5}
-.track{background:var(--pearl);border-radius:4px;height:10px;min-width:90px}.track i{display:block;height:100%;border-radius:4px;background:var(--teal)}
-.warn{margin-top:14px;background:transparent;font-size:.95rem;color:var(--muted)}
-.flow{list-style:none;margin:28px 0 0;padding:0}
-.flow li{display:grid;grid-template-columns:180px 1fr;gap:24px;padding:22px 0;border-top:1px solid var(--line)}.flow .when{margin:0}.flow p{margin:0}
-form{margin-top:24px}fieldset{margin:0 0 20px;min-width:0}legend{float:left;width:100%;font-size:1.3rem;font-weight:600;padding:0 0 4px}legend+*{clear:both}
-label{display:block;margin:18px 0 0;font-weight:600}
-input,select,textarea{display:block;width:100%;max-width:100%;margin-top:8px;padding:13px 14px;font:inherit;font-weight:400;color:var(--ink);background:#FCFBF8;border:1px solid #BDB9AC;border-radius:8px}
-input:focus,select:focus,textarea:focus{outline:3px solid var(--lime);border-color:var(--teal);background:#fff}
-input::placeholder,textarea::placeholder{color:#8B8F92}input[type=file]{border-style:dashed;padding:18px}
-input[type=file]::file-selector-button{font:inherit;font-weight:600;margin-right:14px;padding:7px 14px;border:0;border-radius:6px;background:var(--teal);color:#fff;cursor:pointer}
-.ck{display:flex;gap:10px;align-items:flex-start;font-weight:400}.ck input{width:auto;margin-top:6px;accent-color:var(--teal)}
-.guide{margin:14px 0;background:var(--pearl);border-radius:10px;padding:14px 18px}.guide summary{cursor:pointer;font-weight:700}.guide li{margin:16px 0}
-.path{background:#fff;border-radius:6px;padding:8px 12px;font-size:.95rem}#send{width:100%;font-size:1.1rem;padding:17px}#msg{margin-top:12px}
-a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #6C9A00;outline-offset:3px}
-@media(max-width:760px){.hero-in{grid-template-columns:1fr;padding:44px 20px;gap:36px}main{padding:0 16px 64px}h2{margin-top:60px}.box,fieldset,#done{padding:20px}.flow li{grid-template-columns:1fr;gap:6px}}
+main{max-width:1040px;margin:auto;padding:0 24px 96px}
+.lede{color:var(--muted);max-width:68ch}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px;align-items:stretch}
+.card{position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px 24px;display:flex;flex-direction:column}
+.card.top{border:2px solid var(--teal);box-shadow:0 18px 40px #0b30481f}
+.tag{position:absolute;top:-13px;left:24px;background:var(--lime);color:var(--teal);font-weight:700;font-size:.8rem;padding:3px 12px;border-radius:99px}
+.card h3{font-size:1.35rem}.card .for{color:var(--muted);font-size:.95rem;margin:0 0 14px;min-height:3em}
+.price{font-size:2.1rem;font-weight:700;line-height:1;margin:6px 0 2px;font-variant-numeric:tabular-nums}.price small{font-size:1rem;font-weight:600;color:var(--muted)}
+.once{color:var(--muted);font-size:.9rem;margin:0 0 18px}
+.card ul{list-style:none;margin:0;padding:0;font-size:.98rem}
+.card li{padding:8px 0 8px 28px;border-top:1px solid var(--line);position:relative}
+.card li::before{content:"\2713";position:absolute;left:4px;top:8px;font-weight:800;color:#4D7A00}
+.card li.no{color:#7C8A94}.card li.no::before{content:"\2013";color:#7C8A94}
+.card li b{font-weight:700}
+.box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px 28px;margin-top:20px}
+.box h3{margin-bottom:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.ticks{list-style:none;margin:0;padding:0}.ticks li{padding:7px 0 7px 28px;position:relative;border-top:1px solid var(--line)}.ticks li:first-child{border-top:0}
+.ticks li::before{content:"\2713";position:absolute;left:4px;top:7px;font-weight:800;color:#4D7A00}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:600;font-size:.95rem}td.r,th.r{text-align:right}
+.note{margin-top:14px;font-size:.95rem;color:var(--muted)}
+.disc{background:#FBF4DD;border:1px solid #E8D9A0;border-radius:12px;padding:16px 20px;margin-top:16px;font-size:.96rem}
+.disc b{display:block;margin-bottom:4px}
+.guar{background:var(--teal);color:var(--pearl);border-radius:14px;padding:30px 30px;margin-top:20px}
+.guar h3{font-size:1.5rem;color:var(--lime)}.guar p{max-width:70ch}
+.steps{list-style:none;margin:24px 0 0;padding:0;counter-reset:s}
+.steps li{display:grid;grid-template-columns:56px 1fr;gap:16px;padding:18px 0;border-top:1px solid var(--line);counter-increment:s}
+.steps li::before{content:counter(s);font-family:"Schibsted Grotesk",system-ui,sans-serif;font-weight:700;font-size:1.2rem;width:40px;height:40px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center}
+.steps p{margin:0}
+.demo{background:#fff;border:2px solid var(--teal);border-radius:14px;padding:34px 30px;margin-top:20px;text-align:center}
+.demo p{margin-left:auto;margin-right:auto}
+.demo .cta{margin:10px 0 0;background:var(--teal);color:#fff;font-size:1.1rem;padding:16px 34px}
+a:focus-visible{outline:3px solid #6C9A00;outline-offset:3px}
+@media(max-width:900px){.cards{grid-template-columns:1fr;gap:28px}.card .for{min-height:0}.two{grid-template-columns:1fr}}
+@media(max-width:760px){.hero-in{grid-template-columns:1fr;padding:44px 20px;gap:36px}main{padding:0 16px 64px}h2{margin-top:60px}.box,.guar,.demo{padding:20px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style></head><body><header class="hero"><div class="hero-in"><div>
-<p class="when">Prepared for Adeel by Murtaza Mustafa</p><h1>Open one screen and see how your store is doing</h1><p>This is what your day could look like from 1 January 2027. It is a preview of the idea, and the figures below are made-up examples.</p><a class="cta" href="#questions">Answer a few questions</a></div>
-<div class="slip"><h3>One order, fully worked out</h3><dl><dt>Phone stand, sale price</dt><dd>$31.84</dd><dt>Marketplace fee</dt><dd>-$4.78</dd><dt>Shipping label</dt><dd>-$5.86</dd><dt>Product and warehouse cost</dt><dd>-$13.58</dd></dl><p class="total"><span>Profit</span><b>$7.62</b></p><small>Made-up example</small></div></div></header><main>
-<h2>Try the sample dashboard</h2><p>Press the buttons. All names and figures here are made up. Walmart comes first; Temu is planned for later.</p>
-<div class="box" id="demo"><div class="btnrow" data-g="m"><button type="button" class="on" data-v="All">All</button><button type="button" data-v="Walmart">Walmart</button><button type="button" data-v="Temu">Temu (later)</button></div>
-<div class="btnrow" data-g="t"><button type="button" class="on" data-v="orders">Orders</button><button type="button" data-v="month">Profit breakdown</button><button type="button" data-v="alerts">Needs attention</button></div>
-<div class="grid" id="kpi"></div><div class="wrap" id="view" aria-live="polite"></div><p><button type="button" id="sim">Try it: upload a payout report</button></p></div>
-<div class="box warn"><b>Please note:</b> everything on this page is a plan, not a promise of delivery. What can be delivered, and what it will cost, will be confirmed only after I have seen what data Walmart and Temu actually provide.</div>
-<h2>What happens through the month</h2><ol class="flow"><li><span class="when">1 January</span><div><h3>Your orders appear</h3><p>New orders show up during the day on their own. Each has an estimated profit.</p></div></li><li><span class="when">Every two weeks</span><div><h3>You upload one file</h3><p>Add the Walmart payout report. Check the summary, press Confirm, and the figures become final.</p></div></li><li><span class="when">When needed</span><div><h3>You get a short question</h3><p>If something is missing or unusual, you receive an email with a simple form to answer.</p></div></li><li><span class="when">Early February</span><div><h3>January report is ready</h3><p>Sales, fees, shipping labels, refunds, warehouse, product cost and profit on one screen.</p></div></li></ol>
-<h2 id="questions">A few questions for you</h2>
-<form id="f"><fieldset><legend>Your stores</legend><label>How many Walmart seller accounts do you have in total?<input name="How many Walmart seller accounts do you have in total?" placeholder="Example: 3"></label><label>About how many orders does each store get in a month?<textarea name="About how many orders does each store get in a month?" rows="3" placeholder="Example: Store A - 2000"></textarea></label></fieldset><fieldset><legend>Your team</legend><label>How many people use the spreadsheet today?<input name="How many people use the spreadsheet today?" placeholder="Example: 4"></label><label>Who are they and what does each person do?<textarea name="Who are they and what does each person do?" rows="3" placeholder="Example: Ali - enters orders; Sara - checks payouts"></textarea></label><label>How many hours a day does the team spend on it?<input name="How many hours a day does the team spend on it?" placeholder="Example: 5 hours in total"></label></fieldset><fieldset><legend>How you work today</legend><label>Which mistakes happen most often?<textarea name="Which mistakes happen most often?" rows="3" placeholder="Example: wrong label cost, missed refunds"></textarea></label><label>Please write your detailed requirements here, as you mentioned them to me on the call<textarea name="Please write your detailed requirements here, as you mentioned them to me on the call" rows="7" placeholder="Example: Walmart first (Temu later), daily order updates, a login for my clients"></textarea></label></fieldset><fieldset><legend>Walmart API keys</legend><p>Paste the keys for one Walmart account.</p><details class="guide"><summary>How do I create the keys? Show me the steps</summary><ol><li><b>Sign in</b><p>Sign in to Walmart Seller Center.</p><div class="path" aria-hidden="true">Seller Center</div></li><li><b>Open API settings</b><p>Go to the <b>API Integration</b> page and choose <b>API Key Management</b>.</p><div class="path" aria-hidden="true">API Integration &rsaquo; API Key Management</div></li><li><b>Sign in again</b><p>The Developer Portal opens. Sign in with your Seller Center login.</p><div class="path" aria-hidden="true">Developer Portal</div></li><li><b>Copy your keys</b><p>Find your own key pair (it has a lock icon). Copy the <b>Client ID</b> and <b>Client Secret</b>.</p><div class="path" aria-hidden="true">Client ID &#9679;&#9679;&#9679;&#9679; &nbsp; Client Secret &#9679;&#9679;&#9679;&#9679;</div></li><li><b>Paste below</b><p>Paste each one into its box on this page. Do not press any button that resets your keys.</p><div class="path" aria-hidden="true">Paste &rarr; Send</div></li></ol><p><a href="https://developer.walmart.com/us-marketplace/docs/get-started-as-a-seller" target="_blank" rel="noopener">Walmart's official instructions</a>. Screens may look different from this summary.</p></details><label>Do you need help creating the keys?<select name="Help with API keys" id="help"><option value="">Choose</option><option>No, I can do it myself</option><option>Yes, help me on AnyDesk</option></select></label><div id="desk" hidden><p>Install AnyDesk from <a href="https://anydesk.com" target="_blank" rel="noopener">anydesk.com</a>. Share your AnyDesk code only on our call, when you are ready. You stay at your screen, type your own passwords, and can end the session at any time.</p><label>When is a good time?<input name="AnyDesk preferred time" placeholder="Example: Friday 9 pm Pakistan time"></label></div><label>Client ID<input id="cid" autocomplete="off" spellcheck="false" placeholder="Paste the Client ID of one account"></label><label>Client Secret<input id="csec" autocomplete="off" spellcheck="false" placeholder="Paste the Client Secret of the same account"></label></fieldset><fieldset><legend>Seller Center login</legend><label>Can Murtaza log in to your Walmart Seller Center from Pakistan without a VPN or VPS?<select name="Login without VPN or VPS" id="vpn"><option value="">Choose</option><option>Yes</option><option>No</option><option>Not sure</option></select></label><div id="child" hidden><p>Please set up a child (limited) user for Murtaza and tick what you have done:</p><label class="ck"><input type="checkbox" name="I invited Murtaza as a child user">I invited Murtaza as a child user</label><label class="ck"><input type="checkbox" name="He can view orders">He can view orders</label><label class="ck"><input type="checkbox" name="He can view payment and payout reports">He can view payment and payout reports</label><label class="ck"><input type="checkbox" name="He can view returns and refunds">He can view returns and refunds</label><label class="ck"><input type="checkbox" name="He can view items and SKUs">He can view items and SKUs</label></div><p id="nochild" hidden>No problem. You do not need to create a child user.</p></fieldset><fieldset><legend>Your files</legend><p>PDF, Excel, CSV, images or ZIP. Up to 20 MB each.</p><label>August 2026 product purchase invoices<input type="file" multiple class="up" data-kind="August 2026 product purchase invoices" accept=".pdf,.csv,.xlsx,.xls,.png,.jpg,.jpeg,.zip,.docx"></label><label>August 2026 warehouse (3PL) sheet<input type="file" multiple class="up" data-kind="August 2026 warehouse (3PL) sheet" accept=".pdf,.csv,.xlsx,.xls,.png,.jpg,.jpeg,.zip,.docx"></label><label>Other August 2026 records (refund claims, label reimbursements, subscription bills, closing report)<input type="file" multiple class="up" data-kind="Other August 2026 records (refund claims, label reimbursements, subscription bills, closing report)" accept=".pdf,.csv,.xlsx,.xls,.png,.jpg,.jpeg,.zip,.docx"></label></fieldset><button type="submit" id="send">Send to Murtaza</button><p id="msg" role="status"></p></form>
-<div id="done" hidden class="box"><h3>Thank you, Adeel</h3><p>Your answers and files have been sent.</p></div></main>
-<script>
-const f=document.getElementById('f'),d=document.getElementById('done'),K='adeel-form',$=i=>document.getElementById(i);
-const U='https://qypzizczwdtrzwgirjns.supabase.co',A='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InF5cHppemN6d2R0cnp3Z2lyam5zIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQyMTg0MzgsImV4cCI6MjEwOTc5NDQzOH0.WVeFqO4iU6B-s49lKuFPtdLmBliHSfSt9VPMXOacRGs';
-const H={apikey:A,Authorization:'Bearer '+A};
-const kids=()=>{$('desk').hidden=$('help').value!=='Yes, help me on AnyDesk';$('child').hidden=$('vpn').value!=='Yes';$('nochild').hidden=$('vpn').value!=='No'};
-try{const s=JSON.parse(localStorage.getItem(K)||'{}');for(const e of f.elements)if(e.name in s){e.type=='checkbox'?e.checked=s[e.name]:e.value=s[e.name]}}catch(x){}
-kids();
-f.oninput=()=>{kids();const s={};for(const e of f.elements)if(e.name)s[e.name]=e.type=='checkbox'?e.checked:e.value;try{localStorage.setItem(K,JSON.stringify(s))}catch(x){}};
-const uid=()=>crypto.randomUUID(),id=uid(),sent=new Map();
-f.onsubmit=async v=>{v.preventDefault();const m=$('msg'),b=$('send');
-const list=[...f.querySelectorAll('.up')].flatMap(i=>[...i.files].map(file=>({file,kind:i.dataset.kind})));
-if(list.some(x=>x.file.size>20971520)){m.textContent='One file is larger than 20 MB. Please choose a smaller one.';return}
-if(list.length>30){m.textContent='Please attach 30 files or fewer (a ZIP file helps).';return}
-b.disabled=true;
-try{const paths=[];let n=0;
-for(const {file,kind} of list){m.textContent='Uploading file '+(++n)+' of '+list.length+'...';
-if(!sent.has(file)){const path=id+'/'+kind.split(' (')[0].replace(/[^A-Za-z0-9]+/g,'-')+'/'+uid().slice(0,8)+'-'+file.name.replace(/[^A-Za-z0-9._-]+/g,'-').slice(-80);
-const r=await fetch(U+'/storage/v1/object/adeel-uploads/'+path,{method:'POST',headers:{...H,'Content-Type':file.type||'application/octet-stream'},body:file});if(!r.ok)throw 0;sent.set(file,path)}
-paths.push(sent.get(file))}
-m.textContent='Sending your answers...';
-const answers={};for(const e of f.elements)if(e.name&&!e.closest('[hidden]'))answers[e.name]=e.type=='checkbox'?e.checked:e.value;
-const r=await fetch(U+'/rest/v1/adeel_submissions',{method:'POST',headers:{...H,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({id,answers,walmart_client_id:$('cid').value.trim()||null,walmart_client_secret:$('csec').value.trim()||null,files:paths})});
-if(!r.ok&&r.status!==409)throw 0;
-try{localStorage.removeItem(K)}catch(x){}
-f.reset();f.hidden=true;d.hidden=false;d.scrollIntoView()}
-catch(x){m.textContent='It did not send. Please check your internet and press Send again.';b.disabled=false}};
+</style></head><body>
+<header class="hero"><div class="hero-in"><div>
+<p class="when">Prepared for Adeel by Murtaza Mustafa</p>
+<h1>Your Walmart and Temu stores on one screen</h1>
+<p>Every order, fee, refund, payout and profit worked out for you, from 1 January 2027. Try the working demo first, then pick the package that fits.</p>
+<a class="cta" href="/adeel/portal">Open the live demo</a><a class="cta alt" href="#packages">See packages and prices</a></div>
+<div class="slip"><h3>Fixed prices, one time</h3><dl><dt>Starter</dt><dd>PKR 120,000</dd><dt>Growth</dt><dd>PKR 190,000</dd><dt>Premium</dt><dd>PKR 250,000</dd></dl><small>Covers your 1 Walmart and 8 Temu stores. Monthly maintenance is shown below. First month is free.</small></div></div></header>
+<main>
 
-(()=>{const rows=[['W-001','Walmart','Phone stand',31.84,4.78,5.86,13.58],['W-002','Walmart','Desk lamp',25.84,3.88,5.92,9.87],['W-003','Walmart','Water bottle',17.74,2.66,5.86,6.47],['W-004','Walmart','Storage box',83.97,12.60,7.76,35.06],['T-001','Temu','Cable set',19.50,2.10,4.20,7.40],['T-002','Temu','Kitchen rack',42.00,4.60,6.10,18.90],['W-005','Walmart','Car mount',33.84,5.08,5.97,null],['T-003','Temu','Travel pouch',14.25,1.55,3.90,5.10]];
-let m='All',t='orders',done=false;const $=i=>document.getElementById(i),usd=n=>(n<0?'-$':'$')+Math.abs(n).toFixed(2);
-function draw(){const r=rows.filter(x=>m=='All'||x[1]==m),k=r.filter(x=>x[6]!==null),s=i=>k.reduce((a,x)=>a+x[i],0),sales=s(3),profit=sales-s(4)-s(5)-s(6),miss=r.length-k.length;
-$('kpi').innerHTML=[['Orders',r.length],['Sales (costed orders)',usd(sales)],[done?'Final profit':'Estimated profit',usd(profit)],['Needs attention',miss]].map(a=>`<div class="s"><small>${a[0]}</small><b>${a[1]}</b></div>`).join('');
-let v;if(t=='orders')v='<table><tr><th>Order</th><th>Store</th><th>Product</th><th>Sale</th><th>Profit</th><th>Status</th></tr>'+r.map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td><td>${x[2]}</td><td>${usd(x[3])}</td><td>${x[6]===null?'-':usd(x[3]-x[4]-x[5]-x[6])}</td><td>${x[6]===null?'<span class="pill no">Cost needed</span>':done?'<span class="pill ok">Final</span>':'<span class="pill">Estimated</span>'}</td></tr>`).join('')+'</table>';
-else if(t=='month')v='<table>'+[['Sales',sales],['Marketplace fees',s(4)],['Shipping labels',s(5)],['Product and warehouse cost',s(6)],['Profit',profit]].map(a=>`<tr><td>${a[0]}</td><td>${usd(a[1])}</td><td style="width:45%"><div class="track"><i style="width:${sales?a[1]/sales*100:0}%"></i></div></td></tr>`).join('')+'</table>';
-else v=miss?'<table>'+r.filter(x=>x[6]===null).map(x=>`<tr><td>${x[0]} (${x[2]})</td><td>Product cost is missing</td></tr>`).join('')+'</table>':'<p>Nothing needs your attention here.</p>';
-$('view').innerHTML=v;$('sim').textContent=done?'Reset the example':'Try it: upload a payout report'}
-$('demo').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id=='sim')done=!done;else{const g=b.parentNode;g.dataset.g=='m'?m=b.dataset.v:t=b.dataset.v;[...g.children].forEach(c=>c.classList.toggle('on',c==b))}draw()};draw()})();
-</script></body></html>
+<h2 id="packages">Choose your package</h2>
+<p class="lede">All prices are in Pakistani rupees (PKR), paid once. All three cover your 1 Walmart and 8 Temu accounts. The difference is how much the system does for you and how you open it.</p>
+
+<div class="cards">
+<div class="card"><h3>Starter</h3><p class="for">The full system, with you uploading the reports yourself.</p><div class="price">PKR 120,000</div><p class="once">One-time price</p>
+<ul>
+<li><b>Walmart and Temu</b> in one portal</li>
+<li>Works on <b>laptop and desktop</b></li>
+<li>Starts from <b>January 2027</b> data</li>
+<li>You upload the Walmart and Temu reports in the portal. Step-by-step instructions are included</li>
+<li>Order tracking, profit per order, payouts, weekly and monthly reports</li>
+<li>Read-only view for your clients</li>
+<li class="no">No automatic order pulling</li>
+<li class="no">No mobile app</li>
+<li class="no">2026 data is not loaded</li>
+</ul></div>
+
+<div class="card"><h3>Growth</h3><p class="for">The system does the daily work, and warns you when something is wrong.</p><div class="price">PKR 190,000</div><p class="once">One-time price</p>
+<ul>
+<li>Everything in Starter</li>
+<li><b>Walmart orders pulled in automatically</b> every day</li>
+<li><b>Payout report import</b>: upload once, every order is matched and filled in</li>
+<li><b>Alerts</b> for missed refunds, wrong costs and missing figures</li>
+<li><b>Profit-share invoice</b> made for you each month</li>
+<li>Monthly report sent by email</li>
+<li>Works on <b>laptop and desktop</b></li>
+<li class="no">No mobile app</li>
+<li class="no">2026 data is not loaded</li>
+</ul></div>
+
+<div class="card top"><span class="tag">Most complete</span><h3>Premium</h3><p class="for">Everything, on your phone too, with your whole 2026 saved.</p><div class="price">PKR 250,000</div><p class="once">One-time price. Setup of all your accounts is free.</p>
+<ul>
+<li>Everything in Growth</li>
+<li><b>Android app</b> and <b>iPhone app</b> (see the note below)</li>
+<li><b>Full 2026 backup</b>: all your stores' 2026 data loaded into the system</li>
+<li>All 8 Temu accounts and 1 Walmart account set up at no extra charge</li>
+<li>Laptop, Android and iPhone from one login</li>
+</ul></div>
+</div>
+
+<div class="disc"><b>How the mobile apps work (Premium only)</b>
+Android: you download an APK file and install it. It is not on the Play Store, and your phone will ask you to allow installing from outside the Play Store. iPhone: it is not on the App Store. You open the portal in Safari, tap Share, then Add to Home Screen, and it sits on your phone like an app. Starter and Growth are laptop only.</div>
+
+<div class="box"><h3>Included with every package</h3><div class="two"><ul class="ticks"><li>Setup of your current 1 Walmart and 8 Temu accounts</li><li>Training for Tasmia and Imran</li><li>Read-only access for your own clients</li></ul><ul class="ticks"><li>First month of maintenance is free</li><li>14-day money-back guarantee (below)</li><li>One small free update every month</li></ul></div></div>
+
+<h2>Monthly maintenance</h2>
+<p class="lede">Keeps the system running, safe and up to date. Your first month is free.</p>
+<div class="box"><table><tr><th>Your size</th><th class="r">Per month</th></tr><tr><td>Up to 10 stores</td><td class="r"><b>PKR 20,000</b></td></tr><tr><td>Up to 15 stores</td><td class="r"><b>PKR 30,000</b></td></tr><tr><td>Up to 20 stores</td><td class="r"><b>PKR 40,000</b></td></tr><tr><td>More than 20 stores</td><td class="r">Agreed with you</td></tr></table>
+<p class="note">Maintenance covers watching the system, fixing problems, keeping up when Walmart or Temu change their report formats, and backups.</p></div>
+<div class="box"><h3>Adding a new store later</h3><p style="margin:0">Connecting each new store account to the system costs <b>PKR 10,000 per store</b>, one time.</p></div>
+
+<h2>One free update every month</h2>
+<p class="lede">Each month you can ask for one small change, free. Here are six examples of what counts as a small change:</p>
+<div class="box"><ol class="ticks" style="list-style:none">
+<li>Add one extra column or field to a table</li>
+<li>Rename or re-order labels, columns or tabs</li>
+<li>Add one filter or search box to a screen</li>
+<li>Add one more figure to an existing report, or change its layout</li>
+<li>Add one alert rule, for example "tell me when a refund is over a set amount"</li>
+<li>Add one download option (Excel or CSV) for a screen you already have</li>
+</ol></div>
+<div class="disc"><b>Please note</b>
+A free update means a change that takes me a short while and uses data the system already has. New screens, new data sources, new store platforms, new automations, or anything that changes how the system works are quoted separately before I start. One free update a month does not carry over if it is not used. I will tell you whether a request is a free update or a new feature before I begin.</div>
+
+<h2>Our promise: 14 days, 100% refundable</h2>
+<div class="guar"><h3>If it does not work as shown in the demo, you get all your money back.</h3><p>For 14 days after delivery, anything that breaks is fixed within 24 to 48 hours. If the system still does not work the way the demo shows, you get 100% of what you paid back.</p><p style="margin:0;font-size:.95rem;opacity:.85">This applies when the API keys, access and reports I asked for were provided, and the problem is reported within the 14 days.</p></div>
+
+<h2>How we start</h2>
+<ol class="steps">
+<li><div><h3>Choose a package</h3><p>Tell me which one you want.</p></div></li>
+<li><div><h3>50% advance</h3><p>The other 50% is paid before delivery, after you have seen it working.</p></div></li>
+<li><div><h3>You give me access</h3><p>Your Walmart API keys, and read-only access to your Walmart Seller Center. I will send you a private, safe way to share them. Please do not send keys by chat or email.</p></div></li>
+<li><div><h3>I build it, you see it working</h3><p>Delivery takes 10 to 15 working days after the advance, the access and your reports are with me. Training for Tasmia and Imran follows.</p></div></li>
+</ol>
+
+<h2 id="demo">See it working</h2>
+<div class="demo"><p>This is a working demo built on your real August 2026 orders. Choose Agency view to see what your team does, or Client view to see what your own clients see. The sign-in screen tells you exactly what to type, and a short guided tour starts after you sign in.</p><a class="cta" href="/adeel/portal">Open the live demo</a><p class="note" style="margin-top:16px">Inside the demo there is a Back to packages button at the top, so you can return here any time.</p></div>
+
+</main></body></html>
