@@ -202,7 +202,7 @@ async function signOut(){await sb.auth.signOut();Object.assign(S,{user:null,real
 function renderLogin(){
   const arrow='<svg viewBox="0 0 34 14"><path d="M1 7h28M24 2l6 5-6 5" fill="none" stroke="#0e7c86" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   $('#root').innerHTML=`<div class="login">
-  <p class="backrow"><a class="btn sm back" href="/adeel#packages">← Back to packages and prices</a></p>
+  <p class="backrow"><a class="btn sm back" href="/adeel-scammed#packages">← Back to packages and prices</a></p>
   <h1>Walmart Operations Portal</h1>
   <p class="lead">One screen for every order: from unshipped on Walmart, through the sourcing platform and the 3PL warehouse, to delivered and paid out.</p>
   <div class="steps3"><span><b>1</b>Choose your view</span>${arrow}<span><b>2</b>Sign in</span>${arrow}<span><b>3</b>Follow the guided tour</span></div>
@@ -242,7 +242,7 @@ function renderApp(){
    <div class="plat"><button class="${tm?'':'on'}" data-act="plat" data-v="wm">Walmart</button><button class="${tm?'on':''}" data-act="plat" data-v="tm">Temu</button></div>
    <span class="pill ${ag?'':'blue'}" id="rolepill">${ag?'Agency view':'Client view'}${S.preview?' (preview)':''}</span>
    <div class="sp"></div>
-   <a class="btn sm back" href="/adeel#packages">← Back to packages</a>
+   <a class="btn sm back" href="/adeel-scammed#packages">← Back to packages</a>
    ${S.realRole==='agency'?`<button class="btn sm" data-act="preview" data-t="preview">${S.preview?'Back to agency view':'Preview as client'}</button>`:''}
    <button class="btn sm" data-act="guide" data-t="guide">❓ Guide</button>
    <button class="btn sm" data-act="out">Sign out</button></div>
