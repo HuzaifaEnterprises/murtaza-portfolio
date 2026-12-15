@@ -181,7 +181,7 @@ Android: you download an APK file and install it. It is not on the Play Store, a
 <div class="pd box" id="pd-app"><div class="pd-app">
 <div class="phwrap"><div class="phone android" id="ph"><div class="ph-screen"><span class="ph-cam"></span><div class="ph-status"><span>9:41</span><span>5G &#9679;&#9679;&#9679;</span></div><div class="ph-head">Walmart Operations</div><div class="ph-body" id="ph-body"></div><nav class="ph-tabs" id="ph-tabs"><button type="button" class="on" data-s="today">Today</button><button type="button" data-s="orders">Orders</button><button type="button" data-s="payouts">Payouts</button><button type="button" data-s="profit">Profit</button></nav><div class="ph-home"></div></div></div></div>
 <div><div class="seg" id="ph-dev"><button type="button" class="on" data-d="android">Android</button><button type="button" data-d="ios">iPhone</button></div>
-<h3 id="ph-h">Android app</h3><p id="ph-p"></p><ol class="ticks" id="ph-steps" style="list-style:none"></ol><p class="note">Press the tabs at the bottom of the phone to try each screen. Switch between Android and iPhone to see both.</p></div></div></div>
+<h3 id="ph-h">Android app</h3><p id="ph-p"></p><ol class="ticks" id="ph-steps" style="list-style:none"></ol><p class="note" id="ph-note">The screens change by themselves so you can see them all. Tap any tab at the bottom of the phone to take over, or switch between Android and iPhone.</p></div></div></div>
 
 <div class="pd box" id="pd-hours" hidden><div class="pd-hours">
 <div><h3>Clock in and out</h3><p class="muted">Each person clocks in when they start and clocks out when they finish. This demo runs fast: 1 second here counts as 10 minutes of work.</p>
@@ -410,9 +410,9 @@ g('c-o').oninput=calc;g('c-p').oninput=calc;calc();
 const N=(el,c)=>{if(el){el.classList.add('nudge');if(c)el.classList.add(c)}},C=(sel,root)=>(root||document).querySelectorAll(sel).forEach(e=>e.classList.remove('nudge','up','rt'));
 const app=g('pd-app');N(g('ph-dev').querySelector('[data-d=ios]'));
 let auto=1;const tabs=[...app.querySelectorAll('#ph-tabs button')];let ai=0;
-app.addEventListener('click',e=>{if(e.isTrusted&&e.target.closest('#ph-tabs button,#ph-dev button')){auto=0;C('.nudge',app);const h=g('ph-auto');if(h)h.remove()}});
+app.addEventListener('click',e=>{if(e.isTrusted&&e.target.closest('#ph-tabs button,#ph-dev button')){auto=0;C('.nudge',app);const h=g('ph-note');if(h)h.textContent='Tap the tabs at the bottom of the phone to try each screen. Switch between Android and iPhone to see both.'}});
 setInterval(()=>{if(!auto||g('pd-app').hidden)return;const r=g('pd-app').getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;ai=(ai+1)%tabs.length;tabs[ai].click()},2000);
-const hint=document.createElement('p');hint.id='ph-auto';hint.className='note';hint.style.cssText='text-align:center;margin:8px 0 0';hint.textContent='The screens change by themselves. Tap any tab to take over.';app.querySelector('.phwrap').after(hint);
+
 const hb=g('hr-btn'),ha=g('hr-appr');N(hb);hb.addEventListener('click',()=>{C('.nudge',g('pd-hours'));N(ha)});ha.addEventListener('click',()=>C('.nudge',g('pd-hours')));
 const fin=g('pd-fin'),fs={v:0,c:0,p:0};
 function fn(){C('.nudge',fin);if(!fs.v)N(fin.querySelector('.fa-side [data-v=inv]'),'rt');else if(!fs.c)N(g('fa-new'));else if(!fs.p)N(fin.querySelector('[data-a=pay]'))}
