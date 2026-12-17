@@ -3,6 +3,10 @@
   "trailingSlash": false,
   "headers": [
     {
+      "source": "/TTWH-MM",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
       "source": "/tarottimes-social-blogs/outreach",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     },
@@ -134,6 +138,7 @@
     }
   ],
   "redirects": [
+    { "source": "/ttwh-mm", "destination": "/TTWH-MM", "permanent": false },
     { "source": "/claudepager", "destination": "/hollerback", "permanent": true },
     { "source": "/claudepager/downloads/BuzzbackSetup.exe", "destination": "/hollerback/downloads/HollerbackSetup.exe", "permanent": true },
     { "source": "/claudepager/downloads/buzzback-skill.zip", "destination": "/hollerback/downloads/hollerback-skill.zip", "permanent": true },
