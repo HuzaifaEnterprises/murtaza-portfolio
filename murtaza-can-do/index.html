@@ -110,6 +110,15 @@ a.card:hover .more{text-decoration:underline}
 .tl span{color:var(--muted);font-size:16.5px}
 .tl a{font-weight:600}
 .two{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:start}
+.side{position:sticky;top:90px;display:grid;gap:18px}
+.appshot{margin:0;text-align:center}
+.appshot a{display:block}
+.appshot img{width:auto;max-width:100%;max-height:68vh;height:auto;margin:0 auto;border-radius:16px;border:1px solid var(--line);box-shadow:0 22px 44px -26px rgba(11,48,72,.55);animation:appfloat 7s ease-in-out infinite}
+.appshot figcaption{margin-top:10px;font-size:14.5px;color:var(--muted)}
+.appshot.mob{display:none}
+@keyframes appfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@media(max-width:900px){.side{position:static}.appshot.desk{display:none}.appshot.mob{display:block;margin:0 0 26px}.appshot img{max-height:none;width:100%;max-width:380px}}
+@media(prefers-reduced-motion:reduce){.appshot img{animation:none}}
 .note{background:var(--sand);border:1px solid var(--line);border-radius:12px;padding:22px 24px;font-size:16.5px;color:var(--muted)}
 .note b{color:var(--navy);font-family:var(--display)}
 
@@ -242,6 +251,7 @@ h2{position:relative}
   <div class="wrap two">
     <div>
       <div class="head rv" style="margin-bottom:26px"><div class="eyebrow">01 · Tarot Times with Heidi</div><h2 id="ttwh-h">What Murtaza has done for TTWH</h2><p>Work delivered and in progress since he started with Heidi.</p></div>
+      <figure class="appshot mob"><a href="https://tarottimeswithheidi.vercel.app" target="_blank" rel="noopener"><img src="/assets/ttwh-app-1.webp" width="1080" height="1350" alt="Heidi's announcement graphic for the Tarot Times with Heidi app Murtaza built: our app is here, with courses and bookings buttons" loading="lazy" decoding="async"></a><figcaption>The app he built for Heidi, in Heidi's own announcement graphic.</figcaption></figure>
       <ol class="tl">
         <li class="rv"><b>Course production for a 27-course program</b><span>AI video editing, branding, transcripts, workbooks, YouTube uploads and Wix course pages for the Psychic Training School. <a href="/case-studies/tarot-times-with-heidi">Read the case study</a></span></li>
         <li class="rv"><b>Private client portals</b><span>A portal for each program (Psychic Training School and Relationships + Regulation) with the agreement, payment timeline, progress tracker and weekly updates.</span></li>
@@ -252,7 +262,7 @@ h2{position:relative}
         <li class="rv"><b>Weekly calls and one place for everything</b><span>A weekly call with Heidi, and one page with every link.</span></li>
       </ol>
     </div>
-    <aside class="note rv"><b>How he works with Heidi.</b><p style="margin-top:8px">Heidi approves each piece before it goes out. He flags problems early and writes terms down on a page instead of leaving them in an email thread.</p></aside>
+    <div class="side"><figure class="appshot desk"><a href="https://tarottimeswithheidi.vercel.app" target="_blank" rel="noopener"><img src="/assets/ttwh-app-1.webp" width="1080" height="1350" alt="Heidi's announcement graphic for the Tarot Times with Heidi app Murtaza built: our app is here, with courses and bookings buttons" loading="lazy" decoding="async"></a><figcaption>The app he built for Heidi, in Heidi's own announcement graphic.</figcaption></figure><aside class="note rv"><b>How he works with Heidi.</b><p style="margin-top:8px">Heidi approves each piece before it goes out. He flags problems early and writes terms down on a page instead of leaving them in an email thread.</p></aside></div>
   </div>
 </section>
 
