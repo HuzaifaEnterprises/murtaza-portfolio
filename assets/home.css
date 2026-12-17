@@ -158,3 +158,15 @@
 
 /* Hero headline sized so the buttons stay on the first screen */
 .hero h1{font-size:clamp(36px,4.4vw,58px)}
+
+/* Show every case-study visual in full: no cropping */
+.case-visual{display:flex;align-items:center;justify-content:center;min-height:0;padding:0}
+.case-visual img,.case-visual video{position:static;inset:auto;width:100%;height:auto;max-height:640px;object-fit:contain;object-position:50% 50%!important}
+.case:hover .case-visual img,.case:hover .case-visual video{transform:none}
+.card-thumb img{object-fit:contain!important;object-position:50% 50%!important}
+.card:hover .card-thumb img{transform:none}
+@media (max-width:1079px){
+  .case:nth-child(even) .case-visual,.case-visual{aspect-ratio:auto}
+  .case-visual img,.case-visual video{max-height:none}
+}
+.case-visual video{aspect-ratio:16/9;background:var(--bg-alt)}
