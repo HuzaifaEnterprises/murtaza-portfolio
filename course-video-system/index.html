@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Course Goblin | Course video automation built for Tarot Times with Heidi</title>
+<meta name="description" content="How Murtaza Mustafa built the Course Goblin: a system that downloads, transcribes, plans, edits, uploads and publishes online course videos for Tarot Times with Heidi.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0B3048">
+<style>
+@font-face{font-family:"Schibsted Grotesk";font-style:normal;font-weight:400 900;font-display:swap;src:url(/assets/fonts/schibsted-grotesk.woff2) format("woff2")}
+@font-face{font-family:"Source Sans 3";font-style:normal;font-weight:200 900;font-display:swap;src:url(/assets/fonts/source-sans-3.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/ibm-plex-mono-500.woff2) format("woff2")}
+@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/instrument-serif-italic.woff2) format("woff2")}
+:root{--navy:#0B3048;--navy2:#082638;--blue:#1A4A66;--sand:#F2F0E9;--paper:#fff;--line:#D8D5C9;--muted:#3E5A6B;--lime:#B9F12F;
+--display:"Schibsted Grotesk","Segoe UI",system-ui,sans-serif;--body:"Source Sans 3","Segoe UI",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;--serif:"Instrument Serif",Georgia,serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--sand);color:var(--navy);font-family:var(--body);font-size:18px;line-height:1.6}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0;letter-spacing:-.015em}
+h2{font-size:clamp(28px,4vw,38px);font-weight:700}
+h3{font-size:19px;font-weight:700}
+p{margin:0 0 14px}
+.eyebrow{font-family:var(--mono);font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--display);font-weight:600;font-size:16px;text-decoration:none;border-radius:8px;padding:12px 20px;border:1.5px solid var(--navy);background:var(--navy);color:#fff;cursor:pointer;transition:background .2s,transform .2s,color .2s}
+.btn:hover{background:var(--blue);transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--navy)}
+.btn.ghost:hover{background:var(--navy);color:#fff}
+.btn.lime{background:var(--lime);border-color:var(--lime);color:var(--navy)}
+.btn.lime:hover{background:#cbf55a}
+.btn.light{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+.btn.light:hover{background:#fff;color:var(--navy)}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:40;background:rgba(242,240,233,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
+.brand{font-family:var(--display);font-weight:800;text-decoration:none;font-size:17px;letter-spacing:-.01em}
+.links{display:flex;gap:22px;align-items:center}
+.links a{text-decoration:none;font-family:var(--display);font-weight:500;font-size:15px;color:var(--muted);transition:color .2s}
+.links a:hover{color:var(--navy)}
+.links .btn{padding:8px 14px;font-size:14px;color:#fff}
+.links .btn:hover{color:#fff}
+
+/* hero */
+.hero{padding:64px 0 72px}
+.hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:center}
+h1{font-size:clamp(40px,6vw,64px);font-weight:800;margin-bottom:8px}
+.role{font-family:var(--serif);font-style:italic;font-size:clamp(22px,3vw,30px);color:var(--blue);margin-bottom:22px}
+.lead{font-size:20px;max-width:56ch}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.photo{position:relative;justify-self:center;width:100%;max-width:340px}
+.photo::before{content:"";position:absolute;inset:18px -14px -14px 18px;border-radius:20px;background:var(--navy)}
+.photo img{position:relative;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:20px;background:#fff;border:1px solid var(--line);display:block}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:56px;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.stat{padding:20px 22px}
+.stat+.stat{border-left:1px solid var(--line)}
+.stat b{display:block;font-family:var(--display);font-weight:800;font-size:30px;line-height:1.1}
+.stat span{font-size:15px;color:var(--muted);display:block;margin-top:4px;line-height:1.35}
+
+section{padding:72px 0}
+.head{max-width:62ch;margin-bottom:34px}
+.head p{color:var(--muted);margin-top:10px}
+
+/* opportunities band */
+.band{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.band::before{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(185,241,47,.18),transparent 65%)}
+.band .eyebrow{color:var(--lime)}
+.band .head p{color:#C9D4D8}
+.tag{display:inline-block;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;background:var(--lime);color:var(--navy);border-radius:999px;padding:4px 12px;margin-bottom:14px}
+.asks{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;position:relative}
+.ask{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:24px}
+.ask .n{font-family:var(--mono);font-size:13px;color:var(--lime);display:block;margin-bottom:10px}
+.ask p{color:#C9D4D8;font-size:16.5px;margin:8px 0 0}
+.pay{margin-top:22px;display:flex;gap:18px;align-items:flex-start;background:var(--lime);color:var(--navy);border-radius:14px;padding:22px 24px;position:relative}
+.pay b{font-family:var(--display);font-size:19px}
+.pay p{margin:4px 0 0}
+.pay .ico{flex:none;width:44px;height:44px;border-radius:50%;background:var(--navy);color:var(--lime);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:800;font-size:20px}
+.intro{margin-top:26px;background:#fff;color:var(--navy);border-radius:14px;padding:24px;position:relative}
+.intro .row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.intro .row b{font-family:var(--display);font-size:17px}
+.intro blockquote{margin:0;padding:0 0 0 16px;border-left:4px solid var(--lime);font-size:17px;line-height:1.6}
+.how{margin-top:22px;display:flex;gap:12px;flex-wrap:wrap}
+#copied{font-family:var(--mono);font-size:12.5px;color:var(--blue);min-height:1em}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:24px;transition:transform .2s,box-shadow .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(11,48,72,.1);border-color:#b9b5a6}
+.card p{color:var(--muted);font-size:16.5px;margin:8px 0 0}
+.card .k{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);display:block;margin-bottom:10px}
+a.card{text-decoration:none;display:block}
+a.card .more{display:inline-block;margin-top:14px;font-family:var(--display);font-weight:600;font-size:15px}
+a.card:hover .more{text-decoration:underline}
+.num{font-family:var(--display);font-weight:800;color:var(--navy);font-size:22px;display:block;margin-top:12px}
+
+/* ttwh timeline */
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.small{list-style:none;margin:0;padding:0;display:grid;gap:10px;color:var(--muted);font-size:16px}
+.small a{color:var(--navy)}
+.alt{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl li{position:relative;padding:0 0 24px 44px}
+.tl li::before{content:"";position:absolute;left:3px;top:6px;width:18px;height:18px;border-radius:50%;background:var(--paper);border:3px solid var(--navy)}
+.tl li:last-child{padding-bottom:0}
+.tl b{font-family:var(--display);font-size:18px;display:block}
+.tl span{color:var(--muted);font-size:16.5px}
+.tl a{font-weight:600}
+.two{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:start}
+.note{background:var(--sand);border:1px solid var(--line);border-radius:12px;padding:22px 24px;font-size:16.5px;color:var(--muted)}
+.note b{color:var(--navy);font-family:var(--display)}
+
+/* experience */
+.exp{display:grid;gap:0;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.exp div{display:grid;grid-template-columns:200px 1fr;gap:6px 24px;padding:18px 22px;border-bottom:1px solid var(--line)}
+.exp div:last-child{border-bottom:0}
+.exp p{margin:0}
+.exp time{font-family:var(--mono);font-size:13px;color:var(--muted);padding-top:3px}
+.exp b{font-family:var(--display)}
+.exp span{display:block;color:var(--muted);font-size:16px}
+
+footer{background:var(--navy2);color:#C9D4D8;padding:56px 0 40px}
+footer h2{color:#fff;font-size:clamp(26px,3.5vw,34px)}
+footer .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+footer small{display:block;margin-top:34px;font-family:var(--mono);font-size:12px;opacity:.7;grid-column:1/-1}
+.contact{display:flex;flex-direction:column;gap:10px}
+
+.rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:900px){.hero .wrap,.two,footer .wrap{grid-template-columns:1fr}.photo{max-width:260px;justify-self:start}.grid,.asks,.grid2{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}.stat:nth-child(3){border-left:0}.stat:nth-child(n+3){border-top:1px solid var(--line)}.links a:not(.btn){display:none}}
+@media(max-width:600px){body{font-size:17px}section{padding:52px 0}.hero{padding:40px 0 52px}.grid,.asks,.grid2{grid-template-columns:1fr}.stats{grid-template-columns:1fr}.stat+.stat{border-left:0;border-top:1px solid var(--line)}.exp div{grid-template-columns:1fr}.pay{flex-direction:column}.wrap{padding:0 18px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+
+/* motion + polish */
+.stat b span{display:inline;margin:0;font-size:inherit;color:inherit;line-height:inherit}
+.progress{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--lime);transform-origin:0 50%;transform:scaleX(0);z-index:60;pointer-events:none}
+.btn{border-radius:999px;padding:12px 22px}
+.links .btn{padding:8px 16px}
+.hero{position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(11,48,72,.16) 1.2px,transparent 1.6px);background-size:26px 26px;-webkit-mask-image:radial-gradient(520px circle at var(--mx,72%) var(--my,30%),#000,transparent 70%);mask-image:radial-gradient(520px circle at var(--mx,72%) var(--my,30%),#000,transparent 70%);pointer-events:none}
+.hero .wrap{position:relative}
+.hl{background:linear-gradient(var(--lime),var(--lime)) 0 88%/0% .42em no-repeat;transition:background-size 1s .5s cubic-bezier(.2,.7,.2,1);padding:0 .06em}
+.loaded .hl{background-size:100% .42em}
+.hero .wrap>div:first-child>*{opacity:0;transform:translateY(18px);animation:up .7s cubic-bezier(.2,.7,.2,1) forwards}
+.hero .wrap>div:first-child>*:nth-child(2){animation-delay:.08s}
+.hero .wrap>div:first-child>*:nth-child(3){animation-delay:.16s}
+.hero .wrap>div:first-child>*:nth-child(4){animation-delay:.24s}
+.hero .wrap>div:first-child>*:nth-child(5){animation-delay:.32s}
+.photo{animation:up .8s .2s cubic-bezier(.2,.7,.2,1) both}
+.photo img{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.photo:hover img{transform:translate(-4px,-4px)}
+@keyframes up{to{opacity:1;transform:none}}
+@keyframes up0{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.photo{animation-name:up0}
+.stat b{font-variant-numeric:tabular-nums}
+.stats{box-shadow:0 14px 34px rgba(11,48,72,.08)}
+.marq{background:var(--navy);color:#fff;overflow:hidden;white-space:nowrap;border-top:1px solid var(--navy2);border-bottom:1px solid var(--navy2)}
+.marq div{display:inline-flex;gap:0;animation:mq 38s linear infinite;padding:14px 0}
+.marq span{font-family:var(--display);font-weight:700;font-size:17px;letter-spacing:-.005em;padding:0 22px}
+.marq span::after{content:"\2726";color:var(--lime);margin-left:44px}
+@keyframes mq{to{transform:translateX(-50%)}}
+.eyebrow{display:inline-flex;align-items:center;gap:10px}
+h2{position:relative}
+.head h2::after{content:"";display:block;width:56px;height:5px;border-radius:3px;background:var(--lime);margin-top:14px;transform-origin:0 50%;transform:scaleX(0);transition:transform .7s .2s cubic-bezier(.2,.7,.2,1)}
+.head.in h2::after{transform:none}
+.band .head h2::after{background:var(--lime)}
+.tl::before{background:linear-gradient(var(--navy),var(--navy)) 0 0/100% var(--fill,0%) no-repeat,var(--line)}
+.tl li::before{transition:background .4s,transform .4s}
+.tl li.in::before{background:var(--lime);transform:scale(1.08)}
+.card{border-radius:16px}
+.card .k{display:inline-block;background:var(--sand);border-radius:999px;padding:3px 10px;margin-bottom:12px}
+.card:hover .k{background:var(--lime);color:var(--navy)}
+.stat:hover b{color:var(--blue)}
+.dots{position:relative;overflow:hidden}
+.dots::before,.dots::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(185,241,47,.9) 1.3px,transparent 1.8px);background-size:26px 26px;pointer-events:none}
+.dots::before{opacity:.12}
+.dots::after{opacity:.9;-webkit-mask-image:radial-gradient(260px circle at var(--mx,80%) var(--my,10%),#000,transparent 70%);mask-image:radial-gradient(260px circle at var(--mx,80%) var(--my,10%),#000,transparent 70%)}
+.dots>.wrap{position:relative;z-index:1}
+#hollerback{background:var(--navy);color:#fff}
+#hollerback .eyebrow{color:var(--lime)}
+#hollerback .head p{color:#C9D4D8}
+#hollerback .card{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.2);color:#fff;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+#hollerback .card p{color:#C9D4D8}
+#hollerback .card .k{background:rgba(185,241,47,.16);color:var(--lime)}
+#hollerback .card:hover{border-color:var(--lime);box-shadow:none}
+#hollerback a.card .more{color:var(--lime)}
+.band h2{font-size:clamp(32px,5vw,52px)}
+.rv{transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+@media(prefers-reduced-motion:reduce){.hero .wrap>div:first-child>*,.photo{opacity:1;transform:none;animation:none}.hl{background-size:100% .42em}.marq div{animation:none}.head h2::after{transform:none}.progress{display:none}.dots::after,.hero::before{-webkit-mask-image:none;mask-image:none;opacity:.25}}
+
+@media(min-width:901px){.hero .wrap{grid-template-columns:1fr 1fr}}
+.vid{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--navy);box-shadow:0 18px 40px rgba(11,48,72,.15)}
+.vid video{display:block;width:100%;height:auto}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:s}
+.phase{margin:30px 0 12px;font-family:var(--mono);font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
+.steps li{display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;counter-increment:s}
+.steps li::before{content:counter(s);width:44px;height:44px;border-radius:50%;background:var(--navy);color:var(--lime);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:800;font-size:18px}
+.steps li.me::before{background:var(--lime);color:var(--navy)}
+.steps b{font-family:var(--display);font-size:18px;display:block}
+.steps span{color:var(--muted);font-size:16.5px}
+.shots{display:grid;gap:34px}
+.shot{margin:0}
+.shot img{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line);box-shadow:0 12px 30px rgba(11,48,72,.12);background:#fff}
+.shot figcaption{margin-top:12px;color:var(--muted);font-size:16.5px;max-width:70ch}
+.shot figcaption b{color:var(--navy);font-family:var(--display)}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:8px}
+.fact{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.fact b{display:block;font-family:var(--display);font-weight:800;font-size:34px;line-height:1.1}
+.fact span{color:var(--muted);font-size:15.5px}
+@media(max-width:900px){.facts{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.steps li{grid-template-columns:36px 1fr;gap:12px}.steps li::before{width:36px;height:36px;font-size:16px}}
+
+</style>
+</head>
+<body>
+<div class="progress" id="prog" aria-hidden="true"></div>
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="/murtaza-can-do">Murtaza Mustafa</a>
+    <div class="links">
+      <a href="#flow">13 steps</a>
+      <a href="#inside">Inside the system</a>
+      <a href="#human">Who decides</a>
+      <a class="btn" href="/murtaza-can-do">About Murtaza</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Built for Tarot Times with Heidi</div>
+      <h1>The Course Goblin</h1>
+      <div class="role">One system that takes a raw course recording to a live lesson, <span class="hl">without anyone clicking through it.</span></div>
+      <p class="lead">Murtaza built it to handle the long, repetitive path a recorded course takes: fetch the video, write the transcript, plan the edit with Claude, render it, store it, put it on YouTube, and build the lesson on the Wix site. It asks him a question only when it genuinely needs a person.</p>
+      <div class="cta"><a class="btn" href="#flow">See the 13 steps</a><a class="btn ghost" href="/murtaza-can-do">About Murtaza</a></div>
+    </div>
+    <div class="vid"><video src="/course-video-system/course-goblin.mp4" poster="/course-video-system/poster.webp" autoplay muted loop playsinline preload="metadata" aria-label="Slideshow of the Course Goblin dashboard screens"></video></div>
+  </div>
+</header>
+
+<section id="flow" class="alt" aria-labelledby="flow-h">
+  <div class="wrap">
+    <div class="head rv"><div class="eyebrow">How it works</div><h2 id="flow-h">13 steps, from Heidi's Drive to a finished lesson</h2><p>Steps in green are the ones where Murtaza steps in. Everything else runs on its own.</p></div>
+    <div class="phase">Prepare</div>
+    <ol class="steps rv">
+      <li><div><b>Downloads the video from Heidi's Drive</b><span>The raw recording is pulled from the right course folder.</span></div></li>
+      <li><div><b>Writes the transcript</b><span>Every lesson is transcribed so the edit can follow what is actually said.</span></div></li>
+      <li><div><b>Prepares the course sheet</b><span>A sheet of the course's lessons and their status that the rest of the system works from.</span></div></li>
+    </ol>
+    <div class="phase">Plan</div>
+    <ol class="steps rv" style="counter-reset:s 3">
+      <li><div><b>Claude plans the edit</b><span>From the transcript, Claude writes the plan for how the video should be cut.</span></div></li>
+      <li class="me"><div><b>Asks Murtaza anything it is unsure about</b><span>Questions are collected on a "needs you" page, so nothing is guessed.</span></div></li>
+    </ol>
+    <div class="phase">Make and store</div>
+    <ol class="steps rv" style="counter-reset:s 5">
+      <li><div><b>Renders the new video</b><span>The edited version is rendered from the plan.</span></div></li>
+      <li><div><b>Saves it to Murtaza's laptop folder</b><span>A local copy is kept.</span></div></li>
+      <li><div><b>Uploads it to Heidi's Drive</b><span>It goes into that lesson's own course folder.</span></div></li>
+    </ol>
+    <div class="phase">Publish</div>
+    <ol class="steps rv" style="counter-reset:s 8">
+      <li><div><b>Uploads to Heidi's YouTube channel</b><span>Placed in the matching playlist for the course.</span></div></li>
+      <li><div><b>Creates the Wix course</b><span>The course shell is created on the website.</span></div></li>
+      <li><div><b>Creates the Wix lesson content</b><span>Each lesson page gets its content.</span></div></li>
+      <li><div><b>Embeds the video, with the matching title</b><span>The YouTube video is embedded in the right lesson.</span></div></li>
+      <li><div><b>Marks the lesson as done</b><span>The status updates, so the dashboard always shows where each course stands.</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<section id="inside" aria-labelledby="in-h">
+  <div class="wrap">
+    <div class="head rv"><div class="eyebrow">Inside the system</div><h2 id="in-h">The Master System dashboard</h2><p>The system has its own private dashboard for the Tarot Times with Heidi courses. These are stills from a screen recording of it in use.</p></div>
+    <div class="facts rv">
+      <div class="fact"><b>152</b><span>lessons live on YouTube</span></div>
+      <div class="fact"><b>4</b><span>gold star courses</span></div>
+      <div class="fact"><b>9</b><span>steps done that day</span></div>
+      <div class="fact"><b>7</b><span>jobs running, with 120 more in line</span></div>
+    </div>
+    <p class="rv" style="color:var(--muted);font-size:15.5px;margin-top:12px">Figures are as shown in the recording on 17 December 2026 and change as the system works.</p>
+    <div class="shots" style="margin-top:34px">
+      <figure class="shot rv"><img src="/course-video-system/img/home.webp" width="900" height="471" alt="The Master System home screen with progress counts" loading="lazy"><figcaption><b>Home.</b> The overall progress report: what is live, which courses are finished and what got done today.</figcaption></figure>
+      <figure class="shot rv"><img src="/course-video-system/img/pipeline.webp" width="900" height="484" alt="The seven pipeline stages with live uploads" loading="lazy"><figcaption><b>The spread.</b> Seven stages: download, transcribe, Claude plan, questions, render, to Drive, and YouTube plus Wix, each showing what is working and what is next. Below it, the uploads running right now.</figcaption></figure>
+      <figure class="shot rv"><img src="/course-video-system/img/courses.webp" width="900" height="479" alt="The course list with a progress bar for each course" loading="lazy"><figcaption><b>Course status.</b> Every course and lesson with its own progress, plus buttons to run a single step or the whole run automatically.</figcaption></figure>
+      <figure class="shot rv"><img src="/course-video-system/img/queue.webp" width="900" height="468" alt="The queue of running jobs" loading="lazy"><figcaption><b>The queue.</b> Jobs running now and the ones waiting, with pause, resume and cancel.</figcaption></figure>
+      <figure class="shot rv"><img src="/course-video-system/img/needs.webp" width="900" height="473" alt="The needs you page" loading="lazy"><figcaption><b>Needs you.</b> The one page where a person is asked: Claude's plan, questions to review, anything held by the quality check, and possible duplicates.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="human" aria-labelledby="hu-h">
+  <div class="wrap">
+    <div class="head rv"><div class="eyebrow">A person stays in charge</div><h2 id="hu-h">It runs on its own, and stops when it should</h2></div>
+    <div class="grid">
+      <div class="card rv"><span class="k">Questions</span><h3>It asks, it does not guess</h3><p>When the plan raises a question, it waits on the "needs you" page for an answer.</p></div>
+      <div class="card rv"><span class="k">Quality check</span><h3>Held, not published</h3><p>Anything that fails the check is held back instead of going live.</p></div>
+      <div class="card rv"><span class="k">Errors</span><h3>Failures are visible</h3><p>A failed step shows up on its own errors page and can be retried.</p></div>
+    </div>
+    <p class="rv" style="margin-top:26px"><a class="btn" href="/murtaza-can-do">More about Murtaza</a> &nbsp; <a class="btn ghost" href="/case-studies/tarot-times-with-heidi">The Tarot Times with Heidi case study</a></p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><h2>Built by Murtaza Mustafa.</h2><p style="margin-top:12px">The live dashboard is private, so this page shows it through screenshots.</p></div>
+    <div class="contact"><a class="btn lime" href="/murtaza-can-do">About Murtaza</a><a class="btn light" href="https://www.linkedin.com/in/murtaza-mustafa2911" target="_blank" rel="noopener">LinkedIn</a></div>
+    <small>Murtaza Mustafa · Karachi, Pakistan · Working remotely</small>
+  </div>
+</footer>
+
+<script>
+(function(){
+var rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var els=[].slice.call(document.querySelectorAll('.rv'));
+if(rm||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')})}
+else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1,rootMargin:'0px 0px -5% 0px'});els.forEach(function(e){io.observe(e)})}
+requestAnimationFrame(function(){document.body.classList.add('loaded')});
+var prog=document.getElementById('prog');
+if(!rm){addEventListener('scroll',function(){var h=document.documentElement;prog.style.transform='scaleX('+Math.min(1,h.scrollTop/(h.scrollHeight-h.clientHeight||1))+')'},{passive:true});
+ var v=document.querySelector('video');if(v&&'IntersectionObserver' in window){new IntersectionObserver(function(es){es[0].isIntersecting?v.play().catch(function(){}):v.pause()}).observe(v)}}
+else{var v2=document.querySelector('video');if(v2){v2.removeAttribute('autoplay');v2.pause();v2.setAttribute('controls','')}}
+})();
+</script>
+</body>
+</html>
