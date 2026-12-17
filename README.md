@@ -11,3 +11,12 @@ Personal site of Murtaza Mustafa. Plain static HTML, deployed on Vercel from the
     $env:OUT_DIR="."; node build.mjs   # Windows PowerShell
 
 Set `SITE_URL` (for example `https://example.com`) when a custom domain is connected, so canonical links, Open Graph tags and the sitemap use it.
+
+## Visit tracking
+
+Every portfolio page loads `/assets/track.js`, which sends one beacon per page per browser session to `/api/track` (a Vercel function). The function drops bots and preview deployments, adds the visitor's country (2-letter code from Vercel) and device type, and inserts a row into the Supabase table `public.portfolio_visits`. No IP address or full referrer URL is stored.
+
+- To see the numbers, open the Supabase Table Editor and look at the views `portfolio_visits_daily`, `portfolio_visits_pages`, `portfolio_visits_sources` and `portfolio_visits_countries`.
+- To stop counting your own visits on a device, open any page with `?notrack=1` once (undo with `?notrack=0`).
+- Tag links you share with `?utm_source=linkedin` (or `?ref=...`) to see which channel brought the visit.
+- To track a standalone page too, add `<script src="/assets/track.js" defer></script>` before `</body>`.
