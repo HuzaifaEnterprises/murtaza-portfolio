@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Tarot Times with Heidi: podcast outreach coordinator</title>
+<meta name="description" content="What the podcast outreach coordinator role is for Tarot Times with Heidi, how a month works, and the terms.">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"Ttwh";src:url("/tarottimes-social-blogs/img/ttwh.otf") format("opentype");font-display:swap}
+:root{--paper:#FBF9F6;--ink:#0E2523;--green:#73C074;--orange:#D5560F;--yellow:#FFBF31;--purple:#9851C5;--line:#E4DFD5;--soft:#F2EEE6;
+--hand:"Ttwh","Figtree",sans-serif;--body:"Figtree",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:17px/1.55 var(--body);overflow-x:hidden}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--purple);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--hand);font-weight:400;line-height:1.15}
+h1{font-size:clamp(40px,7vw,68px)}
+h2{font-size:clamp(30px,4.5vw,44px);margin-bottom:14px}
+h3{font-size:25px;margin-bottom:6px}
+p{max-width:66ch}
+mark{background:var(--yellow);color:inherit;padding:0 .12em;border-radius:6px}
+section{padding:56px 0;border-top:1px solid var(--line)}
+header.top{padding:22px 0;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px}
+header.top strong{font-family:var(--hand);font-weight:400;font-size:21px}
+.btn{display:inline-block;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:700;padding:14px 24px;border-radius:40px;border:2px solid var(--ink)}
+.btn.alt{background:transparent;color:var(--ink)}
+
+.hero{display:grid;grid-template-columns:1fr 390px;gap:48px;align-items:start;padding:28px 0 64px}
+.hero h1{margin-bottom:20px}
+.hero p{margin-bottom:18px;font-size:19px}
+.price-line{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:26px 0 22px}
+.price-line b{font-size:34px}
+.price-line s{opacity:.6;font-size:20px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+
+.phone{border:2px solid var(--ink);border-radius:34px;background:#fff;padding:10px;box-shadow:12px 14px 0 var(--yellow)}
+.switch{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--soft);border-radius:30px;padding:5px;margin-bottom:10px}
+.switch button{font:700 14px var(--body);color:var(--ink);background:transparent;border:0;border-radius:26px;padding:10px;cursor:pointer}
+.switch button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.screen{border-radius:22px;overflow:hidden}
+.screen>img{width:100%}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.tile{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--soft)}
+.tile img{width:100%;height:100%;object-fit:cover}
+.tile i{position:absolute;top:5px;right:5px;font:700 10px var(--body);font-style:normal;background:rgba(14,37,35,.78);color:#fff;border-radius:4px;padding:1px 5px}
+.tile.new{display:none}
+.after .tile.new{display:block}
+.after .tile:not(.new){display:none}
+.note{font-size:13px;opacity:.75;margin-top:14px;text-align:center}
+
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:2px solid var(--ink);border-radius:18px;overflow:hidden;margin:26px 0 30px}
+.facts div{padding:22px}
+.facts div+div{border-left:2px solid var(--ink)}
+.facts b{display:block;font-size:44px;line-height:1.1}
+.facts div:nth-child(1){background:var(--yellow)}
+.facts div:nth-child(2){background:var(--green)}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--soft)}
+
+ol.steps{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:28px}
+ol.steps li{counter-increment:s;border-top:5px solid var(--ink);padding-top:12px}
+ol.steps li::before{content:counter(s);font-weight:700;font-size:28px;display:block}
+ol.steps li:nth-child(1){border-color:var(--yellow)}
+ol.steps li:nth-child(2){border-color:var(--purple)}
+ol.steps li:nth-child(3){border-color:var(--orange)}
+ol.steps li:nth-child(4){border-color:var(--green)}
+
+.reels{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin:28px 0 48px}
+.reels video{width:100%;aspect-ratio:9/16;border-radius:18px;border:2px solid var(--ink);background:var(--soft);margin-bottom:12px}
+.reels p{font-size:15px}
+.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 16px;margin-bottom:34px}
+.strip img{width:240px;flex:0 0 auto;scroll-snap-align:start;border:1px solid var(--line);border-radius:12px}
+.strip.tall img{width:200px}
+
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:30px 0 28px;align-items:stretch}
+.tier{border:2px solid var(--ink);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:14px;background:#fff}
+.tier.mid{box-shadow:8px 10px 0 var(--green)}
+.tier.gold{border:3px solid #A87A12;background:linear-gradient(160deg,#FFF6D6 0%,#F7D978 45%,#FFF1BF 70%,#E9BE4B 100%);box-shadow:0 14px 36px rgba(168,122,18,.35)}
+.tag{align-self:flex-start;font-size:13px;font-weight:700;border:2px solid var(--ink);border-radius:30px;padding:2px 12px}
+.gold .tag{background:var(--ink);color:#F7D978;border-color:var(--ink)}
+.tier ul{padding-left:20px;flex:1}
+.tier li{margin:6px 0;font-size:15.5px}
+.tier a{font-weight:700}
+.plus-line{font-weight:700;font-size:15.5px}
+.amt b{font-size:42px;line-height:1.1}
+.amt s{opacity:.6;margin-left:8px;white-space:nowrap}
+.tier .amt b{white-space:nowrap}
+.amt span{display:block;font-size:15px}
+.terms{border:2px solid #A87A12;border-radius:18px;padding:22px 24px;background:#FFF9E6}
+.terms ul{padding-left:20px}
+.terms li{margin:6px 0;font-size:15.5px}
+.posts{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:26px 0 34px}
+.post{display:flex;flex-direction:column;gap:10px;text-decoration:none;border:2px solid var(--ink);border-radius:18px;overflow:hidden;background:#fff;padding-bottom:20px}
+.post img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.post h3,.post p,.post .read{padding:0 20px}
+.post .read{font-weight:700;text-decoration:underline;margin-top:auto}
+.post:hover h3{text-decoration:underline}
+fieldset{border:0;margin:6px 0 18px}
+legend{margin-bottom:14px}
+.days{display:flex;flex-wrap:wrap;gap:10px}
+.days label{display:flex;align-items:center;gap:8px;border:2px solid var(--ink);border-radius:30px;padding:10px 16px;background:#fff;cursor:pointer;min-height:44px}
+.days label:has(input:checked){background:var(--yellow)}
+.days label:has(input:disabled){opacity:.45;cursor:default}
+.days input{width:18px;height:18px;accent-color:var(--ink)}
+button.btn{font:700 16px var(--body);cursor:pointer}
+button.btn:disabled{opacity:.45;cursor:default}
+#daystatus{margin-top:12px;font-weight:700}
+.blogs{background:var(--soft);border-radius:18px;padding:28px}
+.cost{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;background:var(--ink);color:var(--paper);border-radius:24px;padding:40px}
+.cost b{font-size:clamp(46px,8vw,72px);line-height:1;display:block;color:var(--yellow)}
+.cost s{font-size:24px;opacity:.7}
+.cost ul{padding-left:20px}
+.cost li{margin:6px 0}
+footer{padding:34px 0 50px;border-top:1px solid var(--line);font-size:14px}
+
+@media (max-width:860px){
+ .tiers,.posts{grid-template-columns:1fr}
+ .hero{grid-template-columns:1fr}
+ .phone{max-width:390px;width:100%;margin:0 auto}
+ ol.steps{grid-template-columns:1fr 1fr}
+ .reels{grid-template-columns:1fr;max-width:340px}
+ .cost{grid-template-columns:1fr;padding:28px 22px}
+}
+@media (max-width:560px){
+ .facts{grid-template-columns:1fr}
+ .facts div+div{border-left:0;border-top:2px solid var(--ink)}
+ ol.steps{grid-template-columns:1fr}
+ table{font-size:14px}
+ th,td{padding:9px 6px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.intro{padding:28px 0 52px}
+.intro p{font-size:19px;margin:14px 0 22px}
+.bizzes{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:28px}
+.biz{border:2px solid var(--ink);border-radius:20px;background:#fff;padding:24px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.biz .kind{font-size:15px;opacity:.75}
+.biz dt{font-weight:700;font-size:13px;margin-top:10px}
+.biz dd{font-size:15.5px;overflow-wrap:anywhere}
+.biz>a{font-weight:700;margin-top:auto}
+.mail{border:2px solid var(--ink);border-radius:20px;background:#fff;padding:28px;max-width:760px;margin-top:24px;white-space:pre-wrap;font:16px/1.6 var(--body);overflow-wrap:anywhere}
+input[type=text],textarea{width:100%;max-width:640px;font:16px var(--body);color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:14px;padding:12px 14px;margin-top:8px}
+fieldset{margin-bottom:28px}
+@media(max-width:760px){.bizzes{grid-template-columns:1fr}ol.steps{grid-template-columns:1fr}}
+
+.lead-actions{display:flex;gap:12px;flex-wrap:wrap}
+.todo{max-width:none}
+.glance{margin:26px 0 0}
+.facts b{font-size:40px}
+.facts div:nth-child(3){background:var(--soft)}
+.facts span{display:block;font-size:15.5px;margin-top:4px}
+.role li{margin:10px 0}
+.role{padding-left:22px;max-width:70ch}
+ol.steps.five{grid-template-columns:repeat(5,1fr)}
+ol.steps li b{display:block;font-size:17px}
+ol.steps li span{display:block;font-size:15.5px;margin-top:4px}
+ol.steps li:nth-child(5){border-color:var(--yellow)}
+.dl{display:grid;grid-template-columns:190px 1fr;gap:0;border:2px solid var(--ink);border-radius:18px;overflow:hidden;background:#fff;margin-top:22px}
+.dl dt,.dl dd{padding:14px 18px;border-bottom:1px solid var(--line)}
+.dl dt{font-weight:700;background:var(--soft)}
+.dl dt:last-of-type,.dl dd:last-of-type{border-bottom:0}
+.cost.small{margin-top:30px}
+.cost.small p{max-width:none}
+.cost em{font-style:normal;opacity:.7}
+@media(max-width:860px){ol.steps.five{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.dl{grid-template-columns:1fr}.dl dt{border-bottom:0;padding-bottom:2px}.dl dd{padding-top:2px}ol.steps.five{grid-template-columns:1fr}.facts b{font-size:34px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><strong>Tarot Times with Heidi</strong><a href="/TTWH-MM">Back to all links</a></header>
+
+<div class="intro">
+<h1>podcast outreach coordinator</h1>
+<p>Finding small podcasts and local places that fit your work, reaching out to them, and following up, so more people find Tarot Times with Heidi. Starting <mark>1 January 2027</mark> as a 3 month trial.</p>
+<div class="lead-actions"><a class="btn" href="/tarottimes-social-blogs/outreach">See a sample outreach month</a><a class="btn alt" href="/tarottimes-social-blogs">See the full package</a></div>
+</div>
+
+<section><h2>the role in numbers</h2>
+<div class="facts glance">
+<div><b>10</b><span>small podcasts a month, each researched and emailed</span></div>
+<div><b>3</b><span>in person places a month, like bookshops and event spaces</span></div>
+<div><b>3 months</b><span>trial, from 1 January 2027</span></div>
+</div>
+<p>Podcasts are small ones, under 500 subscribers: micro audiences, where you are a good fit.</p>
+</section>
+
+<section><h2>what the coordinator does</h2>
+<ul class="role">
+<li><b>Researches podcasts.</b> Small shows under 500 subscribers, because bigger ones want bigger guests. Your own estimate is about an hour to research 5 podcasts.</li>
+<li><b>Researches places.</b> 3 in person places a month, such as bookshops and metaphysical shops that host workshops or tarot evenings.</li>
+<li><b>Writes the emails.</b> Stock emails in a few versions, adjusted for each podcast or place, in your voice.</li>
+<li><b>Offers a guest spot.</b> Each podcast is offered a spot on your own podcast, which is just being created.</li>
+<li><b>Follows up.</b> The aim is to follow up with every contact, not only send a first email.</li>
+<li><b>Keeps the spreadsheets.</b> Your outreach sheets are filled in: theme, follower count, when contacted, and whether they want a follow up session and when.</li>
+</ul>
+</section>
+
+<section><h2>how a month works</h2>
+<p>You decide at every step. Nothing is sent unless you approve it.</p>
+<ol class="steps five">
+<li><b>Research</b><span>Murtaza finds 10 podcasts and 3 places that fit.</span></li>
+<li><b>You approve</b><span>You check each name, email and contact list first.</span></li>
+<li><b>Send</b><span>Only approved emails go out.</span></li>
+<li><b>Follow up</b><span>Replies, nudges and the spreadsheets stay up to date.</span></li>
+<li><b>Review</b><span>You and Murtaza look at what happened and adjust.</span></li>
+</ol>
+</section>
+
+<section><h2>the terms</h2>
+<p>From the emails between Heidi and Murtaza, 14 to 16 December 2026. There is no contract: this page is the written record.</p>
+<dl class="dl">
+<dt>Starts</dt><dd>1 January 2027, as a 3 month trial. There is a check in to review and adjust before continuing.</dd>
+<dt>Fee</dt><dd>240 CAD a month plus any tax, for the whole package: podcast and place outreach, 4 reels and 4 blogs. It covers about 6 hours, and Murtaza puts in about 10 to 12.</dd>
+<dt>Invoice</dt><dd>One monthly invoice for everything, so there is one thing to look at.</dd>
+<dt>Commission</dt><dd>10% on new paid work Murtaza brings in, such as a paid podcast or a workshop an organization pays for. Taken only after you have been paid. If the client does not pay or backs out, you owe nothing, and nothing is paid upfront.</dd>
+<dt>Referrals back</dt><dd>When you refer someone who becomes Murtaza's client, you get 10% too, paid once Murtaza is paid. It is trust based.</dd>
+</dl>
+<div class="cost small">
+<div><b>50 CAD</b><span>commission on a 500 CAD workshop, taken only after you have received the payment.</span></div>
+<ul><li>Only on new people Murtaza brings, noted in a shared list first.</li><li>The sale happens within 90 days of first contact.</li><li>On payment plans, 10% of each instalment, for up to 12 months.</li><li>Refunds are taken off.</li></ul>
+</div>
+</section>
+
+<section><h2>see it in action</h2>
+<p>The full package, and a sample of what an outreach month looks like.</p>
+<div class="lead-actions" style="margin-top:18px"><a class="btn" href="/tarottimes-social-blogs/outreach">Sample outreach plan</a><a class="btn alt" href="/tarottimes-social-blogs">The full package</a></div>
+</section>
+<footer>Tarot Times with Heidi × Murtaza Mustafa. Built from your emails of 14 to 16 December 2026.</footer>
+</div>
+</body>
+</html>
