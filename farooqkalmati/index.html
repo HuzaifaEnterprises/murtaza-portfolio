@@ -130,6 +130,25 @@ section{padding:72px 0}
 .tl .half{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;background:var(--sand);border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:2px}
 .thread{margin-top:34px}
 
+/* sponsor first screen */
+.ava{display:none;width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid var(--navy)}
+.proof{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:17.5px}
+.proof li{position:relative;padding-left:28px}
+.proof li::before{content:"✓";position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;background:var(--navy);color:var(--lime);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.btn.big{font-size:17px;padding:15px 28px;box-shadow:0 10px 24px rgba(11,48,72,.18)}
+.btn.lime.big{border-color:var(--navy)}
+.minor{margin:14px 0 0;font-size:15.5px;color:var(--muted)}
+.minor a{color:var(--navy);font-weight:600}
+.cred{margin:16px 0 0;font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;color:var(--blue)}
+.outs{list-style:none;margin:0 0 22px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.outs li{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:16px 18px;color:#C9D4D8;font-size:17px}
+.outs li span{font-family:var(--mono);color:var(--lime);font-size:12.5px;display:block;margin-bottom:4px}
+.outs li b{color:#fff;font-family:var(--display)}
+.asks.two-up{grid-template-columns:1fr 1fr}
+.tl li.cap b{background:var(--lime);border-radius:6px;padding:0 6px;display:inline-block}
+@media(max-width:900px){.hero .photo{display:none}.ava{display:inline-block}.hero{padding:28px 0 40px}h1{font-size:40px}.role{font-size:22px;margin-bottom:16px}.cta{margin-top:20px}.stats{margin-top:28px;grid-template-columns:1fr 1fr}.stat{padding:14px 16px}.stat b{font-size:20px}.stat span{font-size:13.5px}.outs,.asks.two-up{grid-template-columns:1fr}}
+@media(max-width:600px){.btn.big{width:100%;justify-content:center}.outs li{padding:12px 16px;font-size:16px}.outs li span{display:inline;margin-right:8px}}
+
 /* flowchart */
 .flow{display:grid;grid-template-columns:repeat(5,1fr);gap:34px;position:relative;padding-bottom:54px}
 .node{position:relative;font:inherit;color:var(--navy);text-align:left;background:var(--paper);border:1.5px solid var(--line);border-radius:16px;padding:18px;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s,border-color .2s}
@@ -203,6 +222,7 @@ footer small{display:block;margin-top:34px;font-family:var(--mono);font-size:12p
 @media(max-width:900px){.hero .wrap,.two,.weeks,footer .wrap{grid-template-columns:1fr}.photo{max-width:240px;justify-self:start}.grid,.asks{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}.stat:nth-child(3){border-left:0}.stat:nth-child(n+3){border-top:1px solid var(--line)}.links a:not(.btn){display:none}}
 @media(max-width:600px){body{font-size:17px}section{padding:52px 0}.hero{padding:40px 0 52px}.grid,.asks,.safe{grid-template-columns:1fr}.stats{grid-template-columns:1fr}.stat+.stat{border-left:0;border-top:1px solid var(--line)}.exp div{grid-template-columns:1fr}.pay,.skill{flex-direction:column;align-items:flex-start}.wrap{padding:0 18px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.rv,.hero .wrap>div:first-child>*{opacity:1;transform:none}}
+@media(max-width:600px){.hero .stats{grid-template-columns:1fr 1fr}.hero .stat+.stat{border-top:0;border-left:0}.hero .stat:nth-child(2n){border-left:1px solid var(--line)}.hero .stat:nth-child(n+3){border-top:1px solid var(--line)}}
 </style>
 </head>
 <body>
@@ -212,11 +232,11 @@ footer small{display:block;margin-top:34px;font-family:var(--mono);font-size:12p
   <div class="wrap">
     <a class="brand" href="#top">Murtaza Mustafa</a>
     <div class="links">
-      <a href="#goals">Goals</a>
+      <a href="#goals">Value</a>
       <a href="#outline">Outline</a>
       <a href="#framework">Framework</a>
       <a href="#teacher">The teacher</a>
-      <a class="btn" href="/TTWH-MM/Murtaza_Mustafa_MASTER_RESUME.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+      <a class="btn" href="https://wa.me/923181253085" target="_blank" rel="noopener">WhatsApp</a>
     </div>
   </div>
 </nav>
@@ -224,65 +244,53 @@ footer small{display:block;margin-top:34px;font-family:var(--mono);font-size:12p
 <header class="hero" id="top">
   <div class="wrap">
     <div>
-      <div class="eyebrow"><span class="pill">Course proposal</span> Grades 8 to 10 · Gwadar</div>
+      <div class="eyebrow"><img class="ava" src="/assets/murtaza-mustafa-340.webp" alt="" width="40" height="40"><span class="pill">Course proposal</span> Gwadar</div>
       <h1>AI Automation Mastery</h1>
-      <div class="role">Two hands-on weeks. <span class="hl">One live project per student.</span></div>
-      <p class="lead">A practical AI course for grades 8 to 10 in Gwadar, taught in English and Urdu by Murtaza Mustafa, who uses AI every day to run operations and build for clients.</p>
+      <div class="role">Government school students learn to use AI, and each one <span class="hl">builds a real project live in class.</span></div>
+      <ul class="proof">
+        <li><b>Taught by Murtaza Mustafa,</b> who builds AI systems for a living</li>
+        <li><b>27-course program</b> produced with AI for a Vancouver course school</li>
+        <li><b>15+ automations</b> for US clients, onboarding cut from 1 hour to 5 minutes</li>
+      </ul>
       <div class="cta">
-        <a class="btn" href="https://murtazamustafa.vercel.app" target="_blank" rel="noopener">Portfolio</a>
-        <a class="btn ghost" href="/TTWH-MM/Murtaza_Mustafa_MASTER_RESUME.pdf" target="_blank" rel="noopener">CV (PDF)</a>
-        <a class="btn ghost" href="https://www.linkedin.com/in/murtaza-mustafa2911" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn lime big" href="https://wa.me/923181253085" target="_blank" rel="noopener">Let's talk on WhatsApp</a>
       </div>
+      <p class="minor"><a href="https://murtazamustafa.vercel.app" target="_blank" rel="noopener">Portfolio</a> · <a href="/TTWH-MM/Murtaza_Mustafa_MASTER_RESUME.pdf" target="_blank" rel="noopener">CV (PDF)</a> · <a href="https://www.linkedin.com/in/murtaza-mustafa2911" target="_blank" rel="noopener">LinkedIn</a></p>
     </div>
     <div class="photo"><img src="/assets/murtaza-mustafa-680.webp" alt="Murtaza Mustafa" width="680" height="680"></div>
   </div>
   <div class="wrap full">
     <div class="stats">
-      <div class="stat"><b>10 sessions</b><span>over 2 weeks, proposed for January</span></div>
-      <div class="stat"><b>Grades 8 to 10</b><span>hands-on, one computer each</span></div>
-      <div class="stat"><b>4 capabilities</b><span>on one core skill</span></div>
+      <div class="stat"><b>2 weeks</b><span>10 hands-on sessions</span></div>
+      <div class="stat"><b>Grades 8 to 10</b><span>one computer each</span></div>
+      <div class="stat"><b>English + Urdu</b><span>so no one is left behind</span></div>
       <div class="stat"><b>1 live project</b><span>per student, shown to parents</span></div>
     </div>
   </div>
 </header>
 
-
 <section class="band" id="goals">
   <div class="wrap">
     <div class="head rv">
-      <div class="eyebrow">The goal</div>
+      <div class="eyebrow">The value</div>
       <h2>What students walk away with</h2>
-      <p>Skills they use in school next week, and a first look at income.</p>
     </div>
-    <div class="asks">
-      <div class="ask rv"><span class="n">01 · Study</span><h3>Research and exams</h3><p>Better questions, checked answers, smarter revision.</p></div>
-      <div class="ask rv"><span class="n">02 · Build</span><h3>School projects</h3><p>Plan big projects in steps and build ones that work.</p></div>
-      <div class="ask rv"><span class="n">03 · Earn</span><h3>A first look at income</h3><p>How people get paid for these exact skills.</p></div>
+    <ul class="outs rv">
+      <li><span>01</span><b>Study smarter</b> with AI for research, revision and exams</li>
+      <li><span>02</span><b>Solve problems step by step</b> with the BUILD method</li>
+      <li><span>03</span><b>Build and automate</b> a working project, live in class</li>
+      <li><span>04</span><b>See the path to income</b> these skills open up</li>
+    </ul>
+    <div class="asks two-up">
+      <div class="ask rv"><span class="n">Social impact</span><h3>Opportunity for government school students</h3><p>Skills that open doors beyond the classroom.</p></div>
+      <div class="ask rv"><span class="n">Future talent</span><h3>See who stands out</h3><p>The showcase reveals students worth backing next.</p></div>
     </div>
-    <div class="pay rv"><span class="ico">★</span><div><b>Ends with a showcase for parents.</b><p>Live projects, certificates and student feedback.</p></div></div>
+    <div class="pay rv"><span class="ico">★</span><div><b>The capstone: built live, shown to parents.</b><p>Every student builds their own project in class and presents it, with a certificate.</p></div></div>
   </div>
 </section>
 
 
-
-<section class="alt" id="approach">
-  <div class="wrap">
-    <div class="head rv">
-      <div class="eyebrow">The approach</div>
-      <h2>One core skill, four capabilities</h2>
-      <p>Depth over a long list of apps.</p>
-    </div>
-    <div class="skill rv"><span class="ico">1</span><div><h3>Structured prompting and critical verification</h3><p>Direct AI with precision, then check the output. Used in every session.</p></div></div>
-    <div class="grid">
-      <div class="card rv"><span class="k">Capability 1</span><h3>AI-assisted learning</h3><p>Summaries, revision plans and self-tests.</p></div>
-      <div class="card rv"><span class="k">Capability 2</span><h3>Evidence-based research</h3><p>Cited sources and verified claims.</p></div>
-      <div class="card rv"><span class="k">Capability 3</span><h3>Rapid prototyping</h3><p>From idea to a working digital solution.</p></div>
-      <div class="card rv"><span class="k">Capability 4</span><h3>Workflow automation</h3><p>Processes that run without manual effort.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="outline">
+<section class="alt" id="outline">
   <div class="wrap">
     <div class="head rv">
       <div class="eyebrow">Proposed outline</div>
@@ -306,7 +314,7 @@ footer small{display:block;margin-top:34px;font-family:var(--mono);font-size:12p
           <li><span class="d">Session 6</span><b>Rapid prototyping</b><span>Define a small app, see it built live, refine it together.</span></li>
           <li><span class="d">Session 7</span><b>Workflow automation</b><span>A form, a sheet and a message working together on their own.</span></li>
           <li><span class="d">Session 8</span><b>The income lens</b><span>How freelancers and small businesses in Pakistan get paid for these skills.</span></li>
-          <li><span class="d">Session 9</span><b>Capstone build</b><span>A full session on each student's own project, with one-to-one help.</span></li>
+          <li class="cap"><span class="d">Session 9 · The capstone</span><b>Student projects built live</b><span>A full session on each student's own project, with one-to-one help.</span></li>
           <li><span class="d">Session 10</span><b>Showcase for parents <i class="half">Half day</i></b><span>Live projects, certificates and feedback.</span></li>
         </ol>
       </div>
@@ -315,12 +323,12 @@ footer small{display:block;margin-top:34px;font-family:var(--mono);font-size:12p
   </div>
 </section>
 
-<section class="alt" id="framework">
+<section id="framework">
   <div class="wrap">
     <div class="head rv">
       <div class="eyebrow">The method</div>
       <h2>The <span class="word">BUILD</span> framework</h2>
-      <p>Five steps students apply to every task. Tap a step to see it in class.</p>
+      <p>Five steps for any task. Tap a step.</p>
     </div>
     <div class="flow rv" role="tablist" aria-label="BUILD framework steps">
       <button class="node on" role="tab" aria-selected="true" data-i="0"><span class="L">B</span><b>Break it down</b></button>
@@ -347,7 +355,7 @@ footer small{display:block;margin-top:34px;font-family:var(--mono);font-size:12p
   </div>
 </section>
 
-<section id="teacher">
+<section class="alt" id="teacher">
   <div class="wrap two">
     <div class="rv">
       <div class="head">
@@ -378,7 +386,8 @@ footer small{display:block;margin-top:34px;font-family:var(--mono);font-size:12p
       <h2>Let's give these students a head start.</h2>
     </div>
     <div class="contact">
-      <a class="btn lime" href="https://murtazamustafa.vercel.app" target="_blank" rel="noopener">Portfolio</a>
+      <a class="btn lime" href="https://wa.me/923181253085" target="_blank" rel="noopener">Let's talk on WhatsApp</a>
+      <a class="btn light" href="https://murtazamustafa.vercel.app" target="_blank" rel="noopener">Portfolio</a>
       <a class="btn light" href="/TTWH-MM/Murtaza_Mustafa_MASTER_RESUME.pdf" target="_blank" rel="noopener">CV (PDF)</a>
       <a class="btn light" href="https://www.linkedin.com/in/murtaza-mustafa2911" target="_blank" rel="noopener">LinkedIn</a>
     </div>
