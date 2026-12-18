@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Tasks</title>
+<style>
+:root{--bg:#0f1115;--card:#171a21;--line:#262b36;--tx:#e8eaf0;--mut:#8b93a5;--ac:#6ea8fe;--red:#ff6b6b;--amb:#ffb454;--grn:#4ade80}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 80px}
+h1{font-size:22px;margin:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+button,input,select,textarea{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+button{cursor:pointer}button:hover{border-color:var(--ac)}
+button.pri{background:var(--ac);color:#0b1220;border-color:var(--ac);font-weight:600}
+.login{max-width:340px;margin:12vh auto;display:grid;gap:10px}
+.login p{color:var(--mut);margin:0}
+.err{color:var(--red);min-height:1.2em;font-size:13px}
+.banner{border:1px solid var(--red);background:rgba(255,107,107,.08);border-radius:10px;padding:12px 14px;margin-bottom:14px}
+.banner.soon{border-color:var(--amb);background:rgba(255,180,84,.08)}
+.banner b{display:block;margin-bottom:4px}
+.banner ul{margin:4px 0 0;padding-left:18px}
+.add{display:grid;grid-template-columns:1fr auto auto auto;gap:8px;margin-bottom:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button.on{border-color:var(--ac);color:var(--ac)}
+h2{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:20px 0 8px}
+.task{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:6px}
+.task.done .t{text-decoration:line-through;color:var(--mut)}
+.chk{width:20px;height:20px;border-radius:50%;border:2px solid var(--mut);background:none;padding:0;margin-top:2px}
+.chk.doing{border-color:var(--amb);background:linear-gradient(90deg,var(--amb) 50%,transparent 50%)}
+.chk.done{border-color:var(--grn);background:var(--grn)}
+.t{font-weight:500;word-break:break-word}
+.meta{display:flex;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin-top:3px}
+.tag{border:1px solid var(--line);border-radius:99px;padding:0 8px}
+.late{color:var(--red);border-color:var(--red)}.soonc{color:var(--amb);border-color:var(--amb)}
+.acts{display:flex;gap:4px}
+.acts button{padding:4px 8px;font-size:13px}
+.empty{color:var(--mut);padding:8px 2px}
+@media(max-width:560px){.add{grid-template-columns:1fr 1fr}.add input:first-child{grid-column:1/3}}
+</style>
+</head>
+<body>
+<div class="wrap" id="root"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+var SB_URL='https://qypzizczwdtrzwgirjns.supabase.co';
+var SB_KEY='sb_publishable_CvdCOw8OMt3FP9TPMSxAGA_eovSaV2q';
+var root=document.getElementById('root');
+var sb,tasks=[],filter='All',showDone=false;
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]})}
+function iso(d){var z=new Date(d.getTime()-d.getTimezoneOffset()*6e4);return z.toISOString().slice(0,10)}
+function today(){return iso(new Date())}
+function addDays(n){var d=new Date();d.setDate(d.getDate()+n);return iso(d)}
+function diff(due){if(!due)return null;return Math.round((new Date(due+'T00:00:00')-new Date(today()+'T00:00:00'))/864e5)}
+function fmt(due){if(!due)return 'No date';var d=new Date(due+'T00:00:00');return d.toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'})}
+
+function loginView(msg){
+  root.innerHTML='<form class="login" id="lf"><h1>Tasks</h1><p>Private board. Sign in to continue.</p>'+
+  '<input id="em" type="email" placeholder="Email" autocomplete="username" required>'+
+  '<input id="pw" type="password" placeholder="Password" autocomplete="current-password" required>'+
+  '<button class="pri">Sign in</button><div class="err" id="er">'+esc(msg||'')+'</div></form>';
+  document.getElementById('lf').onsubmit=async function(e){
+    e.preventDefault();
+    var r=await sb.auth.signInWithPassword({email:document.getElementById('em').value.trim(),password:document.getElementById('pw').value});
+    if(r.error){document.getElementById('er').textContent='Wrong email or password.';return}
+    load();
+  };
+}
+async function load(){
+  var r=await sb.from('todo_tasks').select('*').order('sort_order').order('created_at');
+  if(r.error){loginView('Could not load tasks. Please sign in again.');return}
+  tasks=r.data;render();
+}
+function reminder(open){
+  var late=open.filter(function(t){var d=diff(t.due_date);return d!==null&&d<0});
+  var soon=open.filter(function(t){var d=diff(t.due_date);return d!==null&&d>=0&&d<=1});
+  var h='';
+  if(late.length)h+='<div class="banner"><b>Overdue ('+late.length+')</b><ul>'+late.map(function(t){return '<li>'+esc(t.title)+' <span style="color:var(--mut)">(was '+esc(fmt(t.due_date))+')</span></li>'}).join('')+'</ul></div>';
+  if(soon.length)h+='<div class="banner soon"><b>Due today or tomorrow ('+soon.length+')</b><ul>'+soon.map(function(t){return '<li>'+esc(t.title)+' <span style="color:var(--mut)">('+esc(fmt(t.due_date))+')</span></li>'}).join('')+'</ul></div>';
+  document.title=(late.length?'('+late.length+' overdue) ':'')+'Tasks';
+  return h;
+}
+function row(t){
+  var d=diff(t.due_date),cls='';
+  if(t.status!=='done'&&d!==null){if(d<0)cls=' late';else if(d<=1)cls=' soonc'}
+  var lab=t.due_date?(d<0&&t.status!=='done'?Math.abs(d)+'d overdue':fmt(t.due_date)):'No date';
+  return '<div class="task '+t.status+'" data-id="'+t.id+'"><button class="chk '+t.status+'" data-a="cycle" title="todo / doing / done"></button>'+
+  '<div><div class="t">'+esc(t.title)+'</div><div class="meta"><span class="tag">'+esc(t.list_name)+'</span><span class="tag'+cls+'">'+esc(lab)+'</span>'+(t.priority===1?'<span class="tag late">High</span>':'')+(t.notes?'<span>'+esc(t.notes)+'</span>':'')+'</div></div>'+
+  '<div class="acts"><button data-a="edit">Edit</button><button data-a="del">&times;</button></div></div>';
+}
+function render(){
+  var lists=['All'].concat(Array.from(new Set(tasks.map(function(t){return t.list_name}))));
+  var vis=tasks.filter(function(t){return filter==='All'||t.list_name===filter});
+  var open=vis.filter(function(t){return t.status!=='done'});
+  var done=vis.filter(function(t){return t.status==='done'});
+  function by(a,b){return (a.due_date||'9999').localeCompare(b.due_date||'9999')||a.priority-b.priority||a.sort_order-b.sort_order}
+  var sprint=open.filter(function(t){return t.bucket==='sprint'}).sort(by);
+  var week=open.filter(function(t){return t.bucket==='week'}).sort(by);
+  var later=open.filter(function(t){return t.bucket==='later'}).sort(by);
+  function sec(title,arr){return arr.length?'<h2>'+title+' &middot; '+arr.length+'</h2>'+arr.map(row).join(''):''}
+  var h='<div class="top"><h1>Tasks</h1><button id="so">Sign out</button></div>'+reminder(open)+
+  '<form class="add" id="af"><input id="nt" placeholder="Add a task..." required>'+
+  '<select id="nl">'+lists.filter(function(l){return l!=='All'}).concat(['New list']).map(function(l){return '<option>'+esc(l)+'</option>'}).join('')+'</select>'+
+  '<select id="nb"><option value="sprint">2-3 days</option><option value="week">7 days</option><option value="later">Later</option></select>'+
+  '<button class="pri">Add</button></form>'+
+  '<div class="tabs">'+lists.map(function(l){return '<button data-l="'+esc(l)+'" class="'+(l===filter?'on':'')+'">'+esc(l)+'</button>'}).join('')+'</div>'+
+  sec('Do within 2-3 days',sprint)+sec('Extras: within 7 days',week)+sec('Later',later)+
+  (open.length?'':'<div class="empty">Nothing open here. Nice.</div>')+
+  '<h2><button id="sd" style="border:0;background:none;color:var(--mut);padding:0;text-transform:uppercase;letter-spacing:.06em;font-size:13px">'+(showDone?'Hide':'Show')+' done ('+done.length+')</button></h2>'+(showDone?done.map(row).join(''):'');
+  root.innerHTML=h;
+  document.getElementById('so').onclick=async function(){await sb.auth.signOut();loginView()};
+  document.getElementById('sd').onclick=function(){showDone=!showDone;render()};
+  root.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){filter=b.dataset.l;render()}});
+  document.getElementById('af').onsubmit=async function(e){
+    e.preventDefault();
+    var list=document.getElementById('nl').value;
+    if(list==='New list'){list=(prompt('Name of the new list?')||'').trim();if(!list)return}
+    var b=document.getElementById('nb').value;
+    var due=b==='sprint'?addDays(3):b==='week'?addDays(7):null;
+    var r=await sb.from('todo_tasks').insert({title:document.getElementById('nt').value.trim(),list_name:list,bucket:b,due_date:due,sort_order:Date.now()%2147483647}).select().single();
+    if(!r.error){tasks.push(r.data);render()}
+  };
+  root.querySelectorAll('.task').forEach(function(el){
+    var id=el.dataset.id;
+    el.querySelector('[data-a=cycle]').onclick=function(){
+      var t=tasks.find(function(x){return x.id===id});
+      var n={todo:'doing',doing:'done',done:'todo'}[t.status];
+      upd(id,{status:n,completed_at:n==='done'?new Date().toISOString():null});
+    };
+    el.querySelector('[data-a=del]').onclick=async function(){
+      if(!confirm('Delete this task?'))return;
+      var r=await sb.from('todo_tasks').delete().eq('id',id);
+      if(!r.error){tasks=tasks.filter(function(x){return x.id!==id});render()}
+    };
+    el.querySelector('[data-a=edit]').onclick=function(){edit(id)};
+  });
+}
+async function upd(id,patch){
+  var r=await sb.from('todo_tasks').update(patch).eq('id',id).select().single();
+  if(!r.error){tasks=tasks.map(function(x){return x.id===id?r.data:x});render()}
+}
+function edit(id){
+  var t=tasks.find(function(x){return x.id===id});
+  var el=root.querySelector('.task[data-id="'+id+'"]');
+  el.innerHTML='<div></div><div style="display:grid;gap:6px"><input id="e1" value="'+esc(t.title)+'"><textarea id="e2" rows="2" placeholder="Notes">'+esc(t.notes||'')+'</textarea>'+
+  '<div style="display:flex;gap:6px;flex-wrap:wrap"><input id="e3" type="date" value="'+esc(t.due_date||'')+'"><select id="e4"><option value="sprint">2-3 days</option><option value="week">7 days</option><option value="later">Later</option></select>'+
+  '<select id="e5"><option value="1">High</option><option value="2">Normal</option><option value="3">Low</option></select></div></div>'+
+  '<div class="acts"><button class="pri" id="es">Save</button><button id="ec">Cancel</button></div>';
+  document.getElementById('e4').value=t.bucket;document.getElementById('e5').value=String(t.priority);
+  document.getElementById('ec').onclick=render;
+  document.getElementById('es').onclick=function(){
+    upd(id,{title:document.getElementById('e1').value.trim()||t.title,notes:document.getElementById('e2').value.trim()||null,due_date:document.getElementById('e3').value||null,bucket:document.getElementById('e4').value,priority:+document.getElementById('e5').value});
+  };
+}
+function init(){
+  if(!window.supabase){root.innerHTML='<div class="login"><h1>Could not load</h1><p>Check your internet connection and reload.</p></div>';return}
+  sb=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true}});
+  sb.auth.getSession().then(function(r){r.data.session?load():loginView()});
+}
+init();
+})();
+</script>
+</body>
+</html>

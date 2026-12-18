@@ -3,6 +3,10 @@
   "trailingSlash": false,
   "headers": [
     {
+      "source": "/tasks",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
       "source": "/podcast-outreach",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     },
