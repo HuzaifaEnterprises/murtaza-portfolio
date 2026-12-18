@@ -182,8 +182,8 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .foot .serif{font-size:17px;color:var(--sage-deep)}
 
 /* toast */
-#toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,140%);z-index:50;background:var(--sage-ink);color:#fff;border-radius:999px;padding:12px 20px;box-shadow:0 18px 40px -18px rgba(0,0,0,.5);font-size:15px;max-width:calc(100vw - 32px);text-align:center;transition:transform .5s var(--ease)}
-#toast.show{transform:translate(-50%,0)}
+#toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,calc(100% + 60px));visibility:hidden;z-index:50;background:var(--sage-ink);color:#fff;border-radius:999px;padding:12px 20px;box-shadow:0 18px 40px -18px rgba(0,0,0,.5);font-size:15px;max-width:calc(100vw - 32px);text-align:center;transition:transform .5s var(--ease),visibility 0s .5s}
+#toast.show{transform:translate(-50%,0);visibility:visible;transition:transform .5s var(--ease)}
 #toast .serif{font-size:18px}
 
 /* bursts */
@@ -201,7 +201,8 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
   .us{grid-template-columns:1fr;gap:10px}
   .big b{font-size:38px}
   .task{padding:12px 10px 12px 10px;gap:10px}
-  .acts{flex-direction:column}
+  .acts{gap:0}
+  .ib{width:30px;height:30px}
   .edit .r3{grid-template-columns:1fr 1fr}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}#sky{display:none}}
@@ -370,7 +371,7 @@ function usCard(s,mine){
   return '<div class="pc '+(mine?'me':'them')+'" id="pc-'+(mine?'me':'them')+'">'+
     '<div class="who"><span class="nm">'+esc(name)+(mine?'':' <span class="heart">♥</span>')+'</span><span class="av">'+esc((s.name||'?')[0])+'</span></div>'+
     '<div class="big"><b data-k="dt">'+(shown[mine?'me':'them']||0)+'</b><span>done today</span></div>'+
-    '<div class="chips"><span class="chip">🌿 <span data-k="st">'+s.streak+'</span>-day streak</span><span class="chip">📅 <span data-k="dw">'+s.done_week+'</span> this week</span>'+(s.doing?'<span class="chip">〰 '+s.doing+' in motion</span>':'')+'</div>'+
+    '<div class="chips"><span class="chip">🌿 <span><span data-k="st">'+s.streak+'</span>-day streak</span></span><span class="chip">📅 <span><span data-k="dw">'+s.done_week+'</span> this week</span></span>'+(s.doing?'<span class="chip">〰 '+s.doing+' in motion</span>':'')+'</div>'+
     '<div class="msg" data-k="msg">'+esc(mine?myLine(s):theirLine(s))+'</div>'+
     '<div class="spine" data-k="sp" aria-hidden="true">'+spine(s.done_today,s.open)+'</div><div class="spine-l mono"><span>today’s spine</span><span>'+(mine?s.open+' open':'private list')+'</span></div>'+
     (mine?'':'<div class="cheers">'+Object.keys(CHEERS).map(function(k){return '<button class="cheer" data-ch="'+k+'" title="Send a '+CHEERS[k][1].toLowerCase()+'">'+CHEERS[k][0]+'<span>'+CHEERS[k][1]+'</span></button>'}).join('')+'</div><div class="lastcheer" id="lc"></div>')+
