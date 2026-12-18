@@ -130,6 +130,40 @@ section{padding:72px 0}
 .tl .half{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;background:var(--sand);border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:2px}
 .thread{margin-top:34px}
 
+/* flowchart */
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:34px;position:relative;padding-bottom:54px}
+.node{position:relative;font:inherit;color:var(--navy);text-align:left;background:var(--paper);border:1.5px solid var(--line);border-radius:16px;padding:18px;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s,border-color .2s}
+.node:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(11,48,72,.1)}
+.node .L{display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:12px;background:var(--navy);color:var(--lime);font-family:var(--display);font-weight:800;font-size:25px;margin-bottom:12px}
+.node b{font-family:var(--display);font-size:16.5px;line-height:1.25;display:block}
+.node.on{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 14px 30px rgba(11,48,72,.25)}
+.node.on .L{background:var(--lime);color:var(--navy)}
+.node:not(:nth-child(5))::after{content:"";position:absolute;right:-27px;top:50%;width:20px;height:2px;background:var(--navy)}
+.node:not(:nth-child(5))::before{content:"";position:absolute;right:-29px;top:calc(50% - 5px);border:6px solid transparent;border-left:8px solid var(--navy);border-right:0}
+.loop{position:absolute;bottom:4px;left:calc(30% + 10px);width:calc(20% + 34px);height:40px;border:2px dashed var(--blue);border-top:0;border-radius:0 0 18px 18px;text-align:center}
+.loop::before{content:"";position:absolute;left:-7px;top:-6px;border:6px solid transparent;border-bottom:8px solid var(--blue);border-top:0}
+.loop span{position:absolute;left:50%;bottom:-12px;transform:translateX(-50%);white-space:nowrap;background:var(--sand);padding:0 8px;font-family:var(--mono);font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--blue)}
+.fw-panel{margin-top:22px;background:var(--paper);border:1px solid var(--line);border-left:6px solid var(--lime);border-radius:14px;padding:22px 24px;display:grid;grid-template-columns:1.2fr 1fr;gap:12px 32px}
+.fw-panel h3{grid-column:1/-1;font-size:21px}
+.fw-panel p{margin:0;color:var(--muted);font-size:16.5px}
+.fw-panel .ex b{color:var(--navy);font-family:var(--display);display:block;font-size:14px;text-transform:uppercase;letter-spacing:.05em}
+.fw-panel .s{grid-column:1/-1;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--blue)}
+/* playbook */
+.pb{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:12px;max-width:760px}
+.pb li{display:flex;gap:16px;align-items:flex-start;background:var(--sand);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.pb .L{flex:none;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:10px;background:var(--navy);color:var(--lime);font-family:var(--display);font-weight:800;font-size:21px}
+.pb b{font-family:var(--display)}
+.pb p{margin:2px 0 0;color:var(--muted);font-size:16.5px}
+/* see more */
+.more-hide{display:none!important}
+.open .more-hide{display:flex!important}
+.exp.open .more-hide{display:grid!important}
+.tl li>span:last-child{display:none}
+#sessions.open .tl li>span:last-child{display:block}
+.more-btn{margin-top:18px}
+.tl li{padding-bottom:16px}
+@media(max-width:900px){.flow{grid-template-columns:1fr;gap:26px;padding-bottom:0}.node{display:flex;align-items:center;gap:14px}.node .L{margin:0}.node:not(:nth-child(5))::after{right:auto;left:40px;top:auto;bottom:-22px;width:2px;height:16px}.node:not(:nth-child(5))::before{right:auto;left:35px;top:auto;bottom:-27px;border:6px solid transparent;border-top:8px solid var(--navy);border-bottom:0}.loop{display:none}.fw-panel{grid-template-columns:1fr}}
+
 /* framework */
 .fw{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:0;padding:0}
 .fw li{list-style:none;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px 20px;transition:transform .2s,box-shadow .2s}
@@ -176,6 +210,7 @@ footer small{display:block;margin-top:34px;font-family:var(--mono);font-size:12p
     <div class="links">
       <a href="#goals">Goals</a>
       <a href="#framework">Framework</a>
+      <a href="#playbook">Playbook</a>
       <a href="#outline">Outline</a>
       <a href="#teacher">The teacher</a>
       <a class="btn" href="/TTWH-MM/Murtaza_Mustafa_MASTER_RESUME.pdf" target="_blank" rel="noopener">CV (PDF)</a>
@@ -188,8 +223,8 @@ footer small{display:block;margin-top:34px;font-family:var(--mono);font-size:12p
     <div>
       <div class="eyebrow"><span class="pill">Course proposal</span> Grades 8 to 10 · Gwadar</div>
       <h1>AI Automation Mastery</h1>
-      <div class="role">Teaching students to make AI work for them, in two hands-on weeks that end in a <span class="hl">live project each student is proud of.</span></div>
-      <p class="lead">I'm Murtaza Mustafa. I use AI every day to run real operations, build apps and automate work for clients. I'd like to bring that to a government school in Gwadar: a short, practical course for grades 8 to 10, taught in English and Urdu, where students learn to use AI for their studies and get a first look at how it can earn them an income.</p>
+      <div class="role">Two hands-on weeks. <span class="hl">One live project per student.</span></div>
+      <p class="lead">A practical AI course for grades 8 to 10 in Gwadar, taught in English and Urdu by Murtaza Mustafa, who uses AI every day to run operations and build for clients.</p>
       <div class="cta">
         <a class="btn" href="https://murtazamustafa.vercel.app" target="_blank" rel="noopener">Portfolio</a>
         <a class="btn ghost" href="/TTWH-MM/Murtaza_Mustafa_MASTER_RESUME.pdf" target="_blank" rel="noopener">CV (PDF)</a>
@@ -202,7 +237,7 @@ footer small{display:block;margin-top:34px;font-family:var(--mono);font-size:12p
     <div class="stats">
       <div class="stat"><b>10 sessions</b><span>over 2 weeks, proposed for January</span></div>
       <div class="stat"><b>Grades 8 to 10</b><span>hands-on, one computer each</span></div>
-      <div class="stat"><b>4 capabilities</b><span>built on one transferable core skill</span></div>
+      <div class="stat"><b>4 capabilities</b><span>on one core skill</span></div>
       <div class="stat"><b>1 live project</b><span>per student, shown to parents</span></div>
     </div>
   </div>
@@ -214,14 +249,14 @@ footer small{display:block;margin-top:34px;font-family:var(--mono);font-size:12p
     <div class="head rv">
       <div class="eyebrow">The goal</div>
       <h2>What students walk away with</h2>
-      <p>Not a list of app names. A way of working with AI they can use in school next week, and a first idea of how the same skill turns into income later.</p>
+      <p>Skills they use in school next week, and a first look at income.</p>
     </div>
     <div class="asks">
-      <div class="ask rv"><span class="n">01 · Study</span><h3>AI for research and exams</h3><p>Ask good questions, check answers against sources, make their own revision notes and practice quizzes.</p></div>
-      <div class="ask rv"><span class="n">02 · Build</span><h3>AI for school projects</h3><p>Break a big project into steps, plan it with AI, and build something that actually works.</p></div>
-      <div class="ask rv"><span class="n">03 · Earn</span><h3>A first look at income</h3><p>See how people get paid for the same skills, so the course points somewhere beyond the classroom.</p></div>
+      <div class="ask rv"><span class="n">01 · Study</span><h3>Research and exams</h3><p>Better questions, checked answers, smarter revision.</p></div>
+      <div class="ask rv"><span class="n">02 · Build</span><h3>School projects</h3><p>Plan big projects in steps and build ones that work.</p></div>
+      <div class="ask rv"><span class="n">03 · Earn</span><h3>A first look at income</h3><p>How people get paid for these exact skills.</p></div>
     </div>
-    <div class="pay rv"><span class="ico">★</span><div><b>It ends with a showcase for parents.</b><p>Each student presents a live project they chose and built, receives a certificate, and fills in a short feedback form.</p></div></div>
+    <div class="pay rv"><span class="ico">★</span><div><b>Ends with a showcase for parents.</b><p>Live projects, certificates and student feedback.</p></div></div>
   </div>
 </section>
 
@@ -230,92 +265,109 @@ footer small{display:block;margin-top:34px;font-family:var(--mono);font-size:12p
     <div class="head rv">
       <div class="eyebrow">The method</div>
       <h2>The <span class="word">BUILD</span> framework</h2>
-      <p>A five-step method students apply to every task in the course, from a homework question to their final project. It gives them a repeatable way to turn any problem into a working result with AI.</p>
+      <p>Five steps students apply to every task. Tap a step to see it in class.</p>
     </div>
-    <ol class="fw">
-      <li class="rv"><span class="L">B</span><h3>Break it down</h3><p>Turn a big, vague problem into small, clear steps before touching any AI.</p><span class="s">Sessions 4 to 5</span></li>
-      <li class="rv"><span class="L">U</span><h3>Use structured prompts</h3><p>Give AI a role, context, the task and the expected format, so the answer is useful the first time.</p><span class="s">Sessions 2 to 3</span></li>
-      <li class="rv"><span class="L">I</span><h3>Inspect and verify</h3><p>Check every output against sources and common sense before relying on it.</p><span class="s">Every session</span></li>
-      <li class="rv"><span class="L">L</span><h3>Link and automate</h3><p>Connect steps into a workflow that runs on its own and saves real time.</p><span class="s">Sessions 6 to 7</span></li>
-      <li class="rv"><span class="L">D</span><h3>Deliver and present</h3><p>Ship a working result, explain how it was built, and show its value to others.</p><span class="s">Sessions 8 to 10</span></li>
-    </ol>
+    <div class="flow rv" role="tablist" aria-label="BUILD framework steps">
+      <button class="node on" role="tab" aria-selected="true" data-i="0"><span class="L">B</span><b>Break it down</b></button>
+      <button class="node" role="tab" aria-selected="false" data-i="1"><span class="L">U</span><b>Use structured prompts</b></button>
+      <button class="node" role="tab" aria-selected="false" data-i="2"><span class="L">I</span><b>Inspect and verify</b></button>
+      <button class="node" role="tab" aria-selected="false" data-i="3"><span class="L">L</span><b>Link and automate</b></button>
+      <button class="node" role="tab" aria-selected="false" data-i="4"><span class="L">D</span><b>Deliver and present</b></button>
+      <div class="loop" aria-hidden="true"><span>Not right? Go back and re-prompt</span></div>
+    </div>
+    <div class="fw-panel rv" id="fwp" role="tabpanel" aria-live="polite"></div>
   </div>
 </section>
 
-<section class="alt" id="approach">
+<section class="alt" id="playbook">
+  <div class="wrap">
+    <div class="head rv">
+      <div class="eyebrow">The playbook</div>
+      <h2>One problem, start to finish</h2>
+      <p>How a student runs BUILD on a real problem: <b>"I keep missing homework deadlines."</b></p>
+    </div>
+    <ol class="pb rv" id="pb">
+      <li><span class="L">B</span><div><b>Break it down</b><p>Three parts: list the deadlines, get reminders, mark tasks done.</p></div></li>
+      <li><span class="L">U</span><div><b>Use structured prompts</b><p>"You are a study planner. Here are my subjects and due dates. Make a weekly plan as a table."</p></div></li>
+      <li class="more-hide"><span class="L">I</span><div><b>Inspect and verify</b><p>Compare the plan with the school diary and fix any wrong date.</p></div></li>
+      <li class="more-hide"><span class="L">L</span><div><b>Link and automate</b><p>A form adds each new task to a sheet, and a reminder goes out the day before.</p></div></li>
+      <li class="more-hide"><span class="L">D</span><div><b>Deliver and present</b><p>Demo the reminder system live and explain how it was built.</p></div></li>
+    </ol>
+    <button class="btn ghost more-btn" data-more="pb" aria-expanded="false">See all 5 steps</button>
+  </div>
+</section>
+
+<section id="approach">
   <div class="wrap">
     <div class="head rv">
       <div class="eyebrow">The approach</div>
       <h2>One core skill, four capabilities</h2>
-      <p>Rather than surveying dozens of applications, students build depth in a focused set of transferable capabilities that stay relevant as the technology changes.</p>
+      <p>Depth over a long list of apps.</p>
     </div>
-    <div class="skill rv"><span class="ico">1</span><div><h3>The core skill: structured prompting and critical verification</h3><p>A repeatable framework for directing AI with precision and evaluating its output before relying on it. It underpins every session of the course.</p></div></div>
+    <div class="skill rv"><span class="ico">1</span><div><h3>Structured prompting and critical verification</h3><p>Direct AI with precision, then check the output. Used in every session.</p></div></div>
     <div class="grid">
-      <div class="card rv"><span class="k">Capability 1</span><h3>AI-assisted learning</h3><p>Turning course material into summaries, revision plans and self-assessment, so students study with greater focus and efficiency.</p></div>
-      <div class="card rv"><span class="k">Capability 2</span><h3>Evidence-based research</h3><p>Gathering information with cited sources and validating claims, building strong digital and information literacy.</p></div>
-      <div class="card rv"><span class="k">Capability 3</span><h3>Rapid prototyping</h3><p>Translating an idea into a working digital solution by defining requirements clearly, under guided supervision.</p></div>
-      <div class="card rv"><span class="k">Capability 4</span><h3>Workflow automation</h3><p>Designing processes that run without manual effort: the foundation of most capstone projects and of in-demand digital work.</p></div>
+      <div class="card rv"><span class="k">Capability 1</span><h3>AI-assisted learning</h3><p>Summaries, revision plans and self-tests.</p></div>
+      <div class="card rv"><span class="k">Capability 2</span><h3>Evidence-based research</h3><p>Cited sources and verified claims.</p></div>
+      <div class="card rv"><span class="k">Capability 3</span><h3>Rapid prototyping</h3><p>From idea to a working digital solution.</p></div>
+      <div class="card rv"><span class="k">Capability 4</span><h3>Workflow automation</h3><p>Processes that run without manual effort.</p></div>
     </div>
-    <p class="demo rv"><b>Broad exposure, focused practice.</b> Further AI applications are introduced through short demonstrations, so students understand the wider landscape without losing depth.</p>
   </div>
 </section>
 
-<section id="outline">
+<section class="alt" id="outline">
   <div class="wrap">
     <div class="head rv">
       <div class="eyebrow">Proposed outline</div>
       <h2>Ten sessions, two weeks</h2>
-      <p>Monday to Thursday are full classes and Fridays are half days, with each session practising a step of the BUILD framework. Exact days will be agreed with the school.</p>
+      <p>Full classes Monday to Thursday, half days on Friday.</p>
     </div>
-    <div class="weeks">
+    <div class="weeks" id="sessions">
       <div class="week rv">
         <h3>Week 1<small>Learn to work with AI</small></h3>
         <ol class="tl">
-          <li><span class="d">Session 1 · Monday</span><b>Kickoff</b><span>What AI is and isn't, class rules for safe use, and a first "wow" moment on every computer.</span></li>
-          <li><span class="d">Session 2 · Tuesday</span><b>The prompting framework</b><span>The core skill of the course and the "U" of BUILD: how to ask clearly, give context, and check the answer.</span></li>
-          <li><span class="d">Session 3 · Wednesday</span><b>Study and exams</b><span>Turning notes into summaries, flashcards and practice questions, and researching with sources.</span></li>
-          <li><span class="d">Session 4 · Thursday</span><b>Projects</b><span>Using AI to plan and produce school projects, while the thinking stays the student's own.</span></li>
-          <li><span class="d">Session 5 · Friday</span><b>Problem breakdown <i class="half">Half day</i></b><span>Splitting a big problem into small steps, and each student picks a capstone idea.</span></li>
+          <li><span class="d">Session 1</span><b>Kickoff</b><span>What AI is and isn't, class rules, and a first "wow" moment on every computer.</span></li>
+          <li><span class="d">Session 2</span><b>The prompting framework</b><span>How to ask clearly, give context and check the answer.</span></li>
+          <li><span class="d">Session 3</span><b>Study and exams</b><span>Notes into summaries, flashcards and practice questions.</span></li>
+          <li><span class="d">Session 4</span><b>Projects</b><span>Planning school projects with AI, while the thinking stays the student's own.</span></li>
+          <li><span class="d">Session 5</span><b>Problem breakdown <i class="half">Half day</i></b><span>Big problems into small steps. Each student picks a capstone idea.</span></li>
         </ol>
       </div>
       <div class="week rv">
         <h3>Week 2<small>Build something real</small></h3>
         <ol class="tl">
-          <li><span class="d">Session 6 · Monday</span><b>Rapid prototyping: a first working build</b><span>Students define the requirements for a small app, see it built live, then refine it together.</span></li>
-          <li><span class="d">Session 7 · Tuesday</span><b>Workflow automation</b><span>A first automated workflow: a form, a sheet and a message working together without manual effort.</span></li>
-          <li><span class="d">Session 8 · Wednesday</span><b>The income lens</b><span>How freelancers and small businesses get paid for these skills, with real examples from Pakistan.</span></li>
-          <li><span class="d">Session 9 · Thursday</span><b>Capstone build</b><span>A full session building each student's own project, with one-to-one help.</span></li>
-          <li><span class="d">Session 10 · Friday</span><b>Showcase for parents <i class="half">Half day</i></b><span>Students present live projects, receive certificates and give feedback.</span></li>
+          <li><span class="d">Session 6</span><b>Rapid prototyping</b><span>Define a small app, see it built live, refine it together.</span></li>
+          <li><span class="d">Session 7</span><b>Workflow automation</b><span>A form, a sheet and a message working together on their own.</span></li>
+          <li><span class="d">Session 8</span><b>The income lens</b><span>How freelancers and small businesses in Pakistan get paid for these skills.</span></li>
+          <li><span class="d">Session 9</span><b>Capstone build</b><span>A full session on each student's own project, with one-to-one help.</span></li>
+          <li><span class="d">Session 10</span><b>Showcase for parents <i class="half">Half day</i></b><span>Live projects, certificates and feedback.</span></li>
         </ol>
       </div>
     </div>
-    <div class="note thread rv"><b>Safe use runs through every session.</b> It opens the course on day one, and each session ends with a short check on privacy, honesty and verifying AI answers.</div>
+    <button class="btn ghost more-btn" data-more="sessions" aria-expanded="false">See session details</button>
   </div>
 </section>
 
-
-
-<section class="alt" id="teacher">
+<section id="teacher">
   <div class="wrap two">
     <div class="rv">
       <div class="head">
         <div class="eyebrow">The teacher</div>
         <h2>Why I'm the right person to teach this</h2>
-        <p>I didn't learn AI from a textbook. I started using it for my own university assignments, then for projects, then for paid client work. That path, from student to builder, is exactly the one I want to show these students.</p>
+        <p>I went from using AI for my own assignments to building for paying clients. That's the path I want to show these students.</p>
       </div>
-      <div class="exp">
-        <div><span class="k">Automation</span><p><b>15+ live workflows for US clients</b><span>Built with GoHighLevel, n8n, Make and Zapier for US chiropractic clinics. Client onboarding went from 1 hour to 5 minutes.</span></p></div>
-        <div><span class="k">Apps</span><p><b>Import Desk Pro</b><span>An app I built for a Karachi timber importer, where I run procurement and operations. It saves the team 20+ hours a week.</span></p></div>
-        <div><span class="k">AI tools</span><p><b>Hollerback, my own free tool for Claude</b><span>A Windows and Mac app that calls you back when Claude finishes a task.</span></p></div>
-        <div><span class="k">Courses</span><p><b>27 online courses produced</b><span>Editing, production and systems for the online course school Tarot Times with Heidi.</span></p></div>
-        <div><span class="k">Business</span><p><b>E-commerce and my own brand</b><span>Scaled a TikTok Shop from RM 50K to RM 500K in 6 months, and co-founded Bubble Bath Bars in Karachi. The "income lens" session comes from real experience.</span></p></div>
-        <div><span class="k">Education</span><p><b>BA (Hons) Business Management</b><span>Buckinghamshire New University, UK, 74%. Urdu native, English fluent.</span></p></div>
+      <div class="exp" id="exp">
+        <div><span class="k">Automation</span><p><b>15+ live workflows for US clients</b><span>GoHighLevel, n8n, Make and Zapier. Onboarding cut from 1 hour to 5 minutes.</span></p></div>
+        <div><span class="k">Apps</span><p><b>Import Desk Pro</b><span>Built for a Karachi timber importer. Saves the team 20+ hours a week.</span></p></div>
+        <div><span class="k">AI tools</span><p><b>Hollerback</b><span>My own free Windows and Mac tool for Claude.</span></p></div>
+        <div class="more-hide"><span class="k">Courses</span><p><b>27 online courses produced</b><span>For the online course school Tarot Times with Heidi.</span></p></div>
+        <div class="more-hide"><span class="k">Business</span><p><b>E-commerce and my own brand</b><span>Scaled a TikTok Shop from RM 50K to RM 500K in 6 months. Co-founded Bubble Bath Bars.</span></p></div>
+        <div class="more-hide"><span class="k">Education</span><p><b>BA (Hons) Business Management</b><span>Buckinghamshire New University, UK. Urdu native, English fluent.</span></p></div>
       </div>
+      <button class="btn ghost more-btn" data-more="exp" aria-expanded="false">See full experience</button>
     </div>
     <div class="rv">
-      <div class="note"><b>How I'll run the room.</b> Every session gets a written plan with timings, a short demo, a hands-on task for every student and a quick game or recap. Students build from the first day, they don't just watch.</div>
-      <div class="note"><b>Language.</b> Ideas explained in Urdu, tools and prompts practised in English, so nobody gets left behind and everyone builds real English prompting skill.</div>
-      <div class="note"><b>Proof of work.</b> My portfolio, CV and LinkedIn are linked at the top and bottom of this page, so you can see the real projects behind every claim here.</div>
+      <div class="note"><b>Every session is planned.</b> Timings, a short demo, a hands-on task and a quick game or recap.</div>
+      <div class="note"><b>Urdu and English.</b> Ideas explained in Urdu, prompts practised in English.</div>
     </div>
   </div>
 </section>
@@ -324,7 +376,6 @@ footer small{display:block;margin-top:34px;font-family:var(--mono);font-size:12p
   <div class="wrap">
     <div>
       <h2>Let's give these students a head start.</h2>
-      <p style="margin-top:12px">My work, CV and background are all here if you'd like to look closer.</p>
     </div>
     <div class="contact">
       <a class="btn lime" href="https://murtazamustafa.vercel.app" target="_blank" rel="noopener">Portfolio</a>
@@ -342,6 +393,18 @@ var els=[].slice.call(document.querySelectorAll('.rv,.tl li'));
 els.forEach(function(e,i){if(e.classList.contains('rv'))e.style.transitionDelay=((i%3)*.07)+'s'});
 if(rm||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')})}
 else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1,rootMargin:'0px 0px -5% 0px'});els.forEach(function(e){io.observe(e)})}
+var steps=[
+ ["B · Break it down","Turn a big, vague problem into small, clear steps before touching any AI.","A project on Gwadar's coastline becomes: find facts, pick photos, write sections, make slides.","Sessions 4 to 5"],
+ ["U · Use structured prompts","Give AI a role, context, the task and the format you want.","\"You are a science teacher. Explain tides for a grade 9 student in 5 bullet points.\"","Sessions 2 to 3"],
+ ["I · Inspect and verify","Check every answer against sources and common sense. If it's wrong, go back and re-prompt.","Compare an AI answer with the textbook and spot what it got wrong.","Every session"],
+ ["L · Link and automate","Connect steps into a workflow that runs on its own.","A quiz form that saves answers to a sheet and sends a score message.","Sessions 6 to 7"],
+ ["D · Deliver and present","Ship a working result and explain how it was built.","Present the capstone live to parents and classmates.","Sessions 8 to 10"]];
+var nodes=[].slice.call(document.querySelectorAll('.node')),pan=document.getElementById('fwp');
+function show(i){nodes.forEach(function(n,j){n.classList.toggle('on',i===j);n.setAttribute('aria-selected',i===j)});var s=steps[i];
+ pan.innerHTML='<h3>'+s[0]+'</h3><p>'+s[1]+'</p><p class="ex"><b>In class</b>'+s[2]+'</p><span class="s">'+s[3]+'</span>'}
+nodes.forEach(function(n,i){n.addEventListener('click',function(){show(i)})});show(0);
+[].slice.call(document.querySelectorAll('[data-more]')).forEach(function(b){var t=document.getElementById(b.getAttribute('data-more')),l=b.textContent;
+ b.addEventListener('click',function(){var o=t.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'Show less':l})});
 var prog=document.getElementById('prog');
 function onScroll(){var h=document.documentElement;var r=h.scrollTop/(h.scrollHeight-h.clientHeight||1);prog.style.transform='scaleX('+Math.min(1,Math.max(0,r))+')'}
 requestAnimationFrame(function(){document.body.classList.add('loaded')});
