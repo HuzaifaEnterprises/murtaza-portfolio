@@ -231,8 +231,8 @@ var ICON={
   move:'<svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>',
   check:'<svg viewBox="0 0 24 24"><path d="M5 12.5 10 17l9-10"/></svg>'
 };
-var CHEERS={hug:['Hug','Hug'],cheer:['Cheer','Cheer'],coffee:['Chai break','Chai'],heart:['Love','Love'],star:['Proud','Proud']};
-var CHEER_TEXT={hug:'sent you a warm hug',cheer:'is cheering for you',coffee:'says take a chai break',heart:'sent you love',star:'is so proud of you'};
+var CHEERS={hug:['Hug','Hug'],kiss:['Kiss','Kiss'],heart:['Love','Love'],star:['Proud','Proud'],miss:['Miss you','Miss you'],cheer:['Cheer','Cheer'],strong:['You got this','You got this']};
+var CHEER_TEXT={hug:'sent you a warm hug',kiss:'sent you a kiss',heart:'sent you love',star:'is so proud of you',miss:'misses you',cheer:'is cheering for you',strong:'says you got this',coffee:'sent you love'};
 var BASE_LISTS={fatema:['Study','Clinic','Patients','Wellness','Home','Us'],murtaza:['Work','Clients','Wellness','Home','Us']};
 var COLORS=['#D98C93','#7FA07B','#C9A46B','#8FA3C7','#B07FA8','#6FA8A0','#D3A08B'];
 var QUOTES=[
@@ -372,7 +372,7 @@ function usCard(s,mine){
     '<div class="chips"><span class="chip"><span><span data-k="st">'+s.streak+'</span>-day streak</span></span><span class="chip"><span><span data-k="dw">'+s.done_week+'</span> this week</span></span>'+(s.doing?'<span class="chip">'+s.doing+' in motion</span>':'')+'</div>'+
     '<div class="msg" data-k="msg">'+esc(mine?myLine(s):theirLine(s))+'</div>'+
     '<div class="spine" data-k="sp" aria-hidden="true">'+spine(s.done_today,s.open)+'</div><div class="spine-l mono"><span>Today’s spine</span><span>'+(mine?s.open+' open':'private list')+'</span></div>'+
-    (mine?'':'<div class="cheers">'+Object.keys(CHEERS).map(function(k){return '<button class="cheer" data-ch="'+k+'" title="Send '+partner.display_name+' a '+CHEERS[k][1].toLowerCase()+'">'+CHEERS[k][1]+'</button>'}).join('')+'</div><div class="lastcheer" id="lc"></div>')+
+    (mine?'':'<div class="cheers">'+Object.keys(CHEERS).map(function(k){return '<button class="cheer" data-ch="'+k+'" title="Send to '+partner.display_name+'">'+CHEERS[k][1]+'</button>'}).join('')+'</div><div class="lastcheer" id="lc"></div>')+
   '</div>';
 }
 function paintUs(){
