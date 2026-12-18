@@ -142,7 +142,7 @@ section{padding:72px 0}
 .node:not(:nth-child(5))::before{content:"";position:absolute;right:-29px;top:calc(50% - 5px);border:6px solid transparent;border-left:8px solid var(--navy);border-right:0}
 .loop{position:absolute;bottom:4px;left:calc(30% + 10px);width:calc(20% + 34px);height:40px;border:2px dashed var(--blue);border-top:0;border-radius:0 0 18px 18px;text-align:center}
 .loop::before{content:"";position:absolute;left:-7px;top:-6px;border:6px solid transparent;border-bottom:8px solid var(--blue);border-top:0}
-.loop span{position:absolute;left:50%;bottom:-12px;transform:translateX(-50%);white-space:nowrap;background:var(--sand);padding:0 8px;font-family:var(--mono);font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--blue)}
+.loop span{position:absolute;left:50%;bottom:-12px;transform:translateX(-50%);white-space:nowrap;background:var(--paper);padding:0 8px;font-family:var(--mono);font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--blue)}
 .fw-panel{margin-top:22px;background:var(--paper);border:1px solid var(--line);border-left:6px solid var(--lime);border-radius:14px;padding:22px 24px;display:grid;grid-template-columns:1.2fr 1fr;gap:12px 32px}
 .fw-panel h3{grid-column:1/-1;font-size:21px}
 .fw-panel p{margin:0;color:var(--muted);font-size:16.5px}
@@ -154,6 +154,10 @@ section{padding:72px 0}
 .pb .L{flex:none;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:10px;background:var(--navy);color:var(--lime);font-family:var(--display);font-weight:800;font-size:21px}
 .pb b{font-family:var(--display)}
 .pb p{margin:2px 0 0;color:var(--muted);font-size:16.5px}
+.pbwrap{margin-top:40px;background:var(--sand);border:1px solid var(--line);border-radius:16px;padding:26px 26px 22px}
+.pbh{font-size:24px}
+.pbq{color:var(--blue);font-family:var(--serif);font-style:italic;font-size:21px;margin:6px 0 16px}
+.pbwrap .pb li{background:var(--paper)}
 /* see more */
 .more-hide{display:none!important}
 .open .more-hide{display:flex!important}
@@ -209,9 +213,8 @@ footer small{display:block;margin-top:34px;font-family:var(--mono);font-size:12p
     <a class="brand" href="#top">Murtaza Mustafa</a>
     <div class="links">
       <a href="#goals">Goals</a>
-      <a href="#framework">Framework</a>
-      <a href="#playbook">Playbook</a>
       <a href="#outline">Outline</a>
+      <a href="#framework">Framework</a>
       <a href="#teacher">The teacher</a>
       <a class="btn" href="/TTWH-MM/Murtaza_Mustafa_MASTER_RESUME.pdf" target="_blank" rel="noopener">CV (PDF)</a>
     </div>
@@ -260,44 +263,9 @@ footer small{display:block;margin-top:34px;font-family:var(--mono);font-size:12p
   </div>
 </section>
 
-<section id="framework">
-  <div class="wrap">
-    <div class="head rv">
-      <div class="eyebrow">The method</div>
-      <h2>The <span class="word">BUILD</span> framework</h2>
-      <p>Five steps students apply to every task. Tap a step to see it in class.</p>
-    </div>
-    <div class="flow rv" role="tablist" aria-label="BUILD framework steps">
-      <button class="node on" role="tab" aria-selected="true" data-i="0"><span class="L">B</span><b>Break it down</b></button>
-      <button class="node" role="tab" aria-selected="false" data-i="1"><span class="L">U</span><b>Use structured prompts</b></button>
-      <button class="node" role="tab" aria-selected="false" data-i="2"><span class="L">I</span><b>Inspect and verify</b></button>
-      <button class="node" role="tab" aria-selected="false" data-i="3"><span class="L">L</span><b>Link and automate</b></button>
-      <button class="node" role="tab" aria-selected="false" data-i="4"><span class="L">D</span><b>Deliver and present</b></button>
-      <div class="loop" aria-hidden="true"><span>Not right? Go back and re-prompt</span></div>
-    </div>
-    <div class="fw-panel rv" id="fwp" role="tabpanel" aria-live="polite"></div>
-  </div>
-</section>
 
-<section class="alt" id="playbook">
-  <div class="wrap">
-    <div class="head rv">
-      <div class="eyebrow">The playbook</div>
-      <h2>One problem, start to finish</h2>
-      <p>How a student runs BUILD on a real problem: <b>"I keep missing homework deadlines."</b></p>
-    </div>
-    <ol class="pb rv" id="pb">
-      <li><span class="L">B</span><div><b>Break it down</b><p>Three parts: list the deadlines, get reminders, mark tasks done.</p></div></li>
-      <li><span class="L">U</span><div><b>Use structured prompts</b><p>"You are a study planner. Here are my subjects and due dates. Make a weekly plan as a table."</p></div></li>
-      <li class="more-hide"><span class="L">I</span><div><b>Inspect and verify</b><p>Compare the plan with the school diary and fix any wrong date.</p></div></li>
-      <li class="more-hide"><span class="L">L</span><div><b>Link and automate</b><p>A form adds each new task to a sheet, and a reminder goes out the day before.</p></div></li>
-      <li class="more-hide"><span class="L">D</span><div><b>Deliver and present</b><p>Demo the reminder system live and explain how it was built.</p></div></li>
-    </ol>
-    <button class="btn ghost more-btn" data-more="pb" aria-expanded="false">See all 5 steps</button>
-  </div>
-</section>
 
-<section id="approach">
+<section class="alt" id="approach">
   <div class="wrap">
     <div class="head rv">
       <div class="eyebrow">The approach</div>
@@ -314,7 +282,7 @@ footer small{display:block;margin-top:34px;font-family:var(--mono);font-size:12p
   </div>
 </section>
 
-<section class="alt" id="outline">
+<section id="outline">
   <div class="wrap">
     <div class="head rv">
       <div class="eyebrow">Proposed outline</div>
@@ -347,6 +315,38 @@ footer small{display:block;margin-top:34px;font-family:var(--mono);font-size:12p
   </div>
 </section>
 
+<section class="alt" id="framework">
+  <div class="wrap">
+    <div class="head rv">
+      <div class="eyebrow">The method</div>
+      <h2>The <span class="word">BUILD</span> framework</h2>
+      <p>Five steps students apply to every task. Tap a step to see it in class.</p>
+    </div>
+    <div class="flow rv" role="tablist" aria-label="BUILD framework steps">
+      <button class="node on" role="tab" aria-selected="true" data-i="0"><span class="L">B</span><b>Break it down</b></button>
+      <button class="node" role="tab" aria-selected="false" data-i="1"><span class="L">U</span><b>Use structured prompts</b></button>
+      <button class="node" role="tab" aria-selected="false" data-i="2"><span class="L">I</span><b>Inspect and verify</b></button>
+      <button class="node" role="tab" aria-selected="false" data-i="3"><span class="L">L</span><b>Link and automate</b></button>
+      <button class="node" role="tab" aria-selected="false" data-i="4"><span class="L">D</span><b>Deliver and present</b></button>
+      <div class="loop" aria-hidden="true"><span>Not right? Go back and re-prompt</span></div>
+    </div>
+    <div class="fw-panel rv" id="fwp" role="tabpanel" aria-live="polite"></div>
+    <div class="pbwrap rv" id="playbook">
+      <div class="eyebrow">The playbook</div>
+      <h3 class="pbh">Helping a family shop</h3>
+      <p class="pbq">"My family's shop loses track of orders on WhatsApp."</p>
+      <ol class="pb" id="pb">
+        <li><span class="L">B</span><div><b>Break it down</b><p>Three jobs: collect orders, track payments, reply to customers.</p></div></li>
+        <li><span class="L">U</span><div><b>Use structured prompts</b><p>"You are a shop assistant. Write a short, polite order confirmation in Urdu and English."</p></div></li>
+        <li class="more-hide"><span class="L">I</span><div><b>Inspect and verify</b><p>Match prices and delivery days to the shop's real list before anything is sent.</p></div></li>
+        <li class="more-hide"><span class="L">L</span><div><b>Link and automate</b><p>An order form saves each order to a sheet and sends the customer a confirmation.</p></div></li>
+        <li class="more-hide"><span class="L">D</span><div><b>Deliver and present</b><p>Hand it over to the shop owner with a two-minute demo of how to use it.</p></div></li>
+      </ol>
+      <button class="btn ghost more-btn" data-more="pb" aria-expanded="false">See all 5 steps</button>
+    </div>
+  </div>
+</section>
+
 <section id="teacher">
   <div class="wrap two">
     <div class="rv">
@@ -356,10 +356,10 @@ footer small{display:block;margin-top:34px;font-family:var(--mono);font-size:12p
         <p>I went from using AI for my own assignments to building for paying clients. That's the path I want to show these students.</p>
       </div>
       <div class="exp" id="exp">
+        <div><span class="k">TTWH</span><p><b>Tarot Times with Heidi, Vancouver</b><span>Produced a 27-course program with AI video editing, and built the school's app, client portals and workbooks.</span></p></div>
         <div><span class="k">Automation</span><p><b>15+ live workflows for US clients</b><span>GoHighLevel, n8n, Make and Zapier. Onboarding cut from 1 hour to 5 minutes.</span></p></div>
         <div><span class="k">Apps</span><p><b>Import Desk Pro</b><span>Built for a Karachi timber importer. Saves the team 20+ hours a week.</span></p></div>
-        <div><span class="k">AI tools</span><p><b>Hollerback</b><span>My own free Windows and Mac tool for Claude.</span></p></div>
-        <div class="more-hide"><span class="k">Courses</span><p><b>27 online courses produced</b><span>For the online course school Tarot Times with Heidi.</span></p></div>
+        <div class="more-hide"><span class="k">AI tools</span><p><b>Hollerback</b><span>My own free Windows and Mac tool for Claude.</span></p></div>
         <div class="more-hide"><span class="k">Business</span><p><b>E-commerce and my own brand</b><span>Scaled a TikTok Shop from RM 50K to RM 500K in 6 months. Co-founded Bubble Bath Bars.</span></p></div>
         <div class="more-hide"><span class="k">Education</span><p><b>BA (Hons) Business Management</b><span>Buckinghamshire New University, UK. Urdu native, English fluent.</span></p></div>
       </div>
