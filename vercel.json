@@ -3,6 +3,10 @@
   "trailingSlash": false,
   "headers": [
     {
+      "source": "/farooqkalmati",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
       "source": "/tasks",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     },
