@@ -157,7 +157,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .task.done .t{text-decoration:line-through;text-decoration-thickness:2px}
 .task.dragging{z-index:5;border-color:var(--accent);box-shadow:0 18px 40px -18px rgba(11,48,72,.55);transform:scale(1.02);opacity:.97;transition:none}
 body.dragging-on{user-select:none;-webkit-user-select:none;cursor:grabbing}
-body.settled .task{animation:none}
+body.settled .task,body.settled .head,body.settled .pc,body.settled .add,body.settled .banner{animation:none}
 .list{min-height:8px}
 .list:empty{min-height:52px;border:1px dashed var(--line);border-radius:12px}
 .list:empty::before{content:"Drop a task here";display:block;padding:15px;text-align:center;color:var(--muted);font-size:14px}
@@ -206,6 +206,59 @@ body.settled .task{animation:none}
 .pop{animation:pop .5s var(--ease)}
 @keyframes pop{40%{transform:scale(1.15)}}
 
+/* views, search, remarks */
+.views{display:flex;gap:8px;margin:0 0 16px}
+.view{border:1px solid var(--line);background:transparent;color:var(--fg);border-radius:6px;min-height:40px;padding:0 16px;font:600 15px var(--body);transition:background-color .15s,border-color .15s}
+.view:hover{border-color:var(--accent)}
+.view.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.view small{font:500 11px var(--mono);margin-left:4px;opacity:.75}
+.toolbar{margin-bottom:12px}
+.search{position:relative;display:flex;align-items:center}
+.search svg{position:absolute;left:14px;width:18px;height:18px;fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round;pointer-events:none}
+.search input{width:100%;height:46px;border:1px solid var(--line);border-radius:6px;background:var(--surface);padding:0 44px;outline:none;font-size:16px;transition:border-color .15s}
+.search input:focus{border-color:var(--accent)}
+.search input::-webkit-search-cancel-button{display:none}
+.search .ib{position:absolute;right:6px}
+.qinfo{margin:16px 0 0;color:var(--muted);font-size:15px}
+.remarks .add{margin-top:0}
+.rintro{margin:0 0 16px;color:var(--muted)}
+.remarks textarea{width:100%;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:12px 14px;outline:none;font-size:16px;resize:vertical;transition:border-color .15s}
+.remarks textarea:focus{border-color:var(--accent)}
+.rbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px;flex-wrap:wrap}
+.remark{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:10px;transition:border-color .15s}
+.remark:hover{border-color:var(--accent)}
+.remark.done{opacity:.6}
+.rhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.rhead .av{width:30px;height:30px;font-size:17px}
+.remark:not(.mine) .rhead .av{background:#B9F12F;color:#0B3048;border-color:#B9F12F}
+.rbody{margin:10px 0 12px;white-space:pre-wrap;word-break:break-word;max-width:none}
+.racts{display:flex;gap:8px}
+.racts .btn{min-height:34px;font-size:14px;padding:0 12px}
+.layout{display:block}
+
+/* laptop and desktop: sidebar + three columns */
+@media (min-width:1100px){
+  .wrap,.nav .in{max-width:1480px;padding-left:40px;padding-right:40px}
+  .layout{display:grid;grid-template-columns:340px minmax(0,1fr);gap:40px;align-items:start}
+  .side{position:sticky;top:88px;max-height:calc(100vh - 104px);overflow:auto;scrollbar-width:none;padding-bottom:8px}
+  .side::-webkit-scrollbar{display:none}
+  .head{padding:32px 0 20px}
+  .hello{font-size:40px}
+  .us{grid-template-columns:1fr;gap:12px}
+  .pc{padding:20px}
+  .big{margin:10px 0 2px}.big b{font-size:48px}
+  .msg{font-size:19px;min-height:0}
+  .main{padding-top:32px}
+  .add{margin-top:0}
+  .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}
+  .cols .sec{margin-top:24px}
+  .cols .list{min-height:120px}
+  .cols .task{grid-template-columns:auto auto 1fr;padding-right:12px}
+  .cols .acts{position:absolute;top:8px;right:8px;background:var(--surface);border-radius:8px;opacity:0;transition:opacity .15s;box-shadow:-10px 0 12px var(--surface)}
+  .cols .task:hover .acts,.cols .task:focus-within .acts{opacity:1}
+  .donelist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}
+  .remarks{max-width:820px}
+}
 @media (max-width:640px){
   .wrap,.nav .in{padding-left:16px;padding-right:16px}
   .head{padding:36px 0 24px}
@@ -232,6 +285,7 @@ var SB_KEY='sb_publishable_CvdCOw8OMt3FP9TPMSxAGA_eovSaV2q';
 var DOMAIN='@mm-couple.app';
 var TZ=(Intl.DateTimeFormat().resolvedOptions().timeZone)||'Asia/Karachi';
 var root=document.getElementById('root');
+var view='tasks',q='',remarks=[];
 var sb,me=null,partner=null,tasks=[],stats={},filter='All',showDone=false,bucket='sprint',cat=null,prio=2,statTimer,chan;
 var REDUCED=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -319,7 +373,7 @@ async function boot(fresh){
   var r=await sb.from('todo_tasks').select('*').order('sort_order').order('created_at');
   if(r.error){loginView('Could not load tasks. Please sign in again.');return}
   tasks=r.data;
-  await loadStats();
+  await Promise.all([loadStats(),loadRemarks()]);
   render();
   if(fresh)setTimeout(function(){bigLove('Hi, '+me.display_name)},250);
   startLive();
@@ -330,9 +384,10 @@ async function loadStats(){
   if(!r.error&&r.data){stats={};r.data.forEach(function(x){stats[x.is_me?'me':'them']=x})}
 }
 async function refreshStats(){await loadStats();paintUs()}
+async function refreshRemarks(){if(!me)return;var n=remarks.length;await loadRemarks();if(remarks.length!==n&&!(document.activeElement&&document.activeElement.id==='rt'))render()}
 function startLive(){
   stopLive();
-  statTimer=setInterval(refreshStats,60000);
+  statTimer=setInterval(function(){refreshStats();refreshRemarks()},60000);
   document.addEventListener('visibilitychange',onVis);
   chan=sb.channel('cheers-'+me.user_id).on('postgres_changes',{event:'INSERT',schema:'public',table:'couple_cheers',filter:'to_id=eq.'+me.user_id},function(){checkCheers();refreshStats()}).subscribe();
 }
@@ -412,10 +467,11 @@ function row(t,i){
   (t.notes?'<div class="note">'+esc(t.notes)+'</div>':'')+'</div></div>'+
   '<div class="acts">'+(t.status!=='done'?'<button class="ib" data-a="move" title="'+(t.status==='doing'?'Pause':'Start (in motion)')+'">'+ICON.move+'</button>':'')+'<button class="ib" data-a="edit" title="Edit">'+ICON.edit+'</button><button class="ib" data-a="del" title="Delete">'+ICON.del+'</button></div></div>';
 }
+function matches(t){if(!q)return true;var x=q.toLowerCase();return (t.title+' '+(t.notes||'')+' '+t.list_name).toLowerCase().indexOf(x)>=0}
 function render(){
   var L=lists();
   if(!cat||L.indexOf(cat)<0)cat=(filter!=='All'&&L.indexOf(filter)>=0)?filter:L[0];
-  var vis=tasks.filter(function(t){return filter==='All'||t.list_name===filter});
+  var vis=tasks.filter(function(t){return (filter==='All'||t.list_name===filter)&&matches(t)});
   var open=vis.filter(function(t){return t.status!=='done'});
   var done=vis.filter(function(t){return t.status==='done'}).sort(function(a,b){return (b.completed_at||'').localeCompare(a.completed_at||'')});
   function by(a,b){return a.sort_order-b.sort_order||(a.created_at||'').localeCompare(b.created_at||'')}
@@ -425,44 +481,72 @@ function render(){
   var allOpen=tasks.filter(function(t){return t.status!=='done'});
   var late=allOpen.filter(function(t){var d=diff(t.due_date);return d!==null&&d<0});
   var soon=allOpen.filter(function(t){var d=diff(t.due_date);return d!==null&&d>=0&&d<=1});
-  document.title=(late.length?'('+late.length+') ':'')+'Our Board · M & F';
+  document.title=(late.length?'('+late.length+') ':'')+'Board · Murtaza & Fatema';
   var k=0;
-  function sec(title,sub,arr,b){return arr.length||open.length?'<div class="sec"><h2>'+title+'</h2><span class="serif">'+sub+'</span><span class="ln"></span><span class="n">'+arr.length+'</span></div><div class="list" data-bucket="'+b+'">'+arr.map(function(t){return row(t,k++)}).join('')+'</div>':''}
+  function sec(title,sub,arr,b){return '<div class="col"><div class="sec"><h2>'+title+'</h2><span class="serif">'+sub+'</span><span class="ln"></span><span class="n">'+arr.length+'</span></div><div class="list" data-bucket="'+b+'">'+arr.map(function(t){return row(t,k++)}).join('')+'</div></div>'}
   var counts={};tasks.forEach(function(t){if(t.status!=='done')counts[t.list_name]=(counts[t.list_name]||0)+1});
+  var openRemarks=remarks.filter(function(r){return r.status!=='done'}).length;
+  var side='<aside class="side"><section class="head"><span class="label">'+esc(new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'}))+'</span>'+
+    '<h1 class="hello">'+greet()+', <span class="accent-word">'+esc(me.display_name)+'</span></h1>'+
+    '<p class="quote">'+esc(dayQuote())+'</p></section>'+
+    '<section class="us" id="us">'+usCard(stats.me,true)+usCard(stats.them,false)+'</section>'+
+    (late.length?'<div class="banner"><b>Needs some care ('+late.length+')</b><ul>'+late.slice(0,5).map(function(t){return '<li>'+esc(t.title)+'</li>'}).join('')+'</ul></div>':'')+
+    (soon.length?'<div class="banner soft"><b>Due today or tomorrow ('+soon.length+')</b> · '+soon.slice(0,3).map(function(t){return esc(t.title)}).join(' · ')+'</div>':'')+
+    '</aside>';
+  var views='<nav class="views" role="tablist"><button class="view'+(view==='tasks'?' on':'')+'" data-v="tasks" role="tab">Tasks <small>'+allOpen.length+'</small></button><button class="view'+(view==='remarks'?' on':'')+'" data-v="remarks" role="tab">Remarks'+(openRemarks?' <small>'+openRemarks+'</small>':'')+'</button></nav>';
+  var main;
+  if(view==='remarks'){
+    main='<section class="remarks"><p class="rintro">Ideas for making this board work better for both of you. You both can read and add here.</p>'+
+      '<form class="add" id="rf"><label class="sr" for="rt">New remark</label><textarea id="rt" rows="3" maxlength="1000" placeholder="Suggest something… e.g. add a weekly goal, a shared date-plans list" required></textarea><div class="rbar"><span class="label" style="margin:0">Visible to both of you</span><button class="btn">Post remark</button></div></form>'+
+      (remarks.length?remarks.map(function(r){var mine=r.author_id===me.user_id,who=mine?me.display_name:(partner?partner.display_name:'');
+        return '<article class="remark'+(r.status==='done'?' done':'')+(mine?' mine':'')+'" data-id="'+r.id+'"><div class="rhead"><span class="av">'+esc(who[0]||'?')+'</span><b>'+esc(mine?'You':who)+'</b><span class="label" style="margin:0">'+esc(ago(r.created_at))+'</span>'+(r.status==='done'?'<span class="tag mov">Done</span>':'')+'</div>'+
+        '<p class="rbody">'+esc(r.body)+'</p><div class="racts"><button class="btn ghost" data-r="toggle">'+(r.status==='done'?'Reopen':'Mark done')+'</button>'+(mine?'<button class="btn ghost" data-r="del">Delete</button>':'')+'</div></article>'}).join(''):'<div class="empty"><span class="serif">No remarks yet.</span>Write the first idea for how this board could help you both.</div>')+
+      '</section>';
+  }else{
+    main='<div class="toolbar"><div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><label class="sr" for="qs">Search tasks</label><input id="qs" type="search" placeholder="Search tasks" value="'+esc(q)+'" autocomplete="off">'+(q?'<button type="button" class="ib" id="qc" aria-label="Clear search">'+ICON.del+'</button>':'')+'</div></div>'+
+    '<form class="add" id="af"><div class="row"><label class="sr" for="nt">New task</label><input id="nt" placeholder="'+(me.username==='fatema'?'Add a task… revise anatomy, clinic notes, stretch':'Add a task…')+'" autocomplete="off" maxlength="200" required><button class="btn plus" aria-label="Add">+</button></div>'+
+    '<div class="opts">'+L.map(function(l){return '<button type="button" class="pill'+(l===cat?' on':'')+'" data-cat="'+esc(l)+'">'+esc(l)+'</button>'}).join('')+'<button type="button" class="pill" data-cat="__new">+ list</button>'+
+    '<span class="sep"></span>'+[['sprint','2–3 days'],['week','This week'],['later','Someday']].map(function(b){return '<button type="button" class="pill r'+(b[0]===bucket?' on':'')+'" data-b="'+b[0]+'">'+b[1]+'</button>'}).join('')+
+    '<button type="button" class="pill r'+(prio===1?' on':'')+'" data-p="1">★ Priority</button></div></form>'+
+    '<nav class="tabs">'+['All'].concat(L.filter(function(l){return counts[l]||tasks.some(function(t){return t.list_name===l})})).map(function(l){return '<button class="tab'+(l===filter?' on':'')+'" data-l="'+esc(l)+'">'+esc(l)+(l==='All'?'<small>'+allOpen.length+'</small>':counts[l]?'<small>'+counts[l]+'</small>':'')+'</button>'}).join('')+'</nav>'+
+    (q?'<p class="qinfo">'+(open.length+done.length)+' task'+(open.length+done.length===1?'':'s')+' match “'+esc(q)+'”</p>':'')+
+    (open.length||!q?'<div class="cols">'+sec('Today’s reps','within 2–3 days',sprint,'sprint')+sec('This week','extras',week,'week')+sec('Someday','no rush',later,'later')+'</div>':'')+
+    (open.length||q?'':'<div class="empty">'+BEAT+'<span class="serif">All clear.</span>Nothing open here. Stretch, rest, or add something new.</div>')+
+    (done.length?(q?'<div class="sec"><h2>Finished</h2><span class="ln"></span><span class="n">'+done.length+'</span></div>'+done.map(function(t){return row(t,0)}).join(''):'<button class="btn ghost donebtn" id="sd">'+(showDone?'Hide':'Show')+' finished ('+done.length+')</button>'+(showDone?'<div class="donelist">'+done.map(function(t){return row(t,0)}).join('')+'</div>':'')):'')+
+    (q&&!open.length&&!done.length?'<div class="empty"><span class="serif">Nothing found.</span>Try another word.</div>':'');
+  }
   var h='<header class="nav"><div class="in"><span class="brand"><span class="dot"></span>Murtaza &amp; Fatema</span><button class="icon-btn" id="th" aria-label="Switch theme">'+(isDark()?SUN:MOON)+'</button><button class="btn" id="so">Sign out</button></div></header>'+
-  '<div class="wrap">'+
-  '<section class="head"><span class="label">'+esc(new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'}))+'</span>'+
-  '<h1 class="hello">'+greet()+', <span class="accent-word">'+esc(me.display_name)+'</span></h1>'+
-  '<p class="quote">'+esc(dayQuote())+'</p></section>'+
-  '<section class="us" id="us">'+usCard(stats.me,true)+usCard(stats.them,false)+'</section>'+
-  (late.length?'<div class="banner"><b>Needs some care ('+late.length+')</b><ul>'+late.slice(0,5).map(function(t){return '<li>'+esc(t.title)+'</li>'}).join('')+'</ul></div>':'')+
-  (soon.length?'<div class="banner soft"><b>Due today or tomorrow ('+soon.length+')</b> · '+soon.slice(0,3).map(function(t){return esc(t.title)}).join(' · ')+'</div>':'')+
-  '<form class="add" id="af"><div class="row"><label class="sr" for="nt">New task</label><input id="nt" placeholder="'+(me.username==='fatema'?'Add a task… revise anatomy, clinic notes, stretch':'Add a task…')+'" autocomplete="off" maxlength="200" required><button class="btn plus" aria-label="Add">+</button></div>'+
-  '<div class="opts">'+L.map(function(l){return '<button type="button" class="pill'+(l===cat?' on':'')+'" data-cat="'+esc(l)+'">'+esc(l)+'</button>'}).join('')+'<button type="button" class="pill" data-cat="__new">+ list</button>'+
-  '<span class="sep"></span>'+[['sprint','2–3 days'],['week','This week'],['later','Someday']].map(function(b){return '<button type="button" class="pill r'+(b[0]===bucket?' on':'')+'" data-b="'+b[0]+'">'+b[1]+'</button>'}).join('')+
-  '<button type="button" class="pill r'+(prio===1?' on':'')+'" data-p="1">★ Priority</button></div></form>'+
-  '<nav class="tabs">'+['All'].concat(L.filter(function(l){return counts[l]||tasks.some(function(t){return t.list_name===l})})).map(function(l){return '<button class="tab'+(l===filter?' on':'')+'" data-l="'+esc(l)+'">'+esc(l)+(l==='All'?'<small>'+allOpen.length+'</small>':counts[l]?'<small>'+counts[l]+'</small>':'')+'</button>'}).join('')+'</nav>'+
-  sec('Today’s reps','within 2–3 days',sprint,'sprint')+sec('This week','extras',week,'week')+sec('Someday','no rush',later,'later')+
-  (open.length?'':'<div class="empty">'+BEAT+'<span class="serif">All clear.</span>Nothing open here. Stretch, rest, or add something new.</div>')+
-  (done.length?'<button class="btn ghost donebtn" id="sd">'+(showDone?'Hide':'Show')+' finished ('+done.length+')</button>'+(showDone?done.map(function(t){return row(t,0)}).join(''):''):'')+
-  '<footer class="foot"><span>Murtaza &amp; Fatema</span><span class="label" style="margin:0">Lists are private · only progress is shared</span></footer>'+
+  '<div class="wrap"><div class="layout">'+side+'<main class="main">'+views+main+'</main></div>'+
+  '<footer class="foot"><span>Murtaza &amp; Fatema</span><span class="label" style="margin:0">Lists are private · only progress and remarks are shared</span></footer>'+
   '</div>';
+  var hadQ=document.activeElement&&document.activeElement.id==='qs',pos=hadQ?document.activeElement.selectionStart:0;
   root.innerHTML=h;
+  if(hadQ){var qi=document.getElementById('qs');if(qi){qi.focus();try{qi.setSelectionRange(pos,pos)}catch(_){}}}
   paintUs();paintLastCheer();
   if(!document.body.classList.contains('settled'))setTimeout(function(){document.body.classList.add('settled')},1200);
   bind();
 }
+async function loadRemarks(){var r=await sb.from('couple_remarks').select('*').order('created_at',{ascending:false});if(!r.error)remarks=r.data}
 function bind(){
   document.getElementById('th').onclick=toggleTheme;
   document.getElementById('so').onclick=async function(){stopLive();await sb.auth.signOut();loginView()};
   var sd=document.getElementById('sd');if(sd)sd.onclick=function(){showDone=!showDone;render()};
+  root.querySelectorAll('.view').forEach(function(b){b.onclick=function(){view=b.dataset.v;render();if(view==='remarks')loadRemarks().then(render)}});
+  var qs=document.getElementById('qs');if(qs)qs.oninput=function(){q=qs.value.trim();render()};
+  var qc=document.getElementById('qc');if(qc)qc.onclick=function(){q='';render();var x=document.getElementById('qs');if(x)x.focus()};
+  var rf=document.getElementById('rf');if(rf)rf.onsubmit=async function(e){e.preventDefault();var ta=document.getElementById('rt'),body=ta.value.trim();if(!body)return;
+    var r=await sb.from('couple_remarks').insert({body:body}).select().single();if(r.error){toast('Could not post. Try again.');return}
+    remarks.unshift(r.data);render();toast('Remark posted')};
+  root.querySelectorAll('.remark').forEach(function(el){var id=el.dataset.id,rm=remarks.find(function(x){return x.id===id});
+    el.querySelector('[data-r=toggle]').onclick=async function(){var st=rm.status==='done'?'open':'done';var r=await sb.from('couple_remarks').update({status:st}).eq('id',id).select().single();if(!r.error){Object.assign(rm,r.data);render()}};
+    var d=el.querySelector('[data-r=del]');if(d)d.onclick=async function(){if(!confirm('Delete this remark?'))return;var r=await sb.from('couple_remarks').delete().eq('id',id);if(!r.error){remarks=remarks.filter(function(x){return x.id!==id});render()}}});
   root.querySelectorAll('.tab').forEach(function(b){b.onclick=function(){filter=b.dataset.l;render()}});
   root.querySelectorAll('[data-cat]').forEach(function(b){b.onclick=function(){
     if(b.dataset.cat==='__new'){var n=(prompt('Name of the new list?')||'').trim().slice(0,30);if(!n)return;cat=n;BASE_LISTS[me.username]=(BASE_LISTS[me.username]||[]).concat([n]);}
     else cat=b.dataset.cat;
     var v=document.getElementById('nt').value;render();var nt=document.getElementById('nt');nt.value=v;nt.focus()}});
   root.querySelectorAll('[data-b]').forEach(function(b){b.onclick=function(){bucket=b.dataset.b;root.querySelectorAll('[data-b]').forEach(function(x){x.classList.toggle('on',x===b)})}});
-  var pb=root.querySelector('[data-p]');pb.onclick=function(){prio=prio===1?2:1;pb.classList.toggle('on',prio===1)};
+  var pb=root.querySelector('[data-p]');if(pb)pb.onclick=function(){prio=prio===1?2:1;pb.classList.toggle('on',prio===1)};
   root.querySelectorAll('.cheer').forEach(function(b){b.onclick=async function(ev){
     if(!partner)return;b.disabled=true;var k=b.dataset.ch;
     var r=await sb.from('couple_cheers').insert({to_id:partner.user_id,kind:k});
@@ -471,6 +555,7 @@ function bind(){
     var rc=b.getBoundingClientRect();burst(rc.left+rc.width/2,rc.top+rc.height/2,null,12);
     toast(CHEERS[k][0]+' sent to <b>'+esc(partner.display_name)+'</b>');
   }});
+  if(view==='remarks')return;
   document.getElementById('af').onsubmit=async function(e){
     e.preventDefault();
     var inp=document.getElementById('nt'),title=inp.value.trim();if(!title)return;
