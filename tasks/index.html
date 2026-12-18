@@ -150,11 +150,21 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .sec .serif{color:var(--muted);font-size:18px}
 .sec .ln{flex:1;height:1px;background:var(--line)}
 .sec .n{font:500 12px var(--mono);color:var(--muted)}
-.task{position:relative;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:8px;transition:border-color .15s,opacity .3s,transform .3s var(--ease);animation:rise .5s var(--ease) both;animation-delay:calc(var(--i,0)*30ms)}
+.task{position:relative;display:grid;grid-template-columns:auto auto 1fr auto;gap:14px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:8px;transition:border-color .15s,opacity .3s,transform .3s var(--ease);animation:rise .5s var(--ease) both;animation-delay:calc(var(--i,0)*30ms)}
 .task:hover{border-color:var(--accent)}
 .task.doing{border-left:3px solid var(--spark)}
 .task.done{opacity:.55}
 .task.done .t{text-decoration:line-through;text-decoration-thickness:2px}
+.task.dragging{z-index:5;border-color:var(--accent);box-shadow:0 18px 40px -18px rgba(11,48,72,.55);transform:scale(1.02);opacity:.97;transition:none}
+body.dragging-on{user-select:none;-webkit-user-select:none;cursor:grabbing}
+body.settled .task{animation:none}
+.list{min-height:8px}
+.list:empty{min-height:52px;border:1px dashed var(--line);border-radius:12px}
+.list:empty::before{content:"Drop a task here";display:block;padding:15px;text-align:center;color:var(--muted);font-size:14px}
+.task>.edit{grid-column:1/-1}
+.grip{width:24px;height:34px;margin:-3px -4px 0 -6px;border:0;border-radius:6px;background:transparent;color:var(--muted);display:grid;place-items:center;cursor:grab;touch-action:none;transition:background-color .15s,color .15s}
+.grip:hover,.grip:focus-visible{background:var(--accent-soft);color:var(--fg)}
+.grip svg{width:14px;height:20px;fill:currentColor}
 .task.leaving{opacity:0;transform:translateX(24px)}
 .chk{width:28px;height:28px;border-radius:6px;border:1.5px solid var(--fg);background:transparent;padding:0;display:grid;place-items:center;transition:background-color .15s,border-color .15s,transform .15s}
 .chk svg{width:16px;height:16px;stroke:#0B3048;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .3s var(--ease)}
@@ -201,7 +211,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
   .head{padding:36px 0 24px}
   .us{grid-template-columns:1fr;gap:12px}
   .big b{font-size:52px}
-  .task{padding:14px 12px;gap:10px}
+  .task{padding:14px 12px 14px 8px;gap:8px}
   .acts{gap:0}.ib{width:30px;height:30px}
   .edit .r3{grid-template-columns:1fr 1fr}
   .nav .btn{padding:0 12px}
@@ -231,6 +241,7 @@ var ICON={
   move:'<svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>',
   check:'<svg viewBox="0 0 24 24"><path d="M5 12.5 10 17l9-10"/></svg>'
 };
+var GRIP='<svg viewBox="0 0 14 20"><circle cx="4" cy="4" r="1.6"/><circle cx="10" cy="4" r="1.6"/><circle cx="4" cy="10" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="4" cy="16" r="1.6"/><circle cx="10" cy="16" r="1.6"/></svg>';
 var CHEERS={hug:['Hug','Hug'],kiss:['Kiss','Kiss'],heart:['Love','Love'],star:['Proud','Proud'],miss:['Miss you','Miss you'],cheer:['Cheer','Cheer'],strong:['You got this','You got this']};
 var CHEER_TEXT={hug:'sent you a warm hug',kiss:'sent you a kiss',heart:'sent you love',star:'is so proud of you',miss:'misses you',cheer:'is cheering for you',strong:'says you got this',coffee:'sent you love'};
 var BASE_LISTS={fatema:['Study','Clinic','Patients','Wellness','Home','Us'],murtaza:['Work','Clients','Wellness','Home','Us']};
@@ -394,6 +405,7 @@ function row(t,i){
   if(t.status!=='done'&&d!==null){if(d<0)cls=' late';else if(d<=1)cls=' soon'}
   var lab=t.due_date?(d<0&&t.status!=='done'?Math.abs(d)+'d overdue':fmt(t.due_date)):'';
   return '<div class="task '+t.status+'" data-id="'+t.id+'" style="--i:'+(i||0)+'">'+
+  (t.status!=='done'?'<button class="grip" data-a="grip" aria-label="Drag to reorder (or use arrow keys)" title="Drag to reorder">'+GRIP+'</button>':'<span></span>')+
   '<button class="chk" data-a="done" aria-label="Mark done">'+ICON.check+'</button>'+
   '<div><div class="t">'+esc(t.title)+'</div><div class="meta"><span class="tag">'+esc(t.list_name)+'</span>'+
   (lab?'<span class="tag'+cls+'">'+esc(lab)+'</span>':'')+(t.priority===1&&t.status!=='done'?'<span class="tag hi">Priority</span>':'')+(t.status==='doing'?'<span class="tag mov">In motion</span>':'')+
@@ -406,7 +418,7 @@ function render(){
   var vis=tasks.filter(function(t){return filter==='All'||t.list_name===filter});
   var open=vis.filter(function(t){return t.status!=='done'});
   var done=vis.filter(function(t){return t.status==='done'}).sort(function(a,b){return (b.completed_at||'').localeCompare(a.completed_at||'')});
-  function by(a,b){return (a.status==='doing'?0:1)-(b.status==='doing'?0:1)||(a.due_date||'9999').localeCompare(b.due_date||'9999')||a.priority-b.priority||a.sort_order-b.sort_order}
+  function by(a,b){return a.sort_order-b.sort_order||(a.created_at||'').localeCompare(b.created_at||'')}
   var sprint=open.filter(function(t){return t.bucket==='sprint'}).sort(by);
   var week=open.filter(function(t){return t.bucket==='week'}).sort(by);
   var later=open.filter(function(t){return t.bucket==='later'}).sort(by);
@@ -415,7 +427,7 @@ function render(){
   var soon=allOpen.filter(function(t){var d=diff(t.due_date);return d!==null&&d>=0&&d<=1});
   document.title=(late.length?'('+late.length+') ':'')+'Our Board · M & F';
   var k=0;
-  function sec(title,sub,arr){return arr.length?'<div class="sec"><h2>'+title+'</h2><span class="serif">'+sub+'</span><span class="ln"></span><span class="n">'+arr.length+'</span></div>'+arr.map(function(t){return row(t,k++)}).join(''):''}
+  function sec(title,sub,arr,b){return arr.length||open.length?'<div class="sec"><h2>'+title+'</h2><span class="serif">'+sub+'</span><span class="ln"></span><span class="n">'+arr.length+'</span></div><div class="list" data-bucket="'+b+'">'+arr.map(function(t){return row(t,k++)}).join('')+'</div>':''}
   var counts={};tasks.forEach(function(t){if(t.status!=='done')counts[t.list_name]=(counts[t.list_name]||0)+1});
   var h='<header class="nav"><div class="in"><span class="brand"><span class="dot"></span>Murtaza &amp; Fatema</span><button class="icon-btn" id="th" aria-label="Switch theme">'+(isDark()?SUN:MOON)+'</button><button class="btn" id="so">Sign out</button></div></header>'+
   '<div class="wrap">'+
@@ -430,13 +442,14 @@ function render(){
   '<span class="sep"></span>'+[['sprint','2–3 days'],['week','This week'],['later','Someday']].map(function(b){return '<button type="button" class="pill r'+(b[0]===bucket?' on':'')+'" data-b="'+b[0]+'">'+b[1]+'</button>'}).join('')+
   '<button type="button" class="pill r'+(prio===1?' on':'')+'" data-p="1">★ Priority</button></div></form>'+
   '<nav class="tabs">'+['All'].concat(L.filter(function(l){return counts[l]||tasks.some(function(t){return t.list_name===l})})).map(function(l){return '<button class="tab'+(l===filter?' on':'')+'" data-l="'+esc(l)+'">'+esc(l)+(l==='All'?'<small>'+allOpen.length+'</small>':counts[l]?'<small>'+counts[l]+'</small>':'')+'</button>'}).join('')+'</nav>'+
-  sec('Today’s reps','within 2–3 days',sprint)+sec('This week','extras',week)+sec('Someday','no rush',later)+
+  sec('Today’s reps','within 2–3 days',sprint,'sprint')+sec('This week','extras',week,'week')+sec('Someday','no rush',later,'later')+
   (open.length?'':'<div class="empty">'+BEAT+'<span class="serif">All clear.</span>Nothing open here. Stretch, rest, or add something new.</div>')+
   (done.length?'<button class="btn ghost donebtn" id="sd">'+(showDone?'Hide':'Show')+' finished ('+done.length+')</button>'+(showDone?done.map(function(t){return row(t,0)}).join(''):''):'')+
   '<footer class="foot"><span>Murtaza &amp; Fatema</span><span class="label" style="margin:0">Lists are private · only progress is shared</span></footer>'+
   '</div>';
   root.innerHTML=h;
   paintUs();paintLastCheer();
+  if(!document.body.classList.contains('settled'))setTimeout(function(){document.body.classList.add('settled')},1200);
   bind();
 }
 function bind(){
@@ -463,7 +476,7 @@ function bind(){
     var inp=document.getElementById('nt'),title=inp.value.trim();if(!title)return;
     var due=bucket==='sprint'?addDays(3):bucket==='week'?addDays(7):null;
     inp.value='';
-    var r=await sb.from('todo_tasks').insert({title:title,list_name:cat,bucket:bucket,due_date:due,priority:prio,sort_order:Date.now()%2147483647}).select().single();
+    var r=await sb.from('todo_tasks').insert({title:title,list_name:cat,bucket:bucket,due_date:due,priority:prio,sort_order:tasks.reduce(function(m,x){return x.bucket===bucket?Math.max(m,x.sort_order||0):m},0)+1000}).select().single();
     if(r.error){inp.value=title;toast('Could not add that. Try again.');return}
     tasks.push(r.data);prio=2;render();refreshStats();
     var nt=document.getElementById('nt');nt.focus();
@@ -484,7 +497,68 @@ function bind(){
       if(!r.error){tasks=tasks.filter(function(x){return x.id!==id});setTimeout(function(){render();refreshStats()},300)}else{el.classList.remove('leaving');toast('Could not delete.')}
     };
     el.querySelector('[data-a=edit]').onclick=function(){edit(id)};
+    var g=el.querySelector('[data-a=grip]');if(g){g.addEventListener('pointerdown',function(e){startDrag(e,el)});g.onkeydown=function(e){keyMove(e,el)}}
   });
+}
+
+/* ---------- reorder: drag the grip (mouse or touch), or arrow keys on the grip ---------- */
+var drag=null;
+function startDrag(e,el){
+  if(e.button>0)return;e.preventDefault();
+  drag={el:el,y:e.clientY,id:el.dataset.id};
+  try{e.target.setPointerCapture(e.pointerId)}catch(_){}
+  el.classList.add('dragging');document.body.classList.add('dragging-on');
+  if(navigator.vibrate)try{navigator.vibrate(8)}catch(_){}
+  document.addEventListener('pointermove',onDragMove,{passive:false});
+  document.addEventListener('pointerup',endDrag);document.addEventListener('pointercancel',endDrag);
+  drag.raf=requestAnimationFrame(autoScroll);
+}
+function onDragMove(e){
+  if(!drag)return;e.preventDefault();drag.y=e.clientY;placeAt(e.clientX,e.clientY);
+}
+function placeAt(x,y){
+  var el=drag.el;el.style.pointerEvents='none';
+  var under=document.elementFromPoint(Math.min(innerWidth-20,Math.max(20,x)),y);el.style.pointerEvents='';
+  if(!under)return;
+  var t=under.closest('.task'),list=under.closest('.list');
+  if(t&&t!==el&&t.parentNode.classList.contains('list')&&!t.classList.contains('done')){
+    var r=t.getBoundingClientRect();
+    if(y<r.top+r.height/2){if(t.previousElementSibling!==el)t.parentNode.insertBefore(el,t)}
+    else if(t.nextElementSibling!==el)t.parentNode.insertBefore(el,t.nextElementSibling);
+  }else if(list&&!t&&list!==el.parentNode){list.appendChild(el)}
+  else{var sec=under.closest('.sec');if(sec&&sec.nextElementSibling&&sec.nextElementSibling.classList.contains('list')){var l=sec.nextElementSibling;if(l!==el.parentNode)l.insertBefore(el,l.firstChild)}}
+}
+function autoScroll(){
+  if(!drag)return;var m=90,v=0;
+  if(drag.y<m)v=-Math.ceil((m-drag.y)/6);else if(drag.y>innerHeight-m)v=Math.ceil((drag.y-(innerHeight-m))/6);
+  if(v){scrollBy(0,v);placeAt(innerWidth/2,drag.y)}
+  drag.raf=requestAnimationFrame(autoScroll);
+}
+function endDrag(){
+  if(!drag)return;var d=drag;drag=null;cancelAnimationFrame(d.raf);
+  document.removeEventListener('pointermove',onDragMove);document.removeEventListener('pointerup',endDrag);document.removeEventListener('pointercancel',endDrag);
+  d.el.classList.remove('dragging');document.body.classList.remove('dragging-on');
+  saveSpot(d.el);
+}
+function keyMove(e,el){
+  var sib=e.key==='ArrowUp'?el.previousElementSibling:e.key==='ArrowDown'?el.nextElementSibling:null;
+  if(e.key!=='ArrowUp'&&e.key!=='ArrowDown')return;e.preventDefault();
+  if(!sib||!sib.classList.contains('task'))return;
+  el.parentNode.insertBefore(el,e.key==='ArrowUp'?sib:sib.nextElementSibling);
+  saveSpot(el,true);
+}
+function saveSpot(el,keepFocus){
+  var t=tasks.find(function(x){return x.id===el.dataset.id});if(!t)return;
+  var list=el.parentNode,b=list.dataset.bucket||t.bucket;
+  function so(n){var x=n&&tasks.find(function(y){return y.id===n.dataset.id});return x?x.sort_order:null}
+  var p=so(el.previousElementSibling),n=so(el.nextElementSibling),v;
+  if(p!=null&&n!=null)v=(p+n)/2;else if(p!=null)v=p+1000;else if(n!=null)v=n-1000;else v=1000;
+  if(v===t.sort_order&&b===t.bucket)return;
+  var patch={sort_order:v,bucket:b};
+  Object.assign(t,patch);
+  sb.from('todo_tasks').update(patch).eq('id',t.id).then(function(r){if(r.error){toast('Could not save the new order.');boot(false)}});
+  render();
+  if(keepFocus){var g=root.querySelector('.task[data-id="'+t.id+'"] [data-a=grip]');if(g)g.focus()}
 }
 async function upd(id,patch,cb){
   var r=await sb.from('todo_tasks').update(patch).eq('id',id).select().single();
@@ -494,10 +568,10 @@ function edit(id){
   var t=tasks.find(function(x){return x.id===id});
   var el=root.querySelector('.task[data-id="'+id+'"]');
   var L=lists();
-  el.innerHTML='<div></div><div class="edit"><input id="e1" value="'+esc(t.title)+'" maxlength="200"><textarea id="e2" rows="2" placeholder="Notes">'+esc(t.notes||'')+'</textarea>'+
+  el.innerHTML='<div class="edit"><input id="e1" value="'+esc(t.title)+'" maxlength="200"><textarea id="e2" rows="2" placeholder="Notes">'+esc(t.notes||'')+'</textarea>'+
   '<div class="r3"><select id="e6">'+L.map(function(l){return '<option'+(l===t.list_name?' selected':'')+'>'+esc(l)+'</option>'}).join('')+'</select><input id="e3" type="date" value="'+esc(t.due_date||'')+'"><select id="e4"><option value="sprint">2–3 days</option><option value="week">This week</option><option value="later">Someday</option></select>'+
   '<select id="e5"><option value="1">Priority</option><option value="2">Normal</option><option value="3">Low</option></select></div>'+
-  '<div style="display:flex;gap:8px"><button class="btn" id="es" style="height:40px">Save</button><button class="btn ghost" id="ec" style="height:40px">Cancel</button></div></div><div></div>';
+  '<div style="display:flex;gap:8px"><button class="btn" id="es" style="height:40px">Save</button><button class="btn ghost" id="ec" style="height:40px">Cancel</button></div></div>';
   document.getElementById('e4').value=t.bucket;document.getElementById('e5').value=String(t.priority);
   document.getElementById('e1').focus();
   document.getElementById('ec').onclick=render;
