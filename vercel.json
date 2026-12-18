@@ -15,6 +15,10 @@
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     },
     {
+      "source": "/PTS-Workbook",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
       "source": "/TTWH-MM",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     },
