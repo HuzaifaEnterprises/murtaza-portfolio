@@ -89,7 +89,7 @@ footer{text-align:center;font-size:13px;opacity:.7;margin-top:30px}
 <tr><td><a href="#pipeline">5</a></td><td>Video pipeline</td><td>The 13 steps, the standard edit, approved on-screen elements</td><td><a href="#src-local">E:\Heidi editing docs, Master System</a></td><td>18 Dec 2026</td></tr>
 <tr><td><a href="#rules">6</a></td><td>Heidi's rules</td><td>Always / never, workbook rules, voice and brand</td><td><a href="#src-guide">Web Designer Guide</a>, <a href="#src-pts">pts instructions</a>, <a href="#src-rrinst">r+r instructions</a>, <a href="#src-brand">branding</a></td><td>19 Dec 2026</td></tr>
 <tr><td><a href="/TTWH-Playbook/workbook">W</a></td><td>Workbook playbook (own page)</td><td>Workbook rules, doc-to-page steps, decisions to reuse, built workbooks</td><td><a href="#src-guide">Web Designer Guide</a>, <a href="#src-wb">workbook docs</a></td><td>20 Dec 2026</td></tr>
-<tr><td><a href="#publish">7</a></td><td>YouTube &amp; Wix</td><td>Step-by-step publishing and access notes</td><td><a href="#src-guide">Web Designer Guide</a>, <a href="#src-devon">Devon's TTWH guide</a>, <a href="#src-wix">Wix dashboard</a>, <a href="#src-app">Studio</a></td><td>19 Dec 2026</td></tr>
+<tr><td><a href="#publish">7</a></td><td>YouTube &amp; Wix</td><td>Step-by-step publishing and access notes</td><td><a href="#src-guide">Web Designer Guide</a>, <a href="#src-devon">Devon's TTWH guide</a>, <a href="#src-wix">Wix dashboard</a>, <a href="#src-app">Studio</a></td><td>20 Dec 2026</td></tr>
 <tr><td><a href="#pricing">8</a></td><td>Offer &amp; pricing structure</td><td>Tiers, discounts, payment plans (structure only)</td><td><a href="#src-price">Pricing doc</a>, <a href="#src-wix">Wix sales pages</a></td><td>19 Dec 2026</td></tr>
 <tr><td><a href="#status">9</a></td><td>Status snapshot</td><td>Counts and per-program progress</td><td><a href="#src-local">Master System</a>, <a href="#src-portal">portal</a>, <a href="#src-wix">Wix</a></td><td>19 Dec 2026</td></tr>
 <tr><td><a href="#growth">10</a></td><td>Growth &amp; marketing</td><td>Social/blog/podcast package, Instagram, newsletter, referrals</td><td><a href="#src-p2027">2027 Priorities</a>, <a href="#src-pod">podcast docs</a>, <a href="#src-brand">branding advice</a>, email</td><td>19 Dec 2026</td></tr>
@@ -379,9 +379,17 @@ footer{text-align:center;font-size:13px;opacity:.7;margin-top:30px}
 <li><b>Embedding a web workbook in a lesson (tested 19 Dec on draft R01, edit cancelled, nothing saved or published):</b> the lesson editor (Article step) has an <b>"Insert HTML code"</b> block (the icon next to the divider). Edit HTML has two tabs: <b>HTML</b> (paste code, HTTPS only) and <b>Link</b> (a web address shown in a frame). The Link tab rendered the live workbook page in the lesson. Width can be set up to 1000 px and height is adjustable. Other blocks: text, image, gallery, divider, button, table, video, GIF, file, audio, social posts, Wix product/event; the separate "code snippet" block only shows code as text</li>
 <li>Connect each new course to the right bundle plans; foundation courses are numbered like "foundation 2/7 - baby witch workshop"</li>
 <li>The editor loads slowly (about 35–40 s); use a VPN; choose Done on the save dialog</li>
-<li><b>Do not publish</b> until Heidi has approved. Dynamic pages have no shareable draft link</li>
+<li><b>Do not publish</b> a course or page until Heidi has approved it (the PTS Intro page was approved on 18 Dec apart from the banner, then published 20 Dec). Dynamic pages have no shareable draft link</li>
 <li>2FA codes go to Heidi, so book a Wix Zoom/phone 2FA slot when access needs a code</li>
 </ol>
+<h3 id="pts-intro-page">PTS Intro page (live 20 Dec 2026)</h3>
+<ul>
+<li><b>Live page:</b> tarottimeswithheidi.ca/pts-intro. Heidi approved the design on 18 Dec except the big purple banner, which is now smaller, inset with white space left and right, with rounded corners. The page is one Wix HTML block (the tarottimes-programs3 design pasted in; its source is not in the repo, so edit it in place: Wix editor › page "PTS Intro Html" › HTML block › Edit Code). The banner rules sit in an override style block at the very end of the code, marked "banner: smaller, inset". The coloured tabs on the banner's right edge are hidden</li>
+<li><b>Old page:</b> kept, not deleted, at /pts-intro-old (page "psychic training school intro", hidden from the menu, search engines told not to index). To roll back: give the old page the URL pts-intro and the new page another URL in each page's SEO basics, then re-point the links below and publish</li>
+<li><b>Redirects:</b> Wix made them automatically when the URL changed: /pts-intro-html › /psychic-training-school-intro › /pts-intro. See SEO &amp; GEO › URL Redirect Manager</li>
+<li><b>Links re-pointed:</b> the three links on the classes + workshops roadmap card (title, text, arrow). Other pages checked (home, PTS sales page, R+R, mesa, blog, app) did not link to the old page. A Wix link goes to a page, not a URL, so re-point links after any swap</li>
+<li><b>Wix quirks:</b> saving in the editor made URL changes go live before the final publish; always check the live site after any slug change. Publish takes 2–3 minutes to show. The Chrome tool will not copy code out of the editor, but the code can be read on screen and edited with a style block added at the end</li>
+</ul>
 <h3>Splash pages</h3>
 <p>Data-driven from the "Course Splash Pages" table in Wix; the price cards are not data-driven. Deluxe adds a 1:1 hours line. Use the "this course is for you if" text from Heidi's docs.</p>
 <h3 id="domain">Domain &amp; hosting the web workbooks <small>checked 19 Dec 2026, read-only, nothing changed</small></h3>
@@ -552,6 +560,7 @@ footer{text-align:center;font-size:13px;opacity:.7;margin-top:30px}
 <h2>change log</h2>
 <table>
 <tr><th>Date</th><th>Change</th></tr>
+<tr><td>20 Dec 2026</td><td>PTS Intro page: smaller rounded banner, now live at /pts-intro; old page kept hidden at /pts-intro-old; redirects and links updated (section 7)</td></tr>
 <tr><td>20 Dec 2026</td><td>New workbook playbook page (/TTWH-Playbook/workbook) with the reusable decisions log; Murtaza's answers to the Baby Witch questions applied (spelling to Canadian -ize, one sentence rephrased, Advanced Psychic Development 5 added); index row W added; section 12 trimmed to the remaining questions</td></tr>
 <tr><td>19 Dec 2026</td><td>Web workbooks: scroll view shows each page as a separate outlined sheet with gaps (section 7)</td></tr>
 <tr><td>19 Dec 2026</td><td>Web workbooks: page-break dividers with page numbers in the scroll (read) view (section 7)</td></tr>
