@@ -44,10 +44,50 @@ function page(c, p, seen) {
   if (p.fill) h += fill('lesson' + n);
   return `<section class="sheet${p.blank ? ' blank' : ''}" id="p${n}" data-n="${n}" data-unit="${u}">${lessonRun(p.run, first)}<div class="body">${h}</div>${foot}</section>`;
 }
+const ICON = {
+  menu: '<path d="M4 7c5-1 11 1 16 0M4 12c6 1 10-1 16 0M4 17c5-1 11 1 16 0"/>',
+  search: '<circle cx="10.5" cy="10.5" r="6.2"/><path d="M15.2 15.4l5 4.8"/>',
+  mark: '<path d="M7 3.5h10v17l-5-4-5 4z"/>',
+  moon: '<path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.6 7.6 0 1 0 9.5 9.5z"/>',
+  down: '<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',
+  up: '<path d="M6 14l6-6 6 6"/>',
+  dn: '<path d="M6 10l6 6 6-6"/>',
+  x: '<path d="M6 6l12 12M18 6L6 18"/>',
+  left: '<path d="M15 5l-7 7 7 7"/>',
+  right: '<path d="M9 5l7 7-7 7"/>',
+};
+const ico = (k) => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
+const low = (s) => esc(s.toLowerCase());
+// contents (side index): built from the pages so every course gets one
+function contents(c) {
+  let h = '', unit = null;
+  const a = (n, cls, label, extra = '') => `<a class="toc-a ${cls}" href="#p${n}" data-p="${n}"${extra}>${label}<i>${n}</i></a>`;
+  const close = () => { if (unit) { h += '</ol></div>'; unit = null; } };
+  let notes = false;
+  for (const p of c.pages) {
+    if (p.type === 'cover') h += a(p.n, 'front', '<span>cover</span>');
+    else if (p.type === 'intentions') h += a(p.n, 'front', `<span>${low(p.title)}</span>`);
+    else if (p.type === 'unit') {
+      close();
+      const [u, ...rest] = p.title.split(':');
+      unit = /\d+/.exec(u)[0];
+      h += `<div class="toc-unit" data-unit="${unit}">` + a(p.n, 'unit', `<b class="dot"></b><span><small>${low(u)}</small>${low(rest.join(':').trim())}</span>`) + '<ol>';
+    } else if (p.type === 'lesson') {
+      const t = (p.blocks || []).find((b) => b.t === 'h1');
+      if (!t) continue;
+      const num = (/LESSON (\d+)/.exec(p.run || '') || [, ''])[1];
+      h += '<li>' + a(p.n, 'lesson', `<em>${num}</em><span>${low(t.x)}</span>`, ` data-u="${unit}"`) + '</li>';
+    } else if (p.type === 'where' || p.type === 'reflections') { close(); h += a(p.n, 'end', `<span>${low(p.title)}</span>`); }
+    else if (p.type === 'ruled' && !notes) { close(); notes = true; h += a(p.n, 'end', '<span>notes pages</span>'); }
+  }
+  close();
+  return h;
+}
 function build(slug) {
   const c = JSON.parse(readFileSync(join(HERE, slug, 'content.json'), 'utf8'));
   const seen = new Set();
   const sheets = c.pages.map((p) => page(c, p, seen)).join('\n');
+  const N = c.pages.length, title = low(c.title);
   const html = `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -56,23 +96,58 @@ function build(slug) {
 <title>${esc(c.title)} Workbook · Tarot Times with Heidi (draft preview)</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Draft preview of the ${esc(c.title)} workbook as a web workbook. Not the live course material.">
+<meta name="theme-color" content="#fbf9f6">
 <link rel="stylesheet" href="/workbooks/assets/workbook.css">
 </head>
-<body data-slug="${slug}">
-<div class="bar" role="toolbar" aria-label="Workbook controls">
-  <div class="brand"><img src="${IMG}logo.png" alt="Tarot Times with Heidi"><span>${esc(c.title.toLowerCase())} workbook</span></div>
-  <div class="seg" role="group" aria-label="View"><button id="vb" aria-pressed="true" title="Page by page, like a book">book</button><button id="vr" aria-pressed="false" title="One scrolling column (phone)">read</button></div>
-  <button class="btn" id="bw" aria-pressed="false" title="Black and white for printing">b/w</button>
-  <button class="btn pri" id="pdf" title="Opens the print box: choose Save as PDF">download pdf</button>
-</div>
-<main class="stage" id="stage">
-<button class="nav l" id="prev" aria-label="Previous page">‹</button><button class="nav r" id="next" aria-label="Next page">›</button>
+<body data-slug="${slug}" data-pages="${N}">
+<a class="skip" href="#stage">skip to the workbook</a>
+<header class="bar" role="banner">
+  <button class="ico" id="tocbtn" aria-label="Contents" aria-expanded="false" aria-controls="toc" title="Contents (i)">${ico('menu')}</button>
+  <a class="brand" href="#p1" data-p="1" title="Back to the cover"><img src="${IMG}logo.png" alt="Tarot Times with Heidi"><span>${title} workbook</span></a>
+  <div class="crumb" id="crumb" aria-live="polite"></div>
+  <div class="search" id="search" role="search">
+    <label class="sr" for="q">Search the workbook</label>
+    <button class="ico sopen" id="sopen" aria-label="Search" title="Search (/)">${ico('search')}</button>
+    <div class="sbox">${ico('search')}<input id="q" type="search" placeholder="search the workbook…" autocomplete="off" spellcheck="false" aria-controls="results" aria-expanded="false"><span class="qcount" id="qcount" aria-live="polite"></span><button class="ico sm" id="qprev" aria-label="Previous match" title="Previous (shift + enter)">${ico('up')}</button><button class="ico sm" id="qnext" aria-label="Next match" title="Next (enter)">${ico('dn')}</button><kbd>/</kbd></div>
+    <div class="results" id="results" role="listbox" aria-label="Search results" hidden></div>
+  </div>
+  <div class="tools">
+    <button class="ico" id="mark" aria-pressed="false" aria-label="Bookmark this page" title="Bookmark this page (b)">${ico('mark')}</button>
+    <div class="seg" role="group" aria-label="View"><button id="vb" aria-pressed="true" title="Page by page, like a book">book</button><button id="vr" aria-pressed="false" title="One scrolling column (phone)">read</button></div>
+    <button class="btn" id="bw" aria-pressed="false" title="Black and white for printing">b/w</button>
+    <button class="ico" id="cosy" aria-pressed="false" aria-label="Cosy evening mode" title="Cosy evening mode (d)">${ico('moon')}</button>
+    <button class="btn pri" id="pdf" title="Opens the print box: choose Save as PDF">${ico('down')}<span>download pdf</span></button>
+  </div>
+  <div class="prog" aria-hidden="true"><i id="prog"></i></div>
+</header>
+<aside class="toc" id="toc" aria-label="Workbook contents">
+  <div class="toc-head"><span>contents</span><button class="ico sm" id="tocx" aria-label="Close contents">${ico('x')}</button></div>
+  <nav class="toc-scroll" id="tocnav">
+${contents(c)}
+    <div class="toc-marks"><span class="toc-h">${ico('mark')} bookmarks</span><ul id="marks"><li class="empty">tap the ribbon up top to keep a page here</li></ul></div>
+  </nav>
+</aside>
+<div class="scrim" id="scrim" hidden></div>
+<main class="stage" id="stage" tabindex="-1">
+<button class="nav l" id="prev" aria-label="Previous page">${ico('left')}</button><button class="nav r" id="next" aria-label="Next page">${ico('right')}</button>
 <div class="spread" id="spread">
 ${sheets}
 </div>
-<div class="hint" id="hint">← → keys, swipe or tap the edges to turn pages · <span id="status">1 / ${c.pages.length}</span></div>
+<div class="colophon"><img src="${IMG}logo.png" alt="Tarot Times with Heidi"><p>${title} workbook · your answers stay with this workbook</p><button class="btn" id="totop">back to the top</button></div>
 </main>
+<div class="foot" role="contentinfo">
+  <span class="fl">tarot times with heidi · <b>${title}</b></span>
+  <div class="pager"><button class="ico sm" id="fprev" aria-label="Previous page">${ico('left')}</button><span id="status">1 / ${N}</span><button class="ico sm" id="fnext" aria-label="Next page">${ico('right')}</button><label class="go">go to <input id="pg" type="number" min="1" max="${N}" inputmode="numeric" aria-label="Go to page"></label></div>
+  <span class="fr"><span class="saved" id="saved">answers save as you type</span><button class="ico sm" id="keys" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)">?</button></span>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+<dialog class="help" id="help" aria-label="Keyboard shortcuts">
+  <h2>shortcuts</h2>
+  <dl><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>turn pages</dd><dt><kbd>home</kbd> <kbd>end</kbd></dt><dd>cover / last page</dd><dt><kbd>/</kbd></dt><dd>search</dd><dt><kbd>enter</kbd></dt><dd>next match</dd><dt><kbd>i</kbd></dt><dd>contents</dd><dt><kbd>b</kbd></dt><dd>bookmark this page</dd><dt><kbd>g</kbd></dt><dd>go to a page</dd><dt><kbd>r</kbd></dt><dd>book / read view</dd><dt><kbd>d</kbd></dt><dd>cosy evening mode</dd><dt><kbd>esc</kbd></dt><dd>close</dd></dl>
+  <form method="dialog"><button class="btn">close</button></form>
+</dialog>
 <script src="/workbooks/assets/workbook.js"></script>
+<script src="/workbooks/assets/reader.js"></script>
 </body>
 </html>
 `;
