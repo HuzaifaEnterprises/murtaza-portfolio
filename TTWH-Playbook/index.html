@@ -48,6 +48,13 @@ th{background:var(--mustard)}
 .dont{border-left:5px solid var(--ink);background:#fff;padding:8px 14px;margin:8px 0;border-radius:0 10px 10px 0}
 footer{text-align:center;font-size:13px;opacity:.7;margin-top:30px}
 @media print{header.top{position:static}section,.hero{box-shadow:none;break-inside:avoid}}
+.toc{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:14px 18px;margin:12px 0}
+.toc ol{columns:2;column-gap:28px;margin:4px 0}
+.toc li{break-inside:avoid}
+.toc td:first-child{white-space:nowrap}
+.rule{background:#e8f4e8;border:2.5px solid var(--ink);border-radius:14px;padding:14px 18px;margin:12px 0}
+.small{font-size:13.5px;opacity:.85}
+@media (max-width:640px){.toc ol{columns:1}}
 </style>
 </head>
 <body>
@@ -55,7 +62,7 @@ footer{text-align:center;font-size:13px;opacity:.7;margin-top:30px}
 <img src="img/logo.png" alt="">
 <span class="t">ttwh master playbook</span>
 <nav>
-<a href="#overview">Overview</a><a href="#people">People</a><a href="#scope">Scope</a><a href="#pipeline">Pipeline</a><a href="#rules">Rules</a><a href="#publish">Publishing</a><a href="#pricing">Pricing</a><a href="#status">Status</a><a href="#growth">Growth</a><a href="#next">Next</a><a href="#open">Open questions</a>
+<a href="#index">Index</a><a href="#maintain">Maintenance</a><a href="#overview">Overview</a><a href="#people">People</a><a href="#strategy">Strategy</a><a href="#scope">Scope</a><a href="#pipeline">Pipeline</a><a href="#rules">Rules</a><a href="#publish">Publishing</a><a href="#pricing">Pricing</a><a href="#status">Status</a><a href="#growth">Growth</a><a href="#next">Next</a><a href="#open">Open questions</a><a href="#log">Change log</a>
 </nav>
 </header>
 <main>
@@ -63,30 +70,81 @@ footer{text-align:center;font-size:13px;opacity:.7;margin-top:30px}
 <div class="hero">
 <h1>tarot times with heidi · master playbook</h1>
 <p>One page that explains how the whole TTWH engagement works: who is involved, what is being built, how each course moves from raw video to a live Wix lesson, Heidi's rules, where things stand and what is still undecided.</p>
-<span class="pill">Compiled 19 Dec 2026</span><span class="pill">Sources: portal, Master System, Heidi's Drive docs, Wix, YouTube, email, local project files</span>
-<div class="warn"><b>Handling note.</b> This page is a public URL on Vercel (set to noindex, but anyone with the link can open it). It deliberately holds no passwords, codes, logins, student or customer data, and no payment or invoice detail beyond the structure Heidi already sees in the portal. Gaps are marked <b>open</b> rather than guessed.</div>
+<span class="pill">Last reviewed 19 Dec 2026</span><span class="pill">Sources: portal, Master System, Heidi's Drive docs, Wix, YouTube, email, local project files</span>
+<div class="warn"><b>Handling note.</b> This page is a public URL on Vercel (set to noindex, but anyone with the link can open it). It deliberately holds no passwords, setup codes, logins, student or client personal data, and no contract amounts, payment or invoice detail. Gaps are marked <b>open</b> rather than guessed.</div>
 </div>
+
+<section id="index">
+<h2>0 · index &amp; contents <small>start here when reviewing</small></h2>
+<p>Use this table to find a topic fast and to see where each part of the page comes from. When something changes, update the section, then the "last checked" date here and the change log at the bottom.</p>
+<div class="toc">
+<table>
+<tr><th>#</th><th>Section</th><th>What it answers</th><th>Main sources</th><th>Last checked</th></tr>
+<tr><td><a href="#maintain">M</a></td><td>Maintenance rule</td><td>How this page is kept current</td><td>Project rule</td><td>19 Dec 2026</td></tr>
+<tr><td><a href="#overview">1</a></td><td>Overview &amp; timeline</td><td>Who the client is, what Murtaza does, key dates</td><td>Email, portal, Drive history docs</td><td>19 Dec 2026</td></tr>
+<tr><td><a href="#people">2</a></td><td>People &amp; channels</td><td>Who does what, where things live, how to talk to Heidi</td><td>Email, Priorities doc, job posting doc</td><td>19 Dec 2026</td></tr>
+<tr><td><a href="#strategy">3</a></td><td>Background &amp; strategy</td><td>Why the programs exist and how Heidi wants to sell them</td><td>Drive: handover brief, Brainstorming, 2022 biz plan</td><td>19 Dec 2026</td></tr>
+<tr><td><a href="#scope">4</a></td><td>Scope</td><td>The five-part course package, both programs, course lists</td><td>Package playbook, Drive folders, Wix</td><td>19 Dec 2026</td></tr>
+<tr><td><a href="#pipeline">5</a></td><td>Video pipeline</td><td>The 13 steps, the standard edit, approved on-screen elements</td><td>E:\Heidi editing docs, Master System</td><td>18 Dec 2026</td></tr>
+<tr><td><a href="#rules">6</a></td><td>Heidi's rules</td><td>Always / never, workbook rules, voice and brand</td><td>Web Designer Guide, pts instructions, email</td><td>19 Dec 2026</td></tr>
+<tr><td><a href="#publish">7</a></td><td>YouTube &amp; Wix</td><td>Step-by-step publishing and access notes</td><td>Web Designer Guide, Studio, Wix dashboard</td><td>19 Dec 2026</td></tr>
+<tr><td><a href="#pricing">8</a></td><td>Offer &amp; pricing structure</td><td>Tiers, discounts, payment plans (structure only)</td><td>Drive pricing doc, Wix sales pages</td><td>19 Dec 2026</td></tr>
+<tr><td><a href="#status">9</a></td><td>Status snapshot</td><td>Counts and per-program progress</td><td>Master System, portal, Wix</td><td>19 Dec 2026</td></tr>
+<tr><td><a href="#growth">10</a></td><td>Growth &amp; marketing</td><td>Social/blog/podcast package, Instagram, newsletter, referrals</td><td>2027 Priorities doc, podcast docs, email</td><td>19 Dec 2026</td></tr>
+<tr><td><a href="#next">11</a></td><td>Next actions</td><td>What is due now and in January</td><td>Tasks board, Priorities docs</td><td>19 Dec 2026</td></tr>
+<tr><td><a href="#open">12</a></td><td>Open questions &amp; gaps</td><td>Decisions pending and what has not been read yet</td><td>All of the above</td><td>19 Dec 2026</td></tr>
+<tr><td><a href="#log">L</a></td><td>Change log</td><td>What changed on this page and when</td><td>Project work</td><td>19 Dec 2026</td></tr>
+</table>
+</div>
+<p class="small"><b>Quick review checklist:</b> are the status counts (section 9) newer than the last Master System read? Has any "open" item (section 12) been answered? Have dated next actions (section 11) passed? Has any rule or price structure changed in Heidi's docs? Remove whatever is no longer true.</p>
+</section>
+
+<section id="maintain">
+<h2>maintenance rule</h2>
+<div class="rule">
+<p><b>Standing rule for all TTWH work from 19 Dec 2026 onwards:</b> any task in this project that produces new or changed information about TTWH must also update this playbook in the same piece of work.</p>
+<ol>
+<li><b>Add</b> new facts, decisions and procedures to the right section.</li>
+<li><b>Remove or correct</b> anything that has become outdated. Do not leave old and new versions side by side; if history matters, keep one line in the change log.</li>
+<li><b>Update</b> the "last checked" date in the index and add a line to the change log.</li>
+<li><b>Publish</b> by pushing TTWH-Playbook/index.html to the main branch of the site repo (live at murtazamustafa.vercel.app/TTWH-Playbook).</li>
+<li><b>Never</b> add passwords, setup codes, logins, client or student personal data, or contract amounts.</li>
+</ol>
+</div>
+</section>
 
 <section id="overview">
 <h2>1 · overview</h2>
-<p><b>Client:</b> Heidi (they/them), Tarot Times With Heidi, Vancouver BC. An integrated psychic and educator who sells tarot readings, a large self-paced course catalogue and live workshops, on a Wix site (tarottimeswithheidi.ca) plus a companion booking app.</p>
-<p><b>Murtaza's role:</b> turns Heidi's recorded course footage into finished, published courses at scale using an AI-assisted pipeline, builds the workbooks and sales pages, built and maintains the app, and from 1 January 2027 runs a social, blog and podcast-outreach package.</p>
+<p><b>Client:</b> Heidi (they/them), Tarot Times With Heidi, Vancouver BC. An integrated psychic and educator with years of community service who sells tarot readings, a large self-paced course catalogue and live workshops, on a Wix site (tarottimeswithheidi.ca, originally built by Fair Dame) plus a companion app. Heidi also runs Counseling With Heidi, the clothing label By Tooth And Claw Clothing and the Hammock arts collective; those are separate from this project.</p>
+<p><b>Murtaza's role:</b> turns Heidi's recorded course footage into finished, published courses at scale using an AI-assisted pipeline, builds the workbooks and sales pages, built and maintains the app and the client portal, and from 1 January 2027 runs a social, blog and podcast-outreach package.</p>
 <div class="grid">
-<div class="card"><b>2 programs</b>Psychic Training School (PTS, 27 courses, about 220 h) and Relationships + Regulation (R+R, 16 courses, about 125 h)</div>
-<div class="card"><b>~820 videos</b>817 rendered and on Drive as of the 17-19 Dec dashboard reads</div>
+<div class="card"><b>2 programs in build</b>Psychic Training School (PTS, 27 courses, about 220 h) and Relationships + Regulation (R+R, 16 courses, about 125 h)</div>
+<div class="card"><b>~820 videos</b>817 of 823 rendered and on Drive as of the 17–19 Dec dashboard reads</div>
 <div class="card"><b>5 parts per course</b>Video, workbook, YouTube, Wix program page, splash page</div>
 <div class="card"><b>Trust-based</b>Agreements are non-binding; either side may step back with pro-rata settlement</div>
 </div>
+<h3>Other TTWH offers (not built by Murtaza)</h3>
+<ul>
+<li><b>I Love My Mesa</b> (Q'ero lineage, 6 courses, about 108 h; sold as a package) and a standalone Munay Ki course (Wix draft)</li>
+<li><b>Culty Situations</b>: pay-what-you-can interview series, published on Wix 18 Dec 2026 by Jamie; donations go to Homework Club, Heidi's charity</li>
+<li><b>Workshops</b>: Tarot x Yin Yoga and others at local studios and clinics; Tea Ceremony (PWYC)</li>
+<li><b>Readings</b>: phone, in person or Zoom, from 15 minutes; free 25-minute discovery call</li>
+</ul>
 <h3>Timeline</h3>
 <table>
 <tr><th>When</th><th>What happened</th></tr>
+<tr><td>2019–2020</td><td>TTWH grows from one-night workshops into a live Tarot x Astro course (4 levels)</td></tr>
+<tr><td>2023–2025</td><td>Heidi's assistant Devon helps build the Mesa program, then PTS; live courses turned into online courses</td></tr>
+<tr><td>Jul–Oct 2026</td><td>Tiwa on a web trial (ended early Oct); Sept handover brief explains the redo-the-videos plan</td></tr>
 <tr><td>15 Oct 2026</td><td>Murtaza applies for Heidi's Wix + Canva designer role; trial task #34</td></tr>
-<tr><td>Oct–Nov</td><td>Booking app built (live on Vercel); 2FA setup calls; Wix program edits</td></tr>
-<tr><td>4–9 Nov</td><td>AI video editing counter-offer, grows into six packages; PTS agreement and portal</td></tr>
+<tr><td>Oct–Nov</td><td>App built (live on Vercel); 2FA setup calls; Wix program edits</td></tr>
+<tr><td>4–9 Nov</td><td>AI video editing counter-offer, grows into six packages; PTS agreement drafted and portal opened</td></tr>
+<tr><td>12 Nov</td><td>Heidi approves the on-screen video elements and workbook branding upgrades</td></tr>
 <tr><td>19 Nov</td><td>PTS agreement signed</td></tr>
 <tr><td>2–8 Dec</td><td>R+R agreement and advance; work starts</td></tr>
+<tr><td>11–14 Dec</td><td>Murtaza given YouTube Editor and Wix access</td></tr>
 <tr><td>14–17 Dec</td><td>Social / blogs / podcast package agreed in principle; referral deal discussed</td></tr>
-<tr><td>18 Dec</td><td>Meeting with Heidi; Zoom recording shared</td></tr>
+<tr><td>18–19 Dec</td><td>Meeting with Heidi; Zoom recording sent 19 Dec</td></tr>
 <tr><td>1 Jan 2027</td><td>Social, blogs and podcast package starts (3-month trial)</td></tr>
 </table>
 </section>
@@ -96,33 +154,54 @@ footer{text-align:center;font-size:13px;opacity:.7;margin-top:30px}
 <table>
 <tr><th>Who</th><th>Role</th></tr>
 <tr><td>Heidi</td><td>Owner, final say. Writes all teaching content; approves everything before it goes public</td></tr>
-<tr><td>Murtaza</td><td>Video pipeline, workbooks, sales pages, app, portal, social/blog/podcast package</td></tr>
-<tr><td>Devon</td><td>PTS branding and fonts, Canva, certificates, original handover guide</td></tr>
-<tr><td>Jamie</td><td>R+R branding, booking services, Culty Situations course upload, podcast production</td></tr>
-<tr><td>Shubhank</td><td>SEO, coupons, newsletter pop-up, booking cleanup</td></tr>
-<tr><td>Leo, Damian, Tiwa</td><td>Splash pages and web fixes; web fixes; earlier developer (outgoing)</td></tr>
+<tr><td>Murtaza</td><td>Video pipeline, workbooks, sales pages, app, portal, social/blog/podcast package. Wix Website Manager and YouTube Editor</td></tr>
+<tr><td>Devon</td><td>Longtime Wix/web lead and Heidi's former assistant; PTS branding and handwriting font, TTWH guide and hand-off guide, auto certificates. Outgoing (available until Dec 2026)</td></tr>
+<tr><td>Jamie</td><td>R+R branding, three PTS branding packages, booking services, Culty Situations upload, TTWH podcast production</td></tr>
+<tr><td>Shubhank</td><td>SEO, coupon guide, newsletter pop-up, booking cleanup; SEO for By Tooth And Claw</td></tr>
+<tr><td>Leo</td><td>Splash pages, workbooks, web fixes, booking type fix</td></tr>
+<tr><td>Damian</td><td>Web fixes, podcast outreach tasks</td></tr>
+<tr><td>Tiwa</td><td>Earlier developer on trial (ended Oct 2026); made the first R+R splash page</td></tr>
 </table>
 <h3>Where things live</h3>
 <ul>
 <li><b>Client portal</b> (murtazamustafa.vercel.app/ttwh): contracts, payments, progress per course, updates, Q&amp;A, timer</li>
 <li><b>Links page</b> (/ttwh-mm), packages (/tarotpackages), social and blogs (/tarottimes-social-blogs), podcast outreach (/podcast-outreach), page demos (/tarottimes-home1, /tarottimes-programs3)</li>
-<li><b>Heidi's Priorities Google Doc</b>: the working task list by month. Heidi tags people with @, checks items off with a green emoji. A separate 2027 Priorities doc takes over unfinished items</li>
+<li><b>Heidi's Priorities Google Docs</b>: the source of tasks. 2026 doc has month tabs plus PTS and R+R tabs; unfinished items move to the separate <b>2027 Priorities Doc</b>. Heidi tags people with @ and checks items off with a green emoji</li>
+<li><b>TTWH Web Designer Guide</b> (Drive): branding, workbook instructions and the lesson-update procedure. <b>pts instructions</b> (Drive): voice and formatting rules for scripts and course text</li>
+<li><b>Drive folders</b>: BIZ DEV, BRANDING, CONTRACTS, EDUCATION (course folders, incl. 03 relationships + regulation), FORMS, MONEY (do not read), TAROT APP</li>
 <li><b>Master System</b>: Murtaza's local dashboard for the pipeline; Heidi has a look-only account, available only while his laptop is on</li>
-<li><b>Public site:</b> Wix. <b>App:</b> Next.js on Vercel (readings, booking, courses)</li>
+<li><b>Public site:</b> Wix (tarottimeswithheidi.ca). <b>App:</b> Next.js on Vercel (tarottimeswithheidi.vercel.app: readings, booking, courses)</li>
 </ul>
 <h3>Communication rules</h3>
 <ul>
-<li>Reply point by point, within 3 days; tag in Priorities-doc comments; never ghost</li>
-<li>Offer few options, yes/no where possible; Heidi dislikes unannounced changes and long question lists</li>
+<li>Reply point by point, within 3 days; tag Heidi in Priorities-doc comments; never ghost</li>
+<li>Send a direct link for review and wait for approval before marking anything done; then check it off and resolve the comment</li>
+<li>Agree scope and maximum hours before starting; tell Heidi early if a task will run long. Hourly work has a monthly cap of about 5 h</li>
+<li>Read the docs before asking; offer few options, yes/no where possible. Heidi dislikes unannounced changes and long question lists</li>
 <li>Murtaza sends everything to Heidi. Claude only drafts</li>
 </ul>
 </section>
 
+<section id="strategy">
+<h2>3 · background &amp; strategy</h2>
+<h3>Why the programs exist</h3>
+<p>Live tarot cohorts (from 2020) and the Mesa courses were turned into self-paced online courses from 2023. Devon then grouped the PTS courses into Foundation, Expansion and Deepen, and Heidi added a fourth phase, Advanced Psychic Development. Heidi's "fatal flaw" note: the original PTS videos were read off a computer screen, so they are being re-recorded speaking to camera with printed notes, and the notes are expanded so the Basic-tier workbook holds all the information. Murtaza's pipeline edits these new recordings at scale.</p>
+<h3>How Heidi wants to sell</h3>
+<ul>
+<li>Sell the <b>program</b>, not single courses. Individual courses stay listed for transparency but rarely sell</li>
+<li>The main funnel is the free 25-minute discovery call; splash pages are sent directly to leads</li>
+<li>Three tiers: Deluxe, Standard, Basic (Mesa only Deluxe and Standard, because rites cannot be a workbook)</li>
+<li>R+R may become the most popular program; it suits fundraisers and auctions</li>
+<li>Tarot x Astro alumni get PTS discounts through coupon codes</li>
+<li>Heidi believes people trust them more after hearing them talk, hence podcasts, Culty Situations and pay-what-you-can trainings</li>
+</ul>
+</section>
+
 <section id="scope">
-<h2>3 · scope: the five-part course package</h2>
+<h2>4 · scope: the five-part course package</h2>
 <ol class="steps">
 <li><b>AI-edited video.</b> Raw lesson recordings trimmed, captioned and given approved visual elements</li>
-<li><b>Workbook (Canva PDF).</b> Uploaded to the Wix lesson "Download the course workbook"</li>
+<li><b>Workbook (PDF).</b> Uploaded to the Wix lesson "Download the course workbook" (first section)</li>
 <li><b>YouTube upload.</b> Unlisted, in a course playlist, embedded in Wix. Students never watch on YouTube</li>
 <li><b>Wix program page.</b> Sections and lessons (video + workbook), connected to the right plans</li>
 <li><b>Splash page.</b> Public sales page: hours, workbook page count, price cards (Deluxe / Standard / Basic)</li>
@@ -130,28 +209,37 @@ footer{text-align:center;font-size:13px;opacity:.7;margin-top:30px}
 <h3>The two programs</h3>
 <table>
 <tr><th></th><th>PTS</th><th>R+R</th></tr>
-<tr><td>Courses</td><td>27 in four phases: Foundation, Expansion, Deepen, Advanced Psychic Development</td><td>16, numbered 00–15</td></tr>
-<tr><td>Content</td><td>about 220 h (grew from 150 h)</td><td>about 125 h, roughly 18-month build</td></tr>
-<tr><td>Branding</td><td>Devon's v2 with v3 lists</td><td>Jamie: cream, green, Futura, handwriting, handshake motif. Own look; may need a B/W print version</td></tr>
-<tr><td>Videos</td><td>733</td><td>90</td></tr>
+<tr><td>Courses</td><td>27 in four phases (see below)</td><td>16, numbered 00–15</td></tr>
+<tr><td>Content</td><td>about 220 h planned (public page still says 150 h)</td><td>about 125 h (conservative), roughly 18-month build; sold "in development"</td></tr>
+<tr><td>Branding</td><td>Devon's branding: purple lead banner with black lightning bolts, titles on white paper strips, solid colour blocks. Jamie offered three new packages (Purple Path, Bold Outline, Night Class); Heidi to choose</td><td>Own look by Jamie: cream background, green lead, rust/yellow accents, handshake in a dotted circle, black ink drawings; cream workbook cover plus B/W print version</td></tr>
+<tr><td>Videos</td><td>733</td><td>90 so far</td></tr>
 </table>
+<h3>PTS courses</h3>
+<ul>
+<li><b>Foundation:</b> PTS Intro (free, included with everything), Baby Witch, Divination Baby, DIY Witch Kit, Healing Baby, Psychic Baby, Ritual Baby</li>
+<li><b>Expansion:</b> Tea Ceremony, Reiki 1–3, Runes Upright, Runes Reversed, Speed Tarot</li>
+<li><b>Deepen:</b> Tarot x Astro 1–5, Ceremonial Magic</li>
+<li><b>Advanced Psychic Development:</b> APD 1–5, plus Working with Inner Child and Future Self, and Star Cultures</li>
+</ul>
+<h3>R+R courses (Drive folder order)</h3>
+<p>00 intro · 01 regulation · 02 understanding attachment · 03 unlearning the drama triangle · 04 anxious to secure · 05 avoidant to secure · 06 disordered to secure · 07 deeper secure attachment · 08 why relationships end · 09 red flags · 10 relationships group · 11 pro-social skills · 12 top problems in relationships · 13 dysregulated to regulated relationships · 14 closing the container · 15 triangle of disempowerment. A separate "R+R NEW videos" folder exists.</p>
 <h3>Other deliverables</h3>
 <ul>
-<li>Booking and courses app (live; Play Store and iOS releases planned)</li>
-<li>Main-page and program-page redesigns (PTS intro page preview awaiting approval; R+R redesign pending)</li>
-<li>From 1 Jan 2027, monthly: about 10 podcast pitches, 4 blogs, 4 reels, old Instagram posts turned into blog posts, and a quarterly newsletter</li>
+<li>App (live); Play Store and iOS releases approved in principle</li>
+<li>Main-page and program-page redesigns (PTS intro page preview liked, banner to be smaller; R+R redesign pending)</li>
+<li>From 1 Jan 2027: the social, blog and podcast package (section 10) and a quarterly newsletter</li>
 </ul>
 </section>
 
 <section id="pipeline">
-<h2>4 · the video pipeline <small>"Course Goblin", 13 steps</small></h2>
+<h2>5 · the video pipeline <small>"Course Goblin", 13 steps</small></h2>
 <ol class="steps">
 <li>Download raw videos from Drive (never touch or overwrite originals)</li>
 <li>Transcribe locally (faster-whisper)</li>
 <li>Prepare a brief per video: transcript, silences, candidate cuts</li>
 <li>Claude writes an edit plan from the brief only (the one AI-cost step)</li>
 <li>Validator checks the plan: counts, overlaps, approved styles, no invented words, glossary-only terms</li>
-<li>Review page with short questions and clips for Heidi where a judgment is needed</li>
+<li>Review page with short questions and clips where a judgment is needed</li>
 <li>Render with ffmpeg and Remotion</li>
 <li>Upload the render to Drive</li>
 <li>Publish check</li>
@@ -163,161 +251,187 @@ footer{text-align:center;font-size:13px;opacity:.7;margin-top:30px}
 <h3>Standard edit</h3>
 <ul>
 <li>Trim silences longer than about 0.6 s to about 0.4 s; loudness about -16 LUFS</li>
-<li>Burned-in captions bottom centre, 1–2 lines, fixing misheard names</li>
+<li>Burned-in captions bottom centre, 1–2 lines, ink on off-white strip, fixing misheard names</li>
 <li>Cut mistakes on word boundaries and list every cut. Never rewrite Heidi's words. Always full screen, no blur or splits</li>
 <li>Quiet ambient bed and soft swish (placeholder until a licensed track is chosen)</li>
 </ul>
 <h3>Approved on-screen elements <small>(Heidi, 12 Nov)</small></h3>
 <ul>
-<li><b>Quote cards:</b> full screen, short phrase plus doodle, 5–11 s, only over awkward moments, up to 7–10 per video</li>
-<li><b>Lists:</b> four styles, max 3 per video, 3–5 items, timed to speech, never under a card</li>
-<li><b>Lesson title card</b> first 2.5 s; <b>key-term callouts</b> 3–4 s; <b>chapter strip + recap</b> for long lessons; <b>closing card</b> 3 s</li>
-<li>Card, list and recap text must be Heidi's verbatim words; key terms use her own meaning or are omitted and flagged</li>
+<li><b>Quote cards:</b> full screen, short phrase plus doodle, 5–11 s, only over awkward moments, about 7–10 per video (some notes cap at 5)</li>
+<li><b>Lists:</b> four styles (bullet chips, checklist, numbered steps, notebook page), max 3 per video, 3–5 items, timed to speech, never under a card</li>
+<li><b>Lesson title card</b> first 2.5 s in Devon's font; <b>key-term callouts</b> 3–4 s; <b>chapter strip + recap</b> for long lessons; <b>closing card</b> 3 s</li>
+<li>Card, list and recap text must be Heidi's verbatim words; key terms use their own meaning or are omitted and flagged</li>
 </ul>
 <h3>Self-learning playbook</h3>
 <p>About 120 recurring situations are tracked. After at least 3 consistent answers with 90%+ agreement, a situation is answered automatically, with a 1-in-10 spot check. Videos come out 10–20% shorter.</p>
 </section>
 
 <section id="rules">
-<h2>5 · heidi's rules</h2>
+<h2>6 · heidi's rules</h2>
 <div class="do"><b>Always</b><ul>
 <li>Use "they/them" for Heidi. Never she/he</li>
 <li>Flag first, build second: stop and ask when a rule is ambiguous, source text has typos or gaps, or a step would delete or rebuild pages. Send one batched question list</li>
-<li>Re-read the live Workbook Instructions tab before each build (Heidi changed rules 3, 6 and 7 Nov)</li>
+<li>Re-read the live Workbook Instructions tab before each build (Heidi changed rules on 3, 6, 7 and 13 Nov)</li>
 <li>Show Heidi anything public before it goes live; allow 48 h review and one change round</li>
 </ul></div>
 <div class="dont"><b>Never</b><ul>
 <li>Press Publish in Wix before Heidi has seen the page</li>
-<li>Change content without telling Heidi, or crop footage to hide a head tilt</li>
+<li>Change content without telling Heidi, or add new design elements without approval</li>
 <li>Delete or overwrite Drive files or raw footage</li>
 <li>Paste credentials or personal data into docs, pages, messages or code</li>
 </ul></div>
 <h3>Workbook rules</h3>
 <ul>
-<li>Black and white, Futura 11, Heidi's own doodles only</li>
-<li>Cover and Intentions only at the front; unit title page on an odd page; every lesson ends on an even page with ruled lines</li>
-<li>Single-spaced lists, no "Video Length" lines; ending section "Where to go from here", reflections and 2–4 lined pages</li>
-<li>Copy Heidi's text verbatim; flag typos in one tagged comment per section</li>
-<li>PTS Intro is about 100 pages; built in phases and merged for large courses</li>
+<li>Black and white, Futura 11, Heidi's own doodles only, text justified; lesson titles 28 pt; PTS follows Devon's branding, R+R may use its own</li>
+<li>Cover and Intentions page only at the front; each unit gets a centred full-page title on an odd page; every lesson ends with ruled lines to an even page (no "NOTES" title)</li>
+<li>Single-spaced lists, horizontal lines between sections, no "Video Length" lines</li>
+<li>Since 13 Nov: small bold label above each lesson title ("COURSE · UNIT n · LESSON nn"), dark rule under the title, "REFLECTION 01" prompts with grey lines, footer with name and page number</li>
+<li>Ending: "Where to go from here", a reflections page and 2–4 fully lined pages, ending on an even page</li>
+<li>Copy Heidi's text verbatim; flag typos in one tagged comment per section. Heidi's notes plus writing lines are the minimum; prompts come second</li>
+<li>After export: replace the PDF in the Wix lesson and update the page count on the splash page. Large courses are built in phases and merged</li>
 </ul>
-<h3>Voice</h3>
-<p>Warm, lowercase, conversational. Not medical or therapy advice. The brand is consent-based, narrative teaching, restorative-justice informed, built on genuine community service rather than hype.</p>
+<h3>Voice for course text <small>(pts instructions, Doc A)</small></h3>
+<ul>
+<li>Write as Heidi speaking to students: warm, candid, conversational, direct, compassionate, occasionally funny; not academic, clinical or corporate</li>
+<li>Never "perhaps" or "lovely"; say "yes", not "yep"; avoid stock phrases like "trust the process"</li>
+<li>Docs: Arial 11, bold headings (Title Case for PTS, sentence case for R+R), horizontal rules, no standalone one-sentence paragraphs, no emojis. Scripts end "Video length: ___ minutes long."</li>
+<li>Never invent anecdotes or client stories</li>
+</ul>
+<h3>Brand</h3>
+<p>Quiet, creative ritual space: kitchen-table reading meets handmade zine. Cozy, grounded, queer, DIY; not glossy or luxury. Copy is plainspoken and warm, minimal capitals, invitations rather than pressure, trauma-informed, not medical or therapy advice. Fonts: Futura body, Devon's handwriting font for headings. No true logo: the name in the handwriting font, plus a "be kind" smile on some assets. Palette: ink #0e2523, off-white #fbf9f6, green #73c074, rust #d5560f, mustard #ffbf31, grey #c0c4c1, purple #8341ab on the live PTS page (Mesa #9851c5).</p>
 </section>
 
 <section id="publish">
-<h2>6 · youtube &amp; wix procedure</h2>
+<h2>7 · youtube &amp; wix procedure</h2>
 <h3>YouTube</h3>
 <ol>
-<li>Upload in Studio on Heidi's channel (Murtaza has Editor access via the account switcher); "not made for kids"</li>
+<li>Open Studio, then avatar › Switch account to Heidi's channel (Murtaza has Editor access). Mark "not made for kids"</li>
 <li>Wait about 5 minutes for checks; set to <b>Unlisted</b>; copy the youtu.be link</li>
-<li>Add to the course playlist. Avoid the YouTube API; the Master System reads Studio pages instead</li>
+<li>Add to the course playlist. The Editor role cannot delete published videos and the Studio playlists page errors for Editors</li>
 <li>Only upload videos for <i>updated</i> courses (Heidi, 25 Nov)</li>
+<li>Bulk renaming and playlist setup by a Google Cloud script was proposed (23–24 Nov) and Heidi agreed to set it up together on a 2FA call. Until then the Master System reads Studio pages</li>
 </ol>
 <h3>Wix</h3>
 <ol>
-<li>Lesson = Article block + Video block with the youtu.be link; workbook attached to the lesson</li>
-<li>Connect each new course to the right PTS bundle plans; foundation courses are numbered like "foundation 2/7 - baby witch"</li>
-<li>The editor loads slowly (about 35 s); use a VPN; choose Done on the save dialog</li>
+<li>Online Programs › Programs › course › Content › Add step or edit step. A lesson is an Article step with the YouTube embed, text and the workbook file. Drag to reorder; add sections at the bottom</li>
+<li>Connect each new course to the right bundle plans; foundation courses are numbered like "foundation 2/7 - baby witch workshop"</li>
+<li>The editor loads slowly (about 35–40 s); use a VPN; choose Done on the save dialog</li>
 <li><b>Do not publish</b> until Heidi has approved. Dynamic pages have no shareable draft link</li>
+<li>2FA codes go to Heidi, so book a Wix Zoom/phone 2FA slot when access needs a code</li>
 </ol>
 <h3>Splash pages</h3>
-<p>Data-driven from the "Course Splash Pages" table in Wix; the price cards are not data-driven. Deluxe adds a 1:1 hours line.</p>
+<p>Data-driven from the "Course Splash Pages" table in Wix; the price cards are not data-driven. Deluxe adds a 1:1 hours line. Use the "this course is for you if" text from Heidi's docs.</p>
 </section>
 
 <section id="pricing">
-<h2>7 · offer &amp; pricing structure</h2>
-<p>Structure only; exact amounts are in Heidi's pricing doc, and many are still blank or being reworked.</p>
+<h2>8 · offer &amp; pricing structure</h2>
+<p>Structure only; exact amounts are in Heidi's pricing doc and on the public sales pages, and many course prices are still blank or being reworked.</p>
 <table>
 <tr><th>Tier</th><th>What is included</th></tr>
 <tr><td>Basic</td><td>Workbook, tutoring videos, free tutoring</td></tr>
 <tr><td>Standard</td><td>Basic plus the full teaching videos</td></tr>
-<tr><td>Deluxe</td><td>Standard plus course-specific 1:1 hours (ritual, healing, mentoring)</td></tr>
+<tr><td>Deluxe</td><td>Standard plus course-specific 1:1 hours (ritual, healing, mentoring) at a discounted hourly rate</td></tr>
 </table>
 <ul>
 <li>Programs are sold at about 40% off the sum of course prices; Basic is about 60% of Standard</li>
-<li>Payment plans: 1-year with no surcharge, 2-year with a small surcharge. Only one coupon at checkout</li>
-<li>The PTS Intro is free and included with the program and every individual course</li>
-<li>Heidi's strategy: sell the program, not single courses; use the free 25-minute discovery call as the main funnel; TxA 1–4 alumni get discounts via coupon codes</li>
-<li>Current public Wix price for PTS may be out of date versus the newer 220 h plan (<b>open</b>)</li>
+<li>Payment plans: pay in full, 12 months with no surcharge, 24 months with about 5% added; R+R Deluxe also has 36 months with about 10% added. Prices are plus GST. Only one coupon at checkout</li>
+<li>The PTS Intro is free and included with the program and every individual course; the R+R Intro is free with any R+R course</li>
+<li>Free tutoring sessions are recorded and placed under the relevant lesson</li>
 </ul>
 </section>
 
 <section id="status">
-<h2>8 · status snapshot <small>17–19 Dec 2026</small></h2>
+<h2>9 · status snapshot <small>17–19 Dec 2026</small></h2>
 <div class="grid">
 <div class="card"><span class="num">817 / 823</span>videos rendered<div class="bar"><i style="width:99%"></i></div></div>
 <div class="card"><span class="num">358</span>on YouTube (43%)<div class="bar"><i style="width:43%"></i></div></div>
-<div class="card"><span class="num">318</span>on Wix (39%)<div class="bar"><i style="width:39%"></i></div></div>
+<div class="card"><span class="num">318</span>in Wix lessons (39%)<div class="bar"><i style="width:39%"></i></div></div>
 <div class="card"><span class="num">38%</span>PTS progress per the portal<div class="bar"><i style="width:38%"></i></div></div>
 <div class="card"><span class="num">11%</span>R+R progress per the portal<div class="bar"><i style="width:11%"></i></div></div>
 </div>
 <ul>
-<li><b>PTS:</b> Intro complete. Baby Witch and Divination Baby well along; several Foundation courses mid-way; courses 7–19 plus a few others have video on Drive but not yet on YouTube or Wix. Four courses not recorded yet (Inner Child and Future Self, Star Cultures, APD4, APD5)</li>
-<li><b>R+R:</b> Intro, Regulation and Pro-Social Skills fully published. Several courses have no footage yet</li>
-<li><b>Progress weights:</b> video 35, workbook 25, splash 15, YouTube 12.5, Wix 12.5</li>
-<li><b>App:</b> live; Play Store and iOS releases planned</li>
+<li><b>PTS</b> (733 videos: 272 on YouTube, 233 in Wix): Intro complete. Baby Witch and Divination Baby furthest along; DIY Witch Kit, Healing Baby, Psychic Baby and Ritual Baby mid-way; courses 7–19, 21, 23 and 24 have edited video on Drive but are not yet on YouTube or Wix. Four courses not recorded yet (Inner Child and Future Self, Star Cultures, APD4, APD5)</li>
+<li><b>R+R</b> (90 videos: 86 on YouTube, 85 in Wix): Intro, Regulation and Pro-Social Skills are fully processed, but their Wix programs are still <b>drafts</b> awaiting Heidi's approval. Most other courses have no footage yet; R03 and R10 each have 2 videos not downloaded</li>
+<li><b>Progress weights</b> in the portal: video 35, workbook 25, splash 15, YouTube 12.5, Wix 12.5</li>
+<li><b>Wix:</b> 21 programs published, 5 draft (the three R+R courses, Ritual Baby, Munay Ki), 8 archived. Reiki, Runes, APD and most R+R courses are not in Wix yet</li>
+<li><b>Certificates:</b> Devon set up automatic Wix completion certificates (16 Dec)</li>
+<li><b>App:</b> live; store releases planned</li>
 <li><b>Known error:</b> one APD3 video file is damaged and needs a good copy from Heidi</li>
-<li><b>Wix:</b> 21 programs published, 5 draft, 8 archived</li>
 </ul>
 </section>
 
 <section id="growth">
-<h2>9 · growth &amp; marketing plan</h2>
+<h2>10 · growth &amp; marketing plan</h2>
 <h3>Social, blogs, podcast package <small>from 1 Jan 2027, 3-month trial, no contract</small></h3>
 <ul>
-<li>Monthly: about 10 podcast pitches (smaller shows under 500 subscribers) and 3 placements, 4 blogs, 4 reels, 5–10 old Instagram posts into blog posts</li>
+<li>Monthly: about 10 podcast pitches (smaller shows under 500 subscribers) and 3 placements, 4 blogs, 4 reels, 5–10 old Instagram posts turned into blog posts</li>
+<li>Pitches follow Heidi's podcast docs: research health, spirituality and personal-development shows in Canada, the US and overseas; one template each for PTS, R+R and Mesa; offer guest swaps. A pitch fails if it is generic or off-voice. Tag Heidi for review before marking done</li>
 <li>Written record lives on /podcast-outreach. Referral deal: 10% commission both ways on new paid work</li>
+<li>Heidi asked Murtaza to write his own instructions doc so the blog file stays up to date</li>
 </ul>
 <h3>Instagram</h3>
-<p>Heidi's earlier 3–5 posts a week converted poorly, so the plan is about one post per week with a single call to action ("DM PSYCHIC"), no prices, and an auto-reply with the PTS page and the free discovery call. A 7-day test ran 14–20 Dec with a success check on 21 Dec.</p>
+<p>Heidi's earlier 3–5 posts a week converted poorly, so the plan is about one post per week with a single call to action ("DM PSYCHIC"), no prices, and an auto-reply with the PTS page and the free discovery call. A 7-day test pack was prepared for 14–20 Dec with a success check on 21 Dec; it needs Heidi's OK to use course footage, and whether it was posted is <b>open</b>.</p>
 <h3>Newsletter</h3>
-<p>Quarterly in Mailchimp (Mar, Jun, Sep, Dec): new podcasts and blogs, app download, PTS blurb with discovery-call link, a limited-time coupon.</p>
+<p>Quarterly in Mailchimp (Mar, Jun, Sep, Dec), in the same branding as the TTWH-MM page: new podcasts and blogs, app download button, PTS blurb with discovery-call link, a 10–15% PTS coupon for 30 days (December: Christmas discount instead).</p>
+<h3>TTWH's own channels (Jamie)</h3>
+<p>Culty Situations as a free YouTube playlist (January), and the TTWH podcast: 4 episodes, first 3 published together, on YouTube, a website page and audio platforms.</p>
 <h3>Referrals</h3>
 <p>Target about 3 per month: small-business web introductions, arts and community organisations, local service businesses. Details are kept in the project notes rather than on this public page.</p>
 </section>
 
 <section id="next">
-<h2>10 · next actions</h2>
+<h2>11 · next actions</h2>
 <table>
 <tr><th>When</th><th>Item</th></tr>
-<tr><td>Now</td><td>Reply to the pending referral introduction; get the Zoom recording and what Heidi meant about podcast and Instagram posts; get intro/outro videos from Heidi</td></tr>
-<tr><td>Mon 21 Dec</td><td>Blog-writing instructions; instructions for reposting 5 old Instagram posts; podcast spreadsheet format; PTS page purple banner smaller with rounded edges; 6 Foundation course splash pages; 3 R+R pages; finalise PTS Foundation workbook doc; check Instagram test result</td></tr>
-<tr><td>December</td><td>Ritual Baby workbook; Divination Baby and BWW workbook updates from transcripts; main-page app button; PTS and R+R page redesigns</td></tr>
-<tr><td>Jan 2027</td><td>Package starts; Culty Situations free YouTube playlist (Jamie); podcast episodes (Jamie); app store releases</td></tr>
-<tr><td>Quarterly</td><td>Newsletter</td></tr>
+<tr><td>Now</td><td>Reply to the pending referral introduction; watch the 18 Dec Zoom recording for what Heidi meant about podcast and Instagram posts; get intro/outro videos from Heidi; redesign the R+R splash page</td></tr>
+<tr><td>Mon 21 Dec</td><td>Blog-writing instructions; instructions for reposting 5 old Instagram posts; podcast spreadsheet format; PTS page purple banner smaller with side white space and rounded edges; visuals on the blogs page; 6 Foundation course pages; 3 R+R pages; redesign the workbook process away from Canva; finalise the PTS Foundation workbook doc; app store releases; check the Instagram test</td></tr>
+<tr><td>Carried from December</td><td>Ritual Baby workbook; Baby Witch, Divination Baby, DIY Witch Kit and Healing Baby notes redone from transcripts, then workbooks updated; main-page app button; PTS and R+R page redesigns; send pending workbook typo notes to Heidi</td></tr>
+<tr><td>Jan 2027</td><td>Package starts; Culty Situations playlist and podcast (Jamie)</td></tr>
+<tr><td>Quarterly</td><td>Newsletter (first one in March)</td></tr>
 </table>
-<p>The December cap on hourly work was reached, so extra items should be itemised and checked off in the Priorities doc for transparency.</p>
+<p>The December hourly cap was used up, so extra items should be itemised and checked off in the Priorities doc for transparency. Unfinished December items move to the 2027 Priorities Doc.</p>
 </section>
 
 <section id="open">
-<h2>11 · open questions &amp; gaps</h2>
+<h2>12 · open questions &amp; gaps</h2>
 <h3>Needs Heidi</h3>
-<div class="q">YouTube title format: "course name // video name" versus the live "PB // 2ci ..." style.</div>
-<div class="q">What to do with old YouTube videos: delete, or rename "OUTDATED VERSION".</div>
-<div class="q">R+R branding: choose among the 3–4 variants offered.</div>
+<div class="q">Approve the three R+R Wix drafts (Intro, Regulation, Pro-Social Skills) for publishing.</div>
+<div class="q">YouTube title format: the guide says "course name // video name" with no numbers; recent uploads use a lesson code (e.g. "R 6c. closing the regulation course").</div>
+<div class="q">What to do with old YouTube videos: hide, delete, or rename "OUTDATED VERSION".</div>
+<div class="q">Branding choices: R+R variants offered by Murtaza, and Jamie's three PTS packages.</div>
 <div class="q">Callout and chapter-strip counts (defaults 5 and 8), licensed music, the Futura font file and the purple shade are undecided.</div>
 <div class="q">Whether Instagram can use course moments publicly; wording; who answers DMs.</div>
 <div class="q">Canva Pro upgrade needs a meeting. Tea Ceremony Wix lessons: pairing is unclear and 7 lessons would be replaced at once.</div>
-<div class="q">Many R+R course prices are blank; PTS price needs reconciling with the 220 h plan.</div>
+<div class="q">Many R+R course prices are blank; the public PTS page (150 h) needs reconciling with the 220 h plan.</div>
+<div class="q">A good copy of the damaged APD3 video.</div>
 <h3>Needs Murtaza</h3>
 <div class="q">Reconcile invoice numbering between the portal and emails.</div>
 <div class="q">Confirm whether the closing card is approved (docs disagree).</div>
 <div class="q">Pipeline detection thresholds need tuning on the laptop; the automation was first built in a cloud sandbox.</div>
-<div class="q">The "R+R NEW videos" Drive folder is not set up in the pipeline config. R03 and R10 videos are not downloaded.</div>
+<div class="q">Wire the "R+R NEW videos" Drive folder into the pipeline config; download the R03 and R10 videos.</div>
 <h3>Gaps in this playbook</h3>
 <ul>
-<li>Not fully read: several email threads, the Jan–Jul and R+R tabs of the Priorities doc, the Master System PTS detail, and the portal package page text</li>
+<li>Not fully read yet: most email bodies, the Jan–Jul and R+R tabs of the 2026 Priorities doc, the Master System PTS detail, and the portal package page text</li>
 <li>Older style notes use "she/her" for Heidi; they are outdated</li>
 <li>The case-study figure on Murtaza's own site is lower than the portal contract totals; confirm before quoting</li>
 </ul>
 <h3>Security hygiene</h3>
 <ul>
-<li>Some emails and Drive docs contain passwords or setup codes in plain text. Move them to a password manager and rotate them. They are intentionally not reproduced here</li>
-<li>Keep this page noindex, or add password protection in Vercel, if it must stay online</li>
+<li>Some emails, Drive docs and Priorities-doc comments contain passwords or logins in plain text. Suggest Heidi move them to a password manager and rotate them. They are intentionally not reproduced here</li>
+<li>The site repo is public, so this file is readable on GitHub too. Keep it free of sensitive detail, and add password protection in Vercel if it must stay online</li>
 </ul>
 </section>
 
-<footer>TTWH master playbook · compiled from project notes, 19 Dec 2026 · not for public sharing</footer>
+<section id="log">
+<h2>change log</h2>
+<table>
+<tr><th>Date</th><th>Change</th></tr>
+<tr><td>19 Dec 2026</td><td>Added index and maintenance rule; added background &amp; strategy, course lists, voice rules, brand palette, Wix/YouTube access notes; corrected R+R status (Wix drafts, not published), Instagram test status and the timeline; refreshed next actions</td></tr>
+<tr><td>19 Dec 2026</td><td>First version compiled from project notes</td></tr>
+</table>
+</section>
+
+<footer>TTWH master playbook · last reviewed 19 Dec 2026 · not for public sharing</footer>
 </main>
 </body>
 </html>
