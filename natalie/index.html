@@ -187,6 +187,40 @@ input:focus,textarea:focus{outline:none;border-color:var(--ink);background:#fff}
 .done h3{font-size:30px;font-weight:900;text-transform:uppercase;margin-bottom:10px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 
+.rowlabel{margin:10px 0 0;font-family:var(--mono);font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:12px}
+.rowlabel span{color:var(--ink);font-weight:500}
+.rowlabel span::after{content:"";display:inline-block;width:26px;height:1px;background:var(--red);vertical-align:middle;margin-left:12px}
+.grid .rowlabel:not(:first-child){margin-top:34px}
+.grid .rowlabel{grid-column:1/-1}
+.shot .pic{margin:-26px -26px 22px;aspect-ratio:16/10;overflow:hidden;background:var(--sand);border-bottom:1px solid var(--line)}
+.shot .pic img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.shot:hover .pic img{transform:scale(1.06)}
+.shot .go{top:14px;right:14px;background:var(--paper)}
+.quick{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.quick a{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 16px;border-radius:999px;border:1px solid rgba(245,239,231,.25);color:var(--cream);text-decoration:none;font-size:15px;transition:background .4s,border-color .4s}
+.quick a:hover{background:rgba(245,239,231,.1);border-color:var(--cream)}
+.quick svg{width:18px;height:18px}
+.about{background:var(--paper);border-top:1px solid var(--line)}
+.aboutgrid{display:grid;gap:40px;align-items:center}
+.portrait{position:relative;max-width:340px}
+.portrait img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:50% 50% 24px 24px;box-shadow:18px 18px 0 var(--sand)}
+.badge{position:absolute;right:-6px;top:14px;width:86px;height:86px;border-radius:50%;background:var(--red);color:var(--cream);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:900;font-size:26px;white-space:nowrap;transform:rotate(-12deg);animation:bob 5s ease-in-out infinite}
+.badge i{font-family:var(--serif);font-weight:400}
+.about h2{margin:10px 0 18px}
+.links6{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:28px}
+.links6 a{position:relative;display:flex;flex-direction:column;gap:2px;padding:16px 40px 16px 16px;border:1px solid var(--line);border-radius:16px;text-decoration:none;background:var(--cream);overflow:hidden;isolation:isolate;transition:color .5s var(--ease),border-color .5s}
+.links6 a::before{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleY(0);transform-origin:bottom;transition:transform .6s var(--ease);z-index:-1}
+.links6 a:hover{color:var(--cream);border-color:var(--ink)}
+.links6 a:hover::before{transform:scaleY(1)}
+.links6 .lk{font-family:var(--display);font-weight:800;font-size:17px}
+.links6 .sm{font-size:13px;opacity:.7;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.links6 i{position:absolute;right:14px;top:16px;font-style:normal;transition:transform .5s var(--ease)}
+.links6 a:hover i{transform:translate(3px,-3px)}
+.flinks{padding:0 20px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin:10px 0 14px}
+.flinks a{text-decoration:none;color:var(--ink);border-bottom:1px solid var(--line)}
+.flinks a:hover{border-color:var(--red)}
+@keyframes bob{50%{transform:rotate(-6deg) translateY(-6px)}}
+@media (min-width:720px){.aboutgrid{grid-template-columns:.8fr 1.2fr;gap:70px}.links6{grid-template-columns:repeat(3,1fr)}.shot .pic{margin:-26px -26px 22px}}
 footer{padding:56px 0 calc(40px + env(safe-area-inset-bottom));text-align:center;font-size:14px;color:var(--muted)}
 footer .mark{font-size:13px;display:inline-block;margin-bottom:8px}
 
@@ -236,6 +270,7 @@ footer .mark{font-size:13px;display:inline-block;margin-bottom:8px}
       <a href="#roadmap">Roadmap</a>
       <a href="#proof">Proof</a>
       <a href="#questions">Questions</a>
+      <a href="#about">About me</a>
     </nav>
     <a class="btn small" href="#connect">Let's talk</a>
   </div>
@@ -260,7 +295,7 @@ footer .mark{font-size:13px;display:inline-block;margin-bottom:8px}
     </div>
     <div class="intro">
       <img src="/assets/murtaza-mustafa-340.webp" alt="Murtaza Mustafa" width="52" height="52" loading="eager">
-      <span>Murtaza Mustafa · builds the systems, pages and courses behind Tarot Times with Heidi</span>
+      <span>Murtaza Mustafa · builds the systems, pages and courses behind Tarot Times with Heidi · <a href="#about">More about me</a></span>
     </div>
   </div>
   <div class="scroll-cue" aria-hidden="true"></div>
@@ -374,9 +409,9 @@ footer .mark{font-size:13px;display:inline-block;margin-bottom:8px}
     <div class="head">
       <div>
         <p class="eyebrow rv">03 · Proof</p>
-        <h2 class="rv" style="--d:1">What I've built <span class="serif">for Heidi</span></h2>
+        <h2 class="rv" style="--d:1">Work I've <span class="serif">already built</span></h2>
       </div>
-      <p class="lede rv" style="--d:2">Real, live work for Tarot Times with Heidi. Each one shows a piece of the plan above.</p>
+      <p class="lede rv" style="--d:2">Real, live work for Heidi and my other clients. Each one shows a piece of the plan above.</p>
     </div>
 
     <figure class="quote rv">
@@ -385,6 +420,7 @@ footer .mark{font-size:13px;display:inline-block;margin-bottom:8px}
     </figure>
 
     <div class="grid g3">
+      <p class="rowlabel rv"><span>For Heidi</span>Tarot Times with Heidi, Vancouver</p>
       <a class="card proof rv" href="/tarottimes-social-blogs/outreach" target="_blank" rel="noopener">
         <span class="go" aria-hidden="true">↗</span>
         <span class="k">Outreach</span>
@@ -411,26 +447,30 @@ footer .mark{font-size:13px;display:inline-block;margin-bottom:8px}
         <p class="fine">From its dashboard on 17 December 2026.</p>
         <p class="maps"><b>Maps to phase three</b>Your filmed videos become finished lessons.</p>
       </a>
-      <a class="card proof rv" href="/PTS-Workbook" target="_blank" rel="noopener">
+      <p class="rowlabel rv"><span>Beyond Heidi</span>my other client projects</p>
+      <a class="card proof shot rv" href="/case-studies/tiktok-shop-growth/" target="_blank" rel="noopener">
+        <div class="pic"><img src="/assets/thumb-tiktok.webp" alt="TikTok Shop growth project" width="800" height="500" loading="lazy" decoding="async"></div>
         <span class="go" aria-hidden="true">↗</span>
-        <span class="k">Workbooks</span>
-        <h3>A course workbook</h3>
-        <p>A draft workbook built from Heidi's Psychic Training School lessons, made to read on screen or download as a PDF.</p>
-        <p class="maps"><b>Maps to phase three</b>A workbook to go with each of your courses.</p>
+        <span class="k">Creators &amp; reach</span>
+        <h3>TikTok Shop growth</h3>
+        <p>A network of 20,000+ creators that took a kitchenware brand in Malaysia from RM 50K to RM 500K in sales in 6 months.</p>
+        <p class="maps"><b>Maps to phase one</b>Finding the right people, reaching out, and keeping track of everyone.</p>
       </a>
-      <a class="card proof rv" href="/TTWH-Playbook" target="_blank" rel="noopener" style="--d:1">
+      <a class="card proof shot rv" href="/case-studies/import-desk-pro/" target="_blank" rel="noopener" style="--d:1">
+        <div class="pic"><img src="/assets/app-dashboard-720.webp" alt="Import Desk Pro dashboard" width="720" height="457" loading="lazy" decoding="async"></div>
         <span class="go" aria-hidden="true">↗</span>
-        <span class="k">Organization</span>
-        <h3>The project playbook</h3>
-        <p>One page that explains the whole engagement: who does what, how each course moves, Heidi's rules and what's next.</p>
-        <p class="maps"><b>Maps to all three</b>You always know where things stand.</p>
+        <span class="k">Business app</span>
+        <h3>Import Desk Pro</h3>
+        <p>A custom app built in 4 days that replaced handwritten invoices and a paper diary. It saves the owner 20+ hours a week and found over $10K in unpaid balances.</p>
+        <p class="maps"><b>Maps to phase two</b>An app built around how you already work.</p>
       </a>
-      <a class="card proof rv" href="/TTWH-MM" target="_blank" rel="noopener" style="--d:2">
+      <a class="card proof shot rv" href="/case-studies/gohighlevel-chiropractors/" target="_blank" rel="noopener" style="--d:2">
+        <div class="pic"><img src="/assets/ghl-dr-overview.webp" alt="Clinic automation workflows" width="760" height="880" loading="lazy" decoding="async" style="object-position:50% 0"></div>
         <span class="go" aria-hidden="true">↗</span>
-        <span class="k">One place</span>
-        <h3>Every link in one hub</h3>
-        <p>Everything we've built together for Tarot Times with Heidi, collected on one page.</p>
-        <p class="maps"><b>Maps to all three</b>Your own hub as the work grows.</p>
+        <span class="k">Client follow-up</span>
+        <h3>Automations for clinics</h3>
+        <p>15+ workflows for US chiropractic clinics, from bringing past patients back to collecting reviews. Onboarding a new client went from 1 hour to 5 minutes.</p>
+        <p class="maps"><b>Maps to phase two</b>Rebooking reminders and follow-ups for your clients.</p>
       </a>
     </div>
   </div>
@@ -502,6 +542,10 @@ footer .mark{font-size:13px;display:inline-block;margin-bottom:8px}
         <p>A relaxed chat to hear about your business, what's taking your time, and what you'd like to tackle first. No preparation needed.</p>
         <a class="btn" id="bookBtn" href="https://calendly.com/murtazamustafaa02/automation-mapping" target="_blank" rel="noopener">Pick a time <span class="arr">→</span></a>
         <p class="alt">Can't see a time that works? <a href="#connect" data-tab="call">Request a call instead</a> and I'll fit around you.</p>
+        <div class="quick">
+          <a href="https://wa.me/923181253085?text=Hi%20Murtaza%2C%20it%27s%20Natalie!" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3Z" fill="currentColor"/></svg>WhatsApp</a>
+          <a href="mailto:murtazamustafaa02@gmail.com?subject=Hi%20Murtaza%20%E2%80%94%20Natalie%20here"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m3 6 9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Email</a>
+        </div>
       </aside>
 
       <div class="rv" style="--d:1">
@@ -595,10 +639,35 @@ footer .mark{font-size:13px;display:inline-block;margin-bottom:8px}
     </div>
   </div>
 </section>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="aboutgrid">
+      <div class="portrait rv">
+        <img src="/assets/murtaza-mustafa-680.webp" alt="Murtaza Mustafa" width="680" height="680" loading="lazy" decoding="async">
+        <span class="badge" aria-hidden="true">Hi<i>!</i></span>
+      </div>
+      <div>
+        <p class="eyebrow rv">06 · Who you'd be working with</p>
+        <h2 class="rv" style="--d:1">I'm <span class="serif">Murtaza</span></h2>
+        <p class="lede rv" style="--d:2">I'm a Business Management graduate from Karachi with 3+ years in operations, e-commerce and AI automation. I build the systems, apps and pages that take the busywork off a founder's plate, so they can spend their time on the part only they can do. For you, that's the chair.</p>
+        <div class="links6 rv" style="--d:3">
+          <a href="/" target="_blank" rel="noopener"><span class="lk">Portfolio</span><span class="sm">Case studies</span><i aria-hidden="true">↗</i></a>
+          <a href="/murtaza-can-do" target="_blank" rel="noopener"><span class="lk">What I can do</span><span class="sm">Services and past projects</span><i aria-hidden="true">↗</i></a>
+          <a href="https://www.linkedin.com/in/murtaza-mustafa2911" target="_blank" rel="noopener"><span class="lk">LinkedIn</span><span class="sm">Experience and posts</span><i aria-hidden="true">↗</i></a>
+          <a href="/TTWH-MM/Murtaza_Mustafa_MASTER_RESUME.pdf" target="_blank" rel="noopener"><span class="lk">CV</span><span class="sm">PDF</span><i aria-hidden="true">↗</i></a>
+          <a href="https://wa.me/923181253085?text=Hi%20Murtaza%2C%20it%27s%20Natalie!" target="_blank" rel="noopener"><span class="lk">WhatsApp</span><span class="sm">Quickest reply</span><i aria-hidden="true">↗</i></a>
+          <a href="mailto:murtazamustafaa02@gmail.com?subject=Hi%20Murtaza%20%E2%80%94%20Natalie%20here"><span class="lk">Email</span><span class="sm">murtazamustafaa02@gmail.com</span><i aria-hidden="true">↗</i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer>
   <a class="mark" href="#top">Natalie<i>×</i>Murtaza</a>
+  <p class="flinks"><a href="/">Portfolio</a><a href="/murtaza-can-do">What I can do</a><a href="https://www.linkedin.com/in/murtaza-mustafa2911" target="_blank" rel="noopener">LinkedIn</a><a href="/TTWH-MM/Murtaza_Mustafa_MASTER_RESUME.pdf" target="_blank" rel="noopener">CV</a><a href="https://wa.me/923181253085" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:murtazamustafaa02@gmail.com">Email</a></p>
   <p>Made for Natalie Ouellet by Murtaza Mustafa · introduced by Heidi of Tarot Times with Heidi</p>
 </footer>
 
