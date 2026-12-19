@@ -284,6 +284,7 @@ body.read .sheet.blank{display:none!important}
 body.read .sheet.cover,body.read .sheet.unit{min-height:0;padding:20px 0}
 body.read .card,body.read .cover .card,body.read .unit .card{position:relative;inset:auto;left:auto;right:auto;top:auto;height:auto;padding:30px 24px;margin:8px 8px 20px}
 body.read .cover h1{font-size:76px}
+body.read .cover .card{min-height:0}
 body.read .cover .sub{font-size:18px;margin-top:16px}
 body.read .unit h1{font-size:36px}
 body.read .d{display:none}
@@ -350,11 +351,15 @@ body.read.toc-open .spread{max-width:min(760px,calc((100vw - var(--side-now,0px)
 .leaf1.next.turn{transform:perspective(1200px) rotateY(-100deg);opacity:0;box-shadow:-30px 10px 40px rgba(14,37,35,.35)}
 .leaf1.prev{transform:perspective(1200px) rotateY(-100deg);opacity:.15}
 .leaf1.prev.turn{transform:none;opacity:1;transition:transform .46s cubic-bezier(.3,.6,.3,1),opacity .12s}
-/* scroll view: thin divider at each page break, with the page number */
+/* scroll view: each page is its own sheet on the desk, with a page-break label in the gap */
 @media screen{
-body.read:not(.paged) .sheet{position:relative}
-body.read:not(.paged) .sheet:not(:first-child)::before{content:"page " attr(data-n);display:flex;align-items:center;gap:12px;margin:34px 0 26px;font:11px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:rgba(14,37,35,.5);background:linear-gradient(rgba(14,37,35,.22),rgba(14,37,35,.22)) left center/calc(50% - 40px) 1px no-repeat,linear-gradient(rgba(14,37,35,.22),rgba(14,37,35,.22)) right center/calc(50% - 40px) 1px no-repeat;justify-content:center;height:14px}
+body.read:not(.paged) .spread{background:none;box-shadow:none;padding:0;border-radius:0}
+body.read:not(.paged) .spread::after{display:none}
+body.read:not(.paged) .sheet{position:relative;background:var(--paper) var(--grain-light);border:1px solid rgba(14,37,35,.2)!important;border-radius:4px;box-shadow:0 1px 0 rgba(14,37,35,.06),0 10px 26px rgba(14,37,35,.14);padding:36px 48px 40px;margin:0 0 64px}
+body.read:not(.paged) .sheet.cover,body.read:not(.paged) .sheet.unit{padding:36px 40px 30px}
+body.read:not(.paged) .sheet:not(:first-child)::before{content:"page " attr(data-n);position:absolute;left:0;right:0;top:-44px;display:flex;align-items:center;justify-content:center;height:24px;font:11px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);background:linear-gradient(var(--muted),var(--muted)) left center/calc(50% - 44px) 1px no-repeat,linear-gradient(var(--muted),var(--muted)) right center/calc(50% - 44px) 1px no-repeat;opacity:.8;pointer-events:none}
 }
+@media (max-width:760px){body.read:not(.paged) .sheet{padding:24px 20px 28px;margin-bottom:56px}body.read:not(.paged) .sheet:not(:first-child)::before{top:-40px}}
 /* smaller screens */
 @media (max-width:1280px){.crumb{display:none}.search{margin-left:auto}}
 @media (max-width:1020px){.btn.pri span{display:none}.btn.pri{padding:6px 10px}.brand span{display:none}}
