@@ -350,6 +350,11 @@ body.read.toc-open .spread{max-width:min(760px,calc((100vw - var(--side-now,0px)
 .leaf1.next.turn{transform:perspective(1200px) rotateY(-100deg);opacity:0;box-shadow:-30px 10px 40px rgba(14,37,35,.35)}
 .leaf1.prev{transform:perspective(1200px) rotateY(-100deg);opacity:.15}
 .leaf1.prev.turn{transform:none;opacity:1;transition:transform .46s cubic-bezier(.3,.6,.3,1),opacity .12s}
+/* scroll view: thin divider at each page break, with the page number */
+@media screen{
+body.read:not(.paged) .sheet{position:relative}
+body.read:not(.paged) .sheet:not(:first-child)::before{content:"page " attr(data-n);display:flex;align-items:center;gap:12px;margin:34px 0 26px;font:11px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:rgba(14,37,35,.5);background:linear-gradient(rgba(14,37,35,.22),rgba(14,37,35,.22)) left center/calc(50% - 40px) 1px no-repeat,linear-gradient(rgba(14,37,35,.22),rgba(14,37,35,.22)) right center/calc(50% - 40px) 1px no-repeat;justify-content:center;height:14px}
+}
 /* smaller screens */
 @media (max-width:1280px){.crumb{display:none}.search{margin-left:auto}}
 @media (max-width:1020px){.btn.pri span{display:none}.btn.pri{padding:6px 10px}.brand span{display:none}}
