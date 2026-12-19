@@ -19,7 +19,7 @@
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     },
     {
-      "source": "/PTS-Workbook",
+      "source": "/workbooks/(.*)",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     },
     {
@@ -164,6 +164,7 @@
   "redirects": [
     { "source": "/TTWH-MM/podcast-outreach", "destination": "/podcast-outreach", "permanent": false },
     { "source": "/ttwh-mm", "destination": "/TTWH-MM", "permanent": false },
+    { "source": "/PTS-Workbook", "destination": "/workbooks/pts-intro", "permanent": false },
     { "source": "/Natalie", "destination": "/natalie", "permanent": false },
     { "source": "/claudepager", "destination": "/hollerback", "permanent": true },
     { "source": "/claudepager/downloads/BuzzbackSetup.exe", "destination": "/hollerback/downloads/HollerbackSetup.exe", "permanent": true },
