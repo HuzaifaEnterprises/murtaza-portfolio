@@ -285,17 +285,119 @@
     if (typing || e.altKey || e.ctrlKey || e.metaKey) return;
     var k = e.key;
     if (k === '/') { e.preventDefault(); sbox.classList.add('open'); q.focus(); q.select(); }
-    else if (k === 'Escape') { if (!results.hidden || q.value) closeSearch(true); else if (body.classList.contains('toc-open') && !wide.matches) setToc(false, false); }
+    else if (k === 'Escape') { if (!results.hidden || q.value) closeSearch(true); else if (body.classList.contains('fs')) exitFs(); else if (body.classList.contains('toc-open') && !wide.matches) setToc(false, false); }
     else if (k === 'i' || k === 'c') $('tocbtn').click();
     else if (k === 'b') $('mark').click();
     else if (k === 'g') { e.preventDefault(); $('pg').focus(); }
     else if (k === 'd') $('cosy').click();
+    else if (k === '+' || k === '=') stepZoom(1);
+    else if (k === '-' || k === '_') stepZoom(-1);
+    else if (k === '0') setZ(1);
+    else if (k === 'f') $('fs').click();
     else if (k === 'r') WB.setMode(!WB.isRead());
     else if (k === '?') $('keys').click();
     else if (k === 'Home' && !WB.isRead()) { e.preventDefault(); WB.go(1); }
     else if (k === 'End' && !WB.isRead()) { e.preventDefault(); WB.go(N); }
     else if (k === ' ' && !WB.isRead() && e.target === body) { e.preventDefault(); WB.step(e.shiftKey ? -1 : 1); }
   });
+
+
+  /* ---------- zoom (book: page scale with panning; read: text size) ---------- */
+  var STEPS = [.5, .67, .8, .9, 1, 1.15, 1.3, 1.5, 1.75, 2, 2.5, 3];
+  var zBook = store.get('zbook', 1), zRead = store.get('zread', 1);
+  function zNow() { return WB.isRead() ? zRead : zBook; }
+  function applyZoom() {
+    if (WB.isRead()) { body.style.setProperty('--rz', zRead); }
+    else WB.setZoom(zBook);
+    var z = zNow();
+    $('zval').textContent = z === 1 ? (WB.isRead() ? '100%' : 'fit') : Math.round(z * 100) + '%';
+    $('zout').disabled = z <= STEPS[0]; $('zin').disabled = z >= STEPS[STEPS.length - 1];
+  }
+  function stepZoom(d) {
+    var z = zNow(), i = 0;
+    while (i < STEPS.length - 1 && STEPS[i] < z - 0.001) i++;
+    if (d > 0) i = STEPS[i] > z + 0.001 ? i : i + 1; else i = i - 1;
+    setZ(STEPS[Math.max(0, Math.min(STEPS.length - 1, i))]);
+  }
+  function setZ(z) {
+    if (WB.isRead()) { zRead = z; store.set('zread', z); } else { zBook = z; store.set('zbook', z); }
+    applyZoom();
+  }
+  $('zin').onclick = function () { stepZoom(1); };
+  $('zout').onclick = function () { stepZoom(-1); };
+  $('zval').onclick = function () { setZ(1); };
+  document.addEventListener('wb:mode', applyZoom);
+  // ctrl/cmd + wheel or trackpad pinch over the book zooms the book, not the whole site
+  $('stage').addEventListener('wheel', function (e) {
+    if (e.ctrlKey || e.metaKey) {
+      e.preventDefault();
+      var z = zNow() * (e.deltaY < 0 ? 1.08 : 1 / 1.08);
+      setZ(Math.round(Math.max(.5, Math.min(3, z)) * 100) / 100);
+      return;
+    }
+    // full screen book view, not zoomed: the wheel turns pages
+    if (body.classList.contains('fs') && !WB.isRead() && !WB.zoomed() && Math.abs(e.deltaY) > 18) {
+      e.preventDefault();
+      var now = Date.now(); if (now - (stepZoom.t || 0) < 520) return; stepZoom.t = now;
+      WB.step(e.deltaY > 0 ? 1 : -1);
+    }
+  }, { passive: false });
+  // drag to move around a zoomed page
+  var pane = $('pane'), drag = null;
+  pane.addEventListener('pointerdown', function (e) {
+    if (!WB.zoomed() || e.pointerType !== 'mouse' || e.button !== 0 || e.target.closest('[contenteditable],a,button,input')) return;
+    drag = { x: e.clientX, y: e.clientY, l: pane.scrollLeft, t: pane.scrollTop }; pane.classList.add('drag');
+  });
+  addEventListener('pointermove', function (e) { if (!drag) return; pane.scrollLeft = drag.l - (e.clientX - drag.x); pane.scrollTop = drag.t - (e.clientY - drag.y); });
+  addEventListener('pointerup', function () { drag = null; pane.classList.remove('drag'); });
+
+  /* ---------- full screen ---------- */
+  var root = document.documentElement, fsWasRead = null, idleT;
+  var canFs = !!(root.requestFullscreen || root.webkitRequestFullscreen);
+  function fsEl() { return document.fullscreenElement || document.webkitFullscreenElement; }
+  function setFs(on) {
+    if (on === body.classList.contains('fs')) return;
+    body.classList.toggle('fs', on);
+    $('fs').setAttribute('aria-pressed', on); $('fs').setAttribute('aria-label', on ? 'Leave full screen' : 'Full screen');
+    if (on) {
+      // laptops get the book view; phones keep the scrolling column
+      fsWasRead = WB.isRead();
+      if (fsWasRead && innerWidth > 820) WB.setMode(false);
+      if (!wide.matches) setToc(false, false);
+      wake();
+    } else {
+      if (fsWasRead && !WB.isRead()) WB.setMode(true);
+      fsWasRead = null; body.classList.remove('idle'); clearTimeout(idleT);
+    }
+    applyZoom();
+    document.dispatchEvent(new Event('wb:layout'));
+  }
+  function enterFs() {
+    if (canFs && !fsEl()) {
+      var r = (root.requestFullscreen || root.webkitRequestFullscreen).call(root);
+      if (r && r.catch) r.catch(function () { setFs(true); });
+    }
+    setFs(true);
+  }
+  function exitFs() {
+    if (fsEl()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    setFs(false);
+  }
+  $('fs').onclick = function () { body.classList.contains('fs') ? exitFs() : enterFs(); };
+  $('fsx').onclick = exitFs;
+  ['fullscreenchange', 'webkitfullscreenchange'].forEach(function (ev) {
+    document.addEventListener(ev, function () { if (!fsEl() && body.classList.contains('fs')) setFs(false); });
+  });
+  // controls fade away while reading in full screen, and come back on any movement
+  function wake() {
+    body.classList.remove('idle'); clearTimeout(idleT);
+    if (body.classList.contains('fs')) idleT = setTimeout(function () {
+      if (!document.querySelector('.foot:hover')) body.classList.add('idle');
+    }, 2600);
+  }
+  ['pointermove', 'pointerdown', 'keydown', 'touchstart'].forEach(function (ev) { addEventListener(ev, function () { if (body.classList.contains('fs')) wake(); }, { passive: true }); });
+
+  applyZoom();
 
   /* ---------- start: first paint + welcome back ---------- */
   update(WB.isRead() ? [1] : WB.pages());
