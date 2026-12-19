@@ -406,7 +406,16 @@ footer{text-align:center;font-size:13px;opacity:.7;margin-top:30px}
 <li>Add the "View Course Workbook" button in each Wix lesson linking to its own workbook URL, e.g. workbooks.tarottimeswithheidi.ca/&lt;course&gt;, after Heidi sees it (never publish the Wix site before she approves)</li>
 </ol>
 <p><b>Approvals:</b> Heidi must approve (her domain, her live site and her Wix account). Murtaza does the Vercel side. No registrar login is needed for option A because DNS is in Wix. A registrar login (Namespro) would only be needed to change nameservers, transfer the domain or see the registrant; renewal is due before 27 Aug 2027.</p>
-<p><b>Student answers:</b> saving answers in Supabase needs a student identity (e.g. the Wix member email or a sign-in link) and row-level security so students only see their own answers. Not designed yet; see open questions.</p>
+<p><b>Student answers:</b> students have no login, so the plan is a private random code per student (made in their browser, shown once) with no names or emails stored; answers live in a Supabase table that the page can only save to and load from by code, row-level security on, only the public key in the repo. Needs the tarot app's Supabase (not connected to Claude yet; someone must sign in to it) and Heidi's OK on a short privacy note. Browser-only saving is the fallback. Not built yet.</p>
+<h3>Decided workbook pipeline (19 Dec 2026)</h3>
+<ol>
+<li><b>Source:</b> Heidi's notes doc stays the source of text (copied verbatim). It replaces hand-building in Canva (Canva stays as fallback if Heidi rejects the demo)</li>
+<li><b>Build:</b> each course workbook is its own page in the GitHub repo HuzaifaEnterprises/murtaza-portfolio (public), made from one shared template; the demo is the PTS Intro workbook at murtazamustafa.vercel.app/PTS-Workbook</li>
+<li><b>Deploy:</b> push to main, Vercel publishes it automatically</li>
+<li><b>Domain:</b> workbooks.tarottimeswithheidi.ca via one CNAME in Wix DNS (option A below). Approved by Murtaza 19 Dec; <b>Heidi still has to approve</b> and nothing in Wix DNS changes until she does</li>
+<li><b>Wix:</b> in each lesson add an Insert HTML code block (Link tab) or a "View Course Workbook" button that opens that course's workbook page</li>
+<li><b>Views:</b> laptop (page by page), phone (one scrolling column), and a print/PDF download that gives Letter pages</li>
+</ol>
 </section>
 
 <section id="pricing">
@@ -534,6 +543,7 @@ footer{text-align:center;font-size:13px;opacity:.7;margin-top:30px}
 <table>
 <tr><th>Date</th><th>Change</th></tr>
 <tr><td>19 Dec 2026</td><td>Domain research (read-only): tarottimeswithheidi.ca is registered at Namespro (expires 27 Aug 2027) with DNS hosted at Wix; added options and steps for serving Vercel workbooks from a subdomain (section 7); added an open question</td></tr>
+<tr><td>19 Dec 2026</td><td>Recorded the decided workbook pipeline (repo, Vercel, subdomain, Wix button) and the planned answer-saving design in section 7</td></tr>
 <tr><td>19 Dec 2026</td><td>Tested embedding the web workbook in a Wix lesson (draft R01, edit cancelled, nothing saved): the Insert HTML code block works with a pasted page or a Link; section 7 updated</td></tr>
 <tr><td>19 Dec 2026</td><td>Added a detailed "Blog task" block to section 10 (options, steps, rules, open points)</td></tr>
 <tr><td>19 Dec 2026</td><td>Processed the 18 Dec call recording: blog plan and Devon's SEO advice, quarterly newsletter, package doc corrections, workbook move away from Canva (sample first), links page; notes doc kept in project files; removed the 'watch the recording' next action</td></tr>
