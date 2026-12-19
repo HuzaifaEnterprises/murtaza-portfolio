@@ -138,6 +138,13 @@ function build(slug) {
 </header>
 <aside class="toc" id="toc" aria-label="Workbook contents">
   <div class="toc-head"><span>contents</span><button class="ico sm" id="tocx" aria-label="Close contents">${ico('x')}</button></div>
+  <div class="toc-tools" aria-label="Reading options">
+    <div class="seg" role="group" aria-label="View"><button data-view="pages" aria-pressed="true">pages</button><button data-view="scroll" aria-pressed="false">scroll</button></div>
+    <div class="tsize" role="group" aria-label="Text size"><button class="ico sm" data-proxy="zout" aria-label="Smaller text">A<small>−</small></button><button class="ico sm" data-proxy="zin" aria-label="Bigger text">A<small>+</small></button></div>
+    <button class="ico sm" data-proxy="mark" aria-label="Bookmark this page">${ico('mark')}</button>
+    <button class="ico sm" data-proxy="cosy" aria-label="Cosy evening mode">${ico('moon')}</button>
+    <button class="ico sm pri" data-proxy="pdf" aria-label="Download pdf">${ico('down')}</button>
+  </div>
   <nav class="toc-scroll" id="tocnav">
 ${contents(c)}
     <div class="toc-marks"><span class="toc-h">${ico('mark')} bookmarks</span><ul id="marks"><li class="empty">tap the ribbon up top to keep a page here</li></ul></div>
