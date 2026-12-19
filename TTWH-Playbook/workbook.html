@@ -110,7 +110,7 @@ footer{text-align:center;font-size:13px;opacity:.7;margin-top:30px}
 <li>Convert it to <code>workbooks/&lt;course&gt;/source.json</code>: units › lessons › blocks (headings, paragraphs, lists, numbered lists, tables, reflections, video-length line). Bold and italics stay as in the doc</li>
 <li>Apply that course's approved corrections (<code>workbooks/&lt;course&gt;/corrections.py</code>), following the decisions below</li>
 <li>Serve the repo root (<code>python3 -m http.server 8765</code>) and run <code>node workbooks/paginate.mjs &lt;course&gt;</code>. It measures real pages and applies the page rules (odd unit pages, every lesson ends with at least three writing lines on an even page, the standard ending)</li>
-<li>Run <code>node workbooks/build.mjs</code>, check the PDF page count and the even-page endings, push to main. Vercel publishes it</li>
+<li>Run <code>node workbooks/build.mjs</code>, check the PDF page count (pages are <b>A4</b>, 210 × 297 mm) and the even-page endings, push to main. Vercel publishes it</li>
 </ol>
 <h3>How things in the doc are read</h3>
 <table>
