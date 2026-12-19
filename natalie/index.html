@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Natalie × Murtaza | A plan for what's next</title>
+<meta name="description" content="A first look at how Murtaza Mustafa could help Natalie Ouellet with Toronto outreach, an app for her business, and online courses.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F5EFE7">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Schibsted Grotesk";font-style:normal;font-weight:400 900;font-display:swap;src:url(/assets/fonts/schibsted-grotesk.woff2) format("woff2")}
+@font-face{font-family:"Source Sans 3";font-style:normal;font-weight:200 900;font-display:swap;src:url(/assets/fonts/source-sans-3.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/ibm-plex-mono-500.woff2) format("woff2")}
+@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/instrument-serif-italic.woff2) format("woff2")}
+:root{
+  --cream:#F5EFE7;--paper:#FBF8F3;--sand:#EDE3D6;--ink:#151211;--ink2:#221D1B;
+  --red:#A8272A;--clay:#C4704F;--gold:#B8925A;--muted:#6E645D;--line:rgba(21,18,17,.14);
+  --display:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;
+  --body:"Source Sans 3","Helvetica Neue",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --serif:"Instrument Serif",Georgia,serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:4px}
+img{max-width:100%;display:block}
+.wrap{width:min(1120px,100% - 40px);margin:0 auto}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--muted)}
+.serif{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:0}
+h1,h2,h3{font-family:var(--display);margin:0;letter-spacing:-.02em;line-height:1.02}
+h2{font-size:clamp(38px,8vw,76px);font-weight:800;text-transform:uppercase}
+h2 .serif{text-transform:none;color:var(--red)}
+h3{font-size:22px;font-weight:700;letter-spacing:-.01em;line-height:1.15}
+p{margin:0 0 14px}
+.lede{font-size:clamp(19px,2.4vw,22px);color:#3a3330;max-width:640px}
+section{position:relative;padding:96px 0}
+.rule{height:2px;background:var(--red);width:100%;transform-origin:0 50%;transform:scaleX(0);transition:transform 1.4s var(--ease)}
+.in .rule,.rule.in{transform:scaleX(1)}
+
+/* progress + nav */
+.progress{position:fixed;inset:0 0 auto 0;height:3px;background:var(--red);transform-origin:0 50%;transform:scaleX(0);z-index:80}
+.nav{position:fixed;inset:0 0 auto 0;z-index:70;transition:background .4s,backdrop-filter .4s,border-color .4s;border-bottom:1px solid transparent}
+.nav.solid{background:rgba(245,239,231,.82);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.mark{font-family:var(--display);font-weight:800;font-size:15px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
+.mark i{font-family:var(--serif);font-weight:400;color:var(--red);letter-spacing:0;margin:0 4px;text-transform:none}
+.nav .links{display:none;gap:26px;font-size:15px}
+.nav .links a{text-decoration:none;color:#3a3330;position:relative}
+.nav .links a::after{content:"";position:absolute;left:0;bottom:-4px;height:1px;width:100%;background:var(--red);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+.nav .links a:hover::after{transform:scaleX(1);transform-origin:left}
+.btn{--b:var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;border:1.5px solid var(--b);background:var(--b);color:var(--paper);font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.04em;text-decoration:none;cursor:pointer;position:relative;overflow:hidden;isolation:isolate;transition:color .5s var(--ease),transform .4s var(--ease)}
+.btn::before{content:"";position:absolute;inset:0;background:var(--red);border-radius:inherit;transform:translateY(101%);transition:transform .6s var(--ease);z-index:-1}
+.btn:hover::before{transform:translateY(0)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{color:var(--paper)}
+.btn.small{min-height:40px;padding:0 18px;font-size:13px}
+.btn .arr{transition:transform .5s var(--ease)}
+.btn:hover .arr{transform:translateX(4px)}
+
+/* hero */
+.hero{min-height:100svh;padding:120px 0 64px;display:flex;flex-direction:column;justify-content:center;overflow:hidden;isolation:isolate}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);z-index:-1;opacity:.55;will-change:transform}
+.o1{width:520px;height:520px;background:radial-gradient(circle,#E3A584,transparent 70%);top:-160px;right:-180px;animation:drift 18s ease-in-out infinite alternate}
+.o2{width:420px;height:420px;background:radial-gradient(circle,#D9C29B,transparent 70%);bottom:-120px;left:-160px;animation:drift 22s ease-in-out -6s infinite alternate-reverse}
+.grain{position:absolute;inset:0;z-index:-1;opacity:.35;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hero .eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:28px}
+.hero .eyebrow::before{content:"";width:34px;height:1px;background:var(--red)}
+.hero h1{font-size:clamp(50px,13vw,150px);font-weight:900;text-transform:uppercase;line-height:.92;letter-spacing:-.035em}
+.hero h1 .row{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .row>span{display:inline-block;transform:translateY(105%);animation:up 1.2s var(--ease) forwards;animation-delay:calc(.15s + var(--i)*.12s)}
+.hero h1 .serif{text-transform:none;color:var(--red);font-size:1.08em;letter-spacing:-.01em}
+.hero .lede{margin-top:30px;opacity:0;animation:fade 1.2s .8s var(--ease) forwards}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px;opacity:0;animation:fade 1.2s 1s var(--ease) forwards}
+.intro{display:flex;align-items:center;gap:14px;margin-top:46px;font-size:15px;color:var(--muted);opacity:0;animation:fade 1.2s 1.2s var(--ease) forwards}
+.intro img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid var(--paper);box-shadow:0 6px 20px rgba(0,0,0,.12)}
+.scroll-cue{position:absolute;left:50%;bottom:22px;width:1px;height:46px;background:var(--line);overflow:hidden}
+.scroll-cue::after{content:"";position:absolute;left:0;top:-50%;width:1px;height:50%;background:var(--red);animation:cue 2.2s var(--ease) infinite}
+
+/* marquee */
+.marq{border-block:1px solid var(--ink);background:var(--ink);color:var(--cream);overflow:hidden;white-space:nowrap;padding:16px 0}
+.track{display:inline-flex;animation:marq 38s linear infinite}
+.marq span{font-family:var(--display);font-weight:800;font-size:clamp(20px,3.4vw,30px);text-transform:uppercase;letter-spacing:.02em;padding-right:34px}
+.marq em{font-family:var(--serif);font-weight:400;text-transform:none;color:var(--clay);padding-right:34px;font-size:clamp(22px,3.6vw,32px)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(34px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease);transition-delay:calc(var(--d,0)*90ms)}
+.rv.in{opacity:1;transform:none}
+
+/* overview */
+.head{display:grid;gap:22px;margin-bottom:54px}
+.grid{display:grid;gap:16px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:26px;position:relative;overflow:hidden;transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
+.card:hover{transform:translateY(-4px);box-shadow:0 22px 50px -28px rgba(60,30,20,.45)}
+.card .k{font-family:var(--mono);font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--red);margin-bottom:14px;display:block}
+.card p:last-child{margin-bottom:0}
+.card .big{font-family:var(--display);font-size:24px;font-weight:800;line-height:1.1;margin-bottom:8px;letter-spacing:-.01em}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.pill{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:4px 12px;background:var(--cream)}
+.covered{display:flex;gap:16px;align-items:flex-start;background:transparent;border-style:dashed}
+.covered .tick{flex:none;width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--cream);display:grid;place-items:center;font-size:16px}
+
+/* roadmap */
+.dark{background:var(--ink);color:var(--cream)}
+.dark .eyebrow{color:#a99d93}
+.dark .lede{color:#cfc5bb}
+.dark h2 .serif{color:var(--clay)}
+.road{position:relative;display:grid;gap:22px;padding-left:34px}
+.road::before{content:"";position:absolute;left:10px;top:8px;bottom:8px;width:1px;background:rgba(245,239,231,.16)}
+.road .fill{position:absolute;left:10px;top:8px;width:1px;height:calc(100% - 16px);background:linear-gradient(var(--clay),var(--red));transform-origin:0 0;transform:scaleY(0)}
+.phase{position:relative;background:var(--ink2);border:1px solid rgba(245,239,231,.1);border-radius:24px;padding:28px 24px}
+.phase::before{content:"";position:absolute;left:-30px;top:34px;width:13px;height:13px;border-radius:50%;background:var(--ink);border:2px solid var(--clay);transition:background .6s,box-shadow .6s}
+.phase.in::before{background:var(--clay);box-shadow:0 0 0 6px rgba(196,112,79,.18)}
+.phase .when{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--clay);margin-bottom:14px}
+.phase .num{font-family:var(--serif);font-style:italic;font-size:64px;line-height:.8;color:rgba(245,239,231,.12);position:absolute;right:22px;top:20px}
+.phase h3{font-size:clamp(26px,4vw,34px);font-weight:800;text-transform:uppercase;margin-bottom:12px;max-width:85%}
+.phase p{color:#d9d0c7}
+.phase ul{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
+.phase li{position:relative;padding-left:26px;color:#e9e1d8;font-size:17px}
+.phase li::before{content:"";position:absolute;left:0;top:.62em;width:14px;height:1px;background:var(--clay)}
+.phase .note{margin-top:18px;font-size:15px;color:#a99d93;border-top:1px solid rgba(245,239,231,.1);padding-top:14px}
+
+/* proof */
+.quote{background:var(--paper);border-radius:28px;padding:34px 26px;border:1px solid var(--line);position:relative;margin:0 0 22px}
+.quote blockquote{margin:0;font-family:var(--serif);font-style:italic;font-size:clamp(26px,4.4vw,42px);line-height:1.15;letter-spacing:-.01em}
+.quote blockquote::before{content:"\201C";display:block;font-size:2.2em;line-height:.6;color:var(--red);margin-bottom:6px}
+.quote figcaption{margin-top:20px;font-size:15px;color:var(--muted)}
+.quote figcaption b{color:var(--ink);display:block;font-family:var(--display);font-size:16px}
+.proof{display:flex;flex-direction:column;text-decoration:none}
+.proof .maps{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
+.proof .maps b{color:var(--red);font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;display:block;margin-bottom:4px;font-weight:500}
+.proof .go{position:absolute;right:22px;top:22px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:background .5s var(--ease),color .5s,transform .5s var(--ease)}
+.proof:hover .go{background:var(--ink);color:var(--cream);transform:rotate(-45deg)}
+.proof h3{padding-right:46px;margin-bottom:10px}
+.stat{font-family:var(--display);font-weight:900;font-size:40px;letter-spacing:-.03em;line-height:1}
+.stat small{display:block;font-family:var(--body);font-weight:400;font-size:14px;letter-spacing:0;color:var(--muted);margin-top:4px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0 6px}
+.fine{font-size:13px;color:var(--muted)}
+
+/* questions */
+.qs{display:grid;gap:14px;counter-reset:q}
+.qgroup{border-top:1px solid var(--ink);padding-top:20px}
+.qgroup h3{font-size:14px;font-family:var(--mono);font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:var(--red);margin-bottom:14px}
+.qgroup ol{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.qgroup li{counter-increment:q;display:grid;grid-template-columns:42px 1fr;font-size:19px;line-height:1.4}
+.qgroup li::before{content:counter(q,decimal-leading-zero);font-family:var(--mono);font-size:13px;color:var(--muted);padding-top:4px}
+
+/* connect */
+.connect{background:var(--sand)}
+.book{background:var(--ink);color:var(--cream);border-radius:28px;padding:32px 26px;position:relative;overflow:hidden;isolation:isolate}
+.book .orb{opacity:.4;width:360px;height:360px;right:-140px;top:-140px;background:radial-gradient(circle,var(--red),transparent 70%)}
+.book h3{font-size:clamp(30px,5vw,44px);font-weight:900;text-transform:uppercase;margin-bottom:12px}
+.book p{color:#d9d0c7}
+.book .btn{--b:var(--cream);color:var(--ink);margin-top:10px}
+.book .btn:hover{color:var(--cream)}
+.book .alt{margin-top:18px;font-size:15px;color:#a99d93}
+.book .alt a{color:var(--cream)}
+.tabs{display:inline-flex;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:4px;margin-bottom:20px;position:relative}
+.tab{position:relative;z-index:1;border:0;background:transparent;font:600 14px var(--display);padding:10px 18px;border-radius:999px;cursor:pointer;color:var(--muted);transition:color .4s}
+.tab[aria-selected="true"]{color:var(--cream)}
+.tabs .slider{position:absolute;top:4px;bottom:4px;left:4px;border-radius:999px;background:var(--ink);transition:transform .6s var(--ease),width .6s var(--ease)}
+form{background:var(--paper);border-radius:28px;padding:28px 22px;border:1px solid var(--line)}
+fieldset{border:0;padding:0;margin:0 0 26px}
+legend,label.q{display:block;font-family:var(--display);font-weight:700;font-size:18px;line-height:1.3;margin-bottom:12px;padding:0}
+legend small,label.q small{display:block;font-family:var(--body);font-weight:400;font-size:14px;color:var(--muted);margin-top:3px}
+.opts{display:grid;gap:8px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt span{display:flex;align-items:center;gap:12px;min-height:52px;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:var(--cream);cursor:pointer;transition:border-color .3s,background .3s,transform .3s var(--ease)}
+.opt span::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;border:1.5px solid var(--muted);transition:border .3s,box-shadow .3s}
+.opt input:checked+span{border-color:var(--ink);background:#fff}
+.opt input:checked+span::before{border:5px solid var(--red)}
+.opt input:focus-visible+span{outline:2px solid var(--red);outline-offset:2px}
+.opt span:active{transform:scale(.98)}
+input[type=text],input[type=email],textarea{width:100%;font:inherit;font-size:17px;color:var(--ink);background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:14px 16px;transition:border-color .3s,background .3s}
+textarea{min-height:104px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--ink);background:#fff}
+.two{display:grid;gap:14px}
+.formfoot{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.status{font-size:15px;min-height:1.4em}
+.status.err{color:var(--red)}
+.done{display:none;text-align:center;padding:40px 10px}
+.done .seal{width:74px;height:74px;border-radius:50%;background:var(--ink);color:var(--cream);display:grid;place-items:center;margin:0 auto 18px;font-size:30px;animation:pop .8s var(--ease)}
+.done h3{font-size:30px;font-weight:900;text-transform:uppercase;margin-bottom:10px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+footer{padding:56px 0 calc(40px + env(safe-area-inset-bottom));text-align:center;font-size:14px;color:var(--muted)}
+footer .mark{font-size:13px;display:inline-block;margin-bottom:8px}
+
+@media (min-width:720px){
+  section{padding:130px 0}
+  .head{grid-template-columns:1.1fr .9fr;align-items:end}
+  .grid.g2{grid-template-columns:1fr 1fr}
+  .grid.g3{grid-template-columns:repeat(3,1fr)}
+  .nav .links{display:flex}
+  .road{padding-left:56px}
+  .road::before,.road .fill{left:18px}
+  .phase{padding:38px 40px}
+  .phase::before{left:-44px}
+  .quote{padding:52px 56px}
+  .qs{grid-template-columns:1fr 1fr;gap:34px 48px}
+  .two{grid-template-columns:1fr 1fr}
+  form{padding:40px}
+  .book{padding:44px}
+  .formfoot{flex-direction:row;align-items:center;justify-content:space-between}
+}
+@media (min-width:980px){
+  .connect .grid{grid-template-columns:.8fr 1.2fr;align-items:start}
+  .book{position:sticky;top:90px}
+  .span2{grid-column:span 2}
+}
+@keyframes up{to{transform:none}}
+@keyframes fade{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes drift{to{transform:translate3d(-60px,50px,0) scale(1.12)}}
+@keyframes marq{to{transform:translateX(-50%)}}
+@keyframes cue{to{top:110%}}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none}
+  .hero h1 .row>span{transform:none}
+}
+</style>
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="mark" href="#top">Natalie<i>×</i>Murtaza</a>
+    <nav class="links" aria-label="Sections">
+      <a href="#overview">Your business</a>
+      <a href="#roadmap">Roadmap</a>
+      <a href="#proof">Proof</a>
+      <a href="#questions">Questions</a>
+    </nav>
+    <a class="btn small" href="#connect">Let's talk</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="orb o1" aria-hidden="true"></div>
+  <div class="orb o2" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="eyebrow">For Natalie Ouellet · from Murtaza</p>
+    <h1>
+      <span class="row"><span style="--i:0">Hi Natalie.</span></span>
+      <span class="row"><span style="--i:1">Let's build</span></span>
+      <span class="row"><span style="--i:2">your <span class="serif">next chapter.</span></span></span>
+    </h1>
+    <p class="lede">Heidi introduced us, and I've spent some time getting to know your work. This page is my first look at where I think I can help, in three steps. It's a starting point, not a pitch: I'd love to hear what's really going on before we plan anything.</p>
+    <div class="cta">
+      <a class="btn" href="#connect">Book a call <span class="arr">→</span></a>
+      <a class="btn ghost" href="#connect" data-tab="quiz">Answer 6 quick questions</a>
+    </div>
+    <div class="intro">
+      <img src="/assets/murtaza-mustafa-340.webp" alt="Murtaza Mustafa" width="52" height="52" loading="eager">
+      <span>Murtaza Mustafa · builds the systems, pages and courses behind Tarot Times with Heidi</span>
+    </div>
+  </div>
+  <div class="scroll-cue" aria-hidden="true"></div>
+</section>
+
+<div class="marq" aria-hidden="true">
+  <div class="track">
+    <span>Colour</span><em>·</em><span>Cuts</span><em>·</em><span>Extensions</span><em>·</em><span>Toronto</span><em>&amp;</em><span>Vancouver</span><em>·</em><span>Your hair, your story</span><em>·</em>
+    <span>Colour</span><em>·</em><span>Cuts</span><em>·</em><span>Extensions</span><em>·</em><span>Toronto</span><em>&amp;</em><span>Vancouver</span><em>·</em><span>Your hair, your story</span><em>·</em>
+  </div>
+</div>
+
+<section id="overview">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <p class="eyebrow rv">01 · What I see</p>
+        <h2 class="rv" style="--d:1">Your business, <span class="serif">as I understand it</span></h2>
+      </div>
+      <p class="lede rv" style="--d:2">From your website, your Instagram and Heidi's introduction. Tell me what I've got wrong on our call.</p>
+    </div>
+    <div class="grid g3">
+      <article class="card rv">
+        <span class="k">The studio</span>
+        <p class="big">Casa Hair, 247 Union Street, Vancouver</p>
+        <p>A high-end salon built on a feeling you found in Mexico City: everyone should feel safe, seen and gorgeous in the chair.</p>
+      </article>
+      <article class="card rv" style="--d:1">
+        <span class="k">The craft</span>
+        <p class="big">Inclusive technique, every texture</p>
+        <p>Colour, cuts, extensions and treatments, for all hair types and backgrounds.</p>
+        <div class="pills"><span class="pill">Balayage</span><span class="pill">Colour correction</span><span class="pill">Tape-in &amp; K-tip</span><span class="pill">Nano &amp; wefts</span><span class="pill">Keratin</span><span class="pill">Updos</span></div>
+      </article>
+      <article class="card rv" style="--d:2">
+        <span class="k">Two cities</span>
+        <p class="big">Vancouver now, Toronto growing</p>
+        <p>You work across both cities. The next step is a bigger name in Toronto's hair and beauty world, and, later, income that doesn't depend only on your hours behind the chair.</p>
+      </article>
+      <article class="card covered rv span2" style="--d:1">
+        <div class="tick" aria-hidden="true">✓</div>
+        <div>
+          <p class="big">Already handled: your brand and your Instagram</p>
+          <p>Your rebrand is fresh and your Instagram is clearly working, so I won't touch either. Everything below is built to sit alongside them and look like you.</p>
+        </div>
+      </article>
+      <article class="card rv" style="--d:2">
+        <span class="k">Where you want to go</span>
+        <p>Network in Toronto, guest on podcasts and channels, maybe start your own, give your business its own app, and one day teach what you know through online courses.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="roadmap">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <p class="eyebrow rv">02 · The roadmap</p>
+        <h2 class="rv" style="--d:1">Three steps, <span class="serif">one at a time</span></h2>
+      </div>
+      <p class="lede rv" style="--d:2">The order and the details come from our call. You approve every email, every page and every step before it goes anywhere.</p>
+    </div>
+    <div class="road">
+      <div class="fill" aria-hidden="true"></div>
+
+      <article class="phase rv">
+        <span class="num" aria-hidden="true">01</span>
+        <p class="when">Now · Phase one</p>
+        <h3>Get known in Toronto</h3>
+        <p>Networking and outreach to the people who can put you in front of the right audience.</p>
+        <ul>
+          <li>I research the key people: salons, hair and beauty shows, podcasts, and Instagram channels that fit you</li>
+          <li>Everyone goes into one tracker: who they are, why they fit, when we reached out, what they said</li>
+          <li>I draft each outreach email in your voice. You approve it, then you send it or I send it for you</li>
+          <li>Follow-ups so no good lead goes cold, plus a short guest kit (your story, topics, photos) for podcast hosts</li>
+          <li>If you want your own podcast, I map out what it could look like and who your first guests could be</li>
+        </ul>
+      </article>
+
+      <article class="phase rv">
+        <span class="num" aria-hidden="true">02</span>
+        <p class="when">Next · Phase two</p>
+        <h3>An app for your business</h3>
+        <p>Built around how you actually work, so it takes work off your plate instead of adding a new tool to learn.</p>
+        <ul>
+          <li>We start with the one thing that costs you the most time today, and build that first</li>
+          <li>Possible pieces to talk through: booking and waitlists across two cities, rebooking reminders, client notes and colour formulas, extension aftercare, and letting clients know when you're in town</li>
+          <li>It works on your phone and your clients' phones, and you can add it to the home screen</li>
+        </ul>
+        <p class="note">Nothing gets built until we've agreed on what it should do. Your answers below help me shape this.</p>
+      </article>
+
+      <article class="phase rv">
+        <span class="num" aria-hidden="true">03</span>
+        <p class="when">Later · Phase three</p>
+        <h3>Teach it online</h3>
+        <p>Courses on hair maintenance, beauty routines and the techniques you're known for, without you having to become a course designer.</p>
+        <ul>
+          <li>A relaxed Zoom brain dump: you talk, the call is transcribed</li>
+          <li>I turn the transcript into a course outline with AI: which courses, and what each video covers</li>
+          <li>You film the videos. I edit and organize them, and build the workbooks and the course pages</li>
+          <li>The same kind of system I already run for Heidi's courses (see below)</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="proof">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <p class="eyebrow rv">03 · Proof</p>
+        <h2 class="rv" style="--d:1">What I've built <span class="serif">for Heidi</span></h2>
+      </div>
+      <p class="lede rv" style="--d:2">Real, live work for Tarot Times with Heidi. Each one shows a piece of the plan above.</p>
+    </div>
+
+    <figure class="quote rv">
+      <blockquote>Murtaza is who made my app for me. He also is the one doing all my long form program development, taking my videos + notes and turning them into proper videos (with subtitles, and little touches), workbooks, and wix course profiles.</blockquote>
+      <figcaption><b>Heidi, Tarot Times With Heidi, Vancouver</b>From an email introducing me to another founder, 30 November 2026</figcaption>
+    </figure>
+
+    <div class="grid g3">
+      <a class="card proof rv" href="/tarottimes-social-blogs/outreach" target="_blank" rel="noopener">
+        <span class="go" aria-hidden="true">↗</span>
+        <span class="k">Outreach</span>
+        <h3>A sample outreach plan</h3>
+        <p>Local places researched for Heidi: where they are, how to reach them, why each one fits, and what to ask. Nothing goes out until she says yes.</p>
+        <p class="maps"><b>Maps to phase one</b>Your Toronto list and tracker would work the same way.</p>
+      </a>
+      <a class="card proof rv" href="https://tarottimeswithheidi.vercel.app" target="_blank" rel="noopener" style="--d:1">
+        <span class="go" aria-hidden="true">↗</span>
+        <span class="k">App</span>
+        <h3>The Tarot Times with Heidi app</h3>
+        <p>An installable app for Heidi's business that people can add to their phone's home screen.</p>
+        <p class="maps"><b>Maps to phase two</b>Your app, shaped around your salon.</p>
+      </a>
+      <a class="card proof rv" href="/course-video-system" target="_blank" rel="noopener" style="--d:2">
+        <span class="go" aria-hidden="true">↗</span>
+        <span class="k">Courses</span>
+        <h3>The course video system</h3>
+        <p>Takes Heidi's raw recordings all the way to finished, published lessons.</p>
+        <div class="stats">
+          <p class="stat">817<small>videos rendered</small></p>
+          <p class="stat">43<small>courses in progress</small></p>
+        </div>
+        <p class="fine">From its dashboard on 17 December 2026.</p>
+        <p class="maps"><b>Maps to phase three</b>Your filmed videos become finished lessons.</p>
+      </a>
+      <a class="card proof rv" href="/PTS-Workbook" target="_blank" rel="noopener">
+        <span class="go" aria-hidden="true">↗</span>
+        <span class="k">Workbooks</span>
+        <h3>A course workbook</h3>
+        <p>A draft workbook built from Heidi's Psychic Training School lessons, made to read on screen or download as a PDF.</p>
+        <p class="maps"><b>Maps to phase three</b>A workbook to go with each of your courses.</p>
+      </a>
+      <a class="card proof rv" href="/TTWH-Playbook" target="_blank" rel="noopener" style="--d:1">
+        <span class="go" aria-hidden="true">↗</span>
+        <span class="k">Organization</span>
+        <h3>The project playbook</h3>
+        <p>One page that explains the whole engagement: who does what, how each course moves, Heidi's rules and what's next.</p>
+        <p class="maps"><b>Maps to all three</b>You always know where things stand.</p>
+      </a>
+      <a class="card proof rv" href="/TTWH-MM" target="_blank" rel="noopener" style="--d:2">
+        <span class="go" aria-hidden="true">↗</span>
+        <span class="k">One place</span>
+        <h3>Every link in one hub</h3>
+        <p>Everything we've built together for Tarot Times with Heidi, collected on one page.</p>
+        <p class="maps"><b>Maps to all three</b>Your own hub as the work grows.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="questions" style="padding-top:40px">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <p class="eyebrow rv">04 · For our call</p>
+        <h2 class="rv" style="--d:1">Questions <span class="serif">I'd love to ask</span></h2>
+      </div>
+      <p class="lede rv" style="--d:2">No need to prepare answers. These are just so you know what we'll talk about.</p>
+    </div>
+    <div class="qs">
+      <div class="qgroup rv">
+        <h3>You and the salon today</h3>
+        <ol>
+          <li>What does a normal week look like for you, in the chair and out of it?</li>
+          <li>What takes up your time that you wish someone else handled?</li>
+          <li>How do clients book and rebook with you now, and what's annoying about it?</li>
+          <li>How do you split your time between Vancouver and Toronto?</li>
+        </ol>
+      </div>
+      <div class="qgroup rv" style="--d:1">
+        <h3>Toronto and getting known</h3>
+        <ol>
+          <li>Who in Toronto would you most love to work with or be seen next to?</li>
+          <li>Which podcasts, shows or channels do you already follow?</li>
+          <li>What would a great guest spot or collab be for you: more clients, more reach, or something else?</li>
+          <li>How do you feel about starting your own podcast?</li>
+        </ol>
+      </div>
+      <div class="qgroup rv">
+        <h3>The app</h3>
+        <ol>
+          <li>If an app did one thing for you tomorrow, what should it be?</li>
+          <li>Which tools do you use now, like Acuity, and which ones would you keep?</li>
+          <li>What do clients ask you over and over again?</li>
+        </ol>
+      </div>
+      <div class="qgroup rv" style="--d:1">
+        <h3>Courses and working together</h3>
+        <ol>
+          <li>Who are your courses for: clients at home, other stylists, or both?</li>
+          <li>Which topic could you talk about for an hour without notes?</li>
+          <li>How much time could you give this each week?</li>
+          <li>How do you like to work: weekly calls, quick voice notes, or messages?</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="connect" id="connect">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <p class="eyebrow rv">05 · Let's talk</p>
+        <h2 class="rv" style="--d:1">Your move, <span class="serif">whenever you're ready</span></h2>
+      </div>
+      <p class="lede rv" style="--d:2">Book a time that suits you, or answer a few questions first so our call starts in the right place. Both is perfect.</p>
+    </div>
+    <div class="grid">
+      <aside class="book rv">
+        <div class="orb" aria-hidden="true"></div>
+        <p class="eyebrow" style="color:#a99d93;margin-bottom:14px">A short video call</p>
+        <h3>Book a call</h3>
+        <p>A relaxed chat to hear about your business, what's taking your time, and what you'd like to tackle first. No preparation needed.</p>
+        <a class="btn" id="bookBtn" href="https://calendly.com/murtazamustafaa02/automation-mapping" target="_blank" rel="noopener">Pick a time <span class="arr">→</span></a>
+        <p class="alt">Can't see a time that works? <a href="#connect" data-tab="call">Request a call instead</a> and I'll fit around you.</p>
+      </aside>
+
+      <div class="rv" style="--d:1">
+        <div class="tabs" role="tablist" aria-label="How to reach me">
+          <span class="slider" aria-hidden="true"></span>
+          <button class="tab" role="tab" id="t-quiz" aria-controls="quiz" aria-selected="true" data-k="quiz">Quick questions</button>
+          <button class="tab" role="tab" id="t-call" aria-controls="call" aria-selected="false" data-k="call">Just request a call</button>
+        </div>
+
+        <form id="quiz" role="tabpanel" aria-labelledby="t-quiz" data-kind="questionnaire" novalidate>
+          <fieldset>
+            <legend>1. What would help you most first?</legend>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="priority" value="Toronto networking and outreach"><span>Toronto networking and outreach</span></label>
+              <label class="opt"><input type="radio" name="priority" value="An app for my business"><span>An app for my business</span></label>
+              <label class="opt"><input type="radio" name="priority" value="Online courses"><span>Online courses</span></label>
+              <label class="opt"><input type="radio" name="priority" value="Not sure yet"><span>Not sure yet, let's talk</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <label class="q" for="f-drain">2. What takes up your time outside the chair?<small>The thing you'd hand off first.</small></label>
+            <textarea id="f-drain" name="time_drain" maxlength="2000"></textarea>
+          </fieldset>
+          <fieldset>
+            <label class="q" for="f-book">3. How do clients book and rebook with you today?<small>And what's annoying about it, for you or for them.</small></label>
+            <textarea id="f-book" name="booking_today" maxlength="2000"></textarea>
+          </fieldset>
+          <fieldset>
+            <label class="q" for="f-to">4. Who in Toronto would you love to be connected with?<small>Salons, shows, podcasts, people. Names are great.</small></label>
+            <textarea id="f-to" name="toronto_goal" maxlength="2000"></textarea>
+          </fieldset>
+          <fieldset>
+            <label class="q" for="f-course">5. If you taught one course first, what would it be?</label>
+            <input type="text" id="f-course" name="course_idea" maxlength="2000">
+          </fieldset>
+          <fieldset>
+            <legend>6. How much time could you give this each week?</legend>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="hours_per_week" value="About 1 hour"><span>About 1 hour</span></label>
+              <label class="opt"><input type="radio" name="hours_per_week" value="2 to 3 hours"><span>2 to 3 hours</span></label>
+              <label class="opt"><input type="radio" name="hours_per_week" value="4 hours or more"><span>4 hours or more</span></label>
+              <label class="opt"><input type="radio" name="hours_per_week" value="It changes week to week"><span>It changes week to week</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <div class="two">
+              <div><label class="q" for="q-name">Your name</label><input type="text" id="q-name" name="name" maxlength="200" autocomplete="name" value="Natalie"></div>
+              <div><label class="q" for="q-contact">Best way to reach you<small>Email, phone or Instagram</small></label><input type="text" id="q-contact" name="contact" maxlength="300" autocomplete="email"></div>
+            </div>
+          </fieldset>
+          <fieldset>
+            <label class="q" for="q-else">Anything else I should know?</label>
+            <textarea id="q-else" name="anything_else" maxlength="4000"></textarea>
+          </fieldset>
+          <div class="hp" aria-hidden="true"><label>Leave empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+          <div class="formfoot">
+            <button class="btn" type="submit">Send my answers <span class="arr">→</span></button>
+            <p class="status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+
+        <form id="call" role="tabpanel" aria-labelledby="t-call" data-kind="call_request" hidden novalidate>
+          <fieldset>
+            <div class="two">
+              <div><label class="q" for="c-name">Your name</label><input type="text" id="c-name" name="name" maxlength="200" autocomplete="name" value="Natalie"></div>
+              <div><label class="q" for="c-contact">Best way to reach you<small>Email, phone or Instagram</small></label><input type="text" id="c-contact" name="contact" maxlength="300" required></div>
+            </div>
+          </fieldset>
+          <fieldset>
+            <label class="q" for="c-times">When suits you for a call?<small>Days and times, and which city you'll be in.</small></label>
+            <textarea id="c-times" name="call_times" maxlength="500"></textarea>
+          </fieldset>
+          <fieldset>
+            <label class="q" for="c-else">Anything you'd like to cover?</label>
+            <textarea id="c-else" name="anything_else" maxlength="4000"></textarea>
+          </fieldset>
+          <div class="hp" aria-hidden="true"><label>Leave empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+          <div class="formfoot">
+            <button class="btn" type="submit">Request a call <span class="arr">→</span></button>
+            <p class="status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+
+        <div class="done" id="done" tabindex="-1">
+          <div class="seal" aria-hidden="true">✓</div>
+          <h3>Thank you, Natalie</h3>
+          <p>Got it. I'll read everything and get back to you soon.</p>
+          <p><a class="btn ghost small" href="https://calendly.com/murtazamustafaa02/automation-mapping" target="_blank" rel="noopener">Book a time now</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <a class="mark" href="#top">Natalie<i>×</i>Murtaza</a>
+  <p>Made for Natalie Ouellet by Murtaza Mustafa · introduced by Heidi of Tarot Times with Heidi</p>
+</footer>
+
+<script>
+(function(){
+  var SB_URL="https://qypzizczwdtrzwgirjns.supabase.co/rest/v1/natalie_discovery";
+  var SB_KEY="sb_publishable_CvdCOw8OMt3FP9TPMSxAGA_eovSaV2q";
+  var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // nav + progress
+  var nav=document.getElementById("nav"),bar=document.querySelector(".progress"),fill=document.querySelector(".road .fill"),road=document.querySelector(".road");
+  var ticking=false;
+  function onScroll(){
+    var y=window.scrollY,h=document.documentElement.scrollHeight-innerHeight;
+    bar.style.transform="scaleX("+(h>0?y/h:0)+")";
+    nav.classList.toggle("solid",y>30);
+    if(road){var r=road.getBoundingClientRect(),p=(innerHeight*.6-r.top)/r.height;fill.style.transform="scaleY("+Math.max(0,Math.min(1,p))+")"}
+    ticking=false;
+  }
+  addEventListener("scroll",function(){if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
+  onScroll();
+
+  // reveal
+  var els=document.querySelectorAll(".rv");
+  if("IntersectionObserver" in window&&!reduce){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{rootMargin:"0px 0px -10% 0px",threshold:.08});
+    els.forEach(function(el){io.observe(el)});
+  }else{els.forEach(function(el){el.classList.add("in")})}
+
+  // magnetic buttons (pointer devices only)
+  if(!reduce&&matchMedia("(hover:hover) and (pointer:fine)").matches){
+    document.querySelectorAll(".btn").forEach(function(b){
+      b.addEventListener("pointermove",function(e){var r=b.getBoundingClientRect();b.style.transform="translate("+((e.clientX-r.left-r.width/2)*.15)+"px,"+((e.clientY-r.top-r.height/2)*.25)+"px)"});
+      b.addEventListener("pointerleave",function(){b.style.transform=""});
+    });
+    var orbs=document.querySelectorAll(".hero .orb");
+    addEventListener("pointermove",function(e){var x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;orbs.forEach(function(o,i){o.style.translate=(x*(i?-40:40))+"px "+(y*(i?-30:30))+"px"})},{passive:true});
+  }
+
+  // tabs
+  var tabs=document.querySelectorAll(".tab"),slider=document.querySelector(".tabs .slider");
+  function select(k){
+    tabs.forEach(function(t){var on=t.dataset.k===k;t.setAttribute("aria-selected",on);document.getElementById(t.dataset.k).hidden=!on;if(on){slider.style.width=t.offsetWidth+"px";slider.style.transform="translateX("+(t.offsetLeft-4)+"px)"}});
+  }
+  tabs.forEach(function(t){t.addEventListener("click",function(){select(t.dataset.k)})});
+  document.querySelectorAll("[data-tab]").forEach(function(a){a.addEventListener("click",function(){select(a.dataset.tab)})});
+  requestAnimationFrame(function(){select("quiz")});
+  addEventListener("resize",function(){var on=document.querySelector('.tab[aria-selected="true"]');if(on)select(on.dataset.k)});
+
+  // forms
+  document.querySelectorAll("form[data-kind]").forEach(function(f){
+    f.addEventListener("submit",function(ev){
+      ev.preventDefault();
+      var st=f.querySelector(".status"),btn=f.querySelector("button[type=submit]");
+      st.className="status";
+      if(f.website.value){return}
+      var fd=new FormData(f),row={kind:f.dataset.kind},has=false;
+      fd.forEach(function(v,k){if(k==="website")return;v=String(v).trim();if(v){row[k]=v;if(k!=="name")has=true}});
+      if(!row.contact){st.textContent="Please add an email, phone or Instagram so I can get back to you.";st.classList.add("err");(f.querySelector('[name=contact]')).focus();return}
+      if(!has){st.textContent="Add at least one answer first.";st.classList.add("err");return}
+      btn.disabled=true;st.textContent="Sending…";
+      fetch(SB_URL,{method:"POST",headers:{"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify(row)})
+        .then(function(r){if(!r.ok)throw new Error(r.status);
+          document.querySelector(".tabs").hidden=true;f.hidden=true;
+          var d=document.getElementById("done");d.style.display="block";d.focus();
+        })
+        .catch(function(){btn.disabled=false;st.textContent="That didn't send. Please try again, or email murtazamustafaa02@gmail.com.";st.classList.add("err")});
+    });
+  });
+})();
+</script>
+</body>
+</html>
