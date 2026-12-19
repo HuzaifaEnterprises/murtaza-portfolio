@@ -20,6 +20,7 @@ const MIN_LINES = 99; // at least three writing lines at the end of each lesson
 const src = JSON.parse(readFileSync(join(HERE, slug, 'source.json'), 'utf8'));
 const c = { slug, title: src.title, course: src.course, justify: src.justify };
 
+try { await fetch(ORIGIN + '/workbooks/assets/workbook.css'); } catch { throw new Error('Serve the repo root first: python3 -m http.server 8765'); }
 const browser = await chromium.launch();
 const pg = await browser.newPage({ viewport: { width: 900, height: 1200 } });
 const shell = `<!DOCTYPE html><html><head><link rel="stylesheet" href="/workbooks/assets/workbook.css"></head><body${c.justify ? ' class="just"' : ''}><div id="box"></div></body></html>`;

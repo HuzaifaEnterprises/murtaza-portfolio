@@ -62,7 +62,7 @@ footer{text-align:center;font-size:13px;opacity:.7;margin-top:30px}
 <img src="img/logo.png" alt="">
 <span class="t">ttwh master playbook</span>
 <nav>
-<a href="#index">Index</a><a href="#maintain">Maintenance</a><a href="#sources">Sources</a><a href="#overview">Overview</a><a href="#people">People</a><a href="#strategy">Strategy</a><a href="#scope">Scope</a><a href="#pipeline">Pipeline</a><a href="#rules">Rules</a><a href="#publish">Publishing</a><a href="#pricing">Pricing</a><a href="#status">Status</a><a href="#growth">Growth</a><a href="#next">Next</a><a href="#open">Open questions</a><a href="#log">Change log</a>
+<a href="#index">Index</a><a href="/TTWH-Playbook/workbook">Workbooks</a><a href="#maintain">Maintenance</a><a href="#sources">Sources</a><a href="#overview">Overview</a><a href="#people">People</a><a href="#strategy">Strategy</a><a href="#scope">Scope</a><a href="#pipeline">Pipeline</a><a href="#rules">Rules</a><a href="#publish">Publishing</a><a href="#pricing">Pricing</a><a href="#status">Status</a><a href="#growth">Growth</a><a href="#next">Next</a><a href="#open">Open questions</a><a href="#log">Change log</a>
 </nav>
 </header>
 <main>
@@ -88,6 +88,7 @@ footer{text-align:center;font-size:13px;opacity:.7;margin-top:30px}
 <tr><td><a href="#scope">4</a></td><td>Scope</td><td>The five-part course package, both programs, course lists</td><td>Package playbook, <a href="#src-edu">Drive folders</a>, <a href="#src-wb">workbook docs</a>, <a href="#src-wix">Wix</a></td><td>19 Dec 2026</td></tr>
 <tr><td><a href="#pipeline">5</a></td><td>Video pipeline</td><td>The 13 steps, the standard edit, approved on-screen elements</td><td><a href="#src-local">E:\Heidi editing docs, Master System</a></td><td>18 Dec 2026</td></tr>
 <tr><td><a href="#rules">6</a></td><td>Heidi's rules</td><td>Always / never, workbook rules, voice and brand</td><td><a href="#src-guide">Web Designer Guide</a>, <a href="#src-pts">pts instructions</a>, <a href="#src-rrinst">r+r instructions</a>, <a href="#src-brand">branding</a></td><td>19 Dec 2026</td></tr>
+<tr><td><a href="/TTWH-Playbook/workbook">W</a></td><td>Workbook playbook (own page)</td><td>Workbook rules, doc-to-page steps, decisions to reuse, built workbooks</td><td><a href="#src-guide">Web Designer Guide</a>, <a href="#src-wb">workbook docs</a></td><td>20 Dec 2026</td></tr>
 <tr><td><a href="#publish">7</a></td><td>YouTube &amp; Wix</td><td>Step-by-step publishing and access notes</td><td><a href="#src-guide">Web Designer Guide</a>, <a href="#src-devon">Devon's TTWH guide</a>, <a href="#src-wix">Wix dashboard</a>, <a href="#src-app">Studio</a></td><td>19 Dec 2026</td></tr>
 <tr><td><a href="#pricing">8</a></td><td>Offer &amp; pricing structure</td><td>Tiers, discounts, payment plans (structure only)</td><td><a href="#src-price">Pricing doc</a>, <a href="#src-wix">Wix sales pages</a></td><td>19 Dec 2026</td></tr>
 <tr><td><a href="#status">9</a></td><td>Status snapshot</td><td>Counts and per-program progress</td><td><a href="#src-local">Master System</a>, <a href="#src-portal">portal</a>, <a href="#src-wix">Wix</a></td><td>19 Dec 2026</td></tr>
@@ -339,6 +340,7 @@ footer{text-align:center;font-size:13px;opacity:.7;margin-top:30px}
 <li>Paste credentials or personal data into docs, pages, messages or code</li>
 </ul></div>
 <h3>Workbook rules</h3>
+<p><b>Full detail, build steps and the reusable decisions log: <a href="/TTWH-Playbook/workbook">workbook playbook</a> (read it before any workbook build).</b></p>
 <ul>
 <li>Black and white, Futura 11, Heidi's own doodles only, text justified; lesson titles 28 pt; PTS follows Devon's branding, R+R may use its own</li>
 <li>Cover and Intentions page only at the front; each unit gets a centred full-page title on an odd page; every lesson ends with ruled lines to an even page (no "NOTES" title)</li>
@@ -414,7 +416,7 @@ footer{text-align:center;font-size:13px;opacity:.7;margin-top:30px}
 <li><b>Source:</b> Heidi's notes doc stays the source of text (copied verbatim). It replaces hand-building in Canva (Canva stays as fallback if Heidi rejects the demo)</li>
 <li><b>Build:</b> each course workbook is its own page in the GitHub repo HuzaifaEnterprises/murtaza-portfolio (public), made from one shared template; the demo is the PTS Intro workbook at murtazamustafa.vercel.app/PTS-Workbook</li>
 <li><b>Steps for a new course (since 19 Dec):</b> Heidi's notes doc (.docx) → <code>workbooks/&lt;course&gt;/source.json</code> (units › lessons › headings, paragraphs, lists, tables, reflections, video-length line) → <code>node workbooks/paginate.mjs &lt;course&gt;</code> lays out the printed pages and applies the page rules (unit pages odd, every lesson ends with lines on an even page, at least three writing lines, ending pages) → <code>node workbooks/build.mjs</code> makes the page. Pages are measured in Chromium with a wider fallback font, so nothing clips with the real Futura. A doc with no unit headings gets them from its own course outline (flag it)</li>
-<li><b>Built so far:</b> PTS Intro, 98 pages (murtazamustafa.vercel.app/PTS-Workbook); Baby Witch Workshop, 90 pages, 4 units, 28 lessons (murtazamustafa.vercel.app/Baby-Witch-Workbook = /workbooks/baby-witch), justified text. Heidi has seen neither yet; the Baby Witch questions are in section 12</li>
+<li><b>Built so far:</b> PTS Intro, 98 pages (murtazamustafa.vercel.app/PTS-Workbook); Baby Witch Workshop, 90 pages, 4 units, 28 lessons (murtazamustafa.vercel.app/Baby-Witch-Workbook = /workbooks/baby-witch), justified text, Murtaza's 20 Dec corrections applied. Heidi has seen neither yet. Details per course: <a href="/TTWH-Playbook/workbook#built">workbook playbook</a></li>
 <li><b>Deploy:</b> push to main, Vercel publishes it automatically</li>
 <li><b>Domain:</b> workbooks.tarottimeswithheidi.ca via one CNAME in Wix DNS (option A below). Approved by Murtaza 19 Dec; <b>Heidi still has to approve</b> and nothing in Wix DNS changes until she does</li>
 <li><b>Wix:</b> in each lesson add an Insert HTML code block (Link tab) or a "View Course Workbook" button that opens that course's workbook page</li>
@@ -524,7 +526,7 @@ footer{text-align:center;font-size:13px;opacity:.7;margin-top:30px}
 <div class="q">Canva Pro upgrade needs a meeting. Tea Ceremony Wix lessons: pairing is unclear and 7 lessons would be replaced at once.</div>
 <div class="q">Many R+R course prices are blank; the public PTS page (150 h) needs reconciling with the 220 h plan.</div>
 <div class="q">A good copy of the damaged APD3 video.</div>
-<div class="q">Baby Witch workbook questions (19 Dec, from the notes doc): (1) the doc has no Unit 1 heading; the page uses "Beginning Your Baby Witch Journey" from the course outline; (2) Unit 2's first lesson has the same title as the unit; (3) each reflection section keeps "Pause the video, and press play…" (verbatim; pts instructions say the workbook version adapts it); (4) every cell of the Four Directions and moon tables is bold in the doc; (5) mixed spellings (recognise/recognize, realise, afterward/afterwards); (6) Ritual With Sarah says "helped the participants" though Sarah is the only participant; (7) the pathway lists Advanced Psychic Development 1–4 only (plan has 1–5); (8) the course has its own "Where to Go From Here" lesson and the workbook ending adds a "where to go from here" page too; (9) "You may hear me describe about three days in my own practice" reads as if words are missing. PTS Intro: the Welcome lesson has no video length in the doc.</div>
+<div class="q">Workbook questions (Baby Witch bold table cells, Advanced Psychic Development 5 description, PTS Intro Welcome video length) are kept on the <a href="/TTWH-Playbook/workbook#open">workbook playbook</a>. Murtaza answered the rest on 20 Dec; those answers are now reusable decisions there.</div>
 <div class="q">Approve a workbooks.tarottimeswithheidi.ca subdomain on Vercel (CNAME added in Wix DNS; see the domain block in section 7). Also: who has the Namespro registrar login, and is Heidi the registrant?</div>
 <h3>Needs Murtaza</h3>
 <div class="q">Reconcile invoice numbering between the portal and emails.</div>
@@ -548,6 +550,7 @@ footer{text-align:center;font-size:13px;opacity:.7;margin-top:30px}
 <h2>change log</h2>
 <table>
 <tr><th>Date</th><th>Change</th></tr>
+<tr><td>20 Dec 2026</td><td>New workbook playbook page (/TTWH-Playbook/workbook) with the reusable decisions log; Murtaza's answers to the Baby Witch questions applied (spelling to Canadian -ize, one sentence rephrased, Advanced Psychic Development 5 added); index row W added; section 12 trimmed to the remaining questions</td></tr>
 <tr><td>19 Dec 2026</td><td>Built the Baby Witch Workshop web workbook (90 pages) with the new paginate step; new rule: video length in minutes after each lesson (old "no Video Length lines" note removed) and added to PTS Intro (still 98 pages); Baby Witch questions for Heidi added to section 12; sections 6, 7, 12 updated</td></tr>
 <tr><td>19 Dec 2026</td><td>Web workbook reader: added zoom in/out and a full-screen book mode (section 7)</td></tr>
 <tr><td>19 Dec 2026</td><td>Web workbook reader upgrade (PTS Intro and shared template): header, side contents, search, footer, cosy mode, bookmarks, resume, page turns, shortcuts; section 7 updated</td></tr>

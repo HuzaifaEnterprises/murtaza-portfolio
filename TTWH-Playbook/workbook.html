@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TTWH Workbook Playbook · Tarot Times with Heidi</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="How TTWH course workbooks are built: Heidi's rules, how a notes doc becomes a workbook page, and the decisions to reuse for future docs.">
+<style>
+@font-face{font-family:ttwh;src:url("/TTWH-Playbook/ttwh.otf") format("opentype");font-display:swap}
+:root{--ink:#0e2523;--paper:#fbf9f6;--bg:#efeae2;--purple:#8341ab;--green:#3f9c41;--orange:#d5560f;--mustard:#ffbf31;--rule:rgba(14,37,35,.2);--hand:ttwh,"Comic Sans MS",cursive;--body:Futura,"Jost","Century Gothic","Trebuchet MS",sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.6;-webkit-text-size-adjust:100%}
+a{color:var(--purple)}
+header.top{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:3px solid var(--ink);padding:8px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.top img{height:34px}
+.top .t{font-family:var(--hand);font-size:22px;text-transform:lowercase;margin-right:auto}
+.top nav{display:flex;gap:6px 12px;flex-wrap:wrap;font-size:14px}
+.top nav a{color:var(--ink);text-decoration:none;padding:2px 6px;border-radius:6px}
+.top nav a:hover{background:var(--mustard)}
+main{max-width:1000px;margin:0 auto;padding:28px 18px 80px}
+.hero{background:var(--paper);border:2.5px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--ink);padding:30px 28px;margin-bottom:22px}
+.hero h1{font-family:var(--hand);font-weight:400;font-size:clamp(34px,6vw,54px);line-height:1.05;margin:0 0 8px;text-transform:lowercase}
+.hero p{margin:6px 0;max-width:720px}
+.pill{display:inline-block;border:2px solid var(--ink);border-radius:999px;padding:1px 12px;font-size:13px;margin:4px 6px 0 0;background:#fff}
+.warn{background:#fff4d6;border:2px solid var(--ink);border-radius:12px;padding:12px 16px;margin:16px 0 0;font-size:15px}
+section{background:var(--paper);border:2.5px solid var(--ink);border-radius:18px;padding:24px 26px;margin:20px 0;box-shadow:4px 4px 0 var(--ink)}
+h2{font-family:var(--hand);font-weight:400;font-size:32px;text-transform:lowercase;margin:0 0 4px;color:var(--purple)}
+h2 small{font-family:var(--body);font-size:12px;color:var(--ink);opacity:.6;margin-left:8px;text-transform:none}
+h3{font-size:17px;margin:18px 0 4px}
+ul,ol{padding-left:22px;margin:6px 0}
+li{margin:3px 0}
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin:10px 0;display:block;overflow-x:auto}
+th,td{border:1.5px solid var(--ink);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:var(--mustard)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:12px 0}
+.card{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:12px 14px}
+.card b{display:block;font-family:var(--hand);font-size:22px;font-weight:400;text-transform:lowercase}
+.num{font-family:var(--hand);font-size:34px;line-height:1}
+.bar{height:14px;border:2px solid var(--ink);border-radius:8px;background:#fff;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--green)}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;position:relative;padding:6px 10px 6px 46px;border-left:3px solid var(--purple);margin:6px 0;background:#fff;border-radius:0 10px 10px 0}
+.steps li::before{content:counter(s);position:absolute;left:8px;top:5px;width:28px;height:28px;border-radius:50%;background:var(--purple);color:#fff;text-align:center;line-height:28px;font-size:14px}
+.q{border-left:5px solid var(--orange);background:#fff;padding:8px 14px;margin:8px 0;border-radius:0 10px 10px 0}
+.do{border-left:5px solid var(--green);background:#fff;padding:8px 14px;margin:8px 0;border-radius:0 10px 10px 0}
+.dont{border-left:5px solid var(--ink);background:#fff;padding:8px 14px;margin:8px 0;border-radius:0 10px 10px 0}
+footer{text-align:center;font-size:13px;opacity:.7;margin-top:30px}
+@media print{header.top{position:static}section,.hero{box-shadow:none;break-inside:avoid}}
+.toc{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:14px 18px;margin:12px 0}
+.toc ol{columns:2;column-gap:28px;margin:4px 0}
+.toc li{break-inside:avoid}
+.toc td:first-child{white-space:nowrap}
+.rule{background:#e8f4e8;border:2.5px solid var(--ink);border-radius:14px;padding:14px 18px;margin:12px 0}
+.small{font-size:13.5px;opacity:.85}
+@media (max-width:640px){.toc ol{columns:1}}
+</style>
+</head>
+<body>
+<header class="top">
+<img src="/TTWH-Playbook/img/logo.png" alt="">
+<span class="t">ttwh workbook playbook</span>
+<nav>
+<a href="/TTWH-Playbook">Master playbook</a><a href="#rules">Heidi's rules</a><a href="#added">Added rules</a><a href="#build">Doc to page</a><a href="#decisions">Decisions</a><a href="#built">Built</a><a href="#open">Open</a><a href="#log">Log</a>
+</nav>
+</header>
+<main>
+
+<div class="hero">
+<h1>tarot times with heidi · workbook playbook</h1>
+<p>Everything about the course workbooks in one place: Heidi's rules, how her notes doc becomes a workbook page, and every decision already made about odd things in a doc. <b>Before building a workbook, read this page.</b> When a new doc has something already listed under Decisions, apply that decision without asking. If it is something new, ask Murtaza, then add the answer here.</p>
+<span class="pill">Last reviewed 20 Dec 2026</span><span class="pill">Part of the <a href="/TTWH-Playbook">TTWH master playbook</a></span>
+<div class="warn"><b>Handling note.</b> Public URL (noindex). No passwords, codes, student data or contract amounts.</div>
+</div>
+
+<section id="rules">
+<h2>1 · heidi's workbook rules <small>source: TTWH Web Designer Guide, Workbook Instructions (Course Workbooks tab); re-read 19 Dec 2026</small></h2>
+<p class="small">Heidi changes these often (29 Oct, 3, 6, 7, 10 and 13 Nov). Re-read the live tab before each build and update this list if anything changed.</p>
+<ul>
+<li>Black and white; Heidi's own doodles only (ask her to draw anything new). <i>The web page keeps the agreed colour template with a b/w switch; the print/PDF can be b/w.</i></li>
+<li>Futura for body text at 11 pt; titles and headings on the left, not centred; lesson titles 28 pt; text justified</li>
+<li>Use <b>all</b> of Heidi's notes, copied verbatim (workbooks are also sold on their own)</li>
+<li>Start: cover + Intentions page (lines to the bottom). No other notes or reflection pages at the front, no notes page after Intentions</li>
+<li>Each unit gets a full-page title page on an <b>odd</b> page: unit name in capitals, course name small underneath, TTWH logo at the bottom (the only centred pages)</li>
+<li>Every lesson ends with ruled lines starting right after the last paragraph, to the bottom of the page, and the lesson's notes end on an <b>even</b> page (binder separators). If a lesson ends on an even page, the next one starts on the next odd page with no extra notes page. Lined pages have no "NOTES" title</li>
+<li>Single-spaced lists; horizontal lines between sections</li>
+<li>Small bold label above every lesson title: COURSE · UNIT n · LESSON nn (no unit part if the course has no units); solid dark rule under the lesson title</li>
+<li>Reflection prompts: "REFLECTION 01" label, the prompt bold, fine grey writing lines under it</li>
+<li>Footer: TAROT TIMES WITH HEIDI · COURSE NAME on the left, page number on the right</li>
+<li>Ending, after the last lesson: "Where to go from here" page, a reflections page (three boxes and a date), then 2–4 fully lined pages, ending on an even page</li>
+<li>PTS courses follow Devon's branding; R+R courses may have their own</li>
+<li>After a workbook changes: replace the PDF in the Wix lesson "Download the course workbook" and update the page count on the splash page</li>
+</ul>
+</section>
+
+<section id="added">
+<h2>2 · rules added by murtaza</h2>
+<ul>
+<li><b>Video length after each lesson</b> (19 Dec 2026): every lesson ends with its video length in minutes, copied from the doc's line, e.g. "Video length: 10.9 minutes long". If the doc has no line for a lesson, leave it out and flag it. Never guess a length</li>
+<li><b>Reflective questions:</b> the question itself is bold, follow-up sentences stay regular (pts instructions), with writing lines under each</li>
+<li><b>Flag first, build second:</b> build with the doc as written, then send one batched list of questions. Anything already decided below is applied without asking</li>
+</ul>
+</section>
+
+<section id="build">
+<h2>3 · how a notes doc becomes a workbook page</h2>
+<ol class="steps">
+<li>Download Heidi's notes doc as .docx (links to each doc are in the master playbook, <a href="/TTWH-Playbook#src-wb">source documents</a>)</li>
+<li>Convert it to <code>workbooks/&lt;course&gt;/source.json</code>: units › lessons › blocks (headings, paragraphs, lists, numbered lists, tables, reflections, video-length line). Bold and italics stay as in the doc</li>
+<li>Apply that course's approved corrections (<code>workbooks/&lt;course&gt;/corrections.py</code>), following the decisions below</li>
+<li>Serve the repo root (<code>python3 -m http.server 8765</code>) and run <code>node workbooks/paginate.mjs &lt;course&gt;</code>. It measures real pages and applies the page rules (odd unit pages, every lesson ends with at least three writing lines on an even page, the standard ending)</li>
+<li>Run <code>node workbooks/build.mjs</code>, check the PDF page count and the even-page endings, push to main. Vercel publishes it</li>
+</ol>
+<h3>How things in the doc are read</h3>
+<table>
+<tr><th>In the doc</th><th>On the page</th></tr>
+<tr><td>Two headings in a row at the top level (e.g. "From Magical Sensitivity…" then the first lesson)</td><td>The first is the unit title page, the second the first lesson</td></tr>
+<tr><td>Top-level heading</td><td>New lesson (new page, label COURSE · UNIT n · LESSON nn)</td></tr>
+<tr><td>Second-level heading</td><td>Section heading with a horizontal line before it</td></tr>
+<tr><td>"Reflective Questions for Your Book of Shadows: …" with bullets</td><td>Heading, intro paragraph, then REFLECTION 01, 02… prompts with writing lines; the italic pause line stays after them</td></tr>
+<tr><td>Table</td><td>Table; empty cells become boxes students can write in; a split table repeats its header row</td></tr>
+<tr><td>"Video length: … minutes long"</td><td>Kept as the last line of the lesson</td></tr>
+<tr><td>Web address</td><td>Clickable link, printed in full</td></tr>
+</table>
+</section>
+
+<section id="decisions">
+<h2>4 · decisions to reuse <small>apply these to every future doc without asking</small></h2>
+<table>
+<tr><th>Situation in a doc</th><th>Decision</th><th>Decided</th></tr>
+<tr><td>A unit has no heading</td><td>Take the unit name from the course's own outline in the doc (e.g. "How the Workshop Is Organized" list)</td><td>Murtaza, 20 Dec 2026 (Baby Witch)</td></tr>
+<tr><td>A lesson has the same title as its unit</td><td>Keep both as written</td><td>Murtaza, 20 Dec 2026</td></tr>
+<tr><td>"Take time to pause here… Pause the video, and press play when you are ready to rejoin." after reflections</td><td>Keep it word for word</td><td>Murtaza, 20 Dec 2026</td></tr>
+<tr><td>Spelling mistakes or mixed spellings</td><td>Fix them, using Canadian spelling: -ize (recognize, realize, organize), practise as a verb and practice as a noun, centre, colour, behaviour. List each change in the build report</td><td>Murtaza, 20 Dec 2026</td></tr>
+<tr><td>Clear grammar mistakes</td><td>Fix them with the smallest change; list each change</td><td>Murtaza, 20 Dec 2026</td></tr>
+<tr><td>A word that may be a slip but changes meaning if altered (e.g. "participants" when one person took part)</td><td>Keep it as written</td><td>Murtaza, 20 Dec 2026</td></tr>
+<tr><td>A sentence that reads as if words are missing</td><td>Rephrase it lightly in Heidi's voice, keeping the meaning; list the change</td><td>Murtaza, 20 Dec 2026</td></tr>
+<tr><td>A course list (e.g. the learning pathway) leaves out a course the program has</td><td>Update the workbook to match the program list. If Heidi has no description for it, add the name only and flag the missing description (never write one for her)</td><td>Murtaza, 20 Dec 2026</td></tr>
+<tr><td>The doc has its own "Where to Go From Here" lesson as well as the standard ending page</td><td>Keep both: whatever the doc provides stays</td><td>Murtaza, 20 Dec 2026</td></tr>
+<tr><td>A lesson has no video length in the doc</td><td>Leave it out and flag it</td><td>Murtaza, 19 Dec 2026</td></tr>
+</table>
+</section>
+
+<section id="built">
+<h2>5 · workbooks built</h2>
+<table>
+<tr><th>Course</th><th>Page</th><th>Pages</th><th>Shape</th><th>Changes made to Heidi's text</th><th>Status</th></tr>
+<tr><td>PTS Intro</td><td><a href="/PTS-Workbook">/PTS-Workbook</a></td><td>98</td><td>4 units, 18 lessons</td><td>Video length lines added (19 Dec)</td><td>Heidi has not seen it yet</td></tr>
+<tr><td>Baby Witch Workshop</td><td><a href="/Baby-Witch-Workbook">/Baby-Witch-Workbook</a></td><td>90</td><td>4 units, 28 lessons, justified text</td><td>Unit 1 named from the outline; realise→realize (2), recognise→recognize (4), organising→organizing (1), "Afterward"→"Afterwards" (1); "You may hear me describe about three days in my own practice." → "In my own practice, you may hear me say this takes about three days."; Advanced Psychic Development 5 added to the pathway (20 Dec)</td><td>Heidi has not seen it yet</td></tr>
+</table>
+</section>
+
+<section id="open">
+<h2>6 · open questions</h2>
+<div class="q"><b>Bold table cells (Baby Witch):</b> in Heidi's doc every cell of the Four Directions table and the moon table is bold, not only the header row. Kept as in the doc for now. Should only the header row (and first column) be bold?</div>
+<div class="q"><b>Advanced Psychic Development 5:</b> added to the Baby Witch pathway by name only; Heidi's description is needed.</div>
+<div class="q"><b>PTS Intro, Welcome lesson:</b> no video length in the doc.</div>
+</section>
+
+<section id="log">
+<h2>change log</h2>
+<table>
+<tr><th>Date</th><th>Change</th></tr>
+<tr><td>20 Dec 2026</td><td>Page created from the Baby Witch build: Heidi's rules, added rules, doc-to-page steps, first decisions, built workbooks, open questions</td></tr>
+</table>
+</section>
+<footer>TTWH workbook playbook · kept with the <a href="/TTWH-Playbook">master playbook</a></footer>
+</main>
+</body>
+</html>
