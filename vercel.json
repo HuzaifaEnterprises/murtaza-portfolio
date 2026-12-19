@@ -23,6 +23,10 @@
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     },
     {
+      "source": "/TTWH-Playbook",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
       "source": "/tarottimes-social-blogs/outreach",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     },
