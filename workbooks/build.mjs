@@ -55,6 +55,10 @@ const ICON = {
   x: '<path d="M6 6l12 12M18 6L6 18"/>',
   left: '<path d="M15 5l-7 7 7 7"/>',
   right: '<path d="M9 5l7 7-7 7"/>',
+  full: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
+  shrink: '<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  minus: '<path d="M5 12h14"/>',
 };
 const ico = (k) => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
 const low = (s) => esc(s.toLowerCase());
@@ -115,6 +119,7 @@ function build(slug) {
     <button class="ico" id="mark" aria-pressed="false" aria-label="Bookmark this page" title="Bookmark this page (b)">${ico('mark')}</button>
     <div class="seg" role="group" aria-label="View"><button id="vb" aria-pressed="true" title="Page by page, like a book">book</button><button id="vr" aria-pressed="false" title="One scrolling column (phone)">read</button></div>
     <button class="btn" id="bw" aria-pressed="false" title="Black and white for printing">b/w</button>
+    <button class="ico" id="fs" aria-pressed="false" aria-label="Full screen" title="Full screen (f)">${ico('full')}${ico('shrink')}</button>
     <button class="ico" id="cosy" aria-pressed="false" aria-label="Cosy evening mode" title="Cosy evening mode (d)">${ico('moon')}</button>
     <button class="btn pri" id="pdf" title="Opens the print box: choose Save as PDF">${ico('down')}<span>download pdf</span></button>
   </div>
@@ -130,20 +135,22 @@ ${contents(c)}
 <div class="scrim" id="scrim" hidden></div>
 <main class="stage" id="stage" tabindex="-1">
 <button class="nav l" id="prev" aria-label="Previous page">${ico('left')}</button><button class="nav r" id="next" aria-label="Next page">${ico('right')}</button>
+<div class="pane" id="pane"><div class="sizer" id="sizer"></div>
 <div class="spread" id="spread">
 ${sheets}
 </div>
 <div class="colophon"><img src="${IMG}logo.png" alt="Tarot Times with Heidi"><p>${title} workbook · your answers stay with this workbook</p><button class="btn" id="totop">back to the top</button></div>
+</div>
 </main>
 <div class="foot" role="contentinfo">
   <span class="fl">tarot times with heidi · <b>${title}</b></span>
-  <div class="pager"><button class="ico sm" id="fprev" aria-label="Previous page">${ico('left')}</button><span id="status">1 / ${N}</span><button class="ico sm" id="fnext" aria-label="Next page">${ico('right')}</button><label class="go">go to <input id="pg" type="number" min="1" max="${N}" inputmode="numeric" aria-label="Go to page"></label></div>
-  <span class="fr"><span class="saved" id="saved">answers save as you type</span><button class="ico sm" id="keys" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)">?</button></span>
+  <div class="pager"><button class="ico sm" id="fprev" aria-label="Previous page">${ico('left')}</button><span id="status">1 / ${N}</span><button class="ico sm" id="fnext" aria-label="Next page">${ico('right')}</button><div class="zoom" role="group" aria-label="Zoom"><button class="ico sm" id="zout" aria-label="Zoom out" title="Zoom out (-)">${ico('minus')}</button><button class="zval" id="zval" title="Back to fit (0)">fit</button><button class="ico sm" id="zin" aria-label="Zoom in" title="Zoom in (+)">${ico('plus')}</button></div><label class="go">go to <input id="pg" type="number" min="1" max="${N}" inputmode="numeric" aria-label="Go to page"></label></div>
+  <span class="fr"><button class="btn fsx" id="fsx" title="Leave full screen (esc)">${ico('shrink')}<span>exit</span></button><span class="saved" id="saved">answers save as you type</span><button class="ico sm" id="keys" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)">?</button></span>
 </div>
 <div class="toast" id="toast" role="status" hidden></div>
 <dialog class="help" id="help" aria-label="Keyboard shortcuts">
   <h2>shortcuts</h2>
-  <dl><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>turn pages</dd><dt><kbd>home</kbd> <kbd>end</kbd></dt><dd>cover / last page</dd><dt><kbd>/</kbd></dt><dd>search</dd><dt><kbd>enter</kbd></dt><dd>next match</dd><dt><kbd>i</kbd></dt><dd>contents</dd><dt><kbd>b</kbd></dt><dd>bookmark this page</dd><dt><kbd>g</kbd></dt><dd>go to a page</dd><dt><kbd>r</kbd></dt><dd>book / read view</dd><dt><kbd>d</kbd></dt><dd>cosy evening mode</dd><dt><kbd>esc</kbd></dt><dd>close</dd></dl>
+  <dl><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>turn pages</dd><dt><kbd>home</kbd> <kbd>end</kbd></dt><dd>cover / last page</dd><dt><kbd>/</kbd></dt><dd>search</dd><dt><kbd>enter</kbd></dt><dd>next match</dd><dt><kbd>i</kbd></dt><dd>contents</dd><dt><kbd>b</kbd></dt><dd>bookmark this page</dd><dt><kbd>g</kbd></dt><dd>go to a page</dd><dt><kbd>r</kbd></dt><dd>book / read view</dd><dt><kbd>+</kbd> <kbd>-</kbd> <kbd>0</kbd></dt><dd>zoom in / out / fit</dd><dt><kbd>f</kbd></dt><dd>full screen</dd><dt><kbd>d</kbd></dt><dd>cosy evening mode</dd><dt><kbd>esc</kbd></dt><dd>close</dd></dl>
   <form method="dialog"><button class="btn">close</button></form>
 </dialog>
 <script src="/workbooks/assets/workbook.js"></script>

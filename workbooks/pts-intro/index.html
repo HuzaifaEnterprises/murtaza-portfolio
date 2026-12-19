@@ -25,6 +25,7 @@
     <button class="ico" id="mark" aria-pressed="false" aria-label="Bookmark this page" title="Bookmark this page (b)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h10v17l-5-4-5 4z"/></svg></button>
     <div class="seg" role="group" aria-label="View"><button id="vb" aria-pressed="true" title="Page by page, like a book">book</button><button id="vr" aria-pressed="false" title="One scrolling column (phone)">read</button></div>
     <button class="btn" id="bw" aria-pressed="false" title="Black and white for printing">b/w</button>
+    <button class="ico" id="fs" aria-pressed="false" aria-label="Full screen" title="Full screen (f)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>
     <button class="ico" id="cosy" aria-pressed="false" aria-label="Cosy evening mode" title="Cosy evening mode (d)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.6 7.6 0 1 0 9.5 9.5z"/></svg></button>
     <button class="btn pri" id="pdf" title="Opens the print box: choose Save as PDF"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span>download pdf</span></button>
   </div>
@@ -40,6 +41,7 @@
 <div class="scrim" id="scrim" hidden></div>
 <main class="stage" id="stage" tabindex="-1">
 <button class="nav l" id="prev" aria-label="Previous page"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="nav r" id="next" aria-label="Next page"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+<div class="pane" id="pane"><div class="sizer" id="sizer"></div>
 <div class="spread" id="spread">
 <section class="sheet cover" id="p1" data-n="1" data-unit="1"><div class="card"><h1>pts intro</h1><p class="sub">workbook</p></div><img class="d d-flower" src="/workbooks/assets/img/flower.png" alt=""><img class="d d-tick" src="/workbooks/assets/img/tick.png" alt=""><img class="clogo" src="/workbooks/assets/img/logo.png" alt="Tarot Times with Heidi"></section>
 <section class="sheet intent" id="p2" data-n="2" data-unit="1"><div class="body"><div class="mini">PTS INTRO</div><h1 class="t">intentions</h1><i class="under"></i><p class="prompt">My intentions for this course:</p><div class="fill grow" contenteditable="true" spellcheck="true" data-k="intentions" role="textbox" aria-label="Write here"></div></div><footer><span>Tarot Times with Heidi · PTS INTRO</span><b>02</b></footer></section>
@@ -141,16 +143,17 @@
 <section class="sheet blank" id="p98" data-n="98" data-unit="4"><div class="body"><div class="fill grow" contenteditable="true" spellcheck="true" data-k="notes98" role="textbox" aria-label="Write here"></div></div><footer><span>Tarot Times with Heidi · PTS INTRO</span><b>98</b></footer></section>
 </div>
 <div class="colophon"><img src="/workbooks/assets/img/logo.png" alt="Tarot Times with Heidi"><p>pts intro workbook · your answers stay with this workbook</p><button class="btn" id="totop">back to the top</button></div>
+</div>
 </main>
 <div class="foot" role="contentinfo">
   <span class="fl">tarot times with heidi · <b>pts intro</b></span>
-  <div class="pager"><button class="ico sm" id="fprev" aria-label="Previous page"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span id="status">1 / 98</span><button class="ico sm" id="fnext" aria-label="Next page"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><label class="go">go to <input id="pg" type="number" min="1" max="98" inputmode="numeric" aria-label="Go to page"></label></div>
-  <span class="fr"><span class="saved" id="saved">answers save as you type</span><button class="ico sm" id="keys" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)">?</button></span>
+  <div class="pager"><button class="ico sm" id="fprev" aria-label="Previous page"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span id="status">1 / 98</span><button class="ico sm" id="fnext" aria-label="Next page"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><div class="zoom" role="group" aria-label="Zoom"><button class="ico sm" id="zout" aria-label="Zoom out" title="Zoom out (-)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><button class="zval" id="zval" title="Back to fit (0)">fit</button><button class="ico sm" id="zin" aria-label="Zoom in" title="Zoom in (+)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div><label class="go">go to <input id="pg" type="number" min="1" max="98" inputmode="numeric" aria-label="Go to page"></label></div>
+  <span class="fr"><button class="btn fsx" id="fsx" title="Leave full screen (esc)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg><span>exit</span></button><span class="saved" id="saved">answers save as you type</span><button class="ico sm" id="keys" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)">?</button></span>
 </div>
 <div class="toast" id="toast" role="status" hidden></div>
 <dialog class="help" id="help" aria-label="Keyboard shortcuts">
   <h2>shortcuts</h2>
-  <dl><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>turn pages</dd><dt><kbd>home</kbd> <kbd>end</kbd></dt><dd>cover / last page</dd><dt><kbd>/</kbd></dt><dd>search</dd><dt><kbd>enter</kbd></dt><dd>next match</dd><dt><kbd>i</kbd></dt><dd>contents</dd><dt><kbd>b</kbd></dt><dd>bookmark this page</dd><dt><kbd>g</kbd></dt><dd>go to a page</dd><dt><kbd>r</kbd></dt><dd>book / read view</dd><dt><kbd>d</kbd></dt><dd>cosy evening mode</dd><dt><kbd>esc</kbd></dt><dd>close</dd></dl>
+  <dl><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>turn pages</dd><dt><kbd>home</kbd> <kbd>end</kbd></dt><dd>cover / last page</dd><dt><kbd>/</kbd></dt><dd>search</dd><dt><kbd>enter</kbd></dt><dd>next match</dd><dt><kbd>i</kbd></dt><dd>contents</dd><dt><kbd>b</kbd></dt><dd>bookmark this page</dd><dt><kbd>g</kbd></dt><dd>go to a page</dd><dt><kbd>r</kbd></dt><dd>book / read view</dd><dt><kbd>+</kbd> <kbd>-</kbd> <kbd>0</kbd></dt><dd>zoom in / out / fit</dd><dt><kbd>f</kbd></dt><dd>full screen</dd><dt><kbd>d</kbd></dt><dd>cosy evening mode</dd><dt><kbd>esc</kbd></dt><dd>close</dd></dl>
   <form method="dialog"><button class="btn">close</button></form>
 </dialog>
 <script src="/workbooks/assets/workbook.js"></script>
