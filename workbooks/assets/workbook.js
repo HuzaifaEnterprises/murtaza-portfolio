@@ -28,7 +28,7 @@ document.getElementById('pdf').onclick=function(){sheets.forEach(function(s){s.c
 addEventListener('afterprint',function(){if(!read)show(cur,true)});
 /* answers: saved in this browser */
 var slug=document.body.dataset.slug||'workbook';
-document.querySelectorAll('.fill').forEach(function(f){var k=slug+':'+f.dataset.k;try{var v=localStorage.getItem(k);if(v)f.textContent=v}catch(e){}f.addEventListener('input',function(){try{localStorage.setItem(k,f.innerText)}catch(e){}})});
+document.querySelectorAll('.fill,.cellfill').forEach(function(f){var k=slug+':'+f.dataset.k;try{var v=localStorage.getItem(k);if(v)f.textContent=v}catch(e){}f.addEventListener('input',function(){try{localStorage.setItem(k,f.innerText)}catch(e){}})});
 var h=parseInt((location.hash||'').slice(1));if(/read/.test(location.hash))read=true;
 setMode(read);
 if(!read&&h)for(var j=0;j<spreads.length;j++)if(spreads[j].indexOf(h)>-1){show(j,true);break}

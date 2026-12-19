@@ -197,6 +197,18 @@ ul{margin:0 0 14.5px;padding:0;list-style:none}
 li{position:relative;padding-left:24px;font-size:14.7px;line-height:19px}
 li::before{content:"";position:absolute;left:3px;top:5px;width:8px;height:8px;border:2px solid var(--ink);border-radius:50%;background:var(--accent)}
 hr{border:0;height:14px;margin:0 0 10px;background:url(/workbooks/assets/img/divider.png) left center/100% 14px no-repeat;opacity:.85}
+.body ol.num{margin:0 0 14.5px;padding:0;list-style:none;counter-reset:n}
+.body ol.num li{counter-increment:n;padding-left:30px;margin:0 0 4px}
+.body ol.num li::before{content:counter(n);left:0;top:0;width:20px;height:20px;border:2px solid var(--ink);border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:11px;line-height:16px;text-align:center;font-weight:700}
+.body p a,.body li a,.body td a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;overflow-wrap:anywhere}
+table.grid{width:100%;border-collapse:collapse;margin:2px 0 16px;font-size:13.5px;line-height:17px;table-layout:fixed}
+table.grid th,table.grid td{border:1.5px solid var(--ink);padding:6px 8px;text-align:left;vertical-align:top}
+table.grid th{background:var(--accent);color:var(--on-accent);font-weight:700}
+table.grid th strong{background:none}
+table.grid td strong{background:none}
+table.grid td.cellfill{height:72px;outline:0;white-space:pre-wrap}
+table.grid td.cellfill:hover,table.grid td.cellfill:focus{background-color:rgba(255,191,49,.08)}
+body.just .sheet .body > p,body.just .sheet .body li{text-align:justify;hyphens:manual}
 .refl{margin:10px 0 0}
 .refl .rl{font-family:var(--hand);font-size:20px;text-transform:lowercase;display:inline-block;border:2px solid var(--ink);border-radius:999px;padding:0 12px;background:var(--accent);color:var(--on-accent);box-shadow:2px 2px 0 var(--ink)}
 .refl p{font-size:16px;margin:6px 0 0}
@@ -254,6 +266,7 @@ body.read .run{position:static;display:none;margin:36px 0 10px}
 body.read .run.first{display:flex}
 body.read footer,body.read .nav,body.read .ribbon{display:none!important}
 body.read .sheet p,body.read .sheet li{font-size:18px;line-height:1.6;overflow-wrap:anywhere}
+body.read table.grid{font-size:15px;line-height:1.45}
 body.read .sheet li{margin-bottom:.35em;padding-left:28px}
 body.read .sheet li::before{top:.55em}
 body.read h1.t{font-size:38px}
@@ -311,5 +324,5 @@ body::before,body::after{display:none!important}
 .spread::after{display:none}
 .sheet{display:flex!important;width:8.5in;height:11in;box-shadow:none;break-after:page;page-break-after:always;border:0!important;filter:none!important;animation:none!important;opacity:1!important;transform:none!important}
 *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.fill{background-color:transparent!important}
+.fill,table.grid td.cellfill{background-color:transparent!important}
 }

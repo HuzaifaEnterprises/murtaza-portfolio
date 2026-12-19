@@ -184,7 +184,7 @@
   function buildIndex() {
     index = sheets.map(function (s) {
       var w = document.createTreeWalker(s, NodeFilter.SHOW_TEXT, { acceptNode: function (t) {
-        var p = t.parentElement; if (!p || p.closest('.fill,.ribbon,footer,script')) return NodeFilter.FILTER_REJECT;
+        var p = t.parentElement; if (!p || p.closest('.fill,.cellfill,.ribbon,footer,script')) return NodeFilter.FILTER_REJECT;
         return t.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT; } });
       var nodes = [], text = '', t;
       while ((t = w.nextNode())) { if (text) text += ' '; nodes.push({ node: t, at: text.length }); text += t.nodeValue; }

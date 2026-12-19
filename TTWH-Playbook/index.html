@@ -342,10 +342,12 @@ footer{text-align:center;font-size:13px;opacity:.7;margin-top:30px}
 <ul>
 <li>Black and white, Futura 11, Heidi's own doodles only, text justified; lesson titles 28 pt; PTS follows Devon's branding, R+R may use its own</li>
 <li>Cover and Intentions page only at the front; each unit gets a centred full-page title on an odd page; every lesson ends with ruled lines to an even page (no "NOTES" title)</li>
-<li>Single-spaced lists, horizontal lines between sections, no "Video Length" lines</li>
+<li>Single-spaced lists, horizontal lines between sections</li>
+<li><b>Video length after each lesson</b> (Murtaza, 19 Dec 2026; replaces the old "no Video Length lines" note): every lesson ends with its video length in minutes, copied from the line in Heidi's doc, e.g. "Video length: 10.9 minutes long". If the doc has no line for a lesson, leave it out and flag it; never guess a length</li>
 <li>Since 13 Nov: small bold label above each lesson title ("COURSE · UNIT n · LESSON nn"), dark rule under the title, "REFLECTION 01" prompts with grey lines, footer with name and page number</li>
 <li>Ending: "Where to go from here", a reflections page and 2–4 fully lined pages, ending on an even page</li>
 <li>Copy Heidi's text verbatim; flag typos in one tagged comment per section. Heidi's notes plus writing lines are the minimum; prompts come second</li>
+<li>Reflective questions become "REFLECTION 01…" prompts: the question itself bold, follow-up sentences regular (pts instructions), with writing lines under each. Bold words inside the text stay exactly as in the doc. Tables in the doc become tables with blank cells students can write in</li>
 <li>After export: replace the PDF in the Wix lesson and update the page count on the splash page. Large courses are built in phases and merged</li>
 </ul>
 <h3>Voice for course text <small>(pts instructions, Doc A)</small></h3>
@@ -411,6 +413,8 @@ footer{text-align:center;font-size:13px;opacity:.7;margin-top:30px}
 <ol>
 <li><b>Source:</b> Heidi's notes doc stays the source of text (copied verbatim). It replaces hand-building in Canva (Canva stays as fallback if Heidi rejects the demo)</li>
 <li><b>Build:</b> each course workbook is its own page in the GitHub repo HuzaifaEnterprises/murtaza-portfolio (public), made from one shared template; the demo is the PTS Intro workbook at murtazamustafa.vercel.app/PTS-Workbook</li>
+<li><b>Steps for a new course (since 19 Dec):</b> Heidi's notes doc (.docx) → <code>workbooks/&lt;course&gt;/source.json</code> (units › lessons › headings, paragraphs, lists, tables, reflections, video-length line) → <code>node workbooks/paginate.mjs &lt;course&gt;</code> lays out the printed pages and applies the page rules (unit pages odd, every lesson ends with lines on an even page, at least three writing lines, ending pages) → <code>node workbooks/build.mjs</code> makes the page. Pages are measured in Chromium with a wider fallback font, so nothing clips with the real Futura. A doc with no unit headings gets them from its own course outline (flag it)</li>
+<li><b>Built so far:</b> PTS Intro, 98 pages (murtazamustafa.vercel.app/PTS-Workbook); Baby Witch Workshop, 90 pages, 4 units, 28 lessons (murtazamustafa.vercel.app/Baby-Witch-Workbook = /workbooks/baby-witch), justified text. Heidi has seen neither yet; the Baby Witch questions are in section 12</li>
 <li><b>Deploy:</b> push to main, Vercel publishes it automatically</li>
 <li><b>Domain:</b> workbooks.tarottimeswithheidi.ca via one CNAME in Wix DNS (option A below). Approved by Murtaza 19 Dec; <b>Heidi still has to approve</b> and nothing in Wix DNS changes until she does</li>
 <li><b>Wix:</b> in each lesson add an Insert HTML code block (Link tab) or a "View Course Workbook" button that opens that course's workbook page</li>
@@ -520,6 +524,7 @@ footer{text-align:center;font-size:13px;opacity:.7;margin-top:30px}
 <div class="q">Canva Pro upgrade needs a meeting. Tea Ceremony Wix lessons: pairing is unclear and 7 lessons would be replaced at once.</div>
 <div class="q">Many R+R course prices are blank; the public PTS page (150 h) needs reconciling with the 220 h plan.</div>
 <div class="q">A good copy of the damaged APD3 video.</div>
+<div class="q">Baby Witch workbook questions (19 Dec, from the notes doc): (1) the doc has no Unit 1 heading; the page uses "Beginning Your Baby Witch Journey" from the course outline; (2) Unit 2's first lesson has the same title as the unit; (3) each reflection section keeps "Pause the video, and press play…" (verbatim; pts instructions say the workbook version adapts it); (4) every cell of the Four Directions and moon tables is bold in the doc; (5) mixed spellings (recognise/recognize, realise, afterward/afterwards); (6) Ritual With Sarah says "helped the participants" though Sarah is the only participant; (7) the pathway lists Advanced Psychic Development 1–4 only (plan has 1–5); (8) the course has its own "Where to Go From Here" lesson and the workbook ending adds a "where to go from here" page too; (9) "You may hear me describe about three days in my own practice" reads as if words are missing. PTS Intro: the Welcome lesson has no video length in the doc.</div>
 <div class="q">Approve a workbooks.tarottimeswithheidi.ca subdomain on Vercel (CNAME added in Wix DNS; see the domain block in section 7). Also: who has the Namespro registrar login, and is Heidi the registrant?</div>
 <h3>Needs Murtaza</h3>
 <div class="q">Reconcile invoice numbering between the portal and emails.</div>
@@ -543,6 +548,7 @@ footer{text-align:center;font-size:13px;opacity:.7;margin-top:30px}
 <h2>change log</h2>
 <table>
 <tr><th>Date</th><th>Change</th></tr>
+<tr><td>19 Dec 2026</td><td>Built the Baby Witch Workshop web workbook (90 pages) with the new paginate step; new rule: video length in minutes after each lesson (old "no Video Length lines" note removed) and added to PTS Intro (still 98 pages); Baby Witch questions for Heidi added to section 12; sections 6, 7, 12 updated</td></tr>
 <tr><td>19 Dec 2026</td><td>Web workbook reader upgrade (PTS Intro and shared template): header, side contents, search, footer, cosy mode, bookmarks, resume, page turns, shortcuts; section 7 updated</td></tr>
 <tr><td>19 Dec 2026</td><td>Domain research (read-only): tarottimeswithheidi.ca is registered at Namespro (expires 27 Aug 2027) with DNS hosted at Wix; added options and steps for serving Vercel workbooks from a subdomain (section 7); added an open question</td></tr>
 <tr><td>19 Dec 2026</td><td>Recorded the decided workbook pipeline (repo, Vercel, subdomain, Wix button) and the planned answer-saving design in section 7</td></tr>

@@ -1,0 +1,2669 @@
+{
+ "slug": "baby-witch",
+ "title": "Baby Witch Workshop",
+ "course": "BABY WITCH WORKSHOP",
+ "justify": true,
+ "units": [
+  {
+   "title": "Beginning Your Baby Witch Journey",
+   "implied": true,
+   "lessons": [
+    {
+     "title": "Welcome to Baby Witch Workshop",
+     "blocks": [
+      {
+       "t": "h1",
+       "x": "Welcome to Baby Witch Workshop"
+      },
+      {
+       "t": "p",
+       "x": "Baby Witch Workshop is where we begin learning to open and close sacred space, work with the moon, and put together a ritual you can explain in your own words. We’ll look at how I decide what to include, how I know when I’m finished, and what I do if something changes halfway through. You can begin with a question about witchcraft or bring a practice you already know and see what happens when you give it a clear shape."
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "What I Mean by Baby Witch"
+      },
+      {
+       "t": "p",
+       "x": "I use **baby witch** affectionately. This workshop gives you a place to begin with the actual work. By the end, you’ll have a sequence to refer to and an example of a ritual you can plan for yourself."
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "How the Workshop Is Organized"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "**Beginning Your Baby Witch Journey.** Get oriented, set an intention, and choose a small practice to begin with.",
+        "**From Magical Sensitivity to Sacred Structure.** Explore visualization, spiritual supports, ritual safety, and the four directions.",
+        "**Opening Sacred Space and Developing Your Ritual Practice.** Learn the opening and closing sequence, observe two examples, explore moon work, and plan a ritual of your own.",
+        "**Continuing Your Magical Journey.** Reflect on what has changed, work with a meditation, and decide what you want to learn or practise next."
+       ]
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "Working With Your Book of Shadows"
+      },
+      {
+       "t": "p",
+       "x": "Use the **Book of Shadows** you set up in PTS Intro, or keep these exercises in an ordinary notebook or a document you can return to. In this workshop, use it to keep track of your opening and closing sequence, your ritual plans, and what changes as you practise. The workbook exercises can be done on their own. If you use the videos, pause at the reflection prompts and come back when you’re ready."
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "Reflective Questions for Your Book of Shadows: Beginning With Curiosity"
+      },
+      {
+       "t": "p",
+       "x": "I’d like you to make a record of where you’re starting. When you come back to these notes at the end of the workshop, you may notice changes you would otherwise miss."
+      },
+      {
+       "t": "reflection",
+       "label": "REFLECTION 01",
+       "x": "**What brought me to Baby Witch Workshop?** Was it a question, an experience, a practice, or something else?"
+      },
+      {
+       "t": "reflection",
+       "label": "REFLECTION 02",
+       "x": "**What do I already associate with witchcraft?** Where did I pick up those ideas?"
+      },
+      {
+       "t": "reflection",
+       "label": "REFLECTION 03",
+       "x": "**What would I like to understand or be able to do by the end of the workshop?**"
+      },
+      {
+       "t": "reflection",
+       "label": "REFLECTION 04",
+       "x": "**What would make it easier for me to learn and practise?** Think about time, privacy, cost, sensory needs, or support."
+      },
+      {
+       "t": "p",
+       "x": "*Take time to pause here. Read over your workbook and respond to one to all of the questions in your Book of Shadows. Pause the video, and press play when you are ready to rejoin.*"
+      },
+      {
+       "t": "p",
+       "x": "**Video length:** 10.9 minutes long",
+       "video": true
+      }
+     ]
+    },
+    {
+     "title": "Where to Start",
+     "blocks": [
+      {
+       "t": "h1",
+       "x": "Where to Start"
+      },
+      {
+       "t": "p",
+       "x": "Pick something you could actually try on a busy day. If you want to do seven things, put six of them in your notebook for later. Try one this week and pay attention to what helps you start it a second time."
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "Small Practices to Try"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "Pick an object you already associate with a season and write down why it brings that time of year to mind.",
+        "Look for the moon on an evening you’re already outside. Write down what you see, or note that the sky is cloudy and try again.",
+        "Try one quiet minute at a spot you already like to sit. Notice what makes it a place you’d return to.",
+        "Use a lamp or flameless candle as a cue to spend a few minutes with your practice.",
+        "Talk with a trusted friend who’s comfortable discussing witchcraft. Choose what you want to share."
+       ]
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "Try a One-Week Experiment"
+      },
+      {
+       "t": "p",
+       "x": "Pick one practice and attach it to something you already do, such as making tea. Decide what the smallest workable version looks like. At the end of the week, look back at when it felt easy to begin, what got in the way, and whether you want to keep it, adapt it, or try something else."
+      },
+      {
+       "t": "p",
+       "x": "**Video length:** 5.8 minutes long",
+       "video": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "From Magical Sensitivity to Sacred Structure",
+   "lessons": [
+    {
+     "title": "From Magical Sensitivity to Sacred Structure",
+     "blocks": [
+      {
+       "t": "h1",
+       "x": "From Magical Sensitivity to Sacred Structure"
+      },
+      {
+       "t": "p",
+       "x": "Maybe you walk into a room and pick up on the mood right away, or maybe you know the feeling of settling into a really good conversation. In this part of the workshop we’ll give that kind of attention a structure you can practise. You’ll be able to name what you’re choosing to begin, what happens in the middle, and how you want to end."
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "What You May Already Know How to Do"
+      },
+      {
+       "t": "p",
+       "x": "Think of something you already know how to begin on purpose. Maybe you set a cup of tea beside you before you sit down to write, or you close the door when you need to give a conversation your attention. You probably have some sense of what helps you settle into the activity and what tells you it’s over. Bring that ordinary knowledge with you. Learning ritual gives you a chance to use it in a practice where the beginning and ending are part of the work itself."
+      },
+      {
+       "t": "p",
+       "x": "You might be familiar with a strong feeling, a shift in the room, or the way a particular place gets your attention. That familiarity can be one of the reasons you’re here. The skill you’ll practise is making a choice about what to do with your attention. You might decide to spend five minutes with a question, write down what you notice, and stop when the five minutes are up. The ability to make those choices matters on a day when you feel something strongly and on a day when very little happens."
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "What Structure Gives You"
+      },
+      {
+       "t": "p",
+       "x": "In the approach I teach, sacred space has an intentional beginning and ending. We welcome the directions and, when the practice calls for it, work with spiritual supports. Knowing what you invited, what you’re doing, and how to finish makes it easier to adjust if the ritual changes or you decide to stop."
+      },
+      {
+       "t": "p",
+       "x": "We’ll spend time with four things that come up once you start using that structure:"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "**Familiarity.** Learn what a simple practice feels like for you on a fairly ordinary day.",
+        "**Discernment.** Describe what you noticed before deciding what might explain it.",
+        "**Responsibility.** Know what you’re agreeing to and how to respond if someone’s capacity or consent changes.",
+        "**Correspondences.** Learn the map of directions and elements we’ll use and where that map comes from."
+       ]
+      },
+      {
+       "t": "p",
+       "x": "You may also find that a familiar structure gives you somewhere to put a question without having to answer it right away. You can take a moment, notice that you’re unsure what you sensed, and still finish the practice. Write the question down after you close. There will be time to think about it when you can give it your full attention."
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "Where the Structure Leaves You Room"
+      },
+      {
+       "t": "p",
+       "x": "Think about learning a song. Once you know where it begins and how the phrasing goes, you have more attention available to decide how you want to sing it. There’s a similar freedom when you learn a ritual sequence. You can welcome a direction in your own words and still know where you’re going next. Once you know what a step is doing, you’re in a better position to decide what you can adapt."
+      },
+      {
+       "t": "p",
+       "x": "Try sketching a practice with three lines in your Book of Shadows. For the beginning, write what will let you know you’ve set aside time. In the middle, write what you want to give your attention to. For the ending, write what you’ll do when you’re finished. An example could be sitting at your desk, taking a few minutes to write about what the moon brings to mind, and closing the notebook before you get up. You’ll learn the ceremonial opening later. For now, see what it’s like to be able to point to where each part happens."
+      },
+      {
+       "t": "p",
+       "x": "You can come back to that sketch as the lessons get more specific. When you learn about directions, ask what they would do in the structure. When you learn about spiritual supports, ask what role you’d invite someone to have in the work. Those are more useful questions than asking yourself whether your sketch looks sufficiently witchy. A useful place to begin is with an activity you already do and one choice you can now make about how to begin or finish it."
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "Reflective Questions for Your Book of Shadows: From Curiosity to a Skill"
+      },
+      {
+       "t": "p",
+       "x": "Your interests can help you choose what to learn first. Use these questions to identify an actual skill you’re curious about and what would help you begin."
+      },
+      {
+       "t": "reflection",
+       "label": "REFLECTION 01",
+       "x": "**What am I drawn to that I’d like to understand more clearly?**"
+      },
+      {
+       "t": "reflection",
+       "label": "REFLECTION 02",
+       "x": "**Where do I have some familiarity but still need instruction?**"
+      },
+      {
+       "t": "reflection",
+       "label": "REFLECTION 03",
+       "x": "**What question do I have about why ritual is structured the way it is?**"
+      },
+      {
+       "t": "p",
+       "x": "*Take time to pause here. Read over your workbook and respond to one to all of the questions in your Book of Shadows. Pause the video, and press play when you are ready to rejoin.*"
+      },
+      {
+       "t": "p",
+       "x": "**Video length:** 22.6 minutes long",
+       "video": true
+      }
+     ]
+    },
+    {
+     "title": "How to Tell if You Are a Baby Witch",
+     "blocks": [
+      {
+       "t": "h1",
+       "x": "How to Tell if You Are a Baby Witch"
+      },
+      {
+       "t": "p",
+       "x": "I use baby witch to name a stage of learning. You may be able to give a good tarot reading and still want a written sheet beside you the first time you open sacred space. Think about the particular thing you’re new to. That gives you a better idea of where to begin than trying to decide how witchy you are overall."
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "What Might Feel Familiar"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "You’re drawn to magical practices, sacred places, or people whose spiritual lives interest you.",
+        "You’ve been practising something like tarot, yoga, or reiki and are new to ceremonial work.",
+        "You notice intuitive impressions and want to get better at describing and evaluating them.",
+        "You recognize the feeling of being in sacred space and want to learn how to begin and end it intentionally.",
+        "You have a long list of things you’d like to try and could use some help choosing where to start."
+       ]
+      },
+      {
+       "t": "p",
+       "x": "Being a good listener or the person friends come to for help can shape how you approach spiritual work. You get to decide when you have capacity to help, what kind of help you can reasonably offer, and what belongs with someone who has different training."
+      },
+      {
+       "t": "p",
+       "x": "**Video length:** 6.3 minutes long",
+       "video": true
+      }
+     ]
+    },
+    {
+     "title": "The Limits of Making a Circle",
+     "blocks": [
+      {
+       "t": "h1",
+       "x": "The Limits of Making a Circle"
+      },
+      {
+       "t": "p",
+       "x": "You can use an egg or circle of light as a brief visualization. Imagine a simple outline around you and notice whether it helps you settle your attention or remember where your personal boundary is. Some days the image comes easily. On other days, a practical change like moving to a quieter seat may be what helps."
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "What Changes When You Work With the Directions"
+      },
+      {
+       "t": "p",
+       "x": "In my practice, opening sacred space involves welcoming the directions in sequence and acknowledging below and above. I work with these as spiritual relationships. The sequence gives you a way to orient, remember whom you welcomed, and bring the work to a clear end. You can practise the sequence even on a day when your attention wanders or you sense very little."
+      },
+      {
+       "t": "p",
+       "x": "A visualization can be useful in the middle of an ordinary day. A formal opening gives you a deliberate beginning for something you’re setting aside time to do. Try choosing between them based on what you’re actually preparing for."
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "Reflective Questions for Your Book of Shadows: Choosing the Right Amount of Structure"
+      },
+      {
+       "t": "p",
+       "x": "Think about a particular situation before choosing a practice. A quiet moment on the bus and a planned ceremony with another person place very different demands on your attention and preparation."
+      },
+      {
+       "t": "reflection",
+       "label": "REFLECTION 01",
+       "x": "**When might a short visualization be useful to me?** What practical boundary would go alongside it?"
+      },
+      {
+       "t": "reflection",
+       "label": "REFLECTION 02",
+       "x": "**What would need to be in place before I tried a formal opening?** Consider time, familiarity, and how I’ll close."
+      },
+      {
+       "t": "p",
+       "x": "*Take time to pause here. Read over your workbook and respond to one to all of the questions in your Book of Shadows. Pause the video, and press play when you are ready to rejoin.*"
+      },
+      {
+       "t": "p",
+       "x": "**Video length:** 6.8 minutes long",
+       "video": true
+      }
+     ]
+    },
+    {
+     "title": "Building Your Ritual Foundation",
+     "blocks": [
+      {
+       "t": "h1",
+       "x": "Building Your Ritual Foundation"
+      },
+      {
+       "t": "p",
+       "x": "Have you ever walked into a room and felt something shift before you knew what had changed? Ritual can give you something to pay attention to, and it can also give you a lot to sort out. If you invite three unfamiliar supports, work in a new room, and practise with someone else for the first time, there are a lot of things you might be responding to. I like to give each new piece a little room so I can get to know it."
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "Start With What You Know About Yourself"
+      },
+      {
+       "t": "p",
+       "x": "An ordinary baseline is a rough sense of how you tend to feel in familiar circumstances. You might know that your shoulders tense when you’re concentrating, that a quiet room feels different after a long day, or that you get cold when you sit still. Your baseline can change from day to day. Before a short practice, check what’s already happening with your body, mood, attention, and surroundings. Afterwards, you have something specific to compare your experience with."
+      },
+      {
+       "t": "p",
+       "x": "Say you feel sad during a group ritual. You might wonder about a spiritual presence or someone else in the room. Give yourself time to include other possibilities, like the subject of the ritual, a memory that came up, or something you were already carrying into the room. If you want to check on someone, “How are you doing?” leaves them room to tell you in their own words."
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "What I Mean by Spiritual Supports"
+      },
+      {
+       "t": "p",
+       "x": "In my practice, I use **spiritual supports** for relationships I may call on during ritual. The directions have a role in holding sacred space. Depending on the work, I may also invite a familiar guide, an elemental presence, or another support I have a relationship with. **Invocation** is the invitation. I name whom I’m inviting and what I’m asking them to help with. **Devocation** is how I thank and release the support from that particular work."
+      },
+      {
+       "t": "p",
+       "x": "I use **well ancestors** for ancestors I understand as willing and able to offer support. You can leave ancestor work out and choose a practice that fits your beliefs and relationships. In the structure we’re learning, the directions, below, and above are part of opening the space. Any additional support has a particular reason for being there. Think of the difference between asking someone to help you hold a gathering and asking someone to help you with one conversation during the gathering. Both have a role, and knowing those roles makes it easier to tell what you’re doing and how to finish."
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "Learn One Relationship at a Time"
+      },
+      {
+       "t": "ol",
+       "start": 1,
+       "items": [
+        "Begin with a practice you already know how to end. You might spend time noticing the moon or rehearse a complete opening and closing from the practice reference.",
+        "When you’re ready to explore a new support, keep the familiar structure and introduce one relationship you’re prepared and permitted to work with. Name the purpose in ordinary language and give yourself a few quiet minutes to observe.",
+        "Write down what you noticed, when you noticed it, and what else was happening. Include ordinary sessions too. Those are part of how you learn what’s familiar.",
+        "Revisit the same practice before changing it. After several sessions, you may notice something recurring or find that it changes with the room, your expectations, or how much attention you have that day.",
+        "Explore familiar supports together when you have a reason to do that. If you later practise with a partner, start with someone you can question, disagree with, and ask to pause."
+       ]
+      },
+      {
+       "t": "p",
+       "x": "I think of this a little like getting to know people individually before having them all over for dinner. The conversation changes when everyone’s together. Time on your own gives you a point of reference and lets you decide when to spend longer, simplify, or be finished for the day."
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "Decide What to Change Next"
+      },
+      {
+       "t": "p",
+       "x": "Imagine you try a short reflection at the same time on three evenings. The first time you feel quite settled, the second time you can’t stop thinking about your day, and the third time you notice something similar to the first. Before you add another support, look again at the session that felt different. Were you interrupted? Had you changed the wording or done it at a different point in your evening? You could repeat the familiar version once more and see what it tells you."
+      },
+      {
+       "t": "p",
+       "x": "Sometimes the next change is how much you’re asking of yourself. If you have to manage the wording, the direction, an unfamiliar support, and a partner’s questions, bring the practice back down to the part you’re actually trying to learn. If your question is “What is it like to work with this support?” keep that relationship as the focus. If your question is “Can I finish a ritual when I get distracted?” practise an opening and a closing you can return to when you lose your place."
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "Use Your Own Words"
+      },
+      {
+       "t": "p",
+       "x": "Try saying what you’re doing in a sentence you would actually say. “I’m here to spend a few minutes with this question” is a perfectly usable beginning. You can speak, write, gesture, or use assistive communication. Give yourself a way to express “I’m done for today,” too. Both choices belong to you."
+      },
+      {
+       "t": "p",
+       "x": "You can also plan what to say when a practice turns out to be more than you have time or attention for. Try something ordinary like “I’m going to finish here today. Thank you for spending this time with me.” Rehearse it once while you’re comfortable so you have it when you need it."
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "Culturally Responsive Social Justice Lens Note on Learning With Permission"
+      },
+      {
+       "t": "p",
+       "x": "When a support, name, or ceremonial practice comes from a living tradition, find out how people from that tradition teach and share it. Ask who can participate, what preparation is expected, and which parts are available for independent practice. You can respect what a practice means to someone and still choose something within your own relationships and responsibilities."
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "A Discernment Exercise for Your Book of Shadows"
+      },
+      {
+       "t": "p",
+       "x": "Make three columns called **What I Noticed**, **What Might Explain It**, and **What I’ll Do Next**. In the first column, try “I felt a chill just after I spoke.” In the second, include possibilities such as a draft, anticipation, or a spiritual interpretation. In the third, put something you can do while you’re still unsure, such as closing the window and seeing what happens the next time you practise."
+      },
+      {
+       "t": "p",
+       "x": "Here’s a way to use the notes afterwards. Circle one observation you’ve made more than once and underline something about the circumstances. Decide whether it’s worth revisiting the same practice, changing one condition, or asking a question before you go further. You can finish with “I don’t know yet” and have a very clear idea of what to try next."
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "Reflective Questions for Your Book of Shadows: Getting to Know One Support"
+      },
+      {
+       "t": "p",
+       "x": "Choose a relationship or practice that genuinely interests you. Use these questions to figure out what you already know, what you want to learn, and what would help you go at a pace you can work with."
+      },
+      {
+       "t": "reflection",
+       "label": "REFLECTION 01",
+       "x": "**What do I notice about myself before I begin?** Think about the room, your attention, and what you’re bringing in from the day."
+      },
+      {
+       "t": "reflection",
+       "label": "REFLECTION 02",
+       "x": "**What do I want to understand about this support before I invite it?** Consider its role and where you learned about it."
+      },
+      {
+       "t": "reflection",
+       "label": "REFLECTION 03",
+       "x": "**What could I keep consistent over several sessions?** Think about the time, place, or activity you could keep familiar."
+      },
+      {
+       "t": "reflection",
+       "label": "REFLECTION 04",
+       "x": "**How would I know I’m ready to add another person or support?** Describe what you’d want to be able to do or explain first."
+      },
+      {
+       "t": "p",
+       "x": "*Take time to pause here. Read over your workbook and respond to one to all of the questions in your Book of Shadows. Pause the video, and press play when you are ready to rejoin.*"
+      },
+      {
+       "t": "p",
+       "x": "**Video length:** 36.9 minutes long",
+       "video": true
+      }
+     ]
+    },
+    {
+     "title": "Ritual Safety",
+     "blocks": [
+      {
+       "t": "h1",
+       "x": "Ritual Safety"
+      },
+      {
+       "t": "p",
+       "x": "Imagine you’re halfway through a ritual and someone says, “I need to get out of here.” What happens next? Can they leave easily? Does the person leading know what to do with the rest of the group? Thinking this through in advance gives everyone more room to make choices when it matters."
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "Look at the Room Before You Set It Up"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "**Movement and access.** Walk the route a participant will take. Look at the entrance, exits, seating, washroom access, and whether someone can leave quietly without stepping over people or ceremonial objects.",
+        "**Smoke, scent, and sound.** Tell people in advance about incense, fragrance, sudden sounds, or sustained drumming or chanting. Ask what would help them participate. An unscented setup, lower volume, or a quieter place to sit can make a difference.",
+        "**Flame and materials.** A flameless candle can mark a beginning or ending. If you use a flame, put it in a stable holder away from anything that can burn, keep it attended, and extinguish it before you leave. Make sure anyone handling equipment knows what they will be asked to do.",
+        "**Time and comfort.** Say how long you expect to go, whether people will stand or sit, and when they can take breaks. Ask about access needs in a way that allows people to keep personal health information private."
+       ]
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "Tell People What They’re Agreeing To"
+      },
+      {
+       "t": "p",
+       "x": "**Informed consent** means somebody has enough information to decide and a real choice about taking part. Give a clear description of what people will be asked to do. Ask separately about touch, recording, personal disclosure, or any work involving their belongings. If a recording is planned, explain who can access it and where it will be shared before people decide whether to participate."
+      },
+      {
+       "t": "p",
+       "x": "Start with words you could actually use. “We’ll do a short reflection. You can keep what you write private, sit this part out, or leave for a break. If you need us to stop, you can say ‘pause’ or raise your hand.” If the activity changes, check in again. A quiet or hesitant response is a reason to slow down and make the choices clear."
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "When Something Unexpected Happens"
+      },
+      {
+       "t": "ol",
+       "start": 1,
+       "items": [
+        "Pause the activity and make room for the person to tell you what they need. If there’s a physical hazard or an urgent health concern, attend to it and get appropriate help.",
+        "Offer a practical choice. Someone might want a quieter seat, to leave on their own, or to have a person they choose go with them. Give them space to decide how much they want to explain.",
+        "If you’re facilitating, let the group know whether you’re taking a break or finishing. When it’s practical to do so, a brief thank-you and closing can be enough to end the ritual.",
+        "Afterwards, ask what needs to change before you run the activity again. Protect people’s privacy when you discuss what happened."
+       ]
+      },
+      {
+       "t": "p",
+       "x": "If someone gets dizzy, for example, pause and respond to how they’re feeling. Heat, smoke, standing for a long time, and health concerns all deserve practical attention. Any spiritual meaning can be considered later if the person wants to talk about it."
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "When You’re the Participant or the Facilitator"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "**As a participant**, you can ask what will happen, tell someone what would help, decline one part, or leave. Choose how much of your experience you want to share afterwards.",
+        "**As a facilitator**, explain your role and the scope of what you’re offering. Keep track of practical conditions and the plan for stopping. If someone shares something personal, let them decide how they understand it and whether they want input. Ask before passing along their story, image, or words."
+       ]
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "Culturally Responsive Social Justice Lens Note on Who Gets to Say No"
+      },
+      {
+       "t": "p",
+       "x": "A teacher, an elder, a close-knit group, or someone who controls access to training can carry a lot of influence. Make alternatives concrete. Show a person where they can observe, explain what will happen if they decline touch, and tell them how to leave. If a ceremony requires a particular activity, explain that up front so people can decide whether to attend. Pressure to accept unwanted contact, stay through distress, or keep harmful behaviour secret gives you a reason to pause and seek support outside the group."
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "Build a Safety Check for Your Next Ritual"
+      },
+      {
+       "t": "p",
+       "x": "Choose a real or imagined ritual and write down its purpose, what participants are agreeing to, and who will handle a practical problem. Add one sentence you can use to pause the work, and decide what you’ll do if the plan changes. If you’re alone, include the signs that tell you to stop for the day and how you’ll put away materials. For candle guidance, see the National Fire Protection Association at https://www.nfpa.org/education-and-research/home-fire-safety/candles."
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "Reflective Questions for Your Book of Shadows: Practising the Decision to Stop"
+      },
+      {
+       "t": "p",
+       "x": "It can be harder to find the words when people are waiting for you. Try these questions with a specific situation in mind and keep any wording you’d feel comfortable using."
+      },
+      {
+       "t": "reflection",
+       "label": "REFLECTION 01",
+       "x": "**What could I say if I needed to stop?** Choose a signal you could use if speaking were difficult."
+      },
+      {
+       "t": "reflection",
+       "label": "REFLECTION 02",
+       "x": "**How could someone leave while keeping their reasons private?** Picture the room and what the facilitator would say."
+      },
+      {
+       "t": "reflection",
+       "label": "REFLECTION 03",
+       "x": "**What practical concern would I deal with first?** Imagine a candle tipping, someone feeling unwell, or a participant saying they were touched without permission."
+      },
+      {
+       "t": "p",
+       "x": "*Take time to pause here. Read over your workbook and respond to one to all of the questions in your Book of Shadows. Pause the video, and press play when you are ready to rejoin.*"
+      },
+      {
+       "t": "p",
+       "x": "**Video length:** 35.9 minutes long",
+       "video": true
+      }
+     ]
+    },
+    {
+     "title": "The Four Directions in Contemporary Witchcraft",
+     "blocks": [
+      {
+       "t": "h1",
+       "x": "The Four Directions in Contemporary Witchcraft"
+      },
+      {
+       "t": "p",
+       "x": "These are the direction and element **correspondences** I use in this workshop. A correspondence is an association you can draw on when you’re deciding what to pay attention to in a ritual. This map appears in contemporary Western witchcraft, including Wiccan-influenced approaches. Ask which map a teacher is using if you encounter different pairings."
+      },
+      {
+       "t": "table",
+       "head": [
+        "**Direction and Element**",
+        "**Qualities and Uses**",
+        "**Related Correspondences**"
+       ],
+       "rows": [
+        [
+         "**North (Earth)**",
+         "**Stability, embodiment, boundaries, tending to material needs**",
+         "**Winter, midnight, pentacles, Taurus/Virgo/Capricorn**"
+        ],
+        [
+         "**East (Air)**",
+         "**Thought, communication, clarity, learning, fresh perspectives**",
+         "**Spring, dawn, swords, Gemini/Libra/Aquarius**"
+        ],
+        [
+         "**South (Fire)**",
+         "**Action, courage, motivation, transformation**",
+         "**Summer, noon, wands, Aries/Leo/Sagittarius**"
+        ],
+        [
+         "**West (Water)**",
+         "**Emotion, intuition, receptivity, grief and dreaming**",
+         "**Autumn, dusk, cups, Cancer/Scorpio/Pisces**"
+        ]
+       ]
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "Working With the Map"
+      },
+      {
+       "t": "p",
+       "x": "For a practice about speaking clearly, you might reflect on East and Air, then think about a real conversation you want to prepare for. For a practice about boundaries, North and Earth might give you a way to think about what you need to protect or tend. You can work with these associations symbolically or within your own spiritual understanding of the directions."
+      },
+      {
+       "t": "p",
+       "x": "Some approaches include a centre associated with Spirit, integration, or connection. The opening sequence in this course also acknowledges below and above. Learn which pattern a particular teacher is using before assuming the centre, below, or above have a particular place in that tradition’s sequence."
+      },
+      {
+       "t": "p",
+       "x": "**Video length:** 8.4 minutes long",
+       "video": true
+      }
+     ]
+    },
+    {
+     "title": "Bringing Your Magical Foundations Together",
+     "blocks": [
+      {
+       "t": "h1",
+       "x": "Bringing Your Magical Foundations Together"
+      },
+      {
+       "t": "p",
+       "x": "Before we go into the practice sequence, choose something from this part of the workbook and explain it in ordinary language. You could tell a friend why you’d begin with one support, or explain what you’d check before practising with someone else. Write down the first point where you find yourself saying, “I know what I mean, but I’m not quite sure how to explain it.” That’s a good place to revisit."
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "Put Two of the Pieces Together"
+      },
+      {
+       "t": "p",
+       "x": "Say you’d like to work with West and Water after a difficult week. You might choose those correspondences because you want some time with your feelings. You might also know from experience that you have more attention for writing when you give yourself a few quiet minutes first. One choice comes from the map we’re learning and one comes from knowing yourself. Put them together and you have something you can actually try. Give yourself a short window for writing, decide how you’ll mark the ending, and see what the combination makes possible."
+      },
+      {
+       "t": "p",
+       "x": "Now give the same plan a small complication. Say the time you picked turns into the only quiet time you’ve had all day, and you realise you’d rather have a rest. You can use the map again another day. The fact that you’re able to weigh what’s happening and decide whether to begin is part of the skill you’re taking into the next lessons."
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "Before You Move Into Practice"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "Name one thing you understand well enough to explain.",
+        "Choose one skill to practise with a written reference nearby.",
+        "Write down a question you want answered before doing anything more involved.",
+        "Identify one physical or interpersonal boundary you’ll carry into your practice."
+       ]
+      },
+      {
+       "t": "p",
+       "x": "Take one thing from that list and turn it into a sentence you can leave in your Book of Shadows. For example, “Before I try the opening, I want to know how to keep my place in the directions.” You can take that sentence straight into the practice reference or bring it to tutoring if that support is available to you."
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "Reflective Questions for Your Book of Shadows: Taking Your Foundation Into Ritual"
+      },
+      {
+       "t": "p",
+       "x": "You’ve spent time looking at where ritual structure comes from and how you’ll use it. These questions will help you decide what deserves your attention as you begin practising."
+      },
+      {
+       "t": "reflection",
+       "label": "REFLECTION 01",
+       "x": "**What do I understand now that I was unsure about before?**"
+      },
+      {
+       "t": "reflection",
+       "label": "REFLECTION 02",
+       "x": "**What would I try slowly enough that I could describe what happened?**"
+      },
+      {
+       "t": "reflection",
+       "label": "REFLECTION 03",
+       "x": "**What do I want to ask before I adapt the structure?**"
+      },
+      {
+       "t": "p",
+       "x": "*Take time to pause here. Read over your workbook and respond to one to all of the questions in your Book of Shadows. Pause the video, and press play when you are ready to rejoin.*"
+      },
+      {
+       "t": "p",
+       "x": "**Video length:** 15.0 minutes long",
+       "video": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Opening Sacred Space and Developing Your Ritual Practice",
+   "lessons": [
+    {
+     "title": "Getting Ready to Practise Ritual",
+     "blocks": [
+      {
+       "t": "h1",
+       "x": "Getting Ready to Practise Ritual"
+      },
+      {
+       "t": "p",
+       "x": "In this part of the workshop, we’re going to get the sequence into your hands, voice, or wherever it needs to go so you have it when you want to use it. You’ll try opening and closing, see how the sequence holds two very different examples, and plan a ritual that makes sense for you."
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "Give the First Rehearsal Enough Time"
+      },
+      {
+       "t": "p",
+       "x": "Choose a time when you can finish without rushing. Keep the practice reference nearby, make the setting comfortable enough to pay attention, and give yourself a few minutes afterwards to write down what happened. If you’re observing or rehearsing on paper first, you can still learn the order and find the steps you want to ask about."
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "Reflective Questions for Your Book of Shadows: Preparing to Practise"
+      },
+      {
+       "t": "p",
+       "x": "These questions are about what will help you get started. Answer from your own experience or imagine what a first short practice could look like."
+      },
+      {
+       "t": "reflection",
+       "label": "REFLECTION 01",
+       "x": "**Which part of the sequence do I want to understand before I begin?**"
+      },
+      {
+       "t": "reflection",
+       "label": "REFLECTION 02",
+       "x": "**What would make a short practice easier to start and finish?**"
+      },
+      {
+       "t": "reflection",
+       "label": "REFLECTION 03",
+       "x": "**What do I want to pay attention to when I observe another person’s ritual?**"
+      },
+      {
+       "t": "p",
+       "x": "*Take time to pause here. Read over your workbook and respond to one to all of the questions in your Book of Shadows. Pause the video, and press play when you are ready to rejoin.*"
+      },
+      {
+       "t": "p",
+       "x": "**Video length:** 7.0 minutes long",
+       "video": true
+      }
+     ]
+    },
+    {
+     "title": "Opening Sacred Space",
+     "blocks": [
+      {
+       "t": "h1",
+       "x": "Opening Sacred Space"
+      },
+      {
+       "t": "p",
+       "x": "To **open sacred space** in the way I teach it here, choose North or East, move clockwise through the directions, then welcome below and above. Orient, turn, or face each direction in a way that works for you. If remembering where you’re facing takes up most of your attention, use a compass or put the starting direction on a piece of paper where you can see it."
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "Welcoming and Listening"
+      },
+      {
+       "t": "p",
+       "x": "I like to greet a direction and pause for what I experience as a hello back. You might notice a sensation, a word, an image, a shift in attention, or nothing you can put your finger on. Give yourself a moment to notice. You can move on without waiting for a particular sort of response."
+      },
+      {
+       "t": "p",
+       "x": "For formal practice, choose a closing before you begin. Return to the starting direction, thank the four directions in the order you welcomed them, then thank below and above. You’ll find the full sequence on the next reference page."
+      },
+      {
+       "t": "p",
+       "x": "**Video length:** 5.1 minutes long",
+       "video": true
+      }
+     ]
+    },
+    {
+     "title": "Opening and Closing Sacred Space: Practice Reference",
+     "blocks": [
+      {
+       "t": "h1",
+       "x": "Opening and Closing Sacred Space: Practice Reference"
+      },
+      {
+       "t": "p",
+       "x": "Keep this page beside you so you can spend some attention on the greeting instead of using all of it to remember the order. Pick a starting direction before you begin. Follow that same order when you close."
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "Opening"
+      },
+      {
+       "t": "ol",
+       "start": 1,
+       "items": [
+        "Choose your starting point. From North, go North, East, South, West. From East, go East, South, West, North.",
+        "Welcome each direction in turn. Use a simple greeting and pause briefly after each one.",
+        "Welcome below and then above. Take a moment to notice how you feel before moving into your intended activity."
+       ]
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "Closing"
+      },
+      {
+       "t": "ol",
+       "start": 1,
+       "items": [
+        "Thank and release any supports you invited specifically for the ritual.",
+        "Return to your starting point and thank the four directions clockwise in the same order you used to open.",
+        "Thank below, then above. Take a moment to mark the ending and put away your materials."
+       ]
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "Practising Between Rituals"
+      },
+      {
+       "t": "p",
+       "x": "I sometimes open space as a gentle everyday practice and understand it as gradually settling on its own. You may hear me describe about three days in my own practice. During this workshop, pair your openings with deliberate closings as you learn the sequence, and close formally whenever you’ve opened for a ritual. Choose a frequency you can sustain. A short practice every one to three days is one option when you’re getting familiar with it."
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "Practice Log"
+      },
+      {
+       "t": "p",
+       "x": "Use a row after each practice, or copy the headings into your Book of Shadows. Write a brief observation and a question you might want to revisit."
+      },
+      {
+       "t": "table",
+       "head": [
+        "**Date and Starting Direction**",
+        "**What I Noticed**",
+        "**How I Closed and What I’m Curious About**"
+       ],
+       "rows": [
+        [
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         ""
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "x": "**Video length:** 4.1 minutes long",
+       "video": true
+      }
+     ]
+    },
+    {
+     "title": "The Shape of a Simple Ritual",
+     "blocks": [
+      {
+       "t": "h1",
+       "x": "The Shape of a Simple Ritual"
+      },
+      {
+       "t": "p",
+       "x": "When you’re learning, give the ritual a purpose you can say in one sentence. “I want to mark the end of a project” gives you enough to plan a few minutes of reflection. “I want to change everything that feels stuck in my life” gives you about seventeen different rituals to figure out. Choose a purpose that lets you tell when the work is finished."
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "The Five Parts and What They Do"
+      },
+      {
+       "t": "ol",
+       "start": 1,
+       "items": [
+        "**Open sacred space.** Use the sequence in the practice reference. This is where you welcome the directions, below, and above to hold the space for what you’re about to do.",
+        "**Invoke any additional support.** If you’ve chosen a familiar support for this purpose, name whom you’re inviting and why. You can do a complete ritual with the directions holding the space.",
+        "**Do the ritual work.** This is the part that serves your purpose. You might write about a transition, ask one question, or use a moon phase as a prompt for reflection.",
+        "**Thank and devoke.** Thank any additional supports for their part and release them from the work. This is the point where the invitation you made in step two comes to an end.",
+        "**Close sacred space.** Thank the directions, below, and above. Give the whole ritual a recognizable ending, put away the materials, and take a moment to return to your day."
+       ]
+      },
+      {
+       "t": "p",
+       "x": "I sometimes describe the opening and closing as the two sides of a sandwich. The middle can be simple or involved. When you’re learning, it helps to remember that thanking a support you asked to help with the ritual and thanking the directions for holding the space are two different jobs."
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "What Belongs in the Middle?"
+      },
+      {
+       "t": "p",
+       "x": "Say the purpose is to mark a transition. You could write about what ended, choose something you want to carry forward, or move an object that reminds you of the finished work. Each activity does something slightly different. Writing can help you name what changed. Choosing what to keep gives you something to act on later. Putting away an object gives the transition a physical marker. Pick one that fits what you asked the ritual to do."
+      },
+      {
+       "t": "p",
+       "x": "Before you open, say the plan out loud or write it in a few lines. You might write, “I’m going to open space, spend five minutes writing about what I finished, then close.” If you realise you’ve included three activities, ask which one matters to the purpose and how long you want to spend with it. Give the closing its own time in the plan."
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "When Sacred Space Is Something You Notice"
+      },
+      {
+       "t": "p",
+       "x": "Sometimes I deliberately open space by speaking or moving through the directions. I describe this as a **yang** approach because I’m actively choosing the transition. Other times, I notice I’ve already entered a kind of sacred attention while cleaning, working with herbs, or having a deep conversation. I describe that as **yin**, something I notice myself moving into. These are the words I’m using to describe my experience here."
+      },
+      {
+       "t": "p",
+       "x": "You might notice the shift only after you’ve stopped what you were doing. If you want a clear transition, pause, acknowledge what you’ve been doing, and choose an ending. When you’ve formally invited directions or additional supports, finish with the appropriate thanks and close. When you’re unsure what left you feeling unsettled, it’s fine to drink some water, get some air, or write down what happened and revisit your interpretation later."
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "Example of Marking the End of Something"
+      },
+      {
+       "t": "p",
+       "x": "Say you just finished a project and have been going straight into the next thing. Set aside ten minutes and choose a question like “What did I give to this, and what do I want to put down now?” Open space, write a few lines, and identify one ordinary action that will help mark the ending. It might be putting your notes away or telling a friend you finished. Thank anyone you invited, close the space, and notice what it’s like to have a clear point of completion."
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "Practise a Short Ending"
+      },
+      {
+       "t": "p",
+       "x": "If you lose your place halfway through, stop for a moment and look at the last thing you remember doing. If you welcomed the directions and started the central activity, you already know enough to finish. Let the activity come to an end, thank and release anyone you invited for the work, and thank the directions. If you’ve practised a short ending on an ordinary day, you’ll have some words ready on a day when you’re tired or interrupted."
+      },
+      {
+       "t": "p",
+       "x": "Afterward, make a note about the plan. “I wanted more time for the last sentence” gives you something you can change next time. “My ritual was a disaster” gives you very little to work with. Think about what actually happened from beginning to end and what you’d like to be easier the next time you try it."
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "Reflective Questions for Your Book of Shadows: Giving Your Ritual a Clear Shape"
+      },
+      {
+       "t": "p",
+       "x": "Sketch a small ritual you could do with things you already have. These questions will help you decide what belongs in the middle and what will tell you the work is complete."
+      },
+      {
+       "t": "reflection",
+       "label": "REFLECTION 01",
+       "x": "**What am I doing this ritual for?** Try saying it in one ordinary sentence."
+      },
+      {
+       "t": "reflection",
+       "label": "REFLECTION 02",
+       "x": "**What activity would fit that purpose?** Give yourself an idea you could finish in one sitting."
+      },
+      {
+       "t": "reflection",
+       "label": "REFLECTION 03",
+       "x": "**How will I know I’ve finished and returned to my day?** Think about where you’ll be and what you’ll do immediately afterwards."
+      },
+      {
+       "t": "p",
+       "x": "*Take time to pause here. Read over your workbook and respond to one to all of the questions in your Book of Shadows. Pause the video, and press play when you are ready to rejoin.*"
+      },
+      {
+       "t": "p",
+       "x": "**Video length:** 20.1 minutes long",
+       "video": true
+      }
+     ]
+    },
+    {
+     "title": "Course Support and Private Ritual Work",
+     "blocks": [
+      {
+       "t": "h1",
+       "x": "Course Support and Private Ritual Work"
+      },
+      {
+       "t": "p",
+       "x": "In the original Introduction to Ritual Work video, I invited students to do a ritual with me. That offer has ended. The sessions with Jijii and Sarah are here as learning examples. If you have access to Free Tutoring, you can bring questions about the sequence, something you noticed in an example, or a practice you’re trying to plan."
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "Where to Bring Your Questions"
+      },
+      {
+       "t": "p",
+       "x": "See the Free Tutoring lesson in PTS Intro for booking and the recording policy. For a question about this workshop, include the lesson and the part of the ritual you’re working through. A privately facilitated ritual is a separate service through Tarot Times with Heidi at https://www.tarottimeswithheidi.ca."
+      },
+      {
+       "t": "p",
+       "x": "**Video length:** 1.6 minutes long",
+       "video": true
+      }
+     ]
+    },
+    {
+     "title": "Ritual With Jijii",
+     "blocks": [
+      {
+       "t": "h1",
+       "x": "Ritual With Jijii"
+      },
+      {
+       "t": "p",
+       "x": "Jijii and I work with the **waning moon** in this example. We use the part of the cycle when the lit part of the moon we can see from Earth is getting smaller as a prompt to consider what Jijii is willing to release. The ritual moves from a broad question about letting go toward language Jijii can actually say. You can study that movement even if you’re working from these notes on their own."
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "How the Ritual Moves"
+      },
+      {
+       "t": "ol",
+       "start": 1,
+       "items": [
+        "**Open space together.** We orient to the directions, then acknowledge below and above. I prompt Jijii to add an actual request to the greeting. There’s a difference between saying hello and asking a direction to hold sacred space while we work.",
+        "**Invite support for the work.** Once the space is open, Jijii invites spiritual supports. We pause for Jijii to notice the experience in their own way. This is a place to observe how someone describes what comes up before deciding what it means.",
+        "**Name what’s ready to be released.** We talk about the waning moon and move into the release work. Jijii finds words that are specific enough to work with. Saying them aloud brings up how unfamiliar it can feel to choose a different relationship with a habit or feeling.",
+        "**Thank and close.** We give the work time to settle, thank and release the additional supports, and close with the directions. Our conversation afterwards helps us mark the shift back into the rest of the day."
+       ]
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "The Invitation and the Pause"
+      },
+      {
+       "t": "p",
+       "x": "At the beginning, Jijii says good morning to the directions. I ask Jijii to keep the greeting and add what we’re asking them to do. That small change shows how much work one ordinary sentence can do. The greeting makes contact and the request gives the direction a role. You can use a written sequence to remember where you are and still sound like yourself."
+      },
+      {
+       "t": "p",
+       "x": "There’s also a little bit of waiting in this example. After Jijii invites support, we make room for what Jijii notices. When somebody says they saw an image or felt a change, you can hear how they describe it and allow the description to stay theirs. In your notes, keep the difference between “We paused after the invitation” and “Jijii described an impression after the pause.” Those sentences tell you two different things you can learn from."
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "How the Moon Phase Gives the Work a Focus"
+      },
+      {
+       "t": "p",
+       "x": "I usually use the new moon for intention and the full moon for release, and here we’re working later in the cycle. It’s the waning portion, when the light we see is decreasing. I use that as an image of something already in the process of being set down. In the session, that lets us look for something Jijii is ready to loosen instead of trying to come up with a big change on the spot."
+      },
+      {
+       "t": "p",
+       "x": "You can try that distinction on paper. An intention might start with “I’d like to make more room for drawing.” A related release might be “I’m willing to put down the idea that I need a whole afternoon before I can start.” Both ideas can come from the same situation. Choosing one gives the ritual a direction and makes it easier to decide when the work is complete."
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "Find Language You Can Mean"
+      },
+      {
+       "t": "p",
+       "x": "A phrase like “I’m willing to loosen my grip on this” can give you more to work with than a big statement you feel pressured to make. In this example, I offer prompts and Jijii decides what fits. If you’re practising on your own, you can make the request smaller, change a word that feels wrong, or give yourself more time to decide what you want to ask for."
+      },
+      {
+       "t": "p",
+       "x": "You can start in your notebook with something everyday, like an expectation you keep carrying after a project has ended. Write what you’re willing to set down, what you’re choosing to keep, and one practical thing that would support that choice. If you later use the wording in ritual, you’ll already know what those words mean to you."
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "What You Can Learn From the Conversation"
+      },
+      {
+       "t": "p",
+       "x": "Listen for how the request develops as we talk. I make suggestions and Jijii tries some words. One of the things you can learn from this is how to give a person more than one chance to decide. You can ask what fits, leave a gap for an answer, and ask if they want to stay with the words or try something different. When somebody finally finds a phrase they can say, it can be useful to let the phrase sit for a moment before doing anything else."
+      },
+      {
+       "t": "p",
+       "x": "If you’re working alone, you can create that gap on purpose. Read the first version in your notebook, put the pen down, and give yourself enough time to hear it. Ask yourself whether the words describe what you actually want to release, or what you think you ought to be ready to release. You can change the scale of the request, or decide to return to it at another time."
+      },
+      {
+       "t": "p",
+       "x": "Try writing down what came before and after a change in wording. Maybe the first version was “I have to stop caring what people think.” The second might be “I’d like to give myself a night before I answer feedback.” The second gives you a situation and a choice you can recognise. Both versions tell you something about what you were trying to work with."
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "Close the Session and Leave Time to Notice"
+      },
+      {
+       "t": "p",
+       "x": "Listen for two kinds of thanks near the end. We acknowledge the supports invited for the work and then thank the directions for holding the space. Jijii can make the words personal while still giving the ritual an ending. Notice what we do with the first few minutes afterwards, too. There’s a chance to talk about what happened and return to ordinary things, like having some water or something to eat."
+      },
+      {
+       "t": "p",
+       "x": "If you want to learn from the example over a few days, begin with a short note on the day of the ritual. Write what you chose and which words felt honest. Later, you might notice a concrete change, like catching yourself before you put the drawing supplies away because you think you need more time. You might also notice that nothing has changed yet or that there’s something else you want to understand. A follow-up note gives you a place to record any of those possibilities."
+      },
+      {
+       "t": "p",
+       "x": "If you decide to use the waning moon more than once, come back to the same question on another evening. You could notice how it feels when you say your phrase a second time or whether you’ve thought of an ordinary action you want to take. Remember what the moon phase was doing for this ritual. It offered a time and an image for release. You still get to decide what you’re ready to do and what you want to leave for another day."
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "Try the Wording Before You Use It"
+      },
+      {
+       "t": "p",
+       "x": "Pick a low-stakes example. Write a first version of your release in whatever words come naturally. Read it back and ask yourself what you’re actually willing to do. If “I release my need to do everything perfectly” feels so big you can barely imagine it, try “I’m willing to let this first page be a draft.” You can use the same exercise without opening space. The practice here is making the request clear enough that you could recognise it in your day."
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "Reflective Questions for Your Book of Shadows: Finding the Words for Release"
+      },
+      {
+       "t": "p",
+       "x": "Use the example to think about the difference between a broad idea and a request you can put into your own words. You can answer with a low-stakes situation and keep the details private."
+      },
+      {
+       "t": "reflection",
+       "label": "REFLECTION 01",
+       "x": "**What gave the release work a clear focus?** Think about the moon phase, the words, and Jijii’s role in choosing them."
+      },
+      {
+       "t": "reflection",
+       "label": "REFLECTION 02",
+       "x": "**What would I say if a suggested phrase felt too big or didn’t fit?** Try wording you’d be comfortable saying."
+      },
+      {
+       "t": "reflection",
+       "label": "REFLECTION 03",
+       "x": "**What ordinary action could support a small release after the ritual?** Choose something you can actually do."
+      },
+      {
+       "t": "p",
+       "x": "*Take time to pause here. Read over your workbook and respond to one to all of the questions in your Book of Shadows. Pause the video, and press play when you are ready to rejoin.*"
+      },
+      {
+       "t": "p",
+       "x": "**Video length:** 41.3 minutes long",
+       "video": true
+      }
+     ]
+    },
+    {
+     "title": "Ritual With Sarah",
+     "blocks": [
+      {
+       "t": "h1",
+       "x": "Ritual With Sarah"
+      },
+      {
+       "t": "p",
+       "x": "Sarah’s example gives us a chance to study how a facilitated ritual changes pace. There are moments of instruction, time to settle and move, and conversation about what spiritual practice, relationship, and community mean to Sarah. The details belong to Sarah. What you can take into your own learning is the way we make room for someone to respond and choose what to take part in."
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "How We Begin and Adjust"
+      },
+      {
+       "t": "p",
+       "x": "At the beginning, we spend time getting oriented and grounded. Sarah has a fidget available and can move as needed during the online session. These details tell you something about facilitation. A person can stay engaged while moving, looking away from the screen, or using a familiar object for support. Allowing room for those choices can be part of how you set up the work in the first place."
+      },
+      {
+       "t": "p",
+       "x": "We open sacred space and move through the activity in stages. At one point there are several possible tools or practices on the table, and we bring our attention back to one thing at a time. Notice what that does to the pace. When you’re explaining a ritual, you can give one instruction, wait for the other person to respond, and then offer the next step. If they need a moment, give them time to take it."
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "Let the Person Choose How to Participate"
+      },
+      {
+       "t": "p",
+       "x": "One of my favourite little moments is when we’re working with imagery and Sarah asks about using a butterfly. The image I offered is a starting place, and Sarah comes up with one that fits better. I say yes and we carry on. If you’re offering an exercise where the image is flexible, tell the person they can change it. The part that matters is what the image is helping them do. In this case we’re giving Sarah a way to feel oriented and to have a little more room in the practice."
+      },
+      {
+       "t": "p",
+       "x": "You can work with the same idea without using imagery at all. You might invite someone to look around and pick something they can see, find a way of sitting that feels more workable, or hold the object they already have in their hand. Give them room to try one. A question like “Would you like another moment or are you ready for the next part?” tells them what the choices are and gives you something more useful to work with than trying to guess how they feel."
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "Give the Instructions in an Order People Can Use"
+      },
+      {
+       "t": "p",
+       "x": "In the session, there’s a point when we could work with several tools and Sarah already has ideas about how to use them. We pick one focus so Sarah can give attention to the step we’re doing. You can apply this to any shared practice where someone is learning. Explain the next action, give time to try it, and let the person tell you when they’re ready. If they ask a question, answer the one they asked before adding another instruction."
+      },
+      {
+       "t": "p",
+       "x": "For example, “Find a way of sitting or standing that works for you” is one instruction. “Tell me when you’re ready to greet the first direction” is an invitation to stay with the first step for as long as they need. If you say those things in one long rush and then immediately start naming directions, the person may still be trying to get comfortable while you’re three steps ahead. Give the transition a moment to happen."
+      },
+      {
+       "t": "p",
+       "x": "Sarah can move or shift the camera and still be part of the session. If you’re guiding practice online, make that choice explicit. You might say, “You can move while you listen. If I need to see what we’re doing for this part, I’ll tell you before we get to it.” Then think about whether seeing the action is actually necessary for the exercise. A student who listens while moving may have more attention available for the words."
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "When Someone Brings Their Own Questions"
+      },
+      {
+       "t": "p",
+       "x": "Sarah has questions about how to live with what comes up during ritual and how to carry a practice into everyday life. We move between doing something together and talking about how it might apply later. I want you to listen for those changes in the kind of help being offered. A direction for an activity sounds different from a question you can ask someone afterwards. If you’re observing, give yourself a line in your notes for each kind of help."
+      },
+      {
+       "t": "p",
+       "x": "Say someone pauses and asks, “Can I do this at home on a day when I only have ten minutes?” You could answer with a short version they can actually use, or give them time to figure out what part of the exercise they want to keep. If the question opens up a bigger conversation, ask whether they’d like to make a note of it and come back after closing. That makes it easier to honour the question and still give the practice a clear ending."
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "Conversation Is Part of This Example"
+      },
+      {
+       "t": "p",
+       "x": "Sarah talks about what community and spiritual connection mean in their own life. Listen for moments when Sarah says what helps or gives an experience a particular meaning. If you’re taking notes, write about the facilitation, such as “One instruction at a time helped the participants stay with the activity.” You can learn that skill while keeping personal stories and third-party details out of your notes."
+      },
+      {
+       "t": "p",
+       "x": "This example also contains individual practices and spiritual language that come out of specific relationships. You can observe that those practices matter in the session and use the exercise below to identify what transfers to a beginner practice. For instance, you could make a place for movement or ask someone how they would like to pause."
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "Work With Questions Without Losing the Thread"
+      },
+      {
+       "t": "p",
+       "x": "A longer session gives somebody time to ask questions they might have held back at the beginning. In this example, we can go into a conversation and then come back to the thing Sarah wanted to work through. At one point we literally return to the question list. You can do that kindly and plainly. “I’m going to bring us back to the question you had about what you can practise at home. Do you still want to look at that?” lets the person know what you’re doing and gives them the choice to change the plan."
+      },
+      {
+       "t": "p",
+       "x": "It helps to know what each person is holding. In a shared ritual, one person might keep track of the sequence while the other has time to pay attention to what they want to say or do. If you’re guiding, say when you’re about to move on. If your partner asks for a minute, you can keep your place in the sequence without asking them to hurry. That’s part of how the structure makes space for somebody else’s participation."
+      },
+      {
+       "t": "p",
+       "x": "For a short rehearsal, give yourself one interruption to work with. Imagine the person wants to stand up or stops to ask what a word means. Decide how you’d acknowledge the request, say where you are, and give them the next choice. Keep the question small. “We’ve greeted East. Would you like to take a moment before we move on?” gives you both something specific to return to."
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "Choose What You Want to Make Room For"
+      },
+      {
+       "t": "p",
+       "x": "In the conversation we consider giving a ritual an intention such as increasing courage or making room for love. These are things a person may want to develop alongside anything they’re releasing. If you’re building a short practice, it can help to turn an abstract word into something you’d recognise afterwards. “I want to make room for courage” might mean saying one thing clearly in a conversation you’ve been putting off."
+      },
+      {
+       "t": "p",
+       "x": "You can ask about the goal without choosing it for the other person. “What would you want a little more room for?” is a question. “Here’s what you need to let go of” puts you in the position of deciding what is happening for them. Notice this when you write your own prompts. Give the person something to think with and leave enough room for them to come up with their own answer."
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "Pay Attention to What Belongs to the Person"
+      },
+      {
+       "t": "p",
+       "x": "Sarah describes spiritual connection, tools, and community from lived experience. As a student observing the session, you can hear the role those relationships have in Sarah’s practice. You can also keep your notes focused on what’s transferable. For example, note that it helps to ask which object somebody would like nearby. You can learn that without copying the object, its meaning, or the relationship the person has with it."
+      },
+      {
+       "t": "p",
+       "x": "This matters when an example is long and includes conversation you would usually hear in private. If a detail doesn’t help you understand the practice, give it privacy in your notes. You might write “The facilitator paused so the participant could explain a meaning in their own words.” That still tells you something about the interaction that you can look for in another practice."
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "Hear the Ending"
+      },
+      {
+       "t": "p",
+       "x": "Later in the session, I announce the change into devocation and offer Sarah room to add to the thanks. We close the shared space and then mark a separate opening. Notice those as two decisions. Practising a clear close gives you a chance to ask whether you want to begin something else or whether you’re finished for the day."
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "Rehearse the Transition With Ordinary Words"
+      },
+      {
+       "t": "p",
+       "x": "Try the ending out loud or write it as a short script. You might say, “I’m going to start thanking the supports we invited. You’re welcome to add something or just listen.” After that you can say, “Now I’m going to thank the directions and close the space we opened together.” If you’re practising alone, those two lines can help you keep track of which part you’re doing. If you’re together, the announcement lets the other person know what’s happening and when they can take part."
+      },
+      {
+       "t": "p",
+       "x": "In the example, closing the shared space and reopening are two distinct actions. That gives you something practical to consider about how to end a session. Finish the work you agreed to do and give everyone a moment. If another practice is being considered, make it a new decision. You can also end with a quiet moment and a simple check about what the person wants to do next."
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "Try Two Ways of Hearing the Same Instruction"
+      },
+      {
+       "t": "p",
+       "x": "If you’re practising with someone, choose a small action like greeting one direction. Offer it once as a spoken invitation and once as a line they can read. Ask which version gave them more room to decide what they wanted to say. You can try this on your own by reading a line, putting it down, and writing a greeting in your own words. Notice where a prompt helps and where it gives you too much to hold in mind."
+      },
+      {
+       "t": "p",
+       "x": "Then finish the rehearsal with a thank-you and have a brief conversation about how the instruction landed. You might learn that a partner wants to see the wording first, hear it a second time, or have a few seconds of silence before you ask a question. Write down the request in the person’s own terms. That gives you something you can use in the next rehearsal."
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "Make Your Own Observation Notes"
+      },
+      {
+       "t": "p",
+       "x": "Begin with three entries in your Book of Shadows. Use the scenes described here if you’re working from the workbook. You can focus on what each person does and what choices are available, so the notes are useful the next time you plan a practice."
+      },
+      {
+       "t": "ul",
+       "items": [
+        "**An adjustment.** Write down a moment when Sarah changes something about how to take part. What did that change allow Sarah to do? Describe what you’d say if someone made a similar request during your practice.",
+        "**A pause.** Choose a point where one thing needed attention before the next instruction. Write a sentence that would make the pause clear and give the participant a way to tell you when they want to continue.",
+        "**An ending.** Note when the thanks begin and when the shared space is closed. Write a short closing you could say even if you lost your place or needed to end earlier than planned."
+       ]
+      },
+      {
+       "t": "p",
+       "x": "Read those entries back and pick one skill to practise. You could ask a friend if they’d like to rehearse a few lines with you, or you could do it alone and notice where you want to slow down. Keep the rehearsal simple enough that you can tell whether changing one thing helped."
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "Decide What You Can Practise on Your Own"
+      },
+      {
+       "t": "p",
+       "x": "There’s a difference between replaying a session and choosing one skill to rehearse. Look at a part you’re drawn to and ask what conditions made it possible. In this session there are two people who can talk about what’s happening and adjust the pace together. If you’re doing a practice on your own, you might want to begin with a line for welcoming a direction, an image you’ve chosen, or a way of keeping track of the close. Give yourself one thing you have enough time and familiarity to try."
+      },
+      {
+       "t": "p",
+       "x": "If what interests you is a conversation about someone else’s experience, you can practise how you ask a question without asking anybody to share private material. Use an ordinary example. Ask a partner what helped them remember a set of instructions, and wait for their answer before offering your own explanation. If you’re alone, write two ways you could ask the same question and see which one leaves more room for an answer you didn’t expect. That’s a skill you can carry into a shared ritual later."
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "Reflective Questions for Your Book of Shadows: Making Room for Someone Else’s Pace"
+      },
+      {
+       "t": "p",
+       "x": "Think about how you would make a short practice easier to take part in if you and another person had different needs. Use what you’ve read here to choose a concrete example you could try."
+      },
+      {
+       "t": "reflection",
+       "label": "REFLECTION 01",
+       "x": "**Where did the pace of the session change?** What helped Sarah stay with the activity?"
+      },
+      {
+       "t": "reflection",
+       "label": "REFLECTION 02",
+       "x": "**How would I give someone room to pause or respond in their own words?** Try a sentence you could use."
+      },
+      {
+       "t": "reflection",
+       "label": "REFLECTION 03",
+       "x": "**What would tell both of us that the shared practice had ended?** Consider what you might say before asking if they want to do anything further."
+      },
+      {
+       "t": "p",
+       "x": "*Take time to pause here. Read over your workbook and respond to one to all of the questions in your Book of Shadows. Pause the video, and press play when you are ready to rejoin.*"
+      },
+      {
+       "t": "p",
+       "x": "**Video length:** 88.5 minutes long",
+       "video": true
+      }
+     ]
+    },
+    {
+     "title": "Your Practice: A Ritual",
+     "blocks": [
+      {
+       "t": "h1",
+       "x": "Your Practice: A Ritual"
+      },
+      {
+       "t": "p",
+       "x": "Here’s a ritual for getting to know the practice you already have and imagining what it could look like over time. Bring a notebook and give yourself somewhere comfortable to sit or stand. You can set out a clean cup of plain drinking water or use a lamp as a marker if either would help you give the practice a beginning and an ending."
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "Prepare Your Practice"
+      },
+      {
+       "t": "ol",
+       "start": 1,
+       "items": [
+        "Open sacred space. If you choose to work with a familiar support, invite them for the purpose you’ve set.",
+        "List what already belongs to your practice. This might include time outside, working with herbs, journaling, divination, meditation, creative work, or conversations about magic.",
+        "Imagine your practice at one, five, ten, twenty, and fifty years. Choose any of those time frames and write down what you’d be interested in learning or doing. The planner has space for all five if you want it.",
+        "Picture a future version of yourself who has developed some of those skills. What have they had time to learn? If you like the image, imagine a cord at the heart connecting present you and future you. You can also write a few words about the qualities you hope to develop and leave the visualization out.",
+        "Write down what stands out and choose one small action you could take in the coming weeks.",
+        "If you set out drinking water, you can take a sip as a symbolic way to mark the experience. Use plain drinking water only. Keep anything containing herbs, oils, ash, stones, or offerings out of the drinking cup.",
+        "Thank and release any supports you invited. Close sacred space, put away what you used, and give yourself a moment before moving on."
+       ]
+      },
+      {
+       "t": "p",
+       "x": "**Video length:** 17.3 minutes long",
+       "video": true
+      }
+     ]
+    },
+    {
+     "title": "Lunar Ritual and Personal Practice Planner",
+     "blocks": [
+      {
+       "t": "h1",
+       "x": "Lunar Ritual and Personal Practice Planner"
+      },
+      {
+       "t": "p",
+       "x": "The first grid gives you room to imagine the practice you might have years from now. The second one brings you back to a week you’re actually going to live. Use them together to see whether one long-term interest points to an ordinary thing you can make time for."
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "Where I Might Want to Grow"
+      },
+      {
+       "t": "p",
+       "x": "Choose one or more time frames. You might write a skill, subject, or quality you want to develop, or leave a row blank until you have an idea you want to come back to."
+      },
+      {
+       "t": "table",
+       "head": [
+        "**Time Frame**",
+        "**What Might I Want to Learn, Practise, or Develop?**"
+       ],
+       "rows": [
+        [
+         "**One year**",
+         ""
+        ],
+        [
+         "**Five years**",
+         ""
+        ],
+        [
+         "**Ten years**",
+         ""
+        ],
+        [
+         "**Twenty years**",
+         ""
+        ],
+        [
+         "**Fifty years**",
+         ""
+        ]
+       ]
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "Choose a Lunar Practice You Can Repeat"
+      },
+      {
+       "t": "p",
+       "x": "If you want to work with the moon, choose one phase and give yourself a small action you could repeat. For example, at the next new moon you could write one intention and pick a practical step that would support it. Put a reminder somewhere you’ll see it. You can read the lunar phase notes later in this part of the workbook to choose a different focus."
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "A Practice I Can Make Room For"
+      },
+      {
+       "t": "p",
+       "x": "Pick one or two activities and give each one a specific cue or a realistic frequency. For example, you could journal briefly on Sundays or look up the next new or full moon and decide whether you want to mark it."
+      },
+      {
+       "t": "table",
+       "head": [
+        "**Practice**",
+        "**When or How Often?**",
+        "**What Would Make It Manageable?**"
+       ],
+       "rows": [
+        [
+         "**Opening and closing sacred space**",
+         "",
+         ""
+        ],
+        [
+         "**Observing or working with the moon**",
+         "",
+         ""
+        ],
+        [
+         "**Divination or journaling**",
+         "",
+         ""
+        ],
+        [
+         "**Meditation or grounding**",
+         "",
+         ""
+        ],
+        [
+         "**Other**",
+         "",
+         ""
+        ]
+       ]
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "Reflective Questions for Your Book of Shadows: Choosing What to Practise"
+      },
+      {
+       "t": "p",
+       "x": "Looking ahead can help you notice what genuinely interests you. These questions bring that curiosity back to something you can try in the near future."
+      },
+      {
+       "t": "reflection",
+       "label": "REFLECTION 01",
+       "x": "**What am I already doing that I want to keep?**"
+      },
+      {
+       "t": "reflection",
+       "label": "REFLECTION 02",
+       "x": "**Which future possibility gives me a clear next step?**"
+      },
+      {
+       "t": "reflection",
+       "label": "REFLECTION 03",
+       "x": "**What would tell me my plan needs to be smaller or more flexible?**"
+      },
+      {
+       "t": "p",
+       "x": "*Take time to pause here. Read over your workbook and respond to one to all of the questions in your Book of Shadows. Pause the video, and press play when you are ready to rejoin.*"
+      },
+      {
+       "t": "p",
+       "x": "**Video length:** 11.4 minutes long",
+       "video": true
+      }
+     ]
+    },
+    {
+     "title": "Observing Ritual: Learning From Jijii and Sarah",
+     "blocks": [
+      {
+       "t": "h1",
+       "x": "Observing Ritual: Learning From Jijii and Sarah"
+      },
+      {
+       "t": "p",
+       "x": "Put the two ritual examples beside each other. With Jijii, notice how a release intention gets more specific. With Sarah, notice where we shift the pace to make room for a response. You’ll use the grid to distinguish an action, the meaning the person gave it, and the question you might carry into your own practice."
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "Observation Exercise"
+      },
+      {
+       "t": "ol",
+       "start": 1,
+       "items": [
+        "Choose one moment from each example. If you’re working from the workbook alone, use the waning-moon release example and the grounding conversation described in the preceding notes.",
+        "Write down the action or point being described. Record what the participant says it means separately.",
+        "Choose one thing you’d want to clarify before using it in your own practice. Consider whether it’s a part of the ritual sequence, a personal choice, or something that would need permission or further teaching."
+       ]
+      },
+      {
+       "t": "table",
+       "head": [
+        "**Example**",
+        "**Action or Description**",
+        "**Meaning Given by the Participant**",
+        "**My Question**"
+       ],
+       "rows": [
+        [
+         "**Jijii**",
+         "",
+         "",
+         ""
+        ],
+        [
+         "**Sarah**",
+         "",
+         "",
+         ""
+        ]
+       ]
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "Reflective Questions for Your Book of Shadows: Learning From Someone Else’s Ritual"
+      },
+      {
+       "t": "p",
+       "x": "How people express their practice can give you ideas about your own. Look for what you learned about structure and for choices that belong to the person whose work you observed."
+      },
+      {
+       "t": "reflection",
+       "label": "REFLECTION 01",
+       "x": "**What did I notice about the relationship between structure and personal expression?**"
+      },
+      {
+       "t": "reflection",
+       "label": "REFLECTION 02",
+       "x": "**Which impression or explanation came from the participant?** What did I bring to the interpretation myself?"
+      },
+      {
+       "t": "reflection",
+       "label": "REFLECTION 03",
+       "x": "**What am I curious to try, and what would I need to learn before trying it?**"
+      },
+      {
+       "t": "p",
+       "x": "*Take time to pause here. Read over your workbook and respond to one to all of the questions in your Book of Shadows. Pause the video, and press play when you are ready to rejoin.*"
+      },
+      {
+       "t": "p",
+       "x": "**Video length:** 4.7 minutes long",
+       "video": true
+      }
+     ]
+    },
+    {
+     "title": "Bringing Ritual Into Your Everyday Practice",
+     "blocks": [
+      {
+       "t": "h1",
+       "x": "Bringing Ritual Into Your Everyday Practice"
+      },
+      {
+       "t": "p",
+       "x": "Think back to the last time you tried or rehearsed a ritual. Where did you have to stop and figure something out? Maybe you liked the spoken greeting and kept losing track of the direction. Give that moment some attention. A little adjustment, like putting the reference page where you can see it, may give you more room to stay with the practice."
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "Review One Practice"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "**Keep.** Choose something that helped you stay oriented or felt meaningful.",
+        "**Adapt.** Change one thing that was awkward, tiring, inaccessible, or hard to remember.",
+        "**Learn.** Choose a question that would help you understand what happened or make a better plan.",
+        "**Repeat.** Decide how you’ll recognize whether the change helped."
+       ]
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "Reflective Questions for Your Book of Shadows: What Experience Taught Me"
+      },
+      {
+       "t": "p",
+       "x": "Practising gives you a different kind of information from reading about ritual. Use these prompts to identify what you learned from trying, rehearsing, or observing it."
+      },
+      {
+       "t": "reflection",
+       "label": "REFLECTION 01",
+       "x": "**What could I explain before I tried it, and what became clearer through practice?**"
+      },
+      {
+       "t": "reflection",
+       "label": "REFLECTION 02",
+       "x": "**Where did I want to change the wording or pacing?**"
+      },
+      {
+       "t": "reflection",
+       "label": "REFLECTION 03",
+       "x": "**What would make the next practice easier to complete?**"
+      },
+      {
+       "t": "p",
+       "x": "*Take time to pause here. Read over your workbook and respond to one to all of the questions in your Book of Shadows. Pause the video, and press play when you are ready to rejoin.*"
+      },
+      {
+       "t": "p",
+       "x": "**Video length:** 11.3 minutes long",
+       "video": true
+      }
+     ]
+    },
+    {
+     "title": "New Moons, Full Moons, and Eclipses",
+     "blocks": [
+      {
+       "t": "h1",
+       "x": "New Moons, Full Moons, and Eclipses"
+      },
+      {
+       "t": "p",
+       "x": "I usually work with the new moon for wishes and intentions and the full moon for release. An eclipse can give me questions about both. You’ve also seen release work with the waning moon in Jijii’s example. Use the associations below as ways into a reflection and make room for the timing that fits your actual life."
+      },
+      {
+       "t": "table",
+       "head": [
+        "**Lunar Event**",
+        "**Focus in This Workshop**",
+        "**Journal Prompt**"
+       ],
+       "rows": [
+        [
+         "**New Moon**",
+         "**Wishes, beginnings, intentions**",
+         "**What would I like to make room for?**"
+        ],
+        [
+         "**Full Moon**",
+         "**Release and completion**",
+         "**What am I ready to set down or finish?**"
+        ],
+        [
+         "**Waning Moon**",
+         "**Continuing or deepening release**",
+         "**What can I loosen my hold on now?**"
+        ],
+        [
+         "**Eclipse**",
+         "**Reflection on release and intention**",
+         "**What am I leaving behind, and what do I want to tend next?**"
+        ]
+       ]
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "A Simple Lunar Practice"
+      },
+      {
+       "t": "p",
+       "x": "Open sacred space and greet the moon. Pause and notice what you experience, then use one of the prompts to write or reflect. Choose an ordinary action that supports your intention, thank the moon, and close sacred space. You can do this indoors and without a view of the sky."
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "Solar Eclipse Viewing Safety"
+      },
+      {
+       "t": "p",
+       "x": "If you choose to watch a solar eclipse, follow NASA’s guidance for safe solar viewing glasses, a handheld solar viewer, or an indirect viewing method. You can also do the ritual indoors with the same reflection prompts. See https://science.nasa.gov/eclipses/safety/."
+      },
+      {
+       "t": "p",
+       "x": "**Video length:** 6.8 minutes long",
+       "video": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Continuing Your Magical Journey",
+   "lessons": [
+    {
+     "title": "Taking Stock of Your Practice",
+     "blocks": [
+      {
+       "t": "h1",
+       "x": "Taking Stock of Your Practice"
+      },
+      {
+       "t": "p",
+       "x": "Before you decide what’s next, look for a small thing you can do now that you couldn’t do as easily at the beginning. Maybe you can talk yourself through the opening order, plan a closing before you begin, or recognise when a ritual needs to get simpler. Give yourself time to notice these changes. They’re part of learning how to practise independently."
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "Readiness and Interest"
+      },
+      {
+       "t": "p",
+       "x": "You can want to try a practice and also recognize that you’d benefit from more information, time, or support. Think about what your current circumstances actually allow and what kind of preparation would make the next step feel workable. Repeating a simple practice can be a meaningful choice in its own right."
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "Culturally Responsive Social Justice Lens Note on Who Gets to Look Like a Witch?"
+      },
+      {
+       "t": "p",
+       "x": "Take a minute to consider whose image comes to mind when you picture a witch. Popular images can carry assumptions about gender, age, disability, money, and who is allowed to have spiritual authority. Pay attention to whether an expectation came from your own values, a particular tradition, or somebody else’s idea of what a witch should be."
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "Reflective Questions for Your Book of Shadows: What I’m Ready to Build On"
+      },
+      {
+       "t": "p",
+       "x": "Before you start making plans, look for evidence of what has changed in your practice. You can answer from a notebook entry, a rehearsal, or a question you now know how to ask."
+      },
+      {
+       "t": "reflection",
+       "label": "REFLECTION 01",
+       "x": "**What can I do now that I would have needed more help with at the beginning?**"
+      },
+      {
+       "t": "reflection",
+       "label": "REFLECTION 02",
+       "x": "**What do I still want to practise with a reference or support nearby?**"
+      },
+      {
+       "t": "reflection",
+       "label": "REFLECTION 03",
+       "x": "**Which expectations about being a witch would I like to reconsider?**"
+      },
+      {
+       "t": "p",
+       "x": "*Take time to pause here. Read over your workbook and respond to one to all of the questions in your Book of Shadows. Pause the video, and press play when you are ready to rejoin.*"
+      },
+      {
+       "t": "p",
+       "x": "**Video length:** 10.1 minutes long",
+       "video": true
+      }
+     ]
+    },
+    {
+     "title": "Where to Go From Here",
+     "blocks": [
+      {
+       "t": "h1",
+       "x": "Where to Go From Here"
+      },
+      {
+       "t": "p",
+       "x": "If you want to keep going, start with a question you’d actually like to answer. “What changes when I greet the same direction for a week?” gives you something to try. “What would I need to learn before facilitating?” may call for a teacher or more time observing. The kind of question you have can tell you what kind of next step makes sense."
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "Separate the Jobs a Next Step Needs to Do"
+      },
+      {
+       "t": "p",
+       "x": "Sometimes one situation points to a few different needs. Say you’re unsettled after a disagreement and you want to work with West and Water. You might use the direction to help you write what you’re feeling and spend a little time deciding what you want to say. The conversation with the person is another step. Sorting out who you need to speak to, what you want to ask for, or what boundary you want to set gives the reflection somewhere to go."
+      },
+      {
+       "t": "p",
+       "x": "I’ve also used Earth when I wanted to take better care of ordinary things like my routine. You could choose one action and give it a moment of attention while you do it. Put a glass of water on your desk before you sit down, or give yourself five minutes to put away the things you’ll need tomorrow. Notice whether the meaning you give the action helps you return to it. That’s a useful thing to learn before you decide how big your next ritual needs to be."
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "When You’d Like Some Help Choosing"
+      },
+      {
+       "t": "p",
+       "x": "Bring one example of what you’ve tried when you ask for help. You might say, “I can do the opening and closing while I’m reading the reference, but I lose my place when I put it down.” That gives us something concrete to work through in tutoring if it’s available to you. If you’re deciding about another course, bring the skill that’s pulling your attention and the time you can actually give it. You can also take a week with the practice you already have and see what questions come up on their own."
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "Ways to Continue"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "Try a gentle practice in sacred space. Journaling, drawing, quiet movement, meditation, or pulling an oracle card are all possibilities.",
+        "Spend time with one direction at a time. You might write about its associations, meditate, or make a small altar using something you already have.",
+        "Revisit one workbook page and add a concrete example from your own practice. Write down any question the example brings up.",
+        "If a practice seems too involved to do independently, find out what preparation it requires and what an experienced facilitator could help you learn."
+       ]
+      },
+      {
+       "t": "p",
+       "x": "If you have several ideas, pick one and write down the kind of help it calls for. You might need another try on your own, a question for tutoring, or more time learning from someone experienced. Use the planner in the next lesson to give that choice a place in your week."
+      },
+      {
+       "t": "p",
+       "x": "**Video length:** 15.8 minutes long",
+       "video": true
+      }
+     ]
+    },
+    {
+     "title": "Your Next Steps: A Personal Practice Planner",
+     "blocks": [
+      {
+       "t": "h1",
+       "x": "Your Next Steps: A Personal Practice Planner"
+      },
+      {
+       "t": "p",
+       "x": "This planner is for the next few weeks. Choose something you’d like to continue, something you’re curious enough to explore, and one action that fits the time and energy you currently have. You can give an idea a place on the page without making it a commitment."
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "What I Want to Continue"
+      },
+      {
+       "t": "p",
+       "x": "Think about what you’ve been doing during the workshop and what belonged to your spiritual life beforehand. Pick a practice that feels worth making room for and write down what keeps you coming back to it."
+      },
+      {
+       "t": "table",
+       "head": [
+        "**Practice I Want to Continue**",
+        "**What Makes It Meaningful?**",
+        "**How Could I Make Room for It?**"
+       ],
+       "rows": [
+        [
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         ""
+        ]
+       ]
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "What I Want to Explore"
+      },
+      {
+       "t": "p",
+       "x": "Write down what interests you and what you’d need to learn, check, or ask first. You can put something in this grid simply because you’re curious about it."
+      },
+      {
+       "t": "table",
+       "head": [
+        "**What I’d Like to Explore**",
+        "**What Interests Me?**",
+        "**What Preparation or Support Might I Need?**"
+       ],
+       "rows": [
+        [
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         ""
+        ]
+       ]
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "What’s Manageable Right Now"
+      },
+      {
+       "t": "p",
+       "x": "Choose one or two actions for the coming weeks. Include the time, conditions, or resources that would help you begin, and give yourself room to change the plan."
+      },
+      {
+       "t": "table",
+       "head": [
+        "**My Next Step**",
+        "**When or How Might I Begin?**",
+        "**What Would Make It Accessible?**"
+       ],
+       "rows": [
+        [
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         ""
+        ]
+       ]
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "Reflective Questions for Your Book of Shadows: Making a Plan I Can Use"
+      },
+      {
+       "t": "p",
+       "x": "A plan can look good on paper and still ask too much of a particular week. These questions will help you give it a realistic shape."
+      },
+      {
+       "t": "reflection",
+       "label": "REFLECTION 01",
+       "x": "**Which step am I interested in taking right now?**"
+      },
+      {
+       "t": "reflection",
+       "label": "REFLECTION 02",
+       "x": "**What could I do on a week with less time or energy?**"
+      },
+      {
+       "t": "reflection",
+       "label": "REFLECTION 03",
+       "x": "**When will I review the plan and decide what to change?**"
+      },
+      {
+       "t": "p",
+       "x": "*Take time to pause here. Read over your workbook and respond to one to all of the questions in your Book of Shadows. Pause the video, and press play when you are ready to rejoin.*"
+      },
+      {
+       "t": "p",
+       "x": "**Video length:** 4.9 minutes long",
+       "video": true
+      }
+     ]
+    },
+    {
+     "title": "Psychic Training School: Learning Pathway",
+     "blocks": [
+      {
+       "t": "h1",
+       "x": "Psychic Training School: Learning Pathway"
+      },
+      {
+       "t": "p",
+       "x": "This is the route through the school from where you are in Baby Witch Workshop. Pick a course based on the skill you’d like to practise next, then check the current offering and any prerequisites. When you’re ready for **Ritual Baby**, you’ll bring the opening, closing, and foundational ritual work you’ve learned here. Baby Witch Workshop is required before taking Ritual Baby."
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "Foundation"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "**Baby Witch Workshop.** Opening and closing sacred space, introductory moon work, and foundational ritual practice.",
+        "**Divination Baby.** Pendulums and body pendulums, oracle cards, intuitive perception, ancestor and guide connection, object care, and ethics in divination.",
+        "**Healing Baby.** Hands-on energetic healing, intuition, protection, and working with other people within clear boundaries.",
+        "**DIY Witch Kit.** Making and using magical tools, including candles, wands, Florida water, and ceremonial cloths, with foundational protection and elemental work.",
+        "**Psychic Baby.** Introductory psychic development, intuitive relationships with plants, crystals and animals, and discernment and responsibility in psychic practice.",
+        "**Ritual Baby.** Elemental alchemy and more independent ritual practice."
+       ]
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "Choose by the Skill You Want to Practise"
+      },
+      {
+       "t": "p",
+       "x": "Look at a question you’re still carrying from the workshop. If it’s about organising a ritual and being able to work through it more independently, compare what you learned here with what you’d bring into Ritual Baby. If you want to learn how to work with an oracle deck or a pendulum, look at Divination Baby. If you’re more interested in how your own psychic impressions become familiar to you over time, look at Psychic Baby. There’s room for the same student to be interested in all three. Decide which one gives you the practice you want right now."
+      },
+      {
+       "t": "p",
+       "x": "Skills from this workshop travel into those courses in different ways. A clear beginning and ending can help you tell when you’re doing a practice and when you’re finished. Writing down what you noticed before deciding what it means can help you learn from a divination exercise. If you’re interested in healing work with another person, bring forward what you learned about asking what they want to take part in and changing course if they need a pause."
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "Expansion"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "**Tea Ceremony.** An embodied meditation practice using tea, rhythm, and attention.",
+        "**Reiki Levels 1–3.** Progressive training in reiki practice and energetic awareness.",
+        "**Runes Upright and Runes Reversed.** Rune casting, tools, and interpretation using the system taught in the courses.",
+        "**Speed Tarot.** Developing familiarity with the Major Arcana through upright and reversed meanings."
+       ]
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "Deepen"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "**Tarot x Astro 1–4.** Working through the tarot deck alongside astrology and natal chart interpretation.",
+        "**Tarot x Astro 5: Divination Reader.** Reading for others, consent, client care, spread design, and professional practice.",
+        "**Healing Your Inner Child + Working With Future Self.** Reflective and spiritual practices for exploring earlier experiences, inherited patterns, and future possibilities.",
+        "**Ceremonial Magic.** Bringing tarot and astrology into ritual and ceremonial practice."
+       ]
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "Advanced Psychic Development"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "**Advanced Psychic Development 1.** Psychic perception, boundaries, reading individual fields, and distance practice.",
+        "**Advanced Psychic Development 2.** Reading relationships, groups, and interpersonal dynamics.",
+        "**Advanced Psychic Development 3.** Mediumship, work with animals and deceased animals, and ethics and boundaries around spirit contact.",
+        "**Advanced Psychic Development 4.** Exploring approaches such as scrying, psychometry, and tea leaf reading."
+       ]
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "How Practices Build on One Another"
+      },
+      {
+       "t": "p",
+       "x": "In tea ceremony you can learn what happens to your attention when you have a rhythm to return to. In tarot or runes, you get familiar with symbols over time. When you take on more involved ritual work, you can bring both kinds of attention with you."
+      },
+      {
+       "t": "p",
+       "x": "If you want to read for people, you’ll need time with the system and practice clarifying what a reading is for. You can know a deck well and still want help with that second skill. Choose the course that gives you time to practise it."
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "Make One Decision at a Time"
+      },
+      {
+       "t": "p",
+       "x": "Write down the course you’re considering and finish the sentence “I want to learn how to…” Ask what you already know that would help you begin. That gives you something specific to bring to a conversation about the pathway."
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "Finding the Current Offerings"
+      },
+      {
+       "t": "p",
+       "x": "Check https://www.tarottimeswithheidi.ca/classes-and-workshops for current offerings. If you’d like to talk through course options, use the discovery meeting page at https://www.tarottimeswithheidi.ca/service-page/discovery-meeting-with-heidi."
+      },
+      {
+       "t": "p",
+       "x": "**Video length:** 18.1 minutes long",
+       "video": true
+      }
+     ]
+    },
+    {
+     "title": "Where to Go From Here: A Meditation",
+     "blocks": [
+      {
+       "t": "h1",
+       "x": "Where to Go From Here: A Meditation"
+      },
+      {
+       "t": "p",
+       "x": "Give yourself a few quiet minutes to ask what part of your practice you’d like to give more attention to. Keep a notebook nearby if you want to write as you go. You can work with your eyes open, leave a question blank, or take a break and come back when you have more room for it."
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "Guided Reflection"
+      },
+      {
+       "t": "ol",
+       "start": 1,
+       "items": [
+        "Feel the chair, floor, or whatever is supporting you. If you choose to open sacred space, use the short sequence in the practice reference.",
+        "Bring to mind the question “What part of my practice wants my attention next?” Spend a little time with whatever comes up. You can work with this as spiritual reflection or use it as a journaling question.",
+        "Ask about timing. What would make this appropriate now? What would still need to happen if it belongs six months or several years from now?",
+        "Ask about support. Would this be something you can learn or practise independently? Do you need a teacher, experienced facilitator, or more information before deciding?",
+        "Write down what you noticed. Choose one small action if there’s one that makes sense. If you formally opened space or invited a support, thank and release as appropriate and close before you finish."
+       ]
+      },
+      {
+       "t": "p",
+       "x": "In the recording, I briefly model a personal decision about whether I want to continue working with particular spiritual supports. The part I want you to take into your own reflection is that you can revisit a spiritual relationship and make choices about your boundaries. The recording also includes more advanced spirit work. You can observe that part and keep your own practice focused on the questions above."
+      },
+      {
+       "t": "p",
+       "x": "**Video length:** 10.7 minutes long",
+       "video": true
+      }
+     ]
+    },
+    {
+     "title": "Reflecting on the Meditation",
+     "blocks": [
+      {
+       "t": "h1",
+       "x": "Reflecting on the Meditation"
+      },
+      {
+       "t": "p",
+       "x": "When you finish the meditation, make a little room between remembering what happened and deciding what it means. You might have one clear thought, a physical sensation, or very little to write down. The grids help you work with whatever you remember and give a possible next step some time before you commit to it."
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "What I Noticed"
+      },
+      {
+       "t": "p",
+       "x": "Start with the simplest description you can give. For example, “I kept thinking about working with the moon” gives you something specific to reflect on."
+      },
+      {
+       "t": "table",
+       "head": [
+        "**What I Noticed**",
+        "**How I’d Describe It Before Interpreting It**"
+       ],
+       "rows": [
+        [
+         "",
+         ""
+        ],
+        [
+         "",
+         ""
+        ],
+        [
+         "",
+         ""
+        ],
+        [
+         "",
+         ""
+        ]
+       ]
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "What It Might Mean"
+      },
+      {
+       "t": "p",
+       "x": "Allow room for more than one explanation. If you already had a strong interest in a particular practice, include that context when you think about why it might have come up."
+      },
+      {
+       "t": "table",
+       "head": [
+        "**Experience or Impression**",
+        "**What Meaning Might I Give It?**",
+        "**What Questions Do I Still Have?**"
+       ],
+       "rows": [
+        [
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         ""
+        ]
+       ]
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "What I Might Do Next"
+      },
+      {
+       "t": "p",
+       "x": "Choose an action that makes sense with the information and support you have. Waiting, reading more, and talking through a question with an appropriate person are all options."
+      },
+      {
+       "t": "table",
+       "head": [
+        "**Possible Next Step**",
+        "**Timing or Preparation**",
+        "**Support That Might Help**"
+       ],
+       "rows": [
+        [
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         ""
+        ]
+       ]
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "Reflective Questions for Your Book of Shadows: Giving an Impression Some Time"
+      },
+      {
+       "t": "p",
+       "x": "Sometimes something feels clear during a meditation and looks different when you read your notes later. These questions let you consider what still matters once you have a bit of distance."
+      },
+      {
+       "t": "reflection",
+       "label": "REFLECTION 01",
+       "x": "**What impression or question would I like to revisit?**"
+      },
+      {
+       "t": "reflection",
+       "label": "REFLECTION 02",
+       "x": "**What other information would help me decide whether to act?**"
+      },
+      {
+       "t": "reflection",
+       "label": "REFLECTION 03",
+       "x": "**What’s one manageable thing I can do while I’m still thinking about it?**"
+      },
+      {
+       "t": "p",
+       "x": "*Take time to pause here. Read over your workbook and respond to one to all of the questions in your Book of Shadows. Pause the video, and press play when you are ready to rejoin.*"
+      },
+      {
+       "t": "p",
+       "x": "**Video length:** 3.9 minutes long",
+       "video": true
+      }
+     ]
+    },
+    {
+     "title": "Bringing Your Baby Witch Journey Together",
+     "blocks": [
+      {
+       "t": "h1",
+       "x": "Bringing Your Baby Witch Journey Together"
+      },
+      {
+       "t": "p",
+       "x": "Go back to the first notes you made about why you came here. Is there something you thought you’d care about that turned out to matter less, or something you didn’t expect to get interested in? Read your first question again and see what you’d ask now. That gives you a way to notice what you’ve learned in your own words."
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "Reflective Questions for Your Book of Shadows: What I’m Taking With Me"
+      },
+      {
+       "t": "p",
+       "x": "Compare your early questions with the questions you’re asking now. You can use your responses to mark what’s changed and leave yourself a short note to come back to later."
+      },
+      {
+       "t": "reflection",
+       "label": "REFLECTION 01",
+       "x": "**What do I do or think about differently now?** Where did I first notice that change?"
+      },
+      {
+       "t": "reflection",
+       "label": "REFLECTION 02",
+       "x": "**What boundary or responsibility am I taking seriously in a new way?**"
+      },
+      {
+       "t": "reflection",
+       "label": "REFLECTION 03",
+       "x": "**What part of my practice deserves more time before I add anything to it?**"
+      },
+      {
+       "t": "reflection",
+       "label": "REFLECTION 04",
+       "x": "**What would I like to remember from this workshop six months from now?**"
+      },
+      {
+       "t": "p",
+       "x": "*Take time to pause here. Read over your workbook and respond to one to all of the questions in your Book of Shadows. Pause the video, and press play when you are ready to rejoin.*"
+      },
+      {
+       "t": "hr"
+      },
+      {
+       "t": "h2",
+       "x": "A Final Thank You"
+      },
+      {
+       "t": "p",
+       "x": "Thank you for spending this time with me and for taking your questions seriously. I appreciate the care it takes to try something unfamiliar, think about what you experienced, and decide for yourself what belongs in your practice. I’m glad we got to do some of that learning together."
+      },
+      {
+       "t": "p",
+       "x": "**Video length:** 7.9 minutes long",
+       "video": true
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

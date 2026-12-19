@@ -4,7 +4,10 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const inl = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+const inl = (s) => esc(s)
+  .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+  .replace(/(^|[^*\w])\*(?!\s)([^*]+?)\*(?!\w)/g, '$1<em>$2</em>')
+  .replace(/https?:\/\/[^\s<]+[^\s<.,;:)]/g, (u) => `<a href="${u}" target="_blank" rel="noopener">${u}</a>`);
 const IMG = '/workbooks/assets/img/';
 const fill = (id, cls = 'grow') => `<div class="fill ${cls}" contenteditable="true" spellcheck="true" data-k="${id}" role="textbox" aria-label="Write here"></div>`;
 const unitOf = (run) => { const m = /UNIT (\d+)/.exec(run || ''); return m ? m[1] : '1'; };
@@ -12,7 +15,22 @@ function lessonRun(run, first) {
   const parts = run.split('·').map((x) => x.trim());
   return `<header class="run${first ? ' first' : ''}"><span>${esc(parts[0])}</span><b>${esc(parts.slice(1).join(' · ').toLowerCase())}</b></header>`;
 }
-function page(c, p, seen) {
+// one content block as HTML (shared by the builder and paginate.mjs)
+export function blockHtml(b, n, many, i = 0) {
+  if (b.t === 'h1') return `<h1 class="t">${esc(b.x.toLowerCase())}</h1><i class="under"></i>`;
+  if (b.t === 'h2') return `<h2>${esc(b.x)}</h2>`;
+  if (b.t === 'hr') return '<hr>';
+  if (b.t === 'p') return `<p>${inl(b.x)}</p>`;
+  if (b.t === 'ul') return '<ul>' + b.items.map((x) => `<li>${inl(x)}</li>`).join('') + '</ul>';
+  if (b.t === 'ol') return `<ol class="num"${b.start > 1 ? ` start="${b.start}" style="counter-reset:n ${b.start - 1}"` : ''}>` + b.items.map((x) => `<li>${inl(x)}</li>`).join('') + '</ol>';
+  if (b.t === 'table') {
+    const cell = (x, r, k) => (x ? `<td>${inl(x)}</td>` : `<td class="cellfill" contenteditable="true" spellcheck="true" data-k="t${n}-${i}-${r}-${k}" role="textbox" aria-label="Write here"></td>`);
+    return `<table class="grid cols${b.head.length}"><thead><tr>${b.head.map((x) => `<th>${inl(x)}</th>`).join('')}</tr></thead><tbody>${b.rows.map((row, r) => `<tr>${row.map((x, k) => cell(x, r, k)).join('')}</tr>`).join('')}</tbody></table>`;
+  }
+  if (b.t === 'reflection') return `<div class="refl"><span class="rl">${esc(b.label.toLowerCase())}</span><p>${inl(b.x)}</p>${fill('r' + n + b.label.replace(/\W/g, ''), many ? 'short tight' : 'short')}</div>`;
+  throw new Error('unknown block ' + b.t);
+}
+export function page(c, p, seen) {
   const n = p.n, num = String(n).padStart(2, '0');
   const foot = `<footer><span>Tarot Times with Heidi · ${esc(c.course)}</span><b>${num}</b></footer>`;
   if (p.type === 'cover')
@@ -33,14 +51,7 @@ function page(c, p, seen) {
   const first = !seen.has(p.run); seen.add(p.run);
   let h = '';
   const many = p.blocks.filter((b) => b.t === 'reflection').length >= 5;
-  for (const b of p.blocks) {
-    if (b.t === 'h1') h += `<h1 class="t">${esc(b.x.toLowerCase())}</h1><i class="under"></i>`;
-    else if (b.t === 'h2') h += `<h2>${esc(b.x)}</h2>`;
-    else if (b.t === 'hr') h += '<hr>';
-    else if (b.t === 'p') h += `<p>${inl(b.x)}</p>`;
-    else if (b.t === 'ul') h += '<ul>' + b.items.map((x) => `<li>${inl(x)}</li>`).join('') + '</ul>';
-    else if (b.t === 'reflection') h += `<div class="refl"><span class="rl">${esc(b.label.toLowerCase())}</span><p>${inl(b.x)}</p>${fill('r' + n + b.label.replace(/\W/g, ''), many ? 'short tight' : 'short')}</div>`;
-  }
+  p.blocks.forEach((b, i) => { h += blockHtml(b, n, many, i); });
   if (p.fill) h += fill('lesson' + n);
   return `<section class="sheet${p.blank ? ' blank' : ''}" id="p${n}" data-n="${n}" data-unit="${u}">${lessonRun(p.run, first)}<div class="body">${h}</div>${foot}</section>`;
 }
@@ -99,7 +110,7 @@ function build(slug) {
 <meta name="theme-color" content="#fbf9f6">
 <link rel="stylesheet" href="/workbooks/assets/workbook.css">
 </head>
-<body data-slug="${slug}" data-pages="${N}">
+<body data-slug="${slug}" data-pages="${N}"${c.justify ? ' class="just"' : ''}>
 <a class="skip" href="#stage">skip to the workbook</a>
 <header class="bar" role="banner">
   <button class="ico" id="tocbtn" aria-label="Contents" aria-expanded="false" aria-controls="toc" title="Contents (i)">${ico('menu')}</button>
@@ -154,4 +165,7 @@ ${sheets}
   writeFileSync(join(HERE, slug, 'index.html'), html);
   console.log('built', slug, c.pages.length, 'pages');
 }
-for (const d of readdirSync(HERE)) if (existsSync(join(HERE, d, 'content.json'))) build(d);
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const only = process.argv[2];
+  for (const d of readdirSync(HERE)) if ((!only || only === d) && existsSync(join(HERE, d, 'content.json'))) build(d);
+}
