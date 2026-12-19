@@ -414,6 +414,21 @@
   $('status').addEventListener('click', function () { if (matchMedia('(max-width:760px)').matches) setToc(true, false); });
   if (WB.isPaged() && !store.get('swiped', false)) setTimeout(function () { if (!$('toast').hidden) return; toast('swipe left or right to turn the page', null, 4500); store.set('swiped', true); }, 1200);
 
+
+  /* ---------- download pdf: a short how-to first, then the print box ---------- */
+  var ph = $('printhelp');
+  function doPrint() { sheets.forEach(function (s) { s.classList.add('on'); }); setTimeout(function () { window.print(); }, 60); }
+  if (ph) {
+    $('pdf').onclick = function () {
+      if (store.get('phskip', false) || !ph.showModal) return doPrint();
+      ph.showModal();
+    };
+    ph.addEventListener('close', function () {
+      if ($('phskip').checked) store.set('phskip', true);
+      if (ph.returnValue === 'go') doPrint();
+    });
+  }
+
   /* ---------- start: first paint + welcome back ---------- */
   update(WB.isRead() ? [1] : WB.pages());
   var last = store.get('last', 1), hash = parseInt((location.hash || '').replace(/\D/g, ''), 10);

@@ -71,14 +71,10 @@
     {
      "t": "p",
      "x": "Use the **Book of Shadows** you set up in PTS Intro, or keep these exercises in an ordinary notebook or a document you can return to. In this workshop, use it to keep track of your opening and closing sequence, your ritual plans, and what changes as you practise. The workbook exercises can be done on their own. If you use the videos, pause at the reflection prompts and come back when you’re ready."
-    }
-   ],
-   "n": 4
-  },
-  {
-   "type": "lesson",
-   "run": "BABY WITCH WORKSHOP · UNIT 1 · LESSON 01",
-   "blocks": [
+    },
+    {
+     "t": "hr"
+    },
     {
      "t": "h2",
      "x": "Reflective Questions for Your Book of Shadows: Beginning With Curiosity"
@@ -91,7 +87,14 @@
      "t": "reflection",
      "label": "REFLECTION 01",
      "x": "**What brought me to Baby Witch Workshop?** Was it a question, an experience, a practice, or something else?"
-    },
+    }
+   ],
+   "n": 4
+  },
+  {
+   "type": "lesson",
+   "run": "BABY WITCH WORKSHOP · UNIT 1 · LESSON 01",
+   "blocks": [
     {
      "t": "reflection",
      "label": "REFLECTION 02",
@@ -289,14 +292,7 @@
      "t": "reflection",
      "label": "REFLECTION 02",
      "x": "**Where do I have some familiarity but still need instruction?**"
-    }
-   ],
-   "n": 11
-  },
-  {
-   "type": "lesson",
-   "run": "BABY WITCH WORKSHOP · UNIT 2 · LESSON 01",
-   "blocks": [
+    },
     {
      "t": "reflection",
      "label": "REFLECTION 03",
@@ -313,6 +309,14 @@
     }
    ],
    "fill": true,
+   "n": 11
+  },
+  {
+   "type": "lesson",
+   "run": "BABY WITCH WORKSHOP · UNIT 2 · LESSON 01",
+   "blocks": [],
+   "fill": true,
+   "blank": true,
    "n": 12
   },
   {
@@ -488,7 +492,8 @@
      "start": 1,
      "items": [
       "Begin with a practice you already know how to end. You might spend time noticing the moon or rehearse a complete opening and closing from the practice reference.",
-      "When you’re ready to explore a new support, keep the familiar structure and introduce one relationship you’re prepared and permitted to work with. Name the purpose in ordinary language and give yourself a few quiet minutes to observe."
+      "When you’re ready to explore a new support, keep the familiar structure and introduce one relationship you’re prepared and permitted to work with. Name the purpose in ordinary language and give yourself a few quiet minutes to observe.",
+      "Write down what you noticed, when you noticed it, and what else was happening. Include ordinary sessions too. Those are part of how you learn what’s familiar."
      ]
     }
    ],
@@ -500,9 +505,8 @@
    "blocks": [
     {
      "t": "ol",
-     "start": 3,
+     "start": 4,
      "items": [
-      "Write down what you noticed, when you noticed it, and what else was happening. Include ordinary sessions too. Those are part of how you learn what’s familiar.",
       "Revisit the same practice before changing it. After several sessions, you may notice something recurring or find that it changes with the room, your expectations, or how much attention you have that day.",
       "Explore familiar supports together when you have a reason to do that. If you later practise with a partner, start with someone you can question, disagree with, and ask to pause."
      ]
@@ -678,7 +682,8 @@
      "items": [
       "Pause the activity and make room for the person to tell you what they need. If there’s a physical hazard or an urgent health concern, attend to it and get appropriate help.",
       "Offer a practical choice. Someone might want a quieter seat, to leave on their own, or to have a person they choose go with them. Give them space to decide how much they want to explain.",
-      "If you’re facilitating, let the group know whether you’re taking a break or finishing. When it’s practical to do so, a brief thank-you and closing can be enough to end the ritual."
+      "If you’re facilitating, let the group know whether you’re taking a break or finishing. When it’s practical to do so, a brief thank-you and closing can be enough to end the ritual.",
+      "Afterwards, ask what needs to change before you run the activity again. Protect people’s privacy when you discuss what happened."
      ]
     }
    ],
@@ -688,13 +693,6 @@
    "type": "lesson",
    "run": "BABY WITCH WORKSHOP · UNIT 2 · LESSON 05",
    "blocks": [
-    {
-     "t": "ol",
-     "start": 4,
-     "items": [
-      "Afterwards, ask what needs to change before you run the activity again. Protect people’s privacy when you discuss what happened."
-     ]
-    },
     {
      "t": "p",
      "x": "If someone gets dizzy, for example, pause and respond to how they’re feeling. Heat, smoke, standing for a long time, and health concerns all deserve practical attention. Any spiritual meaning can be considered later if the person wants to talk about it."
@@ -734,14 +732,10 @@
     {
      "t": "p",
      "x": "Choose a real or imagined ritual and write down its purpose, what participants are agreeing to, and who will handle a practical problem. Add one sentence you can use to pause the work, and decide what you’ll do if the plan changes. If you’re alone, include the signs that tell you to stop for the day and how you’ll put away materials. For candle guidance, see the National Fire Protection Association at https://www.nfpa.org/education-and-research/home-fire-safety/candles."
-    }
-   ],
-   "n": 22
-  },
-  {
-   "type": "lesson",
-   "run": "BABY WITCH WORKSHOP · UNIT 2 · LESSON 05",
-   "blocks": [
+    },
+    {
+     "t": "hr"
+    },
     {
      "t": "h2",
      "x": "Reflective Questions for Your Book of Shadows: Practising the Decision to Stop"
@@ -754,7 +748,14 @@
      "t": "reflection",
      "label": "REFLECTION 01",
      "x": "**What could I say if I needed to stop?** Choose a signal you could use if speaking were difficult."
-    },
+    }
+   ],
+   "n": 22
+  },
+  {
+   "type": "lesson",
+   "run": "BABY WITCH WORKSHOP · UNIT 2 · LESSON 05",
+   "blocks": [
     {
      "t": "reflection",
      "label": "REFLECTION 02",
@@ -1008,14 +1009,7 @@
     {
      "t": "p",
      "x": "*Take time to pause here. Read over your workbook and respond to one to all of the questions in your Book of Shadows. Pause the video, and press play when you are ready to rejoin.*"
-    }
-   ],
-   "n": 30
-  },
-  {
-   "type": "lesson",
-   "run": "BABY WITCH WORKSHOP · UNIT 3 · LESSON 01",
-   "blocks": [
+    },
     {
      "t": "p",
      "x": "**Video length:** 7.0 minutes long",
@@ -1023,6 +1017,14 @@
     }
    ],
    "fill": true,
+   "n": 30
+  },
+  {
+   "type": "lesson",
+   "run": "BABY WITCH WORKSHOP · UNIT 3 · LESSON 01",
+   "blocks": [],
+   "fill": true,
+   "blank": true,
    "n": 31
   },
   {
@@ -1229,6 +1231,17 @@
     {
      "t": "p",
      "x": "Before you open, say the plan out loud or write it in a few lines. You might write, “I’m going to open space, spend five minutes writing about what I finished, then close.” If you realize you’ve included three activities, ask which one matters to the purpose and how long you want to spend with it. Give the closing its own time in the plan."
+    },
+    {
+     "t": "hr"
+    },
+    {
+     "t": "h2",
+     "x": "When Sacred Space Is Something You Notice"
+    },
+    {
+     "t": "p",
+     "x": "Sometimes I deliberately open space by speaking or moving through the directions. I describe this as a **yang** approach because I’m actively choosing the transition. Other times, I notice I’ve already entered a kind of sacred attention while cleaning, working with herbs, or having a deep conversation. I describe that as **yin**, something I notice myself moving into. These are the words I’m using to describe my experience here."
     }
    ],
    "n": 37
@@ -1237,14 +1250,6 @@
    "type": "lesson",
    "run": "BABY WITCH WORKSHOP · UNIT 3 · LESSON 04",
    "blocks": [
-    {
-     "t": "h2",
-     "x": "When Sacred Space Is Something You Notice"
-    },
-    {
-     "t": "p",
-     "x": "Sometimes I deliberately open space by speaking or moving through the directions. I describe this as a **yang** approach because I’m actively choosing the transition. Other times, I notice I’ve already entered a kind of sacred attention while cleaning, working with herbs, or having a deep conversation. I describe that as **yin**, something I notice myself moving into. These are the words I’m using to describe my experience here."
-    },
     {
      "t": "p",
      "x": "You might notice the shift only after you’ve stopped what you were doing. If you want a clear transition, pause, acknowledge what you’ve been doing, and choose an ending. When you’ve formally invited directions or additional supports, finish with the appropriate thanks and close. When you’re unsure what left you feeling unsettled, it’s fine to drink some water, get some air, or write down what happened and revisit your interpretation later."
@@ -1274,14 +1279,10 @@
     {
      "t": "p",
      "x": "Afterwards, make a note about the plan. “I wanted more time for the last sentence” gives you something you can change next time. “My ritual was a disaster” gives you very little to work with. Think about what actually happened from beginning to end and what you’d like to be easier the next time you try it."
-    }
-   ],
-   "n": 38
-  },
-  {
-   "type": "lesson",
-   "run": "BABY WITCH WORKSHOP · UNIT 3 · LESSON 04",
-   "blocks": [
+    },
+    {
+     "t": "hr"
+    },
     {
      "t": "h2",
      "x": "Reflective Questions for Your Book of Shadows: Giving Your Ritual a Clear Shape"
@@ -1299,7 +1300,14 @@
      "t": "reflection",
      "label": "REFLECTION 02",
      "x": "**What activity would fit that purpose?** Give yourself an idea you could finish in one sitting."
-    },
+    }
+   ],
+   "n": 38
+  },
+  {
+   "type": "lesson",
+   "run": "BABY WITCH WORKSHOP · UNIT 3 · LESSON 04",
+   "blocks": [
     {
      "t": "reflection",
      "label": "REFLECTION 03",
@@ -1476,6 +1484,10 @@
     {
      "t": "p",
      "x": "Listen for two kinds of thanks near the end. We acknowledge the supports invited for the work and then thank the directions for holding the space. Jijii can make the words personal while still giving the ritual an ending. Notice what we do with the first few minutes afterwards, too. There’s a chance to talk about what happened and return to ordinary things, like having some water or something to eat."
+    },
+    {
+     "t": "p",
+     "x": "If you want to learn from the example over a few days, begin with a short note on the day of the ritual. Write what you chose and which words felt honest. Later, you might notice a concrete change, like catching yourself before you put the drawing supplies away because you think you need more time. You might also notice that nothing has changed yet or that there’s something else you want to understand. A follow-up note gives you a place to record any of those possibilities."
     }
    ],
    "n": 44
@@ -1484,10 +1496,6 @@
    "type": "lesson",
    "run": "BABY WITCH WORKSHOP · UNIT 3 · LESSON 06",
    "blocks": [
-    {
-     "t": "p",
-     "x": "If you want to learn from the example over a few days, begin with a short note on the day of the ritual. Write what you chose and which words felt honest. Later, you might notice a concrete change, like catching yourself before you put the drawing supplies away because you think you need more time. You might also notice that nothing has changed yet or that there’s something else you want to understand. A follow-up note gives you a place to record any of those possibilities."
-    },
     {
      "t": "p",
      "x": "If you decide to use the waning moon more than once, come back to the same question on another evening. You could notice how it feels when you say your phrase a second time or whether you’ve thought of an ordinary action you want to take. Remember what the moon phase was doing for this ritual. It offered a time and an image for release. You still get to decide what you’re ready to do and what you want to leave for another day."
@@ -1523,14 +1531,7 @@
      "t": "reflection",
      "label": "REFLECTION 02",
      "x": "**What would I say if a suggested phrase felt too big or didn’t fit?** Try wording you’d be comfortable saying."
-    }
-   ],
-   "n": 45
-  },
-  {
-   "type": "lesson",
-   "run": "BABY WITCH WORKSHOP · UNIT 3 · LESSON 06",
-   "blocks": [
+    },
     {
      "t": "reflection",
      "label": "REFLECTION 03",
@@ -1547,6 +1548,14 @@
     }
    ],
    "fill": true,
+   "n": 45
+  },
+  {
+   "type": "lesson",
+   "run": "BABY WITCH WORKSHOP · UNIT 3 · LESSON 06",
+   "blocks": [],
+   "fill": true,
+   "blank": true,
    "n": 46
   },
   {
@@ -1601,6 +1610,10 @@
     {
      "t": "p",
      "x": "In the session, there’s a point when we could work with several tools and Sarah already has ideas about how to use them. We pick one focus so Sarah can give attention to the step we’re doing. You can apply this to any shared practice where someone is learning. Explain the next action, give time to try it, and let the person tell you when they’re ready. If they ask a question, answer the one they asked before adding another instruction."
+    },
+    {
+     "t": "p",
+     "x": "For example, “Find a way of sitting or standing that works for you” is one instruction. “Tell me when you’re ready to greet the first direction” is an invitation to stay with the first step for as long as they need. If you say those things in one long rush and then immediately start naming directions, the person may still be trying to get comfortable while you’re three steps ahead. Give the transition a moment to happen."
     }
    ],
    "n": 47
@@ -1609,10 +1622,6 @@
    "type": "lesson",
    "run": "BABY WITCH WORKSHOP · UNIT 3 · LESSON 07",
    "blocks": [
-    {
-     "t": "p",
-     "x": "For example, “Find a way of sitting or standing that works for you” is one instruction. “Tell me when you’re ready to greet the first direction” is an invitation to stay with the first step for as long as they need. If you say those things in one long rush and then immediately start naming directions, the person may still be trying to get comfortable while you’re three steps ahead. Give the transition a moment to happen."
-    },
     {
      "t": "p",
      "x": "Sarah can move or shift the camera and still be part of the session. If you’re guiding practice online, make that choice explicit. You might say, “You can move while you listen. If I need to see what we’re doing for this part, I’ll tell you before we get to it.” Then think about whether seeing the action is actually necessary for the exercise. A student who listens while moving may have more attention available for the words."
@@ -1657,6 +1666,10 @@
     {
      "t": "p",
      "x": "A longer session gives somebody time to ask questions they might have held back at the beginning. In this example, we can go into a conversation and then come back to the thing Sarah wanted to work through. At one point we literally return to the question list. You can do that kindly and plainly. “I’m going to bring us back to the question you had about what you can practise at home. Do you still want to look at that?” lets the person know what you’re doing and gives them the choice to change the plan."
+    },
+    {
+     "t": "p",
+     "x": "It helps to know what each person is holding. In a shared ritual, one person might keep track of the sequence while the other has time to pay attention to what they want to say or do. If you’re guiding, say when you’re about to move on. If your partner asks for a minute, you can keep your place in the sequence without asking them to hurry. That’s part of how the structure makes space for somebody else’s participation."
     }
    ],
    "n": 48
@@ -1665,10 +1678,6 @@
    "type": "lesson",
    "run": "BABY WITCH WORKSHOP · UNIT 3 · LESSON 07",
    "blocks": [
-    {
-     "t": "p",
-     "x": "It helps to know what each person is holding. In a shared ritual, one person might keep track of the sequence while the other has time to pay attention to what they want to say or do. If you’re guiding, say when you’re about to move on. If your partner asks for a minute, you can keep your place in the sequence without asking them to hurry. That’s part of how the structure makes space for somebody else’s participation."
-    },
     {
      "t": "p",
      "x": "For a short rehearsal, give yourself one interruption to work with. Imagine the person wants to stand up or stops to ask what a word means. Decide how you’d acknowledge the request, say where you are, and give them the next choice. Keep the question small. “We’ve greeted East. Would you like to take a moment before we move on?” gives you both something specific to return to."
@@ -1713,6 +1722,17 @@
     {
      "t": "p",
      "x": "Later in the session, I announce the change into devocation and offer Sarah room to add to the thanks. We close the shared space and then mark a separate opening. Notice those as two decisions. Practising a clear close gives you a chance to ask whether you want to begin something else or whether you’re finished for the day."
+    },
+    {
+     "t": "hr"
+    },
+    {
+     "t": "h2",
+     "x": "Rehearse the Transition With Ordinary Words"
+    },
+    {
+     "t": "p",
+     "x": "Try the ending out loud or write it as a short script. You might say, “I’m going to start thanking the supports we invited. You’re welcome to add something or just listen.” After that you can say, “Now I’m going to thank the directions and close the space we opened together.” If you’re practising alone, those two lines can help you keep track of which part you’re doing. If you’re together, the announcement lets the other person know what’s happening and when they can take part."
     }
    ],
    "n": 49
@@ -1721,14 +1741,6 @@
    "type": "lesson",
    "run": "BABY WITCH WORKSHOP · UNIT 3 · LESSON 07",
    "blocks": [
-    {
-     "t": "h2",
-     "x": "Rehearse the Transition With Ordinary Words"
-    },
-    {
-     "t": "p",
-     "x": "Try the ending out loud or write it as a short script. You might say, “I’m going to start thanking the supports we invited. You’re welcome to add something or just listen.” After that you can say, “Now I’m going to thank the directions and close the space we opened together.” If you’re practising alone, those two lines can help you keep track of which part you’re doing. If you’re together, the announcement lets the other person know what’s happening and when they can take part."
-    },
     {
      "t": "p",
      "x": "In the example, closing the shared space and reopening are two distinct actions. That gives you something practical to consider about how to end a session. Finish the work you agreed to do and give everyone a moment. If another practice is being considered, make it a new decision. You can also end with a quiet moment and a simple check about what the person wants to do next."
@@ -1770,6 +1782,17 @@
     {
      "t": "p",
      "x": "Read those entries back and pick one skill to practise. You could ask a friend if they’d like to rehearse a few lines with you, or you could do it alone and notice where you want to slow down. Keep the rehearsal simple enough that you can tell whether changing one thing helped."
+    },
+    {
+     "t": "hr"
+    },
+    {
+     "t": "h2",
+     "x": "Decide What You Can Practise on Your Own"
+    },
+    {
+     "t": "p",
+     "x": "There’s a difference between replaying a session and choosing one skill to rehearse. Look at a part you’re drawn to and ask what conditions made it possible. In this session there are two people who can talk about what’s happening and adjust the pace together. If you’re doing a practice on your own, you might want to begin with a line for welcoming a direction, an image you’ve chosen, or a way of keeping track of the close. Give yourself one thing you have enough time and familiarity to try."
     }
    ],
    "n": 50
@@ -1778,14 +1801,6 @@
    "type": "lesson",
    "run": "BABY WITCH WORKSHOP · UNIT 3 · LESSON 07",
    "blocks": [
-    {
-     "t": "h2",
-     "x": "Decide What You Can Practise on Your Own"
-    },
-    {
-     "t": "p",
-     "x": "There’s a difference between replaying a session and choosing one skill to rehearse. Look at a part you’re drawn to and ask what conditions made it possible. In this session there are two people who can talk about what’s happening and adjust the pace together. If you’re doing a practice on your own, you might want to begin with a line for welcoming a direction, an image you’ve chosen, or a way of keeping track of the close. Give yourself one thing you have enough time and familiarity to try."
-    },
     {
      "t": "p",
      "x": "If what interests you is a conversation about someone else’s experience, you can practise how you ask a question without asking anybody to share private material. Use an ordinary example. Ask a partner what helped them remember a set of instructions, and wait for their answer before offering your own explanation. If you’re alone, write two ways you could ask the same question and see which one leaves more room for an answer you didn’t expect. That’s a skill you can carry into a shared ritual later."
@@ -2198,14 +2213,7 @@
      "t": "reflection",
      "label": "REFLECTION 02",
      "x": "**Where did I want to change the wording or pacing?**"
-    }
-   ],
-   "n": 61
-  },
-  {
-   "type": "lesson",
-   "run": "BABY WITCH WORKSHOP · UNIT 3 · LESSON 11",
-   "blocks": [
+    },
     {
      "t": "reflection",
      "label": "REFLECTION 03",
@@ -2222,6 +2230,14 @@
     }
    ],
    "fill": true,
+   "n": 61
+  },
+  {
+   "type": "lesson",
+   "run": "BABY WITCH WORKSHOP · UNIT 3 · LESSON 11",
+   "blocks": [],
+   "fill": true,
+   "blank": true,
    "n": 62
   },
   {
@@ -2452,14 +2468,7 @@
       "Revisit one workbook page and add a concrete example from your own practice. Write down any question the example brings up.",
       "If a practice seems too involved to do independently, find out what preparation it requires and what an experienced facilitator could help you learn."
      ]
-    }
-   ],
-   "n": 69
-  },
-  {
-   "type": "lesson",
-   "run": "BABY WITCH WORKSHOP · UNIT 4 · LESSON 02",
-   "blocks": [
+    },
     {
      "t": "p",
      "x": "If you have several ideas, pick one and write down the kind of help it calls for. You might need another try on your own, a question for tutoring, or more time learning from someone experienced. Use the planner in the next lesson to give that choice a place in your week."
@@ -2471,6 +2480,14 @@
     }
    ],
    "fill": true,
+   "n": 69
+  },
+  {
+   "type": "lesson",
+   "run": "BABY WITCH WORKSHOP · UNIT 4 · LESSON 02",
+   "blocks": [],
+   "fill": true,
+   "blank": true,
    "n": 70
   },
   {
@@ -2709,7 +2726,9 @@
      "t": "ul",
      "items": [
       "**Tea Ceremony.** An embodied meditation practice using tea, rhythm, and attention.",
-      "**Reiki Levels 1–3.** Progressive training in reiki practice and energetic awareness."
+      "**Reiki Levels 1–3.** Progressive training in reiki practice and energetic awareness.",
+      "**Runes Upright and Runes Reversed.** Rune casting, tools, and interpretation using the system taught in the courses.",
+      "**Speed Tarot.** Developing familiarity with the Major Arcana through upright and reversed meanings."
      ]
     }
    ],
@@ -2719,16 +2738,6 @@
    "type": "lesson",
    "run": "BABY WITCH WORKSHOP · UNIT 4 · LESSON 04",
    "blocks": [
-    {
-     "t": "ul",
-     "items": [
-      "**Runes Upright and Runes Reversed.** Rune casting, tools, and interpretation using the system taught in the courses.",
-      "**Speed Tarot.** Developing familiarity with the Major Arcana through upright and reversed meanings."
-     ]
-    },
-    {
-     "t": "hr"
-    },
     {
      "t": "h2",
      "x": "Deepen"
@@ -2784,14 +2793,10 @@
     {
      "t": "p",
      "x": "Write down the course you’re considering and finish the sentence “I want to learn how to…” Ask what you already know that would help you begin. That gives you something specific to bring to a conversation about the pathway."
-    }
-   ],
-   "n": 76
-  },
-  {
-   "type": "lesson",
-   "run": "BABY WITCH WORKSHOP · UNIT 4 · LESSON 04",
-   "blocks": [
+    },
+    {
+     "t": "hr"
+    },
     {
      "t": "h2",
      "x": "Finding the Current Offerings"
@@ -2807,6 +2812,14 @@
     }
    ],
    "fill": true,
+   "n": 76
+  },
+  {
+   "type": "lesson",
+   "run": "BABY WITCH WORKSHOP · UNIT 4 · LESSON 04",
+   "blocks": [],
+   "fill": true,
+   "blank": true,
    "n": 77
   },
   {
@@ -3096,14 +3109,7 @@
      "t": "reflection",
      "label": "REFLECTION 03",
      "x": "**What part of my practice deserves more time before I add anything to it?**"
-    }
-   ],
-   "n": 85
-  },
-  {
-   "type": "lesson",
-   "run": "BABY WITCH WORKSHOP · UNIT 4 · LESSON 07",
-   "blocks": [
+    },
     {
      "t": "reflection",
      "label": "REFLECTION 04",
@@ -3112,10 +3118,14 @@
     {
      "t": "p",
      "x": "*Take time to pause here. Read over your workbook and respond to one to all of the questions in your Book of Shadows. Pause the video, and press play when you are ready to rejoin.*"
-    },
-    {
-     "t": "hr"
-    },
+    }
+   ],
+   "n": 85
+  },
+  {
+   "type": "lesson",
+   "run": "BABY WITCH WORKSHOP · UNIT 4 · LESSON 07",
+   "blocks": [
     {
      "t": "h2",
      "x": "A Final Thank You"
