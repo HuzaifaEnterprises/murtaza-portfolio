@@ -62,7 +62,7 @@ footer{text-align:center;font-size:13px;opacity:.7;margin-top:30px}
 <img src="/TTWH-Playbook/img/logo.png" alt="">
 <span class="t">ttwh workbook playbook</span>
 <nav>
-<a href="/TTWH-Playbook">Master playbook</a><a href="#rules">Heidi's rules</a><a href="#added">Added rules</a><a href="#build">Doc to page</a><a href="#decisions">Decisions</a><a href="#built">Built</a><a href="#open">Open</a><a href="#log">Log</a>
+<a href="/TTWH-Playbook">Master playbook</a><a href="#rules">Heidi's rules</a><a href="#added">Added rules</a><a href="#build">Doc to page</a><a href="#decisions">Decisions</a><a href="#gdoc">Google Doc format</a><a href="#built">Built</a><a href="#open">Open</a><a href="#log">Log</a>
 </nav>
 </header>
 <main>
@@ -142,6 +142,19 @@ footer{text-align:center;font-size:13px;opacity:.7;margin-top:30px}
 </table>
 </section>
 
+<section id="gdoc">
+<h2>4b · google doc format (the "1a pattern")</h2>
+<p>Heidi's notes docs must look exactly like tab <b>1a</b> of the Divination Baby workbook doc (checked and approved by Murtaza, 20 Dec 2026). Every lesson tab follows it:</p>
+<ol class="steps">
+<li>Title: bold Arial 11, a thin grey rule (0.5 pt, #8c8c8c, 4 pt padding) under it, then one blank line</li>
+<li>Body paragraphs: plain, no borders, no space after; bullet lists tight, and a paragraph straight after a list has no gap</li>
+<li>Every section heading (bold, Title Case) and the "Video length" line: one blank line, then a blank line carrying the grey rule, then the heading. So the rule sits above the heading with one blank line each side</li>
+<li>One empty paragraph at the very end of the tab. No stray borders, no extra space after paragraphs</li>
+</ol>
+<p><b>Fixed so far (20 Dec 2026):</b> Divination Baby workbook doc, every lesson tab (1b, 2a to 6d); Baby Witch workshop workbook doc, every lesson tab. Unit title-page tabs were left alone. Text was not changed.</p>
+<p><b>How it was done:</b> an Apps Script with the Docs API service (Docs.Documents.batchUpdate, per tab) classified each paragraph (title, heading, bullet, body, empty), deleted empty paragraphs, then rebuilt the blanks and rules above. It ran once per doc after a dry run. The script was added inside the doc and needs a one-time Allow click from the signed-in TTWH Google account. Keyboard or paint-format editing was too slow and error-prone. Do not use alt shortcuts such as ctrl+alt+c in Docs through automation: they type letters into the text.</p>
+</section>
+
 <section id="built">
 <h2>5 · workbooks built</h2>
 <table>
@@ -155,6 +168,7 @@ footer{text-align:center;font-size:13px;opacity:.7;margin-top:30px}
 <h2>6 · open questions</h2>
 <div class="q"><b>Bold table cells (Baby Witch):</b> in Heidi's doc every cell of the Four Directions table and the moon table is bold, not only the header row. Kept as in the doc for now. Should only the header row (and first column) be bold?</div>
 <div class="q"><b>Advanced Psychic Development 5:</b> added to the Baby Witch pathway by name only; Heidi's description is needed.</div>
+<div class="q"><b>Run-together bullets:</b> in the Divination Baby doc (including 1a) bullet lists show as one bullet with items joined by semicolons ("a;b;c"). Left as is to match 1a. Should each item be its own bullet?</div>
 <div class="q"><b>PTS Intro, Welcome lesson:</b> no video length in the doc.</div>
 </section>
 
@@ -163,6 +177,7 @@ footer{text-align:center;font-size:13px;opacity:.7;margin-top:30px}
 <table>
 <tr><th>Date</th><th>Change</th></tr>
 <tr><td>20 Dec 2026</td><td>Page created from the Baby Witch build: Heidi's rules, added rules, doc-to-page steps, first decisions, built workbooks, open questions</td></tr>
+<tr><td>20 Dec 2026</td><td>Added "Google Doc format" (1a pattern); both Divination Baby and Baby Witch docs reformatted to it</td></tr>
 </table>
 </section>
 <footer>TTWH workbook playbook · kept with the <a href="/TTWH-Playbook">master playbook</a></footer>
