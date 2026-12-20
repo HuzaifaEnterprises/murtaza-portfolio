@@ -150,8 +150,10 @@ footer{text-align:center;font-size:13px;opacity:.7;margin-top:30px}
 <li>Body paragraphs: plain, no borders, no space after; bullet lists tight, and a paragraph straight after a list has no gap</li>
 <li>Every section heading (bold, Title Case) and the "Video length" line: one blank line, then a blank line carrying the grey rule, then the heading. So the rule sits above the heading with one blank line each side</li>
 <li>One empty paragraph at the very end of the tab. No stray borders, no extra space after paragraphs</li>
+<li>Bullet lists: every item is its own bullet. Items that were joined by semicolons without a space ("a;b;c") are split into separate bullets (Murtaza, 20 Dec 2026). Semicolons followed by a space inside a sentence stay</li>
 </ol>
 <p><b>Fixed so far (20 Dec 2026):</b> Divination Baby workbook doc, every lesson tab (1b, 2a to 6d); Baby Witch workshop workbook doc, every lesson tab. Unit title-page tabs were left alone. Text was not changed.</p>
+<p><b>Steps for a new doc:</b> (1) in the doc open Extensions › Apps Script, tick "Show appsscript.json" in Project Settings and add the Docs advanced service (<code>enabledAdvancedServices: Docs v1</code>) to the manifest; (2) paste the script (functions <code>dryRun</code>, <code>runFormat</code>, <code>splitDry</code>, <code>splitRun</code>) and set the doc id; (3) run <code>dryRun</code> and read the execution log: each tab lists T title, H heading, L bullet, P body, E empty; skip unit title-page tabs; (4) Murtaza clicks Allow once on Google's permission screen; (5) run <code>runFormat</code>, then <code>splitRun</code>; (6) check a tab against 1a, then delete the script. Both functions can be run again safely.</p>
 <p><b>How it was done:</b> an Apps Script with the Docs API service (Docs.Documents.batchUpdate, per tab) classified each paragraph (title, heading, bullet, body, empty), deleted empty paragraphs, then rebuilt the blanks and rules above. It ran once per doc after a dry run. The script was added inside the doc and needs a one-time Allow click from the signed-in TTWH Google account. Keyboard or paint-format editing was too slow and error-prone. Do not use alt shortcuts such as ctrl+alt+c in Docs through automation: they type letters into the text.</p>
 </section>
 
@@ -168,7 +170,6 @@ footer{text-align:center;font-size:13px;opacity:.7;margin-top:30px}
 <h2>6 · open questions</h2>
 <div class="q"><b>Bold table cells (Baby Witch):</b> in Heidi's doc every cell of the Four Directions table and the moon table is bold, not only the header row. Kept as in the doc for now. Should only the header row (and first column) be bold?</div>
 <div class="q"><b>Advanced Psychic Development 5:</b> added to the Baby Witch pathway by name only; Heidi's description is needed.</div>
-<div class="q"><b>Run-together bullets:</b> in the Divination Baby doc (including 1a) bullet lists show as one bullet with items joined by semicolons ("a;b;c"). Left as is to match 1a. Should each item be its own bullet?</div>
 <div class="q"><b>PTS Intro, Welcome lesson:</b> no video length in the doc.</div>
 </section>
 
@@ -177,7 +178,7 @@ footer{text-align:center;font-size:13px;opacity:.7;margin-top:30px}
 <table>
 <tr><th>Date</th><th>Change</th></tr>
 <tr><td>20 Dec 2026</td><td>Page created from the Baby Witch build: Heidi's rules, added rules, doc-to-page steps, first decisions, built workbooks, open questions</td></tr>
-<tr><td>20 Dec 2026</td><td>Added "Google Doc format" (1a pattern); both Divination Baby and Baby Witch docs reformatted to it</td></tr>
+<tr><td>20 Dec 2026</td><td>Added "Google Doc format" (1a pattern); both Divination Baby and Baby Witch docs reformatted to it; semicolon-joined bullets split into one bullet each (Divination Baby, 26 tabs)</td></tr>
 </table>
 </section>
 <footer>TTWH workbook playbook · kept with the <a href="/TTWH-Playbook">master playbook</a></footer>
