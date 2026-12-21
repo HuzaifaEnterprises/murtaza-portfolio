@@ -45,7 +45,7 @@ a:focus-visible,button:focus-visible,input:focus-visible+label{outline:3px solid
 .btn svg{width:22px;height:22px}
 
 /* hero: green block, big ink title, soft wave edge, handshake in its dotted circle */
-.hero{position:relative;margin-top:6px;background:var(--green);border-radius:36px 36px 36px 36px;padding:64px 56px 90px;display:grid;grid-template-columns:1.25fr .9fr;gap:24px;align-items:center;overflow:hidden}
+.hero{position:relative;margin-top:6px;background:var(--green);border-radius:36px 36px 0 0;padding:64px 56px 90px;display:grid;grid-template-columns:1.25fr .9fr;gap:24px;align-items:center;overflow:hidden}
 .hero::before{content:"";position:absolute;left:0;right:0;bottom:-1px;height:46px;background:no-repeat bottom/100% 100% url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 46' preserveAspectRatio='none'%3E%3Cpath d='M0 26 C150 0 300 46 450 24 S750 2 900 24 S1110 40 1200 18 V46 H0Z' fill='%23fbf9f6'/%3E%3C/svg%3E");pointer-events:none}
 .hero::after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:#8bcb8b;pointer-events:none}
 .hero h1{font-size:clamp(50px,7vw,92px);line-height:.95;color:var(--ink)}
