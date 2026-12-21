@@ -211,10 +211,10 @@ function lockOf(p,pct){
 }
 
 /* ---------- shell ---------- */
-var TABS=[['home','← Programs'],['overview','Overview'],['contracts','Contracts'],['payments','Payments'],['progress','Progress'],['updates','Updates'],['package','Package'],['qa','Q&A']];
+var TABS=[['home','← Programs'],['overview','Overview'],['contracts','Contracts'],['payments','Payments'],['progress','Progress'],['final','Final Status']];
 function shell(route,html){
-  var tabs=TABS.slice();if(isAdmin())tabs.push(['timer','Timer']);
-  app.innerHTML='<header class="hero"><div class="wrap"><h1><span class="strip">ttwh</span> <span class="strip" style="transform:rotate(1deg)">package portal</span></h1><p>One private place for the contract, payments, progress and updates '+(route==='home'?'for each program.':'for the '+PROGS[prog()].name+' package.')+'</p><div id="qabanner"></div></div></header>'
+  var tabs=TABS.slice();
+  app.innerHTML='<header class="hero"><div class="wrap"><h1><span class="strip">ttwh</span> <span class="strip" style="transform:rotate(1deg)">package portal</span></h1><p>One private place for the contract, payments, progress and final links '+(route==='home'?'for each program.':'for the '+PROGS[prog()].name+' package.')+'</p></div></header>'
    +'<nav class="tabs" aria-label="Sections"><div class="wrap">'+(route==='home'?'':tabs.map(function(t){return '<a href="#/'+t[0]+'"'+(route===t[0]?' class="on" aria-current="page"':'')+'>'+t[1]+'</a>'}).join(''))
    +'<button class="btn sm alt" id="logout">Sign out</button></div></nav><main><div class="wrap" id="page">'+html+'</div></main>';
   $('#logout').onclick=function(){S.user=null;S.role=null;sb.auth.signOut().then(function(){history.replaceState(null,'',location.pathname);loginView()},function(){history.replaceState(null,'',location.pathname);loginView()})};
@@ -245,21 +245,15 @@ function boot(){
 function route(){
   if(S.tick){clearInterval(S.tick);S.tick=null}
   var h=(location.hash||'#/home').replace(/^#\//,'').split('/'),r=h[0]||'home';
-  var map={home:pHome,rr:pRR,prog:pProg,overview:pOverview,contracts:pContracts,payments:pPayments,progress:pProgress,updates:pUpdates,package:pPackage,qa:pQA,timer:pTimer,invoice:pInvoice};
-  if(!map[r]||(r==='timer'&&!isAdmin())){r='home'}
+  var map={home:pHome,rr:pRR,prog:pProg,overview:pOverview,contracts:pContracts,payments:pPayments,progress:pProgress,final:pFinal,invoice:pInvoice};
+  if(!map[r]){r='home'}
   if(r==='invoice'){app.innerHTML='<main><div class="wrap" id="page"></div></main>'}
   else shell(r,'<p>Loading…</p>');
-  if(r!=='invoice')qaWaiting().then(function(n){if(!n)return;var a=document.querySelector('nav.tabs a[href="#/qa"]');if(a)a.textContent='Q&A ('+n+')';var h=document.getElementById('qabanner');if(h)h.innerHTML='<a href="#/qa">💬 '+(isAdmin()?(n===1?'1 question is waiting for your reply':n+' questions are waiting for your reply'):(n===1?'Murtaza has a question waiting for you':'Murtaza has '+n+' questions waiting for you'))+'<span>Open Q&amp;A →</span></a>'});
   Promise.resolve().then(function(){return map[r](h[1])}).catch(function(e){setPage(note('Could not load this page: '+(e&&e.message||e)))});
 }
 window.addEventListener('hashchange',function(){if(S.user)route()});
 
 /* ---------- home ---------- */
-function qaWaiting(){
-  return getPkg().then(function(pkg){return Promise.all([sb.from('ttwh_qa_threads').select('id,status').eq('package_id',pkg?pkg.id:NIL),sb.from('ttwh_qa_messages').select('thread_id,author_id,created_at').order('created_at')]).then(function(r){
-    var th=must(r[0]).filter(function(t){return t.status!=='resolved'}),ms=must(r[1]),n=0;
-    th.forEach(function(t){var m=ms.filter(function(x){return x.thread_id===t.id}),l=m[m.length-1];if(l&&l.author_id!==S.user.id)n++});return n})}).catch(function(){return 0});
-}
 function pHome(){
   setPage('<h2>welcome'+(S.name?', '+esc(S.name):'')+'</h2><p>Choose a program to see its contract, payments, progress and updates.</p><div class="grid c2">'
    +'<a class="card g" href="#/prog/pts" style="text-decoration:none;color:inherit"><div class="bar"></div><div class="in" style="padding:34px 20px;text-align:center"><h3 style="font-size:2.2rem;margin:0">Psychic Training School</h3><p class="small" style="margin:6px 0 0">PTS · open the package portal →</p></div></a>'
@@ -275,19 +269,17 @@ function pOverview(){
     return Promise.all([
       loadProg(pkg),
       sb.from('ttwh_payments').select('*').eq('package_id',pkg.id).order('seq'),
-      sb.from('ttwh_updates').select('*').eq('package_id',pkg.id).order('published_at',{ascending:false,nullsFirst:false}).limit(1),
-      sb.from('ttwh_qa_threads').select('id').eq('package_id',pkg.id).eq('status','open'),
       sb.from('ttwh_contract_versions').select('status,version,ttwh_contracts!inner(package_id)').eq('ttwh_contracts.package_id',pkg.id).order('version',{ascending:false}).limit(1)
     ]).then(function(r){
-      var d=r[0],pays=must(r[1]),up=must(r[2])[0],open=must(r[3]),cv=must(r[4])[0];
+      var d=r[0],pays=must(r[1]),cv=must(r[2])[0];
       var pct=d.pct,n=d.courses.length,next=pays.find(function(p){return p.status!=='paid'}),lk=lockOf(next,pct);
       var marks=pays.filter(function(p){return p.unlock_at_pct!=null}).map(function(p){return p.unlock_at_pct});
       setPage('<h2>overview</h2><div class="grid c2">'
        +'<div class="card"><div class="bar"></div><div class="in"><h3>package</h3><p><b>'+esc(pkg.title)+'</b><br>'+money(pkg.total_amount)+', paid in installments by PayPal.</p><p>Contract: '+(cv?chip(cv.status)+' <a href="#/contracts">open</a>':'<span class="small">coming soon</span>')+'</p></div></div>'
        +'<div class="card g"><div class="bar"></div><div class="in"><h3>progress</h3>'+barMarks(pct,marks.length?marks:[33,66,100])+'<p><b>'+pct+'%</b> of '+n+' items across 5 components. <a href="#/progress">see the grid</a></p></div></div>'
        +'<div class="card m"><div class="bar"></div><div class="in"><h3>next payment</h3>'+(next?'<p><b>'+esc(next.label)+'</b> '+chip(next.status)+'<br>'+money(next.amount)+(next.due_milestone?' · '+esc(next.due_milestone):'')+(lk.locked?'<br><span class="small">🔒 '+esc(lk.why)+'</span>':'<br><span class="small">Invoice is open. Due within 3 days.</span>')+'</p>':'<p class="small">All payments are done. Thank you.</p>')+'<a href="#/payments">payments</a></div></div>'
-       +'<div class="card o"><div class="bar"></div><div class="in"><h3>latest update</h3>'+(up?'<p><b>'+esc(up.title)+'</b><br><span class="small">'+fmtDate(up.published_at||up.created_at)+'</span></p><a href="#/updates">read</a>':'<p class="small">No updates yet.</p>')+'</div></div>'
-       +'</div><p style="margin-top:14px">Open questions: <b>'+open.length+'</b> · <a href="#/qa">Q&amp;A</a></p>');
+       +'<div class="card o"><div class="bar"></div><div class="in"><h3>final status</h3><p>Every finished course with its Drive folder, YouTube playlist, Wix lesson page, workbook and website page.</p><a href="#/final">open final status</a></div></div>'
+       +'</div>');
     });
   });
 }
@@ -563,142 +555,36 @@ function wireCourse(dlg){
   };
 }
 
-/* ---------- updates ---------- */
-function pUpdates(){
-  return getPkg().then(function(pkg){return sb.from('ttwh_updates').select('*').eq('package_id',pkg?pkg.id:NIL).order('created_at',{ascending:false}).then(must).then(function(ups){
-    var html='<h2>updates</h2>';
-    if(isAdmin())html+='<form class="card" id="uf"><div class="bar"></div><div class="in"><label>Title</label><input name="title" required><label>Update (markdown)</label><textarea name="body"></textarea><p style="margin-top:10px"><button class="btn sm" name="m" value="draft" type="submit">Save as draft</button> <button class="btn sm go" name="m" value="published" type="submit">Publish</button></p></div></form>';
-    html+=ups.length?ups.map(function(u){return '<div class="card"><div class="bar"></div><div class="in"><h3 style="margin-top:0">'+esc(u.title)+'</h3><p class="small">'+chip(u.status)+' '+fmtDate(u.published_at||u.created_at)+'</p>'+md(u.body_md)+(isAdmin()?'<button class="btn sm alt" data-id="'+u.id+'" data-st="'+u.status+'">'+(u.status==='draft'?'Publish':'Move back to draft')+'</button>':'')+'</div></div>'}).join(''):'<p class="small">No updates yet.</p>';
-    setPage(html);
-    if(isAdmin()){
-      $('#uf').onsubmit=function(e){e.preventDefault();var f=e.target,m=e.submitter&&e.submitter.value||'draft';
-        sb.from('ttwh_updates').insert({package_id:pkg&&pkg.id,title:f.title.value,body_md:f.body.value,status:m,published_at:m==='published'?new Date().toISOString():null}).then(must).then(pUpdates).catch(fail)};
-      $('#page').onclick=function(e){var b=e.target.closest('button[data-id]');if(!b)return;var pub=b.dataset.st==='draft';
-        sb.from('ttwh_updates').update({status:pub?'published':'draft',published_at:pub?new Date().toISOString():null}).eq('id',b.dataset.id).then(must).then(pUpdates).catch(fail)};
-    }
-  });
-  });
-}
-
-/* ---------- package pages ---------- */
-function pPackage(){
-  return getPkg().then(function(pkg){return sb.from('ttwh_pages').select('*').eq('package_id',pkg?pkg.id:NIL).order('position').then(must).then(function(pages){
-    var html='<h2>package details</h2>';
-    if(!pages.length)html+='<p class="small">Details will appear here soon.</p>';
-    else html+='<p class="small">Jump to: '+pages.map(function(p){return '<a href="#/package" data-jump="pg-'+esc(p.slug)+'">'+esc(p.title)+'</a>'}).join(' · ')+'</p>';
-    pages.forEach(function(p){
-      html+='<div class="card" id="pgc-'+esc(p.slug)+'"><div class="bar"></div><div class="in"><h3 style="margin-top:0">'+esc(p.title)+(isAdmin()&&!p.published?' <span class="chip">hidden</span>':'')+'</h3>'
-       +(isAdmin()?'<textarea id="pg-'+esc(p.slug)+'" style="min-height:220px">'+esc(p.body_md)+'</textarea><label style="display:flex;gap:8px;font-weight:500"><input type="checkbox" id="pp-'+esc(p.slug)+'" '+(p.published?'checked':'')+' style="width:auto;margin-top:5px"> Visible to Heidi</label><p style="margin-top:8px"><button class="btn sm" data-slug="'+esc(p.slug)+'">Save</button></p>':md(p.body_md))+'</div></div>';
+/* ---------- final status ---------- */
+var WBASE='https://tarottimeswithheidi.vercel.app/pts-workbook/';
+/* Links per course title. drive comes from the Progress page (ttwh_courses.drive_url). Add yt / wix / web here as they are confirmed. */
+var FINAL_LINKS={
+ PTS:{
+  'PTS Intro':{wb:'pts-intro',web:'https://tarottimeswithheidi.ca/pts-intro'},
+  'Baby Witch Workshop':{wb:'baby-witch'},
+  'Divination Baby':{wb:'divination-baby'},
+  'DIY Witch Kit':{wb:'diy-witch-kit'},
+  'Healing Baby':{wb:'healing-baby'},
+  'Psychic Baby':{wb:'psychic-baby'},
+  'Ritual Baby':{wb:'ritual-baby'}
+ },
+ RR:{}
+};
+function flink(u,label){return u?'<a class="lk" href="'+esc(u)+'" target="_blank" rel="noopener">'+label+' ↗</a>':'<span class="small" style="opacity:.6">not added yet</span>'}
+function pFinal(){
+  return getPkg().then(function(pkg){
+    if(!pkg){setPage('<h2>final status</h2><p class="small">Nothing here yet.</p>');return}
+    return sb.from('ttwh_courses').select('*').eq('package_id',pkg.id).order('position').then(must).then(function(courses){
+      var L=FINAL_LINKS[pkg.code]||{},miss=0;
+      var rows=courses.map(function(c){
+        var l=L[c.title]||{},wb=l.wb?WBASE+l.wb:l.wbUrl||'';
+        [c.drive_url,l.yt,l.wix,wb,l.web].forEach(function(x){if(!x)miss++});
+        return '<tr><td>'+c.position+'</td><th scope="row" style="background:none;position:static;white-space:normal">'+esc(c.title)+(c.not_recorded?' <span class="star" title="Not recorded yet">★</span>':'')+'</th>'
+         +'<td>'+flink(c.drive_url,'Drive folder')+'</td><td>'+flink(l.yt,'YouTube playlist')+'</td><td>'+flink(l.wix,'Wix lesson page')+'</td><td>'+flink(wb,'Workbook')+'</td><td>'+flink(l.web,'Website page')+'</td></tr>'});
+      setPage('<h2>final status</h2><p>Everything that has been completed for <b>'+esc(PROGS[prog()].name)+'</b>, one row per course. Each link opens in a new tab. <span class="star">★</span> = not recorded yet.</p>'
+       +'<p class="small">'+miss+' links are still to be added (shown as "not added yet").</p>'
+       +'<div class="tblwrap"><table><thead><tr><th>#</th><th>Course</th><th>Drive folder</th><th>YouTube playlist</th><th>Wix lesson page</th><th>Workbook</th><th>Website page</th></tr></thead><tbody>'+rows.join('')+'</tbody></table></div>');
     });
-    setPage(html);
-    $('#page').onclick=function(e){
-      var j=e.target.closest('[data-jump]');if(j){e.preventDefault();var t=document.getElementById('pgc-'+j.dataset.jump.slice(3));if(t)t.scrollIntoView({behavior:'smooth',block:'start'});return}
-      var b=e.target.closest('button[data-slug]');if(!b||!isAdmin())return;var s=b.dataset.slug;
-      sb.from('ttwh_pages').update({body_md:$('#pg-'+s).value,published:$('#pp-'+s).checked}).eq('slug',s).then(must).then(function(){b.textContent='Saved'}).catch(fail)};
-  });
-  });
-}
-
-/* ---------- Q&A ---------- */
-var ATT_BUCKET='ttwh-attachments',ATT_MAX=10*1024*1024,ATT_ACCEPT='image/png,image/jpeg,image/gif,image/webp,.pdf,.doc,.docx,.txt,.csv,.xlsx';
-function aboutText(t,courses,comps){
-  var c=courses.find(function(x){return x.id===t.course_id}),k=comps.find(function(x){return x.id===t.component_id});
-  if(!c)return '';return esc(c.title)+(k?' · '+esc(k.label):'');
-}
-function uploadFiles(files,messageId){
-  var list=Array.prototype.slice.call(files||[]);
-  if(list.length>5)return Promise.reject(new Error('Please attach up to 5 files at a time.'));
-  for(var i=0;i<list.length;i++){if(list[i].size>ATT_MAX)return Promise.reject(new Error(list[i].name+' is over 10 MB.'))}
-  return list.reduce(function(chain,f){return chain.then(function(){
-    var ext=((f.name.split('.').pop()||'bin').replace(/[^a-z0-9]/gi,'').slice(0,8))||'bin',path=messageId+'/'+crypto.randomUUID()+'.'+ext;
-    return sb.storage.from(ATT_BUCKET).upload(path,f,{contentType:f.type||'application/octet-stream',upsert:false}).then(function(r){
-      if(r.error)throw r.error;
-      return sb.from('ttwh_qa_attachments').insert({message_id:messageId,path:path,filename:f.name.slice(0,200),size_bytes:f.size,content_type:f.type||null}).then(must)})})},Promise.resolve());
-}
-function linkify(h){return h.replace(/(https?:\/\/[^\s<]+)/g,function(u){var t='';var m=u.match(/[.,;:!?)\]]+$/);if(m){t=m[0];u=u.slice(0,u.length-t.length)}return '<a href="'+u+'" target="_blank" rel="noopener noreferrer">'+u+'</a>'+t})}
-function threadCard(t,msgs,atts,who,courses,comps){
-  var about=aboutText(t,courses,comps),res=t.status==='resolved',adm=isAdmin();
-  var last=msgs.length?msgs[msgs.length-1]:null;
-  var body=msgs.map(function(m){var at=atts.filter(function(a){return a.message_id===m.id}),mine=m.author_id===S.user.id,nm=who[m.author_id]||'',cl=!!(m.author_id&&who['_role_'+m.author_id]==='client');
-    return '<div class="gm" data-m="'+m.id+'"><div class="av'+(cl?' cl':'')+'" aria-hidden="true">'+esc((nm||'?').charAt(0).toUpperCase())+'</div><div class="bd2"><div><span class="nm">'+esc(nm)+'</span><span class="tm">'+fmtDate(m.created_at,true)+(m.edited_at?' · edited':'')+'</span>'+(mine&&!res?'<span class="ac"><a href="#" data-edit="'+m.id+'">Edit</a> · <a href="#" data-del="'+m.id+'">Delete</a></span>':'')+'</div><div class="mb">'+linkify(esc(m.body)).replace(/\n/g,'<br>')+'</div>'
-     +(at.length?'<div style="margin-top:6px">'+at.map(function(a){return '<button class="btn sm alt" data-path="'+esc(a.path)+'" data-fn="'+esc(a.filename)+'">📎 '+esc(a.filename)+'</button> '}).join('')+'</div>':'')+'</div></div>'}).join('');
-  var reply=res?'':'<form class="rf" data-t="'+t.id+'" style="margin-top:8px"><label>Reply</label><textarea required style="min-height:240px" placeholder="Write a reply"></textarea><input type="file" class="rfile" multiple accept="'+ATT_ACCEPT+'" aria-label="Attach files"><p style="margin-top:6px"><button class="btn sm" type="submit">Send</button></p></form>';
-  var own=(t.created_by===S.user.id&&!res);
-  var acts=(adm||own)?'<p style="margin-top:8px">'+(adm?(res?'<button class="btn sm alt" data-st="open" data-t="'+t.id+'">Reopen</button>':'<button class="btn sm go" data-st="resolved" data-t="'+t.id+'">Mark resolved (hides it from Heidi)</button>'):'')+(res&&!adm?'':' <button class="btn sm alt" data-delthread="'+t.id+'">Delete question</button>')+'</p>':'';
-  var head='<b>'+esc(t.subject)+'</b> '+chip(t.status)+(about?' <span class="chip">About: '+about+'</span>':'')+' <span class="small">'+msgs.length+' message'+(msgs.length===1?'':'s')+(last?' · last '+fmtDate(last.created_at):'')+'</span>';
-  return '<details class="card thread'+(res?' resolved':'')+'" id="th-'+t.id+'"'+(res?'':' open')+'><summary style="padding:10px 14px;cursor:pointer">'+head+'</summary><div class="in" style="padding:0 16px 14px">'+body+reply+acts+'</div></details>';
-}
-function pQA(id){
-  return getPkg().then(function(pkg){return Promise.all([
-    sb.from('ttwh_qa_threads').select('*').eq('package_id',pkg?pkg.id:NIL).order('created_at',{ascending:false}),
-    sb.from('ttwh_qa_messages').select('*').order('created_at'),
-    sb.from('ttwh_qa_attachments').select('*'),
-    sb.from('ttwh_profiles').select('*'),
-    sb.from('ttwh_courses').select('id,title,position').eq('package_id',pkg?pkg.id:NIL).order('position'),
-    sb.from('ttwh_components').select('id,label,position').order('position')
-  ]).then(function(r){
-    var th=must(r[0]),ms=must(r[1]),at=must(r[2]),who={},courses=must(r[4]),comps=must(r[5]);must(r[3]).forEach(function(p){who[p.user_id]=p.display_name;who['_role_'+p.user_id]=p.role});
-    var live=th.filter(function(t){return t.status!=='resolved'}),done=th.filter(function(t){return t.status==='resolved'});
-    var card=function(t){var m=ms.filter(function(x){return x.thread_id===t.id}),ids=m.map(function(x){return x.id});return threadCard(t,m,at.filter(function(a){return ids.indexOf(a.message_id)>-1}),who,courses,comps)};
-    var html='<h2>questions</h2><details class="card" id="newq"><summary style="padding:10px 14px;cursor:pointer"><b>＋ Ask a new question</b></summary><form id="qf" class="in" style="padding:0 16px 14px">'
-     +'<label for="qc">What is it about? (optional)</label><select id="qc"><option value="">A general question</option>'+courses.map(function(c){return '<option value="'+c.id+'">'+c.position+'. '+esc(c.title)+'</option>'}).join('')+'</select>'
-     +'<div id="qkw" hidden><label for="qk">Which component?</label><select id="qk"><option value="">The whole item / not sure</option>'+comps.map(function(k){return '<option value="'+k.id+'">'+esc(k.label)+'</option>'}).join('')+'</select></div>'
-     +'<label for="qs">Subject</label><input id="qs" required><label for="qb">Your question</label><textarea id="qb" required style="min-height:240px"></textarea>'
-     +'<label for="qa">Attach files (optional, up to 5, 10 MB each)</label><input id="qa" type="file" multiple accept="'+ATT_ACCEPT+'">'
-     +'<p style="margin-top:10px"><button class="btn sm" type="submit">Post</button></p></form></details>';
-    html+=live.length?live.map(card).join(''):'<p class="small" style="margin-top:12px">No open questions. Thank you!</p>';
-    if(isAdmin()&&done.length)html+='<h3>resolved ('+done.length+')</h3><p class="small">Hidden from Heidi. Open one to read it or reopen it.</p>'+done.map(card).join('');
-    setPage(html);
-    if(id){var el=document.getElementById('th-'+id);if(el){el.open=true;el.scrollIntoView()}}
-    $('#qc').onchange=function(){$('#qkw').hidden=!this.value;if(!this.value)$('#qk').value=''};
-    $('#qf').onsubmit=function(e){e.preventDefault();var btn=$('#qf button');btn.disabled=true;
-      sb.from('ttwh_qa_threads').insert({package_id:pkg&&pkg.id,subject:$('#qs').value,course_id:$('#qc').value||null,component_id:$('#qc').value&&$('#qk').value?$('#qk').value:null}).select('id').single().then(must)
-       .then(function(t){return sb.from('ttwh_qa_messages').insert({thread_id:t.id,body:$('#qb').value}).select('id').single().then(must).then(function(m){return uploadFiles($('#qa').files,m.id)}).catch(function(err){alert('Your question was posted, but the attachment failed: '+(err.message||err))}).then(function(){pQA(t.id)})})
-       .catch(function(err){fail(err);btn.disabled=false})};
-    var pg=$('#page');
-    pg.onclick=function(e){
-      var b=e.target.closest('button[data-path]');
-      if(b){sb.storage.from(ATT_BUCKET).createSignedUrl(b.dataset.path,120,{download:b.dataset.fn}).then(function(x){if(x.error)return fail(x.error);window.open(x.data.signedUrl,'_blank','noopener')});return}
-      var ed=e.target.closest('a[data-edit]');
-      if(ed){e.preventDefault();var box=ed.closest('.gm'),mb=box.querySelector('.mb'),orig=ms.filter(function(x){return x.id===ed.dataset.edit})[0];
-        mb.innerHTML='<textarea style="min-height:240px">'+esc(orig.body)+'</textarea><p style="margin-top:6px"><button class="btn sm go" data-save="'+orig.id+'">Save</button> <button class="btn sm alt" data-cancel="1">Cancel</button></p>';return}
-      var sv=e.target.closest('button[data-save]');
-      if(sv){var ta=sv.closest('.mb').querySelector('textarea').value.trim();if(!ta)return;sv.disabled=true;
-        sb.from('ttwh_qa_messages').update({body:ta,edited_at:new Date().toISOString()}).eq('id',sv.dataset.save).then(must).then(function(){pQA(null)}).catch(function(err){fail(err);sv.disabled=false});return}
-      if(e.target.closest('button[data-cancel]')){pQA(null);return}
-      var dl=e.target.closest('a[data-del]');
-      if(dl){e.preventDefault();if(!confirm('Delete this message? This cannot be undone.'))return;
-        sb.from('ttwh_qa_messages').delete().eq('id',dl.dataset.del).then(must).then(function(){pQA(null)}).catch(fail);return}
-      var dt=e.target.closest('button[data-delthread]');
-      if(dt){e.preventDefault();if(!confirm('Delete this whole question and its replies? This cannot be undone.'))return;
-        sb.from('ttwh_qa_threads').delete().eq('id',dt.dataset.delthread).then(must).then(function(){pQA(null)}).catch(fail);return}
-      var s=e.target.closest('button[data-st]');
-      if(s&&isAdmin()){e.preventDefault();var tid=s.dataset.t,v=s.dataset.st;s.disabled=true;
-        sb.from('ttwh_qa_threads').update({status:v,resolved_at:v==='resolved'?new Date().toISOString():null}).eq('id',tid).then(must).then(function(){pQA(v==='open'?tid:null)}).catch(function(err){fail(err);s.disabled=false})}};
-    pg.onsubmit=function(e){var f=e.target.closest('form.rf');if(!f)return;e.preventDefault();var btn=f.querySelector('button'),tid=f.dataset.t;btn.disabled=true;
-      sb.from('ttwh_qa_messages').insert({thread_id:tid,body:f.querySelector('textarea').value}).select('id').single().then(must)
-       .then(function(m){return uploadFiles(f.querySelector('.rfile').files,m.id).catch(function(err){alert('Your reply was sent, but the attachment failed: '+(err.message||err))})})
-       .then(function(){pQA(tid)}).catch(function(err){fail(err);btn.disabled=false})};
-  });
-  });
-}
-
-/* ---------- timer (admin only) ---------- */
-function pTimer(){
-  return sb.from('ttwh_time_entries').select('*').order('started_at',{ascending:false}).then(must).then(function(es){
-    var running=es.find(function(e){return !e.ended_at});
-    function total(){return es.reduce(function(a,e){return a+((e.ended_at?new Date(e.ended_at):new Date())-new Date(e.started_at))},0)}
-    var html='<h2>project timer</h2><div class="card m"><div class="bar"></div><div class="in"><div class="small">Total time on this project</div><div class="timer" id="tt">'+hms(total())+'</div><p class="small">'+(total()/3600000).toFixed(2)+' hours · only you can see this page</p></div></div>'
-     +'<div class="card"><div class="bar"></div><div class="in">'+(running?'<p><b>Running since '+fmtDate(running.started_at,true)+'</b></p><label for="tn">Note</label><input id="tn" value="'+esc(running.note||'')+'" placeholder="What did you work on?"><p style="margin-top:10px"><button class="btn go" id="stop">Stop timer</button></p>':'<label for="tn">What are you starting?</label><input id="tn" placeholder="e.g. Intro video edit"><p style="margin-top:10px"><button class="btn go" id="start">Start timer</button></p>')+'</div></div>'
-     +'<h3>add time by hand</h3><form class="card" id="mf"><div class="bar"></div><div class="in"><div class="grid c3"><div><label>Date</label><input name="d" type="date" required></div><div><label>Minutes</label><input name="m" type="number" min="1" required></div><div><label>Note</label><input name="n"></div></div><p style="margin-top:10px"><button class="btn sm" type="submit">Add</button></p></div></form>'
-     +'<h3>entries</h3>'+(es.length?es.map(function(e){var ms=(e.ended_at?new Date(e.ended_at):new Date())-new Date(e.started_at);return '<div class="row"><span>'+fmtDate(e.started_at,true)+' · <b>'+(e.ended_at?hms(ms):'running')+'</b> '+esc(e.note||'')+'</span><button class="btn sm alt" data-del="'+e.id+'">delete</button></div>'}).join(''):'<p class="small">Nothing logged yet.</p>');
-    setPage(html);
-    if(running)S.tick=setInterval(function(){var t=$('#tt');if(t)t.textContent=hms(total())},1000);
-    var st=$('#start');if(st)st.onclick=function(){sb.from('ttwh_time_entries').insert({started_at:new Date().toISOString(),note:$('#tn').value||null}).then(must).then(pTimer).catch(fail)};
-    var sp=$('#stop');if(sp)sp.onclick=function(){sb.from('ttwh_time_entries').update({ended_at:new Date().toISOString(),note:$('#tn').value||null}).eq('id',running.id).then(must).then(pTimer).catch(fail)};
-    $('#mf').onsubmit=function(e){e.preventDefault();var f=e.target,s=new Date(f.d.value+'T09:00:00'),en=new Date(s.getTime()+Number(f.m.value)*60000);
-      sb.from('ttwh_time_entries').insert({started_at:s.toISOString(),ended_at:en.toISOString(),note:f.n.value||null}).then(must).then(pTimer).catch(fail)};
-    $('#page').onclick=function(e){var b=e.target.closest('[data-del]');if(!b||!confirm('Delete this entry?'))return;sb.from('ttwh_time_entries').delete().eq('id',b.dataset.del).then(must).then(pTimer).catch(fail)};
   });
 }
 
