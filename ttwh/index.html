@@ -557,33 +557,42 @@ function wireCourse(dlg){
 
 /* ---------- final status ---------- */
 var WBASE='https://tarottimeswithheidi.vercel.app/pts-workbook/';
-/* Links per course title. drive comes from the Progress page (ttwh_courses.drive_url). Add yt / wix / web here as they are confirmed. */
+var DRV='https://drive.google.com/drive/u/0/folders/',YT='https://www.youtube.com/playlist?list=',WX='https://manage.wix.com/dashboard/dd8c46f1-1f2a-4572-b347-7dd2e8c950e8/challenges/';
+/* Links per course title. drive = the course's "AI Edited" folder; yt = "- AI" playlist; wix = program in Wix Online Programs (dashboard); wb = workbook slug (workbooks 1-6 only); web = splash page. A link is only shown once the item is complete; otherwise the Progress page decides the status text. */
 var FINAL_LINKS={
  PTS:{
-  'PTS Intro':{wb:'pts-intro',web:'https://tarottimeswithheidi.ca/pts-intro'},
-  'Baby Witch Workshop':{wb:'baby-witch'},
-  'Divination Baby':{wb:'divination-baby'},
-  'DIY Witch Kit':{wb:'diy-witch-kit'},
-  'Healing Baby':{wb:'healing-baby'},
-  'Psychic Baby':{wb:'psychic-baby'},
-  'Ritual Baby':{wb:'ritual-baby'}
+  'PTS Intro':{drive:'1ms8HyOgGdHDFroS-UiMuLop6Z1wYZQiM',yt:'PLZyd3yEZGucg',wix:'f414aac2-7271-47b6-9d1c-46813cd115ef/settings',web:'https://tarottimeswithheidi.ca/pts-intro'},
+  'Baby Witch Workshop':{drive:'1VOxuRHR2iK3XQ0YKCGStX8Y_8vbjKLz9',yt:'PLBzKAur8_9Ao',wix:'fc8d240c-c880-43c1-8f23-fc1c486ed582/settings',wb:'baby-witch'},
+  'Divination Baby':{drive:'1iQtVypxYkbS3D_p0Mcw3Oo-hvkkhA_8G',yt:'PLNLOjpZpQ2l4',wix:'6f156256-0dd0-4844-8822-278f8d3cbe76/settings',wb:'divination-baby'},
+  'DIY Witch Kit':{drive:'1IvsWZdIQDaeqdMcSEe04obhAU5hYvPW9',yt:'PLboeCgp0_3jU',wix:'f24f8126-9adf-41dd-83c6-ee9fa0f95215/settings',wb:'diy-witch-kit'},
+  'Healing Baby':{drive:'1cVjbVjUf-vV-4X1Bjy8GioJ54TsFcyls',yt:'PLPBLzvp_KyRo',wix:'1fcabe2b-47af-46dc-881d-94a542c98eb4/settings',wb:'healing-baby'},
+  'Psychic Baby':{drive:'1fUDcmBj2aeSrByg1Cx4PaZo-iEC9-f71',yt:'PLHvKvWxLJMQ8',wix:'db48d8bd-dd69-4a75-a20d-2495201b8c69/settings',wb:'psychic-baby'},
+  'Ritual Baby':{drive:'1ofvkh4bbI2c5lc6pbkBUjf0gGGfxZDb4',yt:'PLL1aOk6mqL8w',wix:'4c2e58fd-a3f6-4923-b8d7-42384e37294a/settings',wb:'ritual-baby'}
  },
  RR:{}
 };
-function flink(u,label){return u?'<a class="lk" href="'+esc(u)+'" target="_blank" rel="noopener">'+label+' ↗</a>':'<span class="small" style="opacity:.6">not added yet</span>'}
+/* splash pages: Intro is live; Baby Witch to Ritual Baby are being built; the rest follow the Progress page */
+var FINAL_SPLASH_BUILDING={'Baby Witch Workshop':1,'Divination Baby':1,'DIY Witch Kit':1,'Healing Baby':1,'Psychic Baby':1,'Ritual Baby':1};
+function flink(u,label){return '<a class="lk" href="'+esc(u)+'" target="_blank" rel="noopener">'+label+' ↗</a>'}
+function fstat(txt){return '<span class="chip t-'+(txt==='in process'?'ip':'ns')+'">'+txt+'</span>'}
 function pFinal(){
   return getPkg().then(function(pkg){
     if(!pkg){setPage('<h2>final status</h2><p class="small">Nothing here yet.</p>');return}
-    return sb.from('ttwh_courses').select('*').eq('package_id',pkg.id).order('position').then(must).then(function(courses){
-      var L=FINAL_LINKS[pkg.code]||{},miss=0;
-      var rows=courses.map(function(c){
-        var l=L[c.title]||{},wb=l.wb?WBASE+l.wb:l.wbUrl||'';
-        [c.drive_url,l.yt,l.wix,wb,l.web].forEach(function(x){if(!x)miss++});
+    return loadProg(pkg).then(function(d){
+      var L=FINAL_LINKS[pkg.code]||{},km=keyMap(d.comps),st={};
+      d.cells.forEach(function(c){(st[c.course_id]=st[c.course_id]||{})[km[c.component_id]]=c.stage});
+      function status(c,key){var s=(st[c.id]||{})[key]||'not_started';return s==='not_started'?(key==='ai_video'&&c.not_recorded?'not recorded':'not started'):'in process'}
+      var rows=d.courses.map(function(c){
+        var l=L[c.title]||{},drive=l.drive?DRV+l.drive:((st[c.id]||{}).ai_video==='done'?c.drive_url:'');
+        var sp=l.web?flink(l.web,'Website page'):fstat(FINAL_SPLASH_BUILDING[c.title]?'in process':status(c,'splash_page'));
         return '<tr><td>'+c.position+'</td><th scope="row" style="background:none;position:static;white-space:normal">'+esc(c.title)+(c.not_recorded?' <span class="star" title="Not recorded yet">★</span>':'')+'</th>'
-         +'<td>'+flink(c.drive_url,'Drive folder')+'</td><td>'+flink(l.yt,'YouTube playlist')+'</td><td>'+flink(l.wix,'Wix lesson page')+'</td><td>'+flink(wb,'Workbook')+'</td><td>'+flink(l.web,'Website page')+'</td></tr>'});
-      setPage('<h2>final status</h2><p>Everything that has been completed for <b>'+esc(PROGS[prog()].name)+'</b>, one row per course. Each link opens in a new tab. <span class="star">★</span> = not recorded yet.</p>'
-       +'<p class="small">'+miss+' links are still to be added (shown as "not added yet").</p>'
-       +'<div class="tblwrap"><table><thead><tr><th>#</th><th>Course</th><th>Drive folder</th><th>YouTube playlist</th><th>Wix lesson page</th><th>Workbook</th><th>Website page</th></tr></thead><tbody>'+rows.join('')+'</tbody></table></div>');
+         +'<td>'+(drive?flink(drive,'Drive folder'):fstat(status(c,'ai_video')))+'</td>'
+         +'<td>'+(l.yt?flink(YT+l.yt,'YouTube playlist'):fstat(status(c,'youtube')))+'</td>'
+         +'<td>'+(l.wix?flink(WX+l.wix,'Wix lesson page'):fstat(status(c,'wix_program')))+'</td>'
+         +'<td>'+(l.wb?flink(WBASE+l.wb,'Workbook'):fstat(status(c,'workbook')))+'</td>'
+         +'<td>'+sp+'</td></tr>'});
+      setPage('<h2>final status</h2><p>Everything that has been completed for <b>'+esc(PROGS[prog()].name)+'</b>, one row per course. A link opens in a new tab. Where there is no link, the status follows the Progress page. <span class="star">★</span> = not recorded yet.</p>'
+       +'<div class="tblwrap"><table><thead><tr><th>#</th><th>Course</th><th>Drive folder (AI edited)</th><th>YouTube playlist</th><th>Wix lesson page</th><th>Workbook</th><th>Website page</th></tr></thead><tbody>'+rows.join('')+'</tbody></table></div>');
     });
   });
 }
