@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R+R Intro: course page sample, version 2 (handmade zine)</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Design sample of the Relationships + Regulation Intro course page for Tarot Times with Heidi. Not the live site.">
+<meta name="theme-color" content="#73c074">
+<link rel="preconnect" href="https://static.wixstatic.com">
+<style>
+@font-face{font-family:ttwh;src:url("https://static.wixstatic.com/ufonts/b8c7c9_317a9f45bc634930a4211955a14e0af1/woff2/file.woff2") format("woff2");font-display:swap}
+:root{--ink:#0e2523;--green:#73c074;--rust:#d5560f;--mustard:#ffbf31;--cream:#fbf9f6;--grey:#c0c4c1;--paper:#fffefb;
+ --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.05 0 0 0 0 0.14 0 0 0 0 0.13 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+ --torn:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1200V22L1180 30 1158 21 1131 33 1104 24 1080 35 1052 23 1031 31 1003 20 975 34 950 25 921 36 897 22 870 31 846 20 818 33 790 24 766 35 739 21 712 30 688 22 660 36 633 25 607 33 580 21 553 31 529 23 500 35 474 24 449 32 421 20 395 34 368 23 342 31 316 21 289 36 262 25 236 32 210 22 183 35 157 24 130 31 104 21 78 34 52 23 26 30 0 22Z'/%3E%3C/svg%3E")}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.6 Futura,"Futura PT","Century Gothic","Avenir Next","Trebuchet MS",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::after{content:"";position:fixed;inset:0;background:var(--grain);opacity:.18;pointer-events:none;z-index:50;mix-blend-mode:multiply}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,.hand{font-family:ttwh,"Segoe Print","Bradley Hand",cursive;font-weight:400}
+.ribbon{background:var(--ink);color:var(--cream);font-size:13px;text-align:center;padding:7px 12px;position:relative;z-index:3}
+.ribbon a{color:var(--mustard)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+.torn{position:relative}
+.torn::after{content:"";position:absolute;left:0;right:0;bottom:-26px;height:28px;background:inherit;-webkit-mask:var(--torn) 0 0/100% 100%;mask:var(--torn) 0 0/100% 100%;z-index:2}
+.strip{display:inline;background:var(--paper);box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:3px 12px 5px;box-shadow:0 1px 0 rgba(14,37,35,.12)}
+.tape{position:absolute;width:86px;height:26px;background:rgba(255,191,49,.78);z-index:2}
+
+/* hero */
+.hero{background:var(--green);padding:56px 0 86px}
+.hero .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:center;min-height:440px}
+.hero .kicker{font-size:14px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 18px}
+.hero .kicker span{background:var(--ink);color:var(--cream);padding:4px 10px}
+.hero h1{font-size:clamp(64px,10vw,150px);line-height:.9;margin:0;position:relative;display:inline-block;background:var(--paper);padding:20px 30px 28px;transform:rotate(-2.5deg);box-shadow:6px 8px 0 rgba(14,37,35,.18)}
+.hero h1 small{display:block;font-size:.3em;line-height:1;margin-top:10px}
+.hero h1 .tape{top:-12px;left:34px;transform:rotate(-8deg)}
+.hero .sub{font-size:clamp(20px,2.4vw,27px);line-height:1.5;margin:34px 0 0;max-width:22em;transform:rotate(.8deg)}
+.hero .art{position:relative;justify-self:center;width:min(420px,100%);aspect-ratio:1}
+.hero .sun{position:absolute;inset:6%;border-radius:50%;background:var(--mustard)}
+.hero .ring{position:absolute;inset:0;width:100%;height:100%;animation:spin 80s linear infinite}
+.hero .art img{position:absolute;inset:22%;width:56%;height:56%;object-fit:contain}
+.hero .sticker{position:absolute;background:var(--paper);font-size:15px;line-height:1.25;padding:10px 14px;box-shadow:0 8px 16px -10px rgba(14,37,35,.6);text-align:center}
+.hero .sticker b{display:block;font-family:ttwh,cursive;font-weight:400;font-size:28px;line-height:1}
+.s1{left:-4%;top:6%;transform:rotate(-7deg)}
+.s2{right:-2%;top:44%;transform:rotate(6deg);background:var(--rust)!important;color:var(--cream)}
+.s3{left:6%;bottom:0;transform:rotate(3deg)}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* letter */
+.letter{padding:96px 0 70px}
+.letter .wrap{display:grid;grid-template-columns:260px 1fr;gap:50px;align-items:start}
+.letter .hands{position:relative;background:var(--paper);padding:22px;transform:rotate(-3deg);box-shadow:0 14px 26px -18px rgba(14,37,35,.6)}
+.letter .hands .tape{top:-12px;left:50%;margin-left:-43px;transform:rotate(4deg)}
+.letter .hands p{font-family:ttwh,cursive;font-size:21px;line-height:1.2;margin:14px 0 0;text-align:center}
+.letter h2{font-size:clamp(36px,4.6vw,58px);line-height:1.05;margin:0 0 22px}
+.letter h2 em{font-style:normal;background:linear-gradient(transparent 58%,var(--mustard) 58% 90%,transparent 90%)}
+.letter .cols{columns:2;column-gap:40px}
+.letter .cols p{margin:0 0 16px}
+.letter .sig{font-family:ttwh,cursive;font-size:30px;margin-top:6px}
+
+/* covers (strips on ink) */
+.covers{background:var(--ink);color:var(--cream);padding:90px 0 110px}
+.covers h2{font-size:clamp(36px,4.6vw,56px);margin:0 0 8px;color:var(--mustard)}
+.covers .intro{max-width:46ch;margin:0 0 34px;opacity:.9}
+.covers ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:14px 12px}
+.covers li{color:var(--ink);font-size:18px;line-height:1.3;background:var(--paper);padding:9px 16px 11px;transform:rotate(var(--r,0deg));transition:transform .25s}
+.covers li:nth-child(3n){--r:-1.4deg}.covers li:nth-child(3n+1){--r:1deg}.covers li:nth-child(4n){background:var(--green)}.covers li:nth-child(5n){background:var(--mustard)}
+.covers li:hover{transform:rotate(0) scale(1.04)}
+
+/* zine pages */
+.zine{padding:96px 0 80px}
+.head{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+.head h2{font-size:clamp(36px,4.6vw,56px);margin:0;line-height:1}
+.head p{margin:8px 0 0;max-width:50ch}
+.arrows{display:flex;gap:10px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--ink);background:var(--paper);cursor:pointer;display:grid;place-items:center;color:var(--ink)}
+.arrows button:hover{background:var(--mustard)}
+.arrows svg{width:22px;height:22px}
+.pages{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(290px,340px);gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px 22px 34px;margin:0 -22px;scrollbar-width:thin}
+.pg{scroll-snap-align:start;position:relative;background:var(--paper);padding:30px 26px 34px;min-height:430px;box-shadow:0 18px 30px -22px rgba(14,37,35,.7);transform:rotate(var(--r));clip-path:polygon(0 0,calc(100% - 34px) 0,100% 34px,100% 100%,0 100%)}
+.pg::before{content:"";position:absolute;right:0;top:0;width:34px;height:34px;background:linear-gradient(225deg,transparent 50%,#e9e4d8 50%)}
+.pg:nth-child(odd){--r:-1deg}.pg:nth-child(even){--r:1.2deg}
+.pg .no{font-family:ttwh,cursive;font-size:64px;line-height:.8;color:var(--c)}
+.pg h3{font-size:30px;line-height:1.05;margin:10px 0 16px}
+.pg ol{margin:0;padding:0 0 0 20px;font-size:15.5px;line-height:1.45}
+.pg ol li{margin-bottom:7px}
+.pg ol li::marker{color:var(--c);font-weight:700}
+.pg .bar{position:absolute;left:0;right:0;bottom:0;height:10px;background:var(--c)}
+
+/* for you if */
+.foryou{background:var(--green);padding:90px 0 110px}
+.foryou h2{font-size:clamp(38px,5vw,62px);margin:0 0 10px;line-height:1}
+.foryou .intro{max-width:56ch;margin:0 0 34px}
+.notes{list-style:none;margin:0;padding:0;columns:3 290px;column-gap:22px}
+.notes li{break-inside:avoid;margin:0 0 22px}
+.notes button{position:relative;display:block;width:100%;text-align:left;font:inherit;color:inherit;background:var(--paper);border:0;cursor:pointer;padding:20px 22px 22px;transform:rotate(var(--r,0deg));box-shadow:0 12px 20px -16px rgba(14,37,35,.7);transition:transform .2s}
+.notes li:nth-child(3n) button{--r:-1.2deg}.notes li:nth-child(3n+1) button{--r:.9deg}
+.notes button:hover{transform:rotate(0) translateY(-2px)}
+.notes b{display:block;font-family:ttwh,cursive;font-weight:400;font-size:25px;line-height:1.12;margin-bottom:8px}
+.notes span{font-size:15.5px;line-height:1.45}
+.stamp{position:absolute;right:12px;top:-14px;width:74px;height:74px;border:3px solid var(--rust);color:var(--rust);border-radius:50%;display:grid;place-items:center;font-family:ttwh,cursive;font-size:20px;line-height:.9;text-align:center;transform:rotate(-14deg) scale(1.6);opacity:0;transition:transform .25s cubic-bezier(.2,1.6,.4,1),opacity .2s;background:rgba(255,254,251,.85);pointer-events:none}
+.notes button[aria-pressed="true"] .stamp{opacity:1;transform:rotate(-14deg) scale(1)}
+.tally{margin:20px 0 0;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.tally p{margin:0;font-family:ttwh,cursive;font-size:26px}
+.tally .q{background:var(--ink);color:var(--cream);padding:10px 16px;font-size:15.5px;max-width:60ch}
+
+/* support */
+.support{padding:100px 0 90px}
+.support .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:30px}
+.card{background:var(--paper);padding:26px 24px 28px;position:relative;box-shadow:0 14px 26px -20px rgba(14,37,35,.7)}
+.card:nth-child(1){border-top:10px solid var(--green)}.card:nth-child(2){border-top:10px solid var(--mustard)}.card:nth-child(3){border-top:10px solid var(--rust)}
+.card h3{font-size:30px;line-height:1.05;margin:0 0 10px}
+.card p{margin:0;font-size:15.5px;line-height:1.5}
+.card .ex{display:block;margin-top:14px;font-size:14px;border-top:1px dashed var(--grey);padding-top:12px}
+.wavy{display:block;width:180px;margin:0 0 10px;opacity:.9}
+
+/* ticket */
+.getit{padding:20px 0 100px}
+.ticket{max-width:760px;margin:0 auto;display:grid;grid-template-columns:1fr 230px;background:var(--mustard);position:relative;filter:drop-shadow(0 18px 22px rgba(14,37,35,.22));-webkit-mask:radial-gradient(circle at calc(100% - 230px) 0,transparent 16px,#000 17px) top/100% 51% no-repeat,radial-gradient(circle at calc(100% - 230px) 100%,transparent 16px,#000 17px) bottom/100% 51% no-repeat;mask:radial-gradient(circle at calc(100% - 230px) 0,transparent 16px,#000 17px) top/100% 51% no-repeat,radial-gradient(circle at calc(100% - 230px) 100%,transparent 16px,#000 17px) bottom/100% 51% no-repeat}
+.ticket .l{padding:38px 40px}
+.ticket .l h2{font-size:44px;line-height:1;margin:0 0 12px}
+.ticket .l p{margin:0 0 20px}
+.ticket .r{border-left:3px dashed rgba(14,37,35,.55);display:grid;place-items:center;text-align:center;padding:24px}
+.ticket .r b{display:block;font-family:ttwh,cursive;font-weight:400;font-size:74px;line-height:.9}
+.btn{display:inline-block;background:var(--ink);color:var(--cream);text-decoration:none;font-family:ttwh,cursive;font-size:25px;line-height:1;padding:13px 26px 15px;transition:transform .15s,background .15s}
+.btn:hover{background:var(--rust);transform:rotate(-1.5deg)}
+.final{max-width:640px;margin:44px auto 0;text-align:center;font-family:ttwh,cursive;font-size:clamp(24px,3vw,32px);line-height:1.25}
+.band{background:var(--rust);padding:40px 20px;text-align:center}
+.band a{display:inline-block;background:var(--paper);color:var(--ink);text-decoration:none;font-family:ttwh,cursive;font-size:28px;padding:12px 28px;transform:rotate(-1deg);box-shadow:5px 5px 0 var(--ink)}
+footer{background:var(--ink);color:var(--cream);text-align:center;padding:34px 20px 40px;font-size:14px}
+footer .hand{display:block;font-size:34px;color:var(--mustard)}
+
+.pop{opacity:0;transform:translateY(18px) rotate(var(--r,0deg));transition:opacity .6s,transform .6s}
+.pop.in,.no-js .pop{opacity:1;transform:rotate(var(--r,0deg))}
+@media (prefers-reduced-motion:reduce){.pop{opacity:1;transform:none;transition:none}.hero .ring{animation:none}html{scroll-behavior:auto}}
+
+@media (max-width:860px){
+ .hero .wrap{grid-template-columns:1fr;min-height:0}
+ .hero .art{width:min(330px,88%);margin-top:20px}
+ .letter .wrap{grid-template-columns:1fr;gap:34px}
+ .letter .hands{width:220px}
+ .letter .cols{columns:1}
+ .support .grid{grid-template-columns:1fr}
+ .ticket{grid-template-columns:1fr;-webkit-mask:none;mask:none}
+ .ticket .r{border-left:0;border-top:3px dashed rgba(14,37,35,.55)}
+}
+@media (max-width:520px){.hero h1{padding:14px 20px 20px}.ticket .l{padding:30px 24px}}
+</style>
+</head>
+<body class="no-js">
+<div class="ribbon">Design sample, course page version 2 (handmade zine). Not the live site. <a href="/r+r">All R+R samples</a> · <a href="/r+r/course1">version 1</a> · <a href="/r+r/course3">version 3</a></div>
+
+<header class="hero torn">
+ <div class="wrap">
+  <div>
+   <p class="kicker"><span>relationships + regulation · course 00</span></p>
+   <h1><span class="tape" aria-hidden="true"></span>r+r intro<small>with heidi</small></h1>
+   <p class="sub"><span class="strip">start here before you begin.</span> <span class="strip">how I teach, how to use the material,</span> <span class="strip">and what support is here for you.</span></p>
+  </div>
+  <div class="art" aria-hidden="true">
+   <span class="sun"></span>
+   <svg class="ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="none" stroke="#0e2523" stroke-width=".9" stroke-dasharray=".2 3" stroke-linecap="round"/></svg>
+   <img src="https://static.wixstatic.com/media/b8c7c9_490412eacffe459fab2fc1813cbd0c01~mv2.png" alt="" width="231" height="231">
+   <div class="sticker s1"><b>about 9 h</b>of video</div>
+   <div class="sticker s2"><b>free</b>with any R+R course</div>
+   <div class="sticker s3"><b>workbook</b>+ Trigger Journal</div>
+  </div>
+ </div>
+</header>
+
+<main>
+<section class="letter" aria-labelledby="h-letter">
+ <div class="wrap">
+  <figure class="hands pop" style="--r:-3deg;margin:0">
+   <span class="tape" aria-hidden="true"></span>
+   <img src="https://static.wixstatic.com/media/b8c7c9_6c9834cb1ed74266accfb3ac0582a31e~mv2.png" alt="Hand-drawn ink drawing by Heidi" width="150" height="150" style="margin:0 auto">
+   <p>everybody gets the intro</p>
+  </figure>
+  <div>
+   <h2 id="h-letter">welcome! I'm <em>happy you're here.</em></h2>
+   <div class="cols">
+    <p>Most people who get this Intro course will be taking the entire Relationships + Regulation program, but some people will be here because they're taking one individual course. Everybody gets the Intro course either way.</p>
+    <p>This is a program about relationships, but we're obviously going to have to talk about you if we're going to talk about your relationships. We're going to look at your nervous system, history, attachment, triggers, patterns, boundaries, communication, identity, lived experience, and the choices you make in relationship with other people.</p>
+    <p>There will probably be things you really enjoy learning about and things that are harder to look at. You may also get to something and realize, “Nope. I don't have the capacity for this right now.” That's okay too. This is a lot of personal-development work, and we have time.</p>
+   </div>
+   <p class="sig">heidi</p>
+  </div>
+ </div>
+</section>
+
+<section class="covers torn" aria-labelledby="h-covers">
+ <div class="wrap">
+  <h2 id="h-covers">during this intro, we go over</h2>
+  <p class="intro">The things I want everybody to know before we get into the actual course material, so they don't repeat at the start of every course.</p>
+  <ul>
+   <li>how to use the course material</li><li>your workbook and Trigger Journal</li><li>Free Tutoring</li><li>the Support Group</li><li>what I'm expecting from you</li><li>what you can expect from me</li><li>how to ask for help when you need it</li><li>accessibility + learning needs</li><li>adapting the material when you need to</li><li>pacing yourself</li><li>what's in the program, and why it's organized this way</li>
+  </ul>
+ </div>
+</section>
+
+<section class="zine" aria-labelledby="h-zine">
+ <div class="wrap">
+  <div class="head">
+   <div><h2 id="h-zine">flip through the lessons</h2><p>Five parts, in the order we move through them. Once you've done the Intro, you've done it, even if you come back later for another course.</p></div>
+   <div class="arrows"><button type="button" id="prev" aria-label="Previous part"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 12H5M11 6l-6 6 6 6"/></svg></button><button type="button" id="next" aria-label="Next part"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></div>
+  </div>
+  <div class="pages" id="pages" tabindex="0" aria-label="Lessons, by part">
+   <article class="pg" style="--c:var(--green)"><div class="no">01</div><h3>welcome</h3><ol><li>Welcome to the Relationships + Regulation program</li><li>This program is for you if...</li><li>Moving through the program</li><li>Free Tutoring: bringing the material into your actual life</li></ol><span class="bar"></span></article>
+   <article class="pg" style="--c:var(--mustard)"><div class="no">02</div><h3>sovereignty + relationships</h3><ol><li>Before we go deeper</li><li>How I want us to learn together</li><li>Sovereignty + self-knowing</li><li>Sovereignty + interdependence</li><li>Belonging to yourself while belonging with others</li><li>Responsibility, context + choice in relationships</li><li>Taking sovereignty with you</li></ol><span class="bar"></span></article>
+   <article class="pg" style="--c:var(--rust)"><div class="no">03</div><h3>putting support around the work</h3><ol><li>Putting support around the work</li><li>Your Trigger Journal: learning to notice yourself over time</li><li>Choosing your support people</li><li>Needing support when everybody still gets to have choices</li><li>Closing this section</li></ol><span class="bar"></span></article>
+   <article class="pg" style="--c:var(--green)"><div class="no">04</div><h3>getting oriented</h3><ol><li>Getting oriented to the program</li><li>What you've actually signed up for</li><li>How the program is built</li><li>How to move through the program</li><li>What this program can and can't hold</li><li>You have what you need to keep going</li></ol><span class="bar"></span></article>
+   <article class="pg" style="--c:var(--mustard)"><div class="no">05</div><h3>the bigger map</h3><ol><li>Where Relationships + Regulation fits</li><li>Psychic Training School: where the psychic and spiritual work lives</li><li>Private work with me: different containers have different jobs</li><li>You don't need everything I offer</li><li>We're ready to begin</li></ol><span class="bar"></span></article>
+  </div>
+ </div>
+</section>
+
+<section class="foryou torn" aria-labelledby="h-foryou">
+ <div class="wrap">
+  <h2 id="h-foryou">this course is for you if...</h2>
+  <p class="intro">This course is designed for people who are ready to look more closely at themselves in relationship—not just what is happening to them, but how they are participating in the patterns they experience. Tap the ones that feel like you.</p>
+  <ul class="notes" id="notes"></ul>
+  <div class="tally"><p id="tally" aria-live="polite">nothing stamped yet</p><span class="q">Which of these reasons do you feel most resonant with? Pick at least one to guide you through this course material.</span></div>
+ </div>
+</section>
+
+<section class="support" aria-labelledby="h-support">
+ <div class="wrap">
+  <img class="wavy" src="https://static.wixstatic.com/media/b8c7c9_0a2ccedd9ccd4cf49088858a30271b98~mv2.png" alt="" aria-hidden="true" width="200" height="100">
+  <h2 id="h-support" style="font-size:clamp(36px,4.6vw,56px);margin:0;line-height:1">support around the work</h2>
+  <p style="max-width:56ch">Your Trigger Journal, Support Group, and Free Tutoring have different jobs. The Intro shows you how to use all three.</p>
+  <div class="grid">
+   <div class="card pop"><h3>your Trigger Journal</h3><p>Somewhere to notice yourself over time: what happened, what you felt, what helped. It's your information, and you decide who gets access.</p></div>
+   <div class="card pop"><h3>your support people</h3><p>Who you bring different parts of yourself to. Not everybody needs access to every part of you, and that's part of why your support group matters.</p></div>
+   <div class="card pop"><h3>Free Tutoring</h3><p>Book online via Zoom or in person to ask about a lesson, get clarity, or work through an exercise.<span class="ex">It's an exchange: sessions are recorded and placed under the video you asked about, so other students learn from your questions. Prefer private? Book a separate 1:1 session.</span></p></div>
+  </div>
+ </div>
+</section>
+
+<section class="getit" aria-labelledby="h-get">
+ <div class="wrap">
+  <div class="ticket pop">
+   <div class="l"><h2 id="h-get">how do i get the intro?</h2><p>It's included with the Relationships + Regulation program, and with any individual course you take from the program.</p><a class="btn" href="https://www.tarottimeswithheidi.ca/relationships-regulation" target="_blank" rel="noopener">explore the program</a></div>
+   <div class="r"><div><b>free</b>R+R intro</div></div>
+  </div>
+  <p class="final">This course isn't about becoming perfect or never getting triggered again. It's about becoming more aware, more regulated, more accountable, and more intentional.</p>
+ </div>
+</section>
+</main>
+
+<div class="band"><a href="https://www.tarottimeswithheidi.ca/services/book-with-heidi" target="_blank" rel="noopener">book your free discovery call with heidi</a></div>
+<footer><span class="hand">tarot times with heidi</span>be kind</footer>
+
+<script>
+document.body.classList.remove('no-js');
+(function(){
+ var R=[
+  ["You've been feeling a pull to go deeper in your relationships","Not just staying at the surface level, but wanting more honesty, depth, and emotional connection"],
+  ["You've been curious about your own attachment style","And want to understand how it formed, how it shows up, and how it influences your relational patterns"],
+  ["You want to understand how your attachment style impacts your relationships","Including how you respond to conflict, distance, intimacy, and uncertainty"],
+  ["There is a desire to take more personal responsibility for how you show up in relationships","Not from a place of blame, but from a place of ownership, growth, and agency"],
+  ["You are willing to look at your shadow","And explore the role it plays in repeating patterns, narratives, and experiences—especially the ones that are painful or limiting"],
+  ["You want to bring more awareness, sensitivity, and consideration into your relationships","Becoming more attuned to both yourself and others"],
+  ["You feel a pull to understand complex relational dynamics","And want language and frameworks to make sense of patterns that feel confusing or overwhelming"],
+  ["You want more consciousness in your life and in your relationships","Which creates more freedom, more awareness, and more choice in how you respond"],
+  ["You are interested in understanding your nervous system","And the role it plays in triggers, reactions, emotional regulation, and connection"],
+  ["You want more intimacy in your life","Not just proximity to others, but deeper emotional closeness, safety, and authenticity"],
+  ["You want more positive and grounded interactions","With less reactivity, less confusion, and more clarity in communication"],
+  ["You are tired of limiting beliefs","And are ready to question the internal narratives that shape how you see yourself and others"],
+  ["It feels exhausting to be triggered so often","And you're ready to understand what's happening in those moments—and how to move through them differently"]];
+ var ul=document.getElementById('notes'),tally=document.getElementById('tally');
+ R.forEach(function(r){
+  var li=document.createElement('li'),b=document.createElement('button');
+  b.type='button';b.setAttribute('aria-pressed','false');
+  var h=document.createElement('b');h.textContent=r[0];var s=document.createElement('span');s.textContent=r[1];
+  var st=document.createElement('i');st.className='stamp';st.setAttribute('aria-hidden','true');st.textContent='yes, me';
+  b.appendChild(st);b.appendChild(h);b.appendChild(s);
+  b.addEventListener('click',function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');var n=ul.querySelectorAll('[aria-pressed="true"]').length;tally.textContent=n?(n+' stamped. write '+(n===1?'it':'them')+' in your workbook.'):'nothing stamped yet';});
+  li.appendChild(b);ul.appendChild(li);
+ });
+ var p=document.getElementById('pages');
+ function go(d){var w=p.querySelector('.pg').getBoundingClientRect().width+26;p.scrollBy({left:d*w,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
+ document.getElementById('prev').addEventListener('click',function(){go(-1)});
+ document.getElementById('next').addEventListener('click',function(){go(1)});
+ var ps=document.querySelectorAll('.pop');
+ if('IntersectionObserver' in window){var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});ps.forEach(function(x){o.observe(x)})}else ps.forEach(function(x){x.classList.add('in')});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R+R Intro: course page sample, version 1 (notebook)</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Design sample of the Relationships + Regulation Intro course page for Tarot Times with Heidi. Not the live site.">
+<meta name="theme-color" content="#73c074">
+<link rel="preconnect" href="https://static.wixstatic.com">
+<style>
+@font-face{font-family:ttwh;src:url("https://static.wixstatic.com/ufonts/b8c7c9_317a9f45bc634930a4211955a14e0af1/woff2/file.woff2") format("woff2");font-display:swap}
+:root{--ink:#0e2523;--green:#73c074;--rust:#d5560f;--mustard:#ffbf31;--cream:#fbf9f6;--grey:#c0c4c1;--paper:#fffefb;--rule:#dfe6df;--L:32px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.6 Futura,"Futura PT","Century Gothic","Avenir Next","Trebuchet MS",sans-serif;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.hand{font-family:ttwh,"Segoe Print","Bradley Hand",cursive;font-weight:400}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:8px 12px;z-index:9}
+.ribbon{background:var(--ink);color:var(--cream);font-size:13px;text-align:center;padding:7px 12px}
+.ribbon a{color:var(--mustard)}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+
+/* cover */
+.cover{position:relative;margin:28px auto 34px;background:var(--green);border-radius:6px;padding:58px 56px 50px;display:grid;grid-template-columns:1.35fr .9fr;gap:28px;align-items:center;overflow:hidden;box-shadow:0 1px 0 rgba(14,37,35,.08),0 18px 40px -26px rgba(14,37,35,.5)}
+.cover::before{content:"";position:absolute;inset:12px;border:1.5px dashed rgba(14,37,35,.45);border-radius:4px;pointer-events:none}
+.cover .strip{display:inline;background:var(--paper);box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:2px 14px 4px;line-height:1.5}
+.cover h1{font-size:clamp(46px,6.4vw,84px);line-height:1;margin:0 0 22px;transform:rotate(-1.2deg);transform-origin:left}
+.cover h1 .strip{line-height:1.36}
+.cover .sub{font-size:clamp(19px,2.2vw,24px);margin:0 0 26px;transform:rotate(.6deg);transform-origin:left}
+.cover .sub .strip{font-family:ttwh,cursive}
+.cover .meta{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.cover .meta li{background:var(--ink);color:var(--cream);font-size:13px;letter-spacing:.04em;padding:5px 11px;border-radius:30px}
+.cover .art{position:relative;justify-self:center;width:min(300px,100%)}
+.cover .art img{width:72%;margin:14% auto}
+.cover .art svg{position:absolute;inset:0;width:100%;height:100%}
+.tabs-edge{position:absolute;right:-6px;top:70px;display:grid;gap:6px}
+.tabs-edge i{display:block;width:26px;height:46px;border-radius:4px 0 0 4px}
+.tabs-edge i:nth-child(1){background:var(--mustard)}.tabs-edge i:nth-child(2){background:var(--rust)}.tabs-edge i:nth-child(3){background:var(--paper)}
+
+/* layout */
+.book{display:grid;grid-template-columns:210px 1fr;gap:34px;align-items:start}
+.toc{position:sticky;top:20px;margin:0;padding:0;list-style:none;border-top:1px solid var(--grey)}
+.toc a{display:flex;gap:10px;align-items:baseline;text-decoration:none;padding:11px 8px 11px 0;border-bottom:1px solid var(--grey);font-size:15.5px;line-height:1.35}
+.toc a::before{content:"";flex:0 0 12px;height:3px;border-radius:2px;background:var(--c,var(--green));transform:translateY(-3px)}
+.toc a[aria-current="true"]{background:var(--paper);font-weight:600}
+.toc a[aria-current="true"]::before{flex-basis:20px}
+
+/* notebook leaf */
+.leaf{position:relative;background-color:var(--paper);background-image:repeating-linear-gradient(to bottom,transparent 0 calc(var(--L) - 1px),var(--rule) calc(var(--L) - 1px) var(--L));background-position:0 calc(var(--L) * 2 - 4px);border:1px solid #e7e4dc;border-radius:3px;margin:0 0 30px;padding:calc(var(--L) * 2) 44px var(--L) 96px;box-shadow:0 1px 0 #ece8df,0 14px 30px -24px rgba(14,37,35,.45)}
+.leaf::before{content:"";position:absolute;top:0;bottom:0;left:66px;width:2px;background:var(--green);opacity:.75}
+.leaf::after{content:"";position:absolute;left:24px;top:40px;bottom:40px;width:14px;background:radial-gradient(circle at 7px 7px,var(--cream) 5px,#d9d4c8 5.5px,transparent 6.5px) 0 0/14px 96px repeat-y}
+.leaf .pg{position:absolute;right:16px;bottom:10px;font-size:12px;border:1px solid var(--grey);border-radius:20px;padding:0 8px;line-height:20px}
+.leaf>*{position:relative}
+.leaf h2{font-family:ttwh,cursive;font-weight:400;font-size:42px;line-height:var(--L);padding-top:8px;margin:0 0 var(--L)}
+.leaf h2 .u{display:inline-block;background:linear-gradient(var(--green),var(--green)) 0 100%/100% 6px no-repeat;padding-bottom:2px}
+.leaf h3{font-size:17px;line-height:var(--L);margin:0;letter-spacing:.02em}
+.leaf p,.leaf li{line-height:var(--L)}
+.leaf p{margin:0 0 var(--L);max-width:62ch}
+.leaf ul,.leaf ol{margin:0 0 var(--L);padding:0}
+.lead{font-size:19px}
+.mark{background:linear-gradient(transparent 55%,rgba(255,191,49,.75) 55% 92%,transparent 92%)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin:0 0 var(--L)}
+.stats div{padding:12px 14px;border-left:1px solid var(--grey);line-height:1.3}
+.stats div:first-child{border-left:0;padding-left:0}
+.stats b{display:block;font-family:ttwh,cursive;font-weight:400;font-size:30px;line-height:1.1}
+.stats span{font-size:13.5px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--mustard);color:var(--ink);text-decoration:none;font-family:ttwh,cursive;font-size:24px;line-height:1;padding:12px 24px 13px;border-radius:4px;border:1.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn svg{width:20px;height:20px}
+.taped{position:absolute;right:30px;width:150px;transform:rotate(4deg);background:var(--paper);padding:14px;box-shadow:0 10px 20px -14px rgba(14,37,35,.6)}
+.taped::before{content:"";position:absolute;top:-11px;left:50%;width:62px;height:22px;margin-left:-31px;background:rgba(255,191,49,.75);transform:rotate(-3deg)}
+
+/* roadmap */
+.road{list-style:none;display:flex;flex-wrap:wrap;gap:8px 8px}
+.road li{font-size:14px;line-height:1.3;padding:6px 12px;border:1px solid var(--grey);border-radius:30px;background:var(--paper)}
+.road li.on{background:var(--green);border-color:var(--ink);font-weight:600;box-shadow:2px 2px 0 var(--ink)}
+.road li small{opacity:.7}
+.note{font-size:15px;line-height:var(--L)}
+
+/* inside list */
+.ticks{list-style:none;columns:2;column-gap:34px}
+.ticks li{break-inside:avoid;padding-left:28px;position:relative;box-shadow:inset 0 -1px 0 transparent}
+.ticks li::before{content:"";position:absolute;left:0;top:9px;width:15px;height:15px;border:1.5px solid var(--ink);border-radius:50%;background:radial-gradient(circle,var(--green) 0 3.5px,transparent 4px)}
+details.parts{margin:0 0 var(--L)}
+details.parts>summary{cursor:pointer;list-style:none;font-family:ttwh,cursive;font-size:24px;line-height:var(--L);display:inline-block;border-bottom:2px solid var(--green)}
+details.parts>summary::-webkit-details-marker{display:none}
+details.parts>summary::after{content:" +";font-family:Futura,sans-serif}
+details.parts[open]>summary::after{content:" −"}
+.part{margin-top:var(--L)}
+.part h3 span{display:inline-block;background:var(--ink);color:var(--cream);font-size:12px;letter-spacing:.08em;padding:0 8px;line-height:22px;border-radius:3px;margin-right:8px;transform:translateY(-2px)}
+.part ol{list-style:none;counter-reset:l;margin:0}
+.part ol li{counter-increment:l;padding-left:34px;position:relative}
+.part ol li::before{content:counter(l,decimal-leading-zero);position:absolute;left:0;font-size:12px;opacity:.6;top:1px}
+.callout{border-left:4px solid var(--green);padding-left:16px}
+
+/* for you if */
+.reasons{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 30px}
+.reasons li{margin:0}
+.reason{display:grid;grid-template-columns:30px 1fr;gap:6px;width:100%;text-align:left;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;line-height:var(--L)}
+.reason b{font-weight:600}
+.reason .star{width:24px;height:24px;margin-top:4px;stroke:var(--ink);stroke-width:1.4;fill:transparent;transition:fill .2s,transform .2s}
+.reason[aria-pressed="true"] .star{fill:var(--mustard);transform:rotate(-12deg) scale(1.15)}
+.reason[aria-pressed="true"] b{background:linear-gradient(transparent 55%,rgba(255,191,49,.75) 55% 92%,transparent 92%)}
+.reason .why{display:block;font-size:15px;opacity:.85}
+.reasons li.more{display:none}
+.reasons.all li.more{display:block}
+.starred{font-family:ttwh,cursive;font-size:22px;line-height:var(--L)}
+.linkbtn{background:none;border:0;padding:0;font:inherit;font-family:ttwh,cursive;font-size:24px;line-height:var(--L);cursor:pointer;border-bottom:2px solid var(--green);color:inherit}
+
+/* tutoring loop */
+.loop{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;list-style:none;counter-reset:s}
+.loop li{counter-increment:s;line-height:var(--L);padding:0}
+.loop li b{display:block;font-family:ttwh,cursive;font-weight:400;font-size:22px;line-height:var(--L);white-space:nowrap}
+.loop li b::before{content:counter(s);display:inline-grid;place-items:center;width:28px;height:28px;border:1.5px dotted var(--ink);border-radius:50%;font-family:Futura,sans-serif;font-size:13px;margin-right:8px;vertical-align:3px}
+.loop li span{font-size:15px}
+
+/* get it */
+.get{max-width:620px;margin:40px auto;background:var(--paper);border:1.5px solid var(--ink);border-radius:4px;padding:40px 36px;text-align:center;position:relative;box-shadow:8px 8px 0 var(--green)}
+.get h2{font-family:ttwh,cursive;font-weight:400;font-size:40px;margin:0 0 10px;line-height:1.1}
+.get .price{font-family:ttwh,cursive;font-size:56px;line-height:1;margin:16px 0 6px}
+.get p{margin:0 auto 18px;max-width:44ch}
+.get .sml{font-size:14px;opacity:.8;margin-top:18px}
+.band{background:var(--rust);padding:26px 20px;text-align:center;margin-top:50px}
+.band a{display:inline-block;background:var(--paper);color:var(--ink);text-decoration:none;font-family:ttwh,cursive;font-size:26px;padding:10px 26px;border:1.5px solid var(--ink)}
+footer{background:var(--mustard);text-align:center;padding:34px 20px 40px;font-size:14px}
+footer .hand{font-size:34px;display:block;margin-bottom:6px}
+
+.rise{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}
+.rise.in,.no-js .rise{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rise{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+@media (max-width:900px){
+ .cover{grid-template-columns:1fr;padding:46px 30px 40px}
+ .cover .art{width:200px;justify-self:start}
+ .book{grid-template-columns:1fr}
+ .toc{position:sticky;top:0;z-index:5;display:flex;overflow-x:auto;background:var(--cream);border:0;margin:0 -20px 18px;padding:0 20px;gap:4px;box-shadow:0 1px 0 var(--grey)}
+ .toc a{white-space:nowrap;border:0;padding:12px 10px 12px 0}
+}
+@media (max-width:640px){
+ .leaf{padding:calc(var(--L) * 2) 18px var(--L) 46px}
+ .leaf::before{left:34px}.leaf::after{left:10px}
+ .leaf h2{font-size:34px}
+ .stats{grid-template-columns:1fr 1fr}
+ .stats div:nth-child(3){border-left:0;padding-left:0}
+ .ticks{columns:1}.reasons{grid-template-columns:1fr}.loop{grid-template-columns:1fr}
+ .taped{display:none}
+ .get{padding:32px 20px;box-shadow:5px 5px 0 var(--green)}
+}
+</style>
+</head>
+<body class="no-js">
+<a class="skip" href="#main">skip to content</a>
+<div class="ribbon">Design sample, course page version 1 (notebook). Not the live site. <a href="/r+r">All R+R samples</a> · <a href="/r+r/course2">version 2</a> · <a href="/r+r/course3">version 3</a></div>
+
+<main id="main" class="wrap">
+<section class="cover" aria-labelledby="h-title">
+ <div>
+  <h1 id="h-title" class="hand"><span class="strip">r+r intro</span></h1>
+  <p class="sub"><span class="strip">start here before you begin relationships + regulation</span></p>
+  <ul class="meta"><li>about 9 hours of video</li><li>workbook + Trigger Journal</li><li>Free Tutoring</li><li>free with any R+R course</li></ul>
+ </div>
+ <div class="art" aria-hidden="true">
+  <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#fbf9f6"/><circle cx="50" cy="50" r="46" fill="none" stroke="#0e2523" stroke-width=".9" stroke-dasharray=".2 3" stroke-linecap="round"/></svg>
+  <img src="https://static.wixstatic.com/media/b8c7c9_490412eacffe459fab2fc1813cbd0c01~mv2.png" alt="" width="231" height="231">
+ </div>
+ <div class="tabs-edge" aria-hidden="true"><i></i><i></i><i></i></div>
+</section>
+
+<div class="book">
+<nav aria-label="On this page">
+<ol class="toc">
+ <li><a href="#start" style="--c:var(--green)">start here</a></li>
+ <li><a href="#program" style="--c:var(--mustard)">relationships + regulation</a></li>
+ <li><a href="#inside" style="--c:var(--rust)">what's inside</a></li>
+ <li><a href="#foryou" style="--c:var(--green)">this course is for you if...</a></li>
+ <li><a href="#tutoring" style="--c:var(--mustard)">free tutoring</a></li>
+ <li><a href="#get" style="--c:var(--rust)">how do i get the intro?</a></li>
+</ol>
+</nav>
+
+<div>
+<section class="leaf rise" id="start" aria-labelledby="h-start">
+ <h2 id="h-start"><span class="u">start here before you begin</span></h2>
+ <p class="lead">Most people who get this Intro course will be taking the entire Relationships + Regulation program, but some people will be here because they're taking one individual course. Everybody gets the Intro course either way.</p>
+ <p>There are things I want you to know about how I teach, how to use the material, what support is available, and what you can expect before we get into whichever course you're taking. This is a program about relationships, but we're obviously going to have to talk about you if we're going to talk about your relationships.</p>
+ <div class="stats">
+  <div><b>about 9 hours</b><span>of orientation, in short videos</span></div>
+  <div><b>workbook</b><span>plus your Trigger Journal</span></div>
+  <div><b>Free Tutoring</b><span>is part of every course</span></div>
+  <div><b>free</b><span>with any R+R course</span></div>
+ </div>
+ <p><a class="btn" href="#get">free with any R+R course <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></p>
+ <span class="pg" aria-hidden="true">1</span>
+</section>
+
+<section class="leaf rise" id="program" aria-labelledby="h-program">
+ <h2 id="h-program"><span class="u">relationships + regulation</span></h2>
+ <p>A collection of online courses designed to help you better understand your relational patterns, emotional responses, and attachment dynamics. The Intro is where everybody starts.</p>
+ <ol class="road" aria-label="Courses in the program">
+  <li class="on">00 · R+R intro <small>you are here</small></li><li>01 · regulation</li><li>02 · understanding attachment</li><li>03 · unlearning the drama triangle</li><li>04 · anxious to secure</li><li>05 · avoidant to secure</li><li>06 · disordered to secure</li><li>07 · deeper secure attachment</li><li>08 · why relationships end</li><li>09 · red flags</li><li>10 · relationships group</li><li>11 · pro-social skills</li><li>12 · top problems in relationships</li><li>13 · dysregulated to regulated relationships</li><li>14 · closing the container</li><li>15 · triangle of disempowerment</li>
+ </ol>
+ <p class="note">This is a living program. Courses are added as they're developed, and Free Tutoring videos keep growing under the lessons.</p>
+ <p><a href="https://www.tarottimeswithheidi.ca/relationships-regulation" target="_blank" rel="noopener" class="linkbtn">see the whole program</a></p>
+ <span class="pg" aria-hidden="true">2</span>
+</section>
+
+<section class="leaf rise" id="inside" aria-labelledby="h-inside">
+ <h2 id="h-inside"><span class="u">what's inside</span></h2>
+ <p>During this Intro, we're going to go over things like:</p>
+ <ul class="ticks">
+  <li>How to use the course material</li>
+  <li>Your workbook and Trigger Journal</li>
+  <li>Free Tutoring</li>
+  <li>The Support Group</li>
+  <li>What I'm expecting from you</li>
+  <li>What you can expect from me</li>
+  <li>How to ask for help when you need it</li>
+  <li>Accessibility, learning needs, and adapting the material</li>
+  <li>Pacing yourself through a large amount of personal-development work</li>
+  <li>What is in the program and why it's organized this way</li>
+ </ul>
+ <details class="parts">
+  <summary>see every lesson</summary>
+  <div class="part"><h3><span>PART 1</span>welcome</h3><ol>
+   <li>Welcome to the Relationships + Regulation program</li><li>This program is for you if...</li><li>Moving through the program</li><li>Free Tutoring: bringing the material into your actual life</li></ol></div>
+  <div class="part"><h3><span>PART 2</span>sovereignty + relationships</h3><ol>
+   <li>Before we go deeper: sovereignty + relationships</li><li>How I want us to learn together</li><li>Sovereignty + self-knowing</li><li>Sovereignty + interdependence</li><li>Belonging to yourself while belonging with others</li><li>Responsibility, context + choice in relationships</li><li>Taking sovereignty with you</li></ol></div>
+  <div class="part"><h3><span>PART 3</span>putting support around the work</h3><ol>
+   <li>Putting support around the work</li><li>Your Trigger Journal: learning to notice yourself over time</li><li>Choosing your support people</li><li>Needing support when everybody still gets to have choices</li><li>Closing this section: your support around the work</li></ol></div>
+  <div class="part"><h3><span>PART 4</span>getting oriented</h3><ol>
+   <li>Getting oriented to the Relationships + Regulation program</li><li>What you've actually signed up for</li><li>How the program is built</li><li>How to move through the program</li><li>What this program can and can't hold</li><li>You have what you need to keep going</li></ol></div>
+  <div class="part"><h3><span>PART 5</span>the bigger map</h3><ol>
+   <li>The bigger map: where Relationships + Regulation fits</li><li>Psychic Training School: where the psychic and spiritual work lives</li><li>Private work with me: different containers have different jobs</li><li>You don't need everything I offer</li><li>We're ready to begin</li></ol></div>
+ </details>
+ <p class="callout"><b>Taught with care:</b> trauma-informed, attachment-based, regulation-based, neurodivergent-affirming, grounded in real relational experience, and taught through a Culturally Responsive Social Justice lens.</p>
+ <p class="callout"><b>Once is enough:</b> once you've gone through the Intro, you've done it. If you're here for one course now and come back later for the whole program, you don't need to do all of this again.</p>
+ <span class="pg" aria-hidden="true">3</span>
+</section>
+
+<section class="leaf rise" id="foryou" aria-labelledby="h-foryou">
+ <h2 id="h-foryou"><span class="u">this course is for you if...</span></h2>
+ <p>This course is designed for people who are ready to look more closely at themselves in relationship—not just what is happening to them, but how they are participating in the patterns they experience. Star as many as you feel drawn to.</p>
+ <ul class="reasons" id="reasons"></ul>
+ <p><button type="button" class="linkbtn" id="more" aria-expanded="false" aria-controls="reasons">see all 13</button></p>
+ <p class="starred" id="starred" aria-live="polite">nothing starred yet. pick at least one to guide you.</p>
+ <div class="taped" aria-hidden="true" style="top:22px;width:120px"><img src="https://static.wixstatic.com/media/b8c7c9_d1d55a0f83834c74aa7b604d49642db2~mv2.png" alt="" width="219" height="207"></div>
+ <span class="pg" aria-hidden="true">4</span>
+</section>
+
+<section class="leaf rise" id="tutoring" aria-labelledby="h-tutoring">
+ <h2 id="h-tutoring"><span class="u">free tutoring is an exchange</span></h2>
+ <p>Online learning, with a more personal way in, so you're not just left figuring everything out on your own. Book online via Zoom or in person.</p>
+ <ol class="loop">
+  <li><b>you bring a question</b><span>about a lesson, something that isn't landing, or an exercise you're working through.</span></li>
+  <li><b>we talk it through</b><span>you get personalized support, and the session is recorded.</span></li>
+  <li><b>the course grows</b><span>the recording goes under that video, so other students learn from your question.</span></li>
+ </ol>
+ <p class="note">If you'd prefer a private, non-recorded session, you can always book a separate 1:1 session.</p>
+ <span class="pg" aria-hidden="true">5</span>
+</section>
+</div>
+</div>
+
+<section class="get rise" id="get" aria-labelledby="h-get">
+ <h2 id="h-get">how do i get the intro?</h2>
+ <p>R+R intro</p>
+ <div class="price">free</div>
+ <p>included with the Relationships + Regulation program, or any individual course you take from the program</p>
+ <a class="btn" href="https://www.tarottimeswithheidi.ca/relationships-regulation" target="_blank" rel="noopener">explore the program</a>
+ <p class="sml">This course isn't about becoming perfect or never getting triggered again. It's about becoming more aware, more regulated, more accountable, and more intentional.</p>
+</section>
+</main>
+
+<div class="band"><a href="https://www.tarottimeswithheidi.ca/services/book-with-heidi" target="_blank" rel="noopener">book your free discovery call with heidi</a></div>
+<footer><span class="hand">tarot times with heidi</span>be kind</footer>
+
+<script>
+document.body.classList.remove('no-js');
+(function(){
+ var R=[
+  ["You've been feeling a pull to go deeper in your relationships","Not just staying at the surface level, but wanting more honesty, depth, and emotional connection"],
+  ["You've been curious about your own attachment style","And want to understand how it formed, how it shows up, and how it influences your relational patterns"],
+  ["You want to understand how your attachment style impacts your relationships","Including how you respond to conflict, distance, intimacy, and uncertainty"],
+  ["There is a desire to take more personal responsibility for how you show up in relationships","Not from a place of blame, but from a place of ownership, growth, and agency"],
+  ["You are willing to look at your shadow","And explore the role it plays in repeating patterns, narratives, and experiences—especially the ones that are painful or limiting"],
+  ["You want to bring more awareness, sensitivity, and consideration into your relationships","Becoming more attuned to both yourself and others"],
+  ["You feel a pull to understand complex relational dynamics","And want language and frameworks to make sense of patterns that feel confusing or overwhelming"],
+  ["You want more consciousness in your life and in your relationships","Which creates more freedom, more awareness, and more choice in how you respond"],
+  ["You are interested in understanding your nervous system","And the role it plays in triggers, reactions, emotional regulation, and connection"],
+  ["You want more intimacy in your life","Not just proximity to others, but deeper emotional closeness, safety, and authenticity"],
+  ["You want more positive and grounded interactions","With less reactivity, less confusion, and more clarity in communication"],
+  ["You are tired of limiting beliefs","And are ready to question the internal narratives that shape how you see yourself and others"],
+  ["It feels exhausting to be triggered so often","And you're ready to understand what's happening in those moments—and how to move through them differently"]];
+ var ul=document.getElementById('reasons'),out=document.getElementById('starred');
+ R.forEach(function(r,i){
+  var li=document.createElement('li'); if(i>5) li.className='more';
+  var b=document.createElement('button'); b.type='button'; b.className='reason'; b.setAttribute('aria-pressed','false');
+  b.innerHTML='<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.7 6 6.5.6-4.9 4.3 1.5 6.4L12 16.8l-5.8 3.3 1.5-6.4-4.9-4.3 6.5-.6z" stroke-linejoin="round"/></svg>';
+  var t=document.createElement('span'); var bb=document.createElement('b'); bb.textContent=r[0]; var w=document.createElement('span'); w.className='why'; w.textContent=r[1];
+  t.appendChild(bb); t.appendChild(w); b.appendChild(t);
+  b.addEventListener('click',function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');count();snap();});
+  li.appendChild(b); ul.appendChild(li);
+ });
+ function count(){var n=ul.querySelectorAll('[aria-pressed="true"]').length;out.textContent=n?('you starred '+n+'. write '+(n===1?'it':'them')+' in your workbook, and let '+(n===1?'it':'them')+' guide you through the course.'):'nothing starred yet. pick at least one to guide you.';}
+ var more=document.getElementById('more');
+ more.addEventListener('click',function(){var o=ul.classList.toggle('all');more.setAttribute('aria-expanded',o);more.textContent=o?'show fewer':'see all 13';snap();});
+
+ /* keep text on the ruled lines: round every block in a leaf up to whole lines */
+ var L=32;
+ function snap(){
+  document.querySelectorAll('.leaf').forEach(function(leaf){
+   [].forEach.call(leaf.children,function(el){
+    if(el.classList.contains('pg')||el.classList.contains('taped')) return;
+    el.style.marginBottom='';
+    var h=el.getBoundingClientRect().height, mb=parseFloat(getComputedStyle(el).marginBottom)||0;
+    var extra=Math.ceil((h-0.5)/L)*L-h; if(extra<0) extra=0;
+    el.style.marginBottom=(mb+extra)+'px';
+   });
+  });
+ }
+ window.addEventListener('load',snap); window.addEventListener('resize',snap);
+ if(document.fonts&&document.fonts.ready) document.fonts.ready.then(snap);
+ document.querySelectorAll('details').forEach(function(d){d.addEventListener('toggle',snap)});
+ snap();
+
+ /* reveal + toc */
+ var io='IntersectionObserver' in window;
+ var rs=document.querySelectorAll('.rise');
+ if(io){var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});rs.forEach(function(r){o.observe(r)})}else rs.forEach(function(r){r.classList.add('in')});
+ var links=document.querySelectorAll('.toc a');
+ if(io){var t=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.setAttribute('aria-current',a.getAttribute('href')==='#'+e.target.id?'true':'false')})}})},{rootMargin:'-40% 0px -55% 0px'});
+  links.forEach(function(a){var s=document.querySelector(a.getAttribute('href'));if(s)t.observe(s)})}
+})();
+</script>
+</body>
+</html>
