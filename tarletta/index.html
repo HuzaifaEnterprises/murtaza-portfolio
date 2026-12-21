@@ -56,8 +56,25 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
   background-size:56px 56px;mask-image:radial-gradient(ellipse at 50% 0%,#000 10%,transparent 70%);opacity:.5}
 /* progress bar */
 .rev{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--amber),var(--amber2));z-index:50}
+/* top nav */
+.nav{position:sticky;top:0;z-index:40;background:rgba(27,32,44,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);opacity:0;animation:fade .7s .1s var(--ease) forwards}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-weight:800;font-size:17px;white-space:nowrap}
+.brand i{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--amber);color:var(--navy);font-style:normal;font-weight:900;font-size:14px}
+.links{display:flex;align-items:center;gap:4px}
+.links a{text-decoration:none;font-size:15px;font-weight:600;color:var(--chrome);padding:8px 12px;border-radius:99px;white-space:nowrap;transition:color .2s,background .2s}
+.links a:hover{color:var(--white);background:rgba(201,209,222,.08)}
+.links a.cta{background:var(--amber);color:var(--navy);margin-left:6px;font-weight:700}
+.links a.cta:hover{background:var(--amber2);color:var(--navy)}
+@media (max-width:860px){
+  .nav .wrap{height:auto;flex-direction:column;align-items:stretch;gap:8px;padding:10px 0}
+  .links{overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);padding-right:24px}
+  .links::-webkit-scrollbar{display:none}
+  .links a{font-size:14px;padding:7px 11px;background:rgba(201,209,222,.06)}
+  .links a.cta{order:-1;margin-left:0}
+}
 /* hero */
-.hero{min-height:min(92vh,880px);display:flex;align-items:center;padding:60px 0 40px}
+.hero{min-height:min(86vh,820px);display:flex;align-items:center;padding:60px 0 40px}
 .hero-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:center}
 .hero h1{font-size:clamp(42px,7.4vw,84px);font-weight:900;line-height:.98;margin:18px 0 22px}
 .hero h1 .x{color:var(--amber)}
@@ -137,6 +154,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
+  .nav{opacity:1}
   .hero h1 .line>span,.lede,.tag,.gauge{transform:none;opacity:1}
   .r{opacity:1;transform:none}
 }
@@ -144,6 +162,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </head>
 <body>
 <div class="rev" id="rev" aria-hidden="true"></div>
+
+<nav class="nav" aria-label="Murtaza's links"><div class="wrap">
+  <a class="brand" href="/" target="_blank" rel="noopener"><i>MM</i>Murtaza Mustafa</a>
+  <div class="links">
+    <a href="/" target="_blank" rel="noopener">Portfolio</a>
+    <a href="/case-studies" target="_blank" rel="noopener">Case studies</a>
+    <a href="/TTWH-MM/Murtaza_Mustafa_MASTER_RESUME.pdf" target="_blank" rel="noopener">CV</a>
+    <a href="https://www.linkedin.com/in/murtaza-mustafa2911" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="cta" href="https://calendly.com/murtazamustafaa02" target="_blank" rel="noopener">Schedule a call</a>
+  </div>
+</div></nav>
 
 <header class="hero">
   <svg class="gear g1" viewBox="0 0 100 100" aria-hidden="true"><path fill="#C9D1DE" d="M43 2h14l2 12 8 3 10-7 10 10-7 10 3 8 12 2v14l-12 2-3 8 7 10-10 10-10-7-8 3-2 12H43l-2-12-8-3-10 7-10-10 7-10-3-8-12-2V43l12-2 3-8-7-10 10-10 10 7 8-3zM50 32a18 18 0 1 0 0 36 18 18 0 0 0 0-36z"/></svg>
