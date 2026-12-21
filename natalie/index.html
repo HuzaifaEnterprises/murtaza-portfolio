@@ -158,6 +158,7 @@ section{position:relative;padding:96px 0}
 .book .btn:hover{color:var(--cream)}
 .book .alt{margin-top:18px;font-size:15px;color:#a99d93}
 .book .alt a{color:var(--cream)}
+.cal{background:var(--paper);border-radius:28px;border:1px solid var(--line);overflow:hidden}
 .tabs{display:inline-flex;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:4px;margin-bottom:20px;position:relative}
 .tab{position:relative;z-index:1;border:0;background:transparent;font:600 14px var(--display);padding:10px 18px;border-radius:999px;cursor:pointer;color:var(--muted);transition:color .4s}
 .tab[aria-selected="true"]{color:var(--cream)}
@@ -292,7 +293,7 @@ footer .mark{font-size:13px;display:inline-block;margin-bottom:8px}
     <p class="lede">Heidi introduced us, and I've spent some time getting to know your work. This page is my first look at where I think I can help, in three steps. It's a starting point, not a pitch: I'd love to hear what's really going on before we plan anything.</p>
     <div class="cta">
       <a class="btn" href="#connect">Book a call <span class="arr">→</span></a>
-      <a class="btn ghost" href="#connect" data-tab="quiz">Answer 6 quick questions</a>
+      <a class="btn ghost" href="#questions">See what I'd ask</a>
     </div>
     <div class="intro">
       <img src="/assets/murtaza-mustafa-340.webp" alt="Murtaza Mustafa" width="52" height="52" loading="eager">
@@ -533,7 +534,7 @@ footer .mark{font-size:13px;display:inline-block;margin-bottom:8px}
         <p class="eyebrow rv">05 · Let's talk</p>
         <h2 class="rv" style="--d:1">Your move, <span class="serif">whenever you're ready</span></h2>
       </div>
-      <p class="lede rv" style="--d:2">Book a time that suits you, or answer a few questions first so our call starts in the right place. Both is perfect.</p>
+      <p class="lede rv" style="--d:2">Pick a time that suits you right here. It takes a few seconds, and no preparation is needed.</p>
     </div>
     <div class="grid">
       <aside class="book rv">
@@ -541,101 +542,19 @@ footer .mark{font-size:13px;display:inline-block;margin-bottom:8px}
         <p class="eyebrow" style="color:#a99d93;margin-bottom:14px">A short video call</p>
         <h3>Book a call</h3>
         <p>A relaxed chat to hear about your business, what's taking your time, and what you'd like to tackle first. No preparation needed.</p>
-        <a class="btn" id="bookBtn" href="https://calendly.com/murtazamustafaa02/automation-mapping" target="_blank" rel="noopener">Pick a time <span class="arr">→</span></a>
-        <p class="alt">Can't see a time that works? <a href="#connect" data-tab="call">Request a call instead</a> and I'll fit around you.</p>
+        <a class="btn" id="bookBtn" href="#calendar">Pick a time <span class="arr">→</span></a>
+        <p class="alt">Can't see a time that works? Message me on WhatsApp or email and I'll fit around you.</p>
         <div class="quick">
           <a href="https://wa.me/923181253085?text=Hi%20Murtaza%2C%20it%27s%20Natalie!" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3Z" fill="currentColor"/></svg>WhatsApp</a>
           <a href="mailto:murtazamustafaa02@gmail.com?subject=Hi%20Murtaza%20%E2%80%94%20Natalie%20here"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m3 6 9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Email</a>
         </div>
       </aside>
 
-      <div class="rv" style="--d:1">
-        <div class="tabs" role="tablist" aria-label="How to reach me">
-          <span class="slider" aria-hidden="true"></span>
-          <button class="tab" role="tab" id="t-quiz" aria-controls="quiz" aria-selected="true" data-k="quiz">Quick questions</button>
-          <button class="tab" role="tab" id="t-call" aria-controls="call" aria-selected="false" data-k="call">Just request a call</button>
-        </div>
-
-        <form id="quiz" role="tabpanel" aria-labelledby="t-quiz" data-kind="questionnaire" novalidate>
-          <fieldset>
-            <legend>1. What would help you most first?</legend>
-            <div class="opts">
-              <label class="opt"><input type="radio" name="priority" value="Toronto networking and outreach"><span>Toronto networking and outreach</span></label>
-              <label class="opt"><input type="radio" name="priority" value="An app for my business"><span>An app for my business</span></label>
-              <label class="opt"><input type="radio" name="priority" value="Online courses"><span>Online courses</span></label>
-              <label class="opt"><input type="radio" name="priority" value="Not sure yet"><span>Not sure yet, let's talk</span></label>
-            </div>
-          </fieldset>
-          <fieldset>
-            <label class="q" for="f-drain">2. What takes up your time outside the chair?<small>The thing you'd hand off first.</small></label>
-            <textarea id="f-drain" name="time_drain" maxlength="2000"></textarea>
-          </fieldset>
-          <fieldset>
-            <label class="q" for="f-book">3. How do clients book and rebook with you today?<small>And what's annoying about it, for you or for them.</small></label>
-            <textarea id="f-book" name="booking_today" maxlength="2000"></textarea>
-          </fieldset>
-          <fieldset>
-            <label class="q" for="f-to">4. Who in Toronto would you love to be connected with?<small>Salons, shows, podcasts, people. Names are great.</small></label>
-            <textarea id="f-to" name="toronto_goal" maxlength="2000"></textarea>
-          </fieldset>
-          <fieldset>
-            <label class="q" for="f-course">5. If you taught one course first, what would it be?</label>
-            <input type="text" id="f-course" name="course_idea" maxlength="2000">
-          </fieldset>
-          <fieldset>
-            <legend>6. How much time could you give this each week?</legend>
-            <div class="opts">
-              <label class="opt"><input type="radio" name="hours_per_week" value="About 1 hour"><span>About 1 hour</span></label>
-              <label class="opt"><input type="radio" name="hours_per_week" value="2 to 3 hours"><span>2 to 3 hours</span></label>
-              <label class="opt"><input type="radio" name="hours_per_week" value="4 hours or more"><span>4 hours or more</span></label>
-              <label class="opt"><input type="radio" name="hours_per_week" value="It changes week to week"><span>It changes week to week</span></label>
-            </div>
-          </fieldset>
-          <fieldset>
-            <div class="two">
-              <div><label class="q" for="q-name">Your name</label><input type="text" id="q-name" name="name" maxlength="200" autocomplete="name" value="Natalie"></div>
-              <div><label class="q" for="q-contact">Best way to reach you<small>Email, phone or Instagram</small></label><input type="text" id="q-contact" name="contact" maxlength="300" autocomplete="email"></div>
-            </div>
-          </fieldset>
-          <fieldset>
-            <label class="q" for="q-else">Anything else I should know?</label>
-            <textarea id="q-else" name="anything_else" maxlength="4000"></textarea>
-          </fieldset>
-          <div class="hp" aria-hidden="true"><label>Leave empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-          <div class="formfoot">
-            <button class="btn" type="submit">Send my answers <span class="arr">→</span></button>
-            <p class="status" role="status" aria-live="polite"></p>
-          </div>
-        </form>
-
-        <form id="call" role="tabpanel" aria-labelledby="t-call" data-kind="call_request" hidden novalidate>
-          <fieldset>
-            <div class="two">
-              <div><label class="q" for="c-name">Your name</label><input type="text" id="c-name" name="name" maxlength="200" autocomplete="name" value="Natalie"></div>
-              <div><label class="q" for="c-contact">Best way to reach you<small>Email, phone or Instagram</small></label><input type="text" id="c-contact" name="contact" maxlength="300" required></div>
-            </div>
-          </fieldset>
-          <fieldset>
-            <label class="q" for="c-times">When suits you for a call?<small>Days and times, and which city you'll be in.</small></label>
-            <textarea id="c-times" name="call_times" maxlength="500"></textarea>
-          </fieldset>
-          <fieldset>
-            <label class="q" for="c-else">Anything you'd like to cover?</label>
-            <textarea id="c-else" name="anything_else" maxlength="4000"></textarea>
-          </fieldset>
-          <div class="hp" aria-hidden="true"><label>Leave empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-          <div class="formfoot">
-            <button class="btn" type="submit">Request a call <span class="arr">→</span></button>
-            <p class="status" role="status" aria-live="polite"></p>
-          </div>
-        </form>
-
-        <div class="done" id="done" tabindex="-1">
-          <div class="seal" aria-hidden="true">✓</div>
-          <h3>Thank you, Natalie</h3>
-          <p>Got it. I'll read everything and get back to you soon.</p>
-          <p><a class="btn ghost small" href="https://calendly.com/murtazamustafaa02/automation-mapping" target="_blank" rel="noopener">Book a time now</a></p>
-        </div>
+      <div class="rv cal" id="calendar" style="--d:1">
+        <!-- Calendly inline widget begin -->
+        <div class="calendly-inline-widget" data-url="https://calendly.com/murtazamustafaa02" style="min-width:320px;height:700px;"></div>
+        <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
+        <!-- Calendly inline widget end -->
       </div>
     </div>
   </div>
@@ -676,8 +595,6 @@ footer .mark{font-size:13px;display:inline-block;margin-bottom:8px}
 
 <script>
 (function(){
-  var SB_URL="https://qypzizczwdtrzwgirjns.supabase.co/rest/v1/natalie_discovery";
-  var SB_KEY="sb_publishable_CvdCOw8OMt3FP9TPMSxAGA_eovSaV2q";
   var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // nav + progress
@@ -710,37 +627,12 @@ footer .mark{font-size:13px;display:inline-block;margin-bottom:8px}
     addEventListener("pointermove",function(e){var x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;orbs.forEach(function(o,i){o.style.translate=(x*(i?-40:40))+"px "+(y*(i?-30:30))+"px"})},{passive:true});
   }
 
-  // tabs
-  var tabs=document.querySelectorAll(".tab"),slider=document.querySelector(".tabs .slider");
-  function select(k){
-    tabs.forEach(function(t){var on=t.dataset.k===k;t.setAttribute("aria-selected",on);document.getElementById(t.dataset.k).hidden=!on;if(on){slider.style.width=t.offsetWidth+"px";slider.style.transform="translateX("+(t.offsetLeft-4)+"px)"}});
-  }
-  tabs.forEach(function(t){t.addEventListener("click",function(){select(t.dataset.k)})});
-  document.querySelectorAll("[data-tab]").forEach(function(a){a.addEventListener("click",function(){select(a.dataset.tab)})});
-  requestAnimationFrame(function(){select("quiz")});
-  addEventListener("resize",function(){var on=document.querySelector('.tab[aria-selected="true"]');if(on)select(on.dataset.k)});
-
-  // forms
-  document.querySelectorAll("form[data-kind]").forEach(function(f){
-    f.addEventListener("submit",function(ev){
-      ev.preventDefault();
-      var st=f.querySelector(".status"),btn=f.querySelector("button[type=submit]");
-      st.className="status";
-      if(f.website.value){return}
-      var fd=new FormData(f),row={kind:f.dataset.kind},has=false;
-      fd.forEach(function(v,k){if(k==="website")return;v=String(v).trim();if(v){row[k]=v;if(k!=="name")has=true}});
-      if(!row.contact){st.textContent="Please add an email, phone or Instagram so I can get back to you.";st.classList.add("err");(f.querySelector('[name=contact]')).focus();return}
-      if(!has){st.textContent="Add at least one answer first.";st.classList.add("err");return}
-      btn.disabled=true;st.textContent="Sending…";
-      fetch(SB_URL,{method:"POST",headers:{"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify(row)})
-        .then(function(r){if(!r.ok)throw new Error(r.status);
-          document.querySelector(".tabs").hidden=true;f.hidden=true;
-          var d=document.getElementById("done");d.style.display="block";d.focus();
-        })
-        .catch(function(){btn.disabled=false;st.textContent="That didn't send. Please try again, or email murtazamustafaa02@gmail.com.";st.classList.add("err")});
-    });
-  });
 })();
 </script>
+<!-- Calendly badge widget begin -->
+<link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
+<script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
+<script type="text/javascript">window.onload = function() { Calendly.initBadgeWidget({ url: 'https://calendly.com/murtazamustafaa02', text: 'Schedule time with me', color: '#0069ff', textColor: '#ffffff', branding: true }); }</script>
+<!-- Calendly badge widget end -->
 </body>
 </html>
