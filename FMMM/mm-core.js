@@ -59,6 +59,9 @@ var BEAT='<svg class="beat" viewBox="0 0 320 40" aria-hidden="true"><path d="M2 
 var SUN='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',MOON='<svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>';
 function isDark(){var t=document.documentElement.getAttribute('data-theme');return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches}
 function toggleTheme(){var t=isDark()?'light':'dark';document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('theme',t)}catch(e){}var b=document.getElementById('th');if(b)b.innerHTML=isDark()?SUN:MOON}
+/* A to Z, ignoring case, with 2 before 10 */
+function az(a,b){return String(a).trim().localeCompare(String(b).trim(),undefined,{sensitivity:'base',numeric:true})}
+function byTitle(a,b){return az(a.title,b.title)}
 var hooks={};
 function loginView(msg){
   if(hooks.leave)hooks.leave();
@@ -156,6 +159,6 @@ function dialog(title,inner,opt){
 function field(label,html,hint){return '<label class="fl"><span>'+label+'</span>'+html+(hint?'<small>'+hint+'</small>':'')+'</label>'}
 
 var api={root:root,TZ:TZ,REDUCED:REDUCED,ICON:ICON,BEAT:BEAT,SUN:SUN,MOON:MOON,esc:esc,iso:iso,today:today,addDays:addDays,diff:diff,fmt:fmt,ago:ago,dayQuote:dayQuote,greet:greet,toast:toast,burst:burst,bigLove:bigLove,countUp:countUp,shown:shown,
-  loginView:loginView,init:init,nav:nav,bindNav:bindNav,clock:clock,dur:dur,spent:spent,stopPatch:stopPatch,toggleTimer:toggleTimer,nextState:nextState,tick:tick,timerBtn:timerBtn,timeTag:timeTag,stateTag:stateTag,dialog:dialog,field:field};
+  loginView:loginView,init:init,nav:nav,bindNav:bindNav,clock:clock,dur:dur,spent:spent,stopPatch:stopPatch,toggleTimer:toggleTimer,nextState:nextState,tick:tick,timerBtn:timerBtn,timeTag:timeTag,stateTag:stateTag,dialog:dialog,field:field,az:az,byTitle:byTitle};
 return api;
 })();
