@@ -56,6 +56,7 @@
       if (y < lastY - 4 || y < 160 || open) nav.classList.remove('hide');
     }
     lastY = y;
+    markToc();
     if (hero && !reduce && y < vh * 1.2) hero.style.setProperty('--py', Math.min(40, y * 0.06).toFixed(1));
     if (dock) {
       var past = heroBtns ? heroBtns.getBoundingClientRect().bottom < 0 : y > 500;
@@ -64,6 +65,16 @@
       dock.classList.toggle('show', past && !ctaVisible);
     }
   }
+  // Section index: shows after the hero and marks the section in view.
+  var toc = $('.toc'), tocLinks = $$('.toc a'), footer = $('.footer');
+  function markToc() {
+    if (!toc) return;
+    var mid = window.innerHeight / 2, cur = null;
+    tocLinks.forEach(function (a) { var s = $(a.getAttribute('href')); if (s && s.getBoundingClientRect().top < mid) cur = a; });
+    tocLinks.forEach(function (a) { a.classList.toggle('on', a === cur); });
+    toc.classList.toggle('show', !!cur && !(footer && footer.getBoundingClientRect().top < window.innerHeight * 0.7));
+  }
+
   function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll);

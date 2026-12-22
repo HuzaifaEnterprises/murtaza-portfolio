@@ -23,6 +23,10 @@
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     },
     {
+      "source": "/tasks/(.*)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
       "source": "/podcast-outreach",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     },
@@ -178,6 +182,11 @@
     }
   ],
   "redirects": [
+    { "source": "/TASKS", "destination": "/tasks", "permanent": false },
+    { "source": "/Tasks", "destination": "/tasks", "permanent": false },
+    { "source": "/tasks/FMMM", "destination": "/tasks/fmmm", "permanent": false },
+    { "source": "/FMMM", "destination": "/tasks/fmmm", "permanent": false },
+    { "source": "/fmmm", "destination": "/tasks/fmmm", "permanent": false },
     { "source": "/TTWH-MM/podcast-outreach", "destination": "/podcast-outreach", "permanent": false },
     { "source": "/ttwh-mm", "destination": "/TTWH-MM", "permanent": false },
     { "source": "/lumiere", "destination": "/Lumiere", "permanent": false },
