@@ -69,6 +69,40 @@ footer{margin-top:56px;padding:22px 0 40px;border-top:1px solid var(--line);colo
  .bar label input,.bar select{width:100%}
  .pages{justify-content:space-between}
 }
+@media(max-width:760px){
+ .figs .main{order:-1;grid-column:1/-1;padding:0;border:0}
+ .figs .main dd{font-size:38px}
+ .figs div:nth-child(1),.figs div:nth-child(4){padding-left:0;border-left:0}
+ .figs div:nth-child(2),.figs div:nth-child(5){padding-left:16px;border-left:1px solid #ffffff2b}
+
+ .sizes{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,auto);grid-template-rows:repeat(8,auto);grid-auto-flow:column}
+ .sizes thead,.sizes tbody,.sizes tr{display:contents}
+ .sizes th,.sizes td{display:flex;align-items:center;justify-content:flex-end;padding:11px 0 11px 10px;font-size:15px}
+ .sizes th{justify-content:flex-start;text-align:left;white-space:normal;line-height:1.25;padding-left:0;background:none}
+ .sizes tr:last-child td{border-bottom:1px solid var(--line)}
+ .sizes tr>:first-child{font-weight:700;color:var(--ink);border-bottom:2px solid var(--navy)!important}
+
+ .orders thead{display:none}
+ .orders,.orders tbody{display:block}
+ .orders tbody{border-top:2px solid var(--navy)}
+ .orders tr{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 12px;padding:16px 0;border-bottom:1px solid var(--line)}
+ .orders tbody tr:hover{background:none}
+ .orders td{display:block;padding:0;border:0;text-align:left;font-size:16px;line-height:1.3}
+ .orders td::before{content:attr(data-label);display:block;font-size:14px;font-weight:400;color:var(--soft)}
+ .orders td:nth-child(1){grid-area:2/1/3/3;color:var(--soft);font-size:15px;margin-top:-8px}
+ .orders td:nth-child(2){grid-area:1/1/2/3;font-weight:600}
+ .orders td:nth-child(1)::before,.orders td:nth-child(2)::before{content:none}
+ .orders td:nth-child(9){grid-area:1/3/3/4;font-size:18px;text-align:right}
+ .orders td:nth-child(8){order:-1}
+ .orders td:nth-child(3),.orders td:nth-child(4){order:-2}
+
+ .bar{gap:12px}
+ .bar input,.bar select,button{height:46px}
+ .bar input[type=date]{-webkit-appearance:none;appearance:none;min-width:0}
+ .bar label:not(.find){min-width:0}
+ .pages button{flex:0 0 104px;padding:0}
+}
+@media(max-width:359px){.sizes th,.sizes td{font-size:13px;padding-left:7px}.sizes th{padding-left:0}}
 @media print{.bar,.pages{display:none}}
 </style>
 </head>
@@ -81,7 +115,7 @@ footer{margin-top:56px;padding:22px 0 40px;border-top:1px solid var(--line);colo
   <dl class="figs">
    <div><dt>Settlement received</dt><dd>158,935.97</dd></div>
    <div><dt>Product cost</dt><dd>150,641.50</dd></div>
-   <div><dt>Profit</dt><dd>8,294.47</dd></div>
+   <div class="main"><dt>Profit</dt><dd>8,294.47</dd></div>
    <div><dt>Settled orders</dt><dd>4,082</dd></div>
    <div><dt>Profit per order</dt><dd>2.03</dd></div>
   </dl>
@@ -128,7 +162,8 @@ footer{margin-top:56px;padding:22px 0 40px;border-top:1px solid var(--line);colo
 
 <script>
 (function(){
- var $=function(id){return document.getElementById(id)}, all=[], list=[], page=0, size=50;
+ var $=function(id){return document.getElementById(id)}, all=[], list=[], page=0, phone=matchMedia('(max-width:760px)'), size=phone.matches?20:50;
+ var names=['Order date','Order ID','Queen','King','Revenue','Fees','Settlement','Cost price','Profit'];
  var months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
  function money(n){return (Math.abs(n)<.005?0:n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
  function day(d){var p=d.split('-');return +p[2]+' '+months[p[1]-1]+' '+p[0]}
@@ -139,7 +174,7 @@ footer{margin-top:56px;padding:22px 0 40px;border-top:1px solid var(--line);colo
   list.slice(page*size,page*size+size).forEach(function(o){
    var tr=body.insertRow();
    [day(o[0]),o[1],o[2],o[3],money(o[4]),money(o[5]),money(o[6]),money(o[7]),money(o[8])].forEach(function(v,i){
-    var td=tr.insertCell(); td.textContent=v;
+    var td=tr.insertCell(); td.textContent=v; td.setAttribute('data-label',names[i]);
     if(i<2)td.className='l';
     if(i===8)td.className=o[8]<0?'down':'up';
    });
@@ -159,8 +194,10 @@ footer{margin-top:56px;padding:22px 0 40px;border-top:1px solid var(--line);colo
  $('bar').addEventListener('input',filter);
  $('bar').addEventListener('reset',function(){setTimeout(filter)});
  $('bar').addEventListener('submit',function(e){e.preventDefault()});
- $('prev').onclick=function(){page--;draw()};
- $('next').onclick=function(){page++;draw()};
+ function turn(n){page+=n;draw();if($('sum').getBoundingClientRect().top<0)$('sum').scrollIntoView()}
+ $('prev').onclick=function(){turn(-1)};
+ $('next').onclick=function(){turn(1)};
+ phone.addEventListener('change',function(){size=phone.matches?20:50;page=0;if(all.length)draw()});
  fetch('/TikTok-December/orders.json').then(function(r){if(!r.ok)throw 0;return r.json()})
   .then(function(d){all=d;filter()})
   .catch(function(){$('sum').textContent='The orders could not load. Please refresh the page.'});
