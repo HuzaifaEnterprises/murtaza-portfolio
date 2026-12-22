@@ -19,11 +19,11 @@
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     },
     {
-      "source": "/tasks",
+      "source": "/FMMM",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     },
     {
-      "source": "/tasks/(.*)",
+      "source": "/FMMM/(.*)",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     },
     {
@@ -182,11 +182,13 @@
     }
   ],
   "redirects": [
-    { "source": "/TASKS", "destination": "/tasks", "permanent": false },
-    { "source": "/Tasks", "destination": "/tasks", "permanent": false },
-    { "source": "/tasks/FMMM", "destination": "/tasks/fmmm", "permanent": false },
-    { "source": "/FMMM", "destination": "/tasks/fmmm", "permanent": false },
-    { "source": "/fmmm", "destination": "/tasks/fmmm", "permanent": false },
+    { "source": "/tasks", "destination": "/FMMM", "permanent": false },
+    { "source": "/tasks/:path*", "destination": "/FMMM", "permanent": false },
+    { "source": "/TASKS", "destination": "/FMMM", "permanent": false },
+    { "source": "/Tasks", "destination": "/FMMM", "permanent": false },
+    { "source": "/fmmm", "destination": "/FMMM", "permanent": false },
+    { "source": "/Fmmm", "destination": "/FMMM", "permanent": false },
+    { "source": "/fmmm/tasks", "destination": "/FMMM/tasks", "permanent": false },
     { "source": "/TTWH-MM/podcast-outreach", "destination": "/podcast-outreach", "permanent": false },
     { "source": "/ttwh-mm", "destination": "/TTWH-MM", "permanent": false },
     { "source": "/lumiere", "destination": "/Lumiere", "permanent": false },

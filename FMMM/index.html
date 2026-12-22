@@ -6,10 +6,10 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0B3048">
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<title>MM Tasks · Murtaza &amp; Fatema</title>
+<title>FMMM · Murtaza &amp; Fatema</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 28S3 20 3 11a6.5 6.5 0 0 1 13-1 6.5 6.5 0 0 1 13 1c0 9-13 17-13 17z' fill='%230B3048'/%3E%3Cpath d='M6 15h6l2-4 3 8 2-4h7' fill='none' stroke='%23B9F12F' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preload" href="/assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/tasks/mm.css">
+<link rel="stylesheet" href="/FMMM/mm.css">
 
 </head>
 <body>
@@ -17,7 +17,7 @@
 <main id="root"></main>
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="/tasks/mm-core.js"></script>
+<script src="/FMMM/mm-core.js"></script>
 <script>
 (function(){
 var root=MM.root,ICON=MM.ICON,esc=MM.esc,today=MM.today,addDays=MM.addDays,diff=MM.diff,fmt=MM.fmt,toast=MM.toast,clock=MM.clock,dur=MM.dur;
@@ -81,7 +81,7 @@ function taskRow(t){
 }
 function tasksSec(){
   var f=focusTasks();
-  return '<section class="panel" id="tasks"><div class="ph"><h2>Tasks</h2><a class="more" href="/tasks/fmmm">All '+f.length+' on FMMM</a></div>'+
+  return '<section class="panel" id="tasks"><div class="ph"><h2>Tasks</h2><a class="more" href="/FMMM/tasks">All '+f.length+' tasks</a></div>'+
     '<form class="qa" id="qa"><label class="sr" for="qt">New task</label><input id="qt" maxlength="200" placeholder="Add a task" autocomplete="off" required><label class="sr" for="ql">Category</label><select id="ql">'+cats.map(function(c){return '<option>'+esc(c.name)+'</option>'}).join('')+'</select><button class="btn">Add</button></form>'+
     (f.length?'<ul class="tl">'+f.slice(0,7).map(taskRow).join('')+'</ul>':'<p class="none">Nothing open. Add a task, or rest.</p>')+'</section>';
 }
@@ -143,11 +143,11 @@ function exSec(){
     '<div class="exf">'+(mine?'<button class="btn ghost" id="ea">Add exercise</button>':list.length?'<button class="btn ghost" id="ecopy">Copy to my routine</button>':'')+(mine&&me.username==='murtaza'?'<a class="more" href="'+VIDEO+'" target="_blank" rel="noopener">Watch the workout video</a>':'')+(list.length?'<span class="hint">About '+dur(estimate(list))+'</span>':'')+'</div>'+'</div></section>';
 }
 function render(){
-  document.title='MM Tasks · Murtaza & Fatema';
+  document.title='FMMM · Murtaza & Fatema';
   var qt=document.getElementById('qt'),keep=qt?qt.value:'',ql=document.getElementById('ql'),kl=ql?ql.value:'';
   root.innerHTML=MM.nav('home')+'<div class="wrap hub"><header class="hh"><div><span class="label">'+esc(new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'}))+'</span><h1 class="hello">'+MM.greet()+', <span class="accent-word">'+esc(me.display_name)+'</span></h1></div>'+todayTable()+'</header>'+
     '<div class="two">'+tasksSec()+goalSec()+'</div>'+exSec()+
-    '<footer class="foot"><span>Tasks stay private. Goal, exercise and daily counts are shared.</span><span><a href="/tasks/fmmm#notes">Notes</a> · <a href="/tasks/fmmm#remarks">Remarks</a></span></footer></div>'+
+    '<footer class="foot"><span>Tasks stay private. Goal, exercise and daily counts are shared.</span><span><a href="/FMMM/tasks#notes">Notes</a> · <a href="/FMMM/tasks#remarks">Remarks</a></span></footer></div>'+
     '<nav class="tabbar" aria-label="Jump to"><a href="#tasks">Tasks</a><a href="#goal">Goal</a><a href="#exercise">Exercise</a></nav>';
   if(keep)document.getElementById('qt').value=keep;if(kl)document.getElementById('ql').value=kl;
   if(!document.body.classList.contains('settled'))setTimeout(function(){document.body.classList.add('settled')},1200);
