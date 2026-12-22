@@ -64,7 +64,7 @@ var SB_URL='https://qypzizczwdtrzwgirjns.supabase.co';
 var SB_KEY='sb_publishable_CvdCOw8OMt3FP9TPMSxAGA_eovSaV2q';
 var DOMAIN='@mm-couple.app',OWNER='ac4a171c-c653-4a58-841b-c81679b52209';
 var DOC='https://claude.ai/artifact/DgaBL6aKcD224iifaRmiGk';
-var root=document.getElementById('root'),sb,pages={},scripts=[],team=[],finds=[],filter='All';
+var root=document.getElementById('root'),sb,pages={},scripts=[],team=[],finds=[],creators=[],cards=[],scanMsg='',filter='All';
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function inline(s){s=esc(s);return s.replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/\[([^\]]+)\]\((https?:[^)]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>')}
 function md(src){var L=src.split('\n'),o=[],i=0;
@@ -94,9 +94,9 @@ async function boot(){
  var s=await sb.auth.getSession(),u=s.data.session&&s.data.session.user;
  if(!u){loginView();return}
  if(u.id!==OWNER){await sb.auth.signOut();loginView('This area is private to Murtaza.');return}
- var a=await sb.from('reels_pages').select('*').order('sort_order'),b=await sb.from('reels_scripts').select('*').order('n'),c=await sb.from('reels_team').select('*').order('sort_order'),d=await sb.from('reels_discovered').select('*').order('score',{ascending:false});
- if(a.error||b.error||c.error||d.error){loginView('Could not load. Please sign in again.');return}
- a.data.forEach(function(p){pages[p.slug]=p});scripts=b.data;team=c.data;finds=d.data;render()}
+ var a=await sb.from('reels_pages').select('*').order('sort_order'),b=await sb.from('reels_scripts').select('*').order('n'),c=await sb.from('reels_team').select('*').order('sort_order'),d=await sb.from('reels_discovered').select('*').order('score',{ascending:false}),e=await sb.from('reels_creators').select('*').order('id'),g=await sb.from('reels_scorecards').select('*').order('week',{ascending:false});
+ if(a.error||b.error||c.error||d.error||e.error||g.error){loginView('Could not load. Please sign in again.');return}
+ a.data.forEach(function(p){pages[p.slug]=p});scripts=b.data;team=c.data;finds=d.data;creators=e.data;cards=g.data;render()}
 function route(){return (location.hash.replace(/^#\/?/,'')||'playbook').split('/')[0]}
 function render(){
  var r=route(),tabn=(r==='shaheen'?'team':r),tabs=[['playbook','Playbook'],['research','Research'],['backend','Backend'],['scripts','Scripts'],['team','Team']];
@@ -121,10 +121,39 @@ function teamView(){
 function shaheenView(){
  var yes=finds.filter(function(f){return f.decision==='yes'}).length,no=finds.filter(function(f){return f.decision==='no'}).length;
  var body=pages.shaheen?'<div class="md">'+md(pages.shaheen.body)+'</div>':'';
- var list=finds.length?finds.map(function(f){return '<article class="card"><div class="meta"><span class="chip">'+esc(f.creator||'Unknown')+'</span>'+(f.views!=null?'<span class="chip">'+Number(f.views).toLocaleString()+' views</span>':'')+(f.fit_score!=null?'<span class="chip">Fit '+f.fit_score+'/10</span>':'')+'</div><h3>'+esc(f.title||f.url)+'</h3>'+(f.hook_type?'<p class="hook">'+esc(f.hook_type)+'</p>':'')+(f.why_worked?'<p><strong>Why it worked:</strong> '+esc(f.why_worked)+'</p>':'')+(f.url?'<p><a href="'+esc(f.url)+'" target="_blank" rel="noopener">Open the video</a></p>':'')+
+ var list=finds.length?finds.map(function(f){return '<article class="card"><div class="meta"><span class="chip">'+esc(f.creator||'Unknown')+'</span>'+(f.views!=null?'<span class="chip">'+Number(f.views).toLocaleString()+' views</span>':'')+(f.score!=null?'<span class="chip">'+f.score+'x creator median</span>':'')+(f.fit_score!=null?'<span class="chip">Fit '+f.fit_score+'/10</span>':'')+(f.verdict?'<span class="chip">'+esc(f.verdict)+'</span>':'')+'</div><h3>'+esc(f.title||f.url)+'</h3>'+(f.hook_type?'<p class="hook">'+esc(f.hook_type)+'</p>':'')+(f.creator_median_views!=null?'<p style="margin:4px 0">Creator’s usual: '+Number(f.creator_median_views).toLocaleString()+' views'+(f.analysis&&f.analysis.sample_size?' (median of '+f.analysis.sample_size+' videos)':'')+'</p>':'')+(f.analysis&&f.analysis.proof?'<p style="margin:4px 0;color:var(--muted)">Proof: '+Object.keys(f.analysis.proof).map(function(k){var v=f.analysis.proof[k];return k.replace(/_/g,' ')+' '+(v===true?'✓':v===false?'✗':v)}).join(' · ')+'</p>':'')+(f.why_worked?'<p><strong>Why it worked:</strong> '+esc(f.why_worked)+'</p>':'')+(f.url?'<p><a href="'+esc(f.url)+'" target="_blank" rel="noopener">Open the video</a></p>':'')+
   '<div class="row"><span class="label">Your call</span><span><button class="btn '+(f.decision==='yes'?'':'ghost')+'" data-d="yes" data-id="'+f.id+'">Yes</button> <button class="btn '+(f.decision==='no'?'':'ghost')+'" data-d="no" data-id="'+f.id+'">No</button></span></div></article>'}).join(''):'<div class="card"><p style="margin:0">No findings yet. Shaheen has not run his first search.</p></div>';
- return '<p><a href="#/team">← Team</a></p>'+body+'<h2 style="font:500 24px/1.2 var(--display);margin:36px 0 10px">Findings</h2><div class="stat"><div><b>'+finds.length+'</b><span class="label">Found</span></div><div><b>'+yes+'</b><span class="label">Yes</span></div><div><b>'+no+'</b><span class="label">No</span></div></div>'+list}
-function wireFinds(){root.querySelectorAll('[data-d]').forEach(function(b){b.onclick=async function(){var id=+b.getAttribute('data-id'),v=b.getAttribute('data-d');var r=await sb.from('reels_discovered').update({decision:v,decided_at:new Date().toISOString()}).eq('id',id);if(!r.error){finds.find(function(x){return x.id===id}).decision=v;render()}}})}
+ return '<p><a href="#/team">← Team</a></p>'+body+scorecardView()+creatorsView()+'<h2 style="font:500 24px/1.2 var(--display);margin:36px 0 10px">Findings</h2><div class="stat"><div><b>'+finds.length+'</b><span class="label">Found</span></div><div><b>'+yes+'</b><span class="label">Yes</span></div><div><b>'+no+'</b><span class="label">No</span></div></div>'+list}
+function thisWeek(){var d=new Date();d.setUTCDate(d.getUTCDate()-((d.getUTCDay()+6)%7));return d.toISOString().slice(0,10)}
+function proofPts(){var w=thisWeek(),fs=finds.filter(function(f){return f.week===w&&f.found_by==='shaheen'});if(!fs.length)return null;
+ var tot=0;fs.forEach(function(f){var a=f.analysis||{},p=a.proof||{};var checks=[!!f.url,f.views!=null,f.creator_median_views!=null,p.sample_10_plus===true,(f.score||0)>=3,!!f.why_worked,p.cross_creator_check===true,p.comments_check===true,p.transcript===true];tot+=checks.filter(Boolean).length/checks.length});
+ return Math.round(30*tot/fs.length*10)/10}
+function scorecardView(){
+ var w=thisWeek(),pp=proofPts(),ran=creators.some(function(c){return c.checked_at&&c.checked_at.slice(0,10)>=w}),ot=ran?10:0;
+ var rows=[['Proof',30,pp,'Share of required proof present on each pick: link, views, creator’s normal views, 10+ videos sampled, 3x or better, why it worked, cross-creator check, comments, transcript.'],['Prediction',30,null,'Needs a backtest on older reels. Not scored yet.'],['Real results',30,null,'Needs your own reels made from his picks. Not scored yet.'],['On time',10,ot,'Ran this week.']];
+ var earned=0,avail=0;rows.forEach(function(r){if(r[2]!=null){earned+=r[2];avail+=r[1]}});
+ return '<h2 style="font:500 24px/1.2 var(--display);margin:36px 0 10px">Scorecard, week of '+w+'</h2><div class="card"><p style="margin:0 0 8px"><strong style="font:500 32px var(--display)">'+earned+'</strong> of '+avail+' points available so far (out of 100 once all four parts can be scored)</p>'+
+ '<table style="border-collapse:collapse;width:100%"><tbody>'+rows.map(function(r){return '<tr><td style="padding:6px 8px 6px 0;white-space:nowrap"><b>'+r[0]+'</b></td><td style="padding:6px 8px;white-space:nowrap">'+(r[2]==null?'not scored yet':r[2]+' / '+r[1])+'</td><td style="padding:6px 0;color:var(--muted);font-size:15px">'+r[3]+'</td></tr>'}).join('')+'</tbody></table>'+
+ '<div class="row"><button class="btn ghost" id="savecard">Save this week’s score</button><span class="label">'+cards.filter(function(c){return c.member_slug==='researcher'}).length+' saved weeks</span></div></div>'}
+function creatorsView(){
+ return '<h2 style="font:500 24px/1.2 var(--display);margin:36px 0 10px">Creators he studies</h2><div class="card">'+
+ (creators.length?'<table style="border-collapse:collapse;width:100%"><tbody>'+creators.map(function(c){return '<tr><td style="padding:6px 8px 6px 0"><b>'+esc(c.name||c.handle)+'</b> <span class="label">@'+esc(c.handle)+'</span></td><td style="padding:6px 8px">'+(c.median_views!=null?'usual '+Number(c.median_views).toLocaleString()+' views ('+c.videos_sampled+' videos)':'not checked yet')+'</td></tr>'}).join('')+'</tbody></table>':'<p>No creators yet.</p>')+
+ '<form id="addc" class="row" style="justify-content:flex-start"><input id="newc" placeholder="YouTube handle, like nicksaraev" style="height:40px;border-radius:6px;border:1px solid var(--line);background:var(--bg);padding:0 12px;min-width:240px"><button class="btn ghost">Add creator</button></form>'+
+ '<div class="row"><button class="btn" id="scan">Run trial scan</button><span id="scanmsg" class="label">'+esc(scanMsg)+'</span></div>'+
+ '<p style="color:var(--muted);font-size:15px;margin:10px 0 0">Free trial: reads each creator’s public YouTube feed (their 15 latest videos), finds videos at 3x or more of that creator’s normal views, and saves them above as “needs proof”. It does not read transcripts or comments yet.</p></div>'}
+function wireFinds(){
+ var sc=document.getElementById('scan');if(sc)sc.onclick=async function(){sc.disabled=true;sc.textContent='Scanning…';
+  var r=await sb.functions.invoke('shaheen-scan');var m;
+  if(r.error||!r.data||r.data.error){m='Scan failed. '+((r.data&&r.data.error)||(r.error&&r.error.message)||'')}
+  else{m='Done. '+r.data.added+' new picks. '+r.data.creators.map(function(c){return c.creator+': '+(c.error?c.error:c.outliers+' of '+c.sampled+' beat 3x')}).join('; ')}
+  scanMsg=m;var a=await sb.from('reels_discovered').select('*').order('score',{ascending:false}),b=await sb.from('reels_creators').select('*').order('id');
+  if(a.data)finds=a.data;if(b.data)creators=b.data;render()};
+ var ac=document.getElementById('addc');if(ac)ac.onsubmit=async function(e){e.preventDefault();var h=document.getElementById('newc').value.trim().replace(/^@/,'').replace(/^https?:\/\/(www\.)?youtube\.com\/@/,'');if(!h)return;
+  var r=await sb.from('reels_creators').insert({platform:'youtube',handle:h});if(!r.error){var b=await sb.from('reels_creators').select('*').order('id');creators=b.data;render()}};
+ var sv=document.getElementById('savecard');if(sv)sv.onclick=async function(){var pp=proofPts(),ran=creators.some(function(c){return c.checked_at&&c.checked_at.slice(0,10)>=thisWeek()});
+  var r=await sb.from('reels_scorecards').upsert({member_slug:'researcher',week:thisWeek(),proof_pts:pp,ontime_pts:ran?10:0},{onConflict:'member_slug,week'});
+  if(!r.error){var g=await sb.from('reels_scorecards').select('*').order('week',{ascending:false});cards=g.data;sv.textContent='Saved';setTimeout(render,800)}};
+root.querySelectorAll('[data-d]').forEach(function(b){b.onclick=async function(){var id=+b.getAttribute('data-id'),v=b.getAttribute('data-d');var r=await sb.from('reels_discovered').update({decision:v,decided_at:new Date().toISOString()}).eq('id',id);if(!r.error){finds.find(function(x){return x.id===id}).decision=v;render()}}})}
 var ST=['idea','approved','recorded','posted','rejected'];
 function scriptsView(){
  var pill=['All'].concat(Array.from(new Set(scripts.map(function(s){return s.pillar}))));
