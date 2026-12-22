@@ -128,6 +128,21 @@ details summary{cursor:pointer;font-weight:600;padding:4px 0}
 @media(max-width:620px){.inv .two,.inv .pay{grid-template-columns:1fr}.inv .hd,.inv .bd,.inv .ft{padding-left:20px;padding-right:20px}.inv .hd .t{font-size:2.2rem}}
 @page{size:A4;margin:0}
 @media print{.inv.locked{display:none!important}body::before,nav.tabs,.hero,footer,.noprint{display:none!important}html,body{background:#fff!important;height:auto!important;margin:0!important}main,.wrap{padding:0!important;margin:0!important;max-width:none!important;width:auto!important}.inv{border:0;margin:0;width:210mm;max-width:none;height:296.5mm;min-height:0;overflow:hidden;break-inside:avoid;page-break-inside:avoid}.inv *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+/* video work (filled in by the Master System) */
+.vwk{display:grid;gap:0;border:2px solid var(--ink);background:#fff;margin:10px 0 14px}
+.vwk .vr{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:10px;align-items:center;padding:8px 12px;border-bottom:1.5px dashed var(--ink)}
+.vwk .vr:last-child{border-bottom:0}.vwk .vh{background:var(--mustard);font-weight:600;font-size:.85rem;border-bottom:2px solid var(--ink)}
+.vwk .vn{font-weight:600;font-size:.92rem;line-height:1.25}.vwk .vn a{color:var(--ink)}
+.mbar{display:flex;height:14px;border:2px solid var(--ink);background:#fff}.mbar span{height:100%;border-right:1.5px solid var(--ink)}.mbar span:last-child{border-right:0}
+.mbar .s-dn{background:#8FD491}.mbar .s-mid{background:#9CC9F0}.mbar .s-rd{background:repeating-linear-gradient(45deg,var(--orange) 0 5px,#f0a070 5px 10px)}
+.mlab{font-size:.75rem;color:var(--muted);margin-top:2px;white-space:nowrap}.mlab b{color:var(--ink)}
+.chip.redo{background:var(--orange);color:#fff}.chip.redone{background:#8FD491}.chip.wait{background:#C9A3E2}
+.big3{display:grid;gap:12px;margin:12px 0}.big3 .card{margin:0}.big3 .pc{font:700 2.4rem/1 'Caveat',cursive;margin-bottom:6px}
+@media(min-width:700px){.big3{grid-template-columns:1fr 1fr 1fr}}
+.rlist .rr{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline;padding:8px 0;border-bottom:1px dashed var(--ink)}.rlist .rr:last-child{border-bottom:0}
+.rlist .rt{font-weight:600}.rlist .rw{flex-basis:100%;font-size:.82rem;color:var(--muted)}
+.feed{list-style:none;margin:0;padding:0;font-size:.86rem}.feed li{padding:5px 0;border-bottom:1px dashed #cfc8bb}.feed li:last-child{border-bottom:0}
+@media(max-width:699px){.vwk .vh{display:none}.vwk .vr{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:8px 10px}.mlab{white-space:normal}.vwk .vn{grid-column:1/-1}.vwk .vr>div[data-l]::before{content:attr(data-l);display:block;font-size:.72rem;font-weight:600}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
@@ -276,13 +291,16 @@ function pOverview(){
       var marks=pays.filter(function(p){return p.unlock_at_pct!=null}).map(function(p){return p.unlock_at_pct});
       setPage('<h2>overview</h2><div class="grid c2">'
        +'<div class="card"><div class="bar"></div><div class="in"><h3>package</h3><p><b>'+esc(pkg.title)+'</b><br>'+money(pkg.total_amount)+', paid in installments by PayPal.</p><p>Contract: '+(cv?chip(cv.status)+' <a href="#/contracts">open</a>':'<span class="small">coming soon</span>')+'</p></div></div>'
-       +'<div class="card g"><div class="bar"></div><div class="in"><h3>progress</h3>'+barMarks(pct,marks.length?marks:[33,66,100])+'<p><b>'+pct+'%</b> of '+n+' items across 5 components. <a href="#/progress">see the grid</a></p></div></div>'
+       +'<div class="card g"><div class="bar"></div><div class="in"><h3>progress</h3>'+barMarks(pct,marks.length?marks:[33,66,100])+'<p><b>'+pct+'%</b> of '+n+' items across 5 components. <a href="#/progress">see the grid</a></p>'+ovVideo(d)+'</div></div>'
        +'<div class="card m"><div class="bar"></div><div class="in"><h3>next payment</h3>'+(next?'<p><b>'+esc(next.label)+'</b> '+chip(next.status)+'<br>'+money(next.amount)+(next.due_milestone?' · '+esc(next.due_milestone):'')+(lk.locked?'<br><span class="small">🔒 '+esc(lk.why)+'</span>':'<br><span class="small">Invoice is open. Due within 3 days.</span>')+'</p>':'<p class="small">All payments are done. Thank you.</p>')+'<a href="#/payments">payments</a></div></div>'
        +'<div class="card o"><div class="bar"></div><div class="in"><h3>final status</h3><p>Every finished course with its Drive folder, YouTube playlist, Wix lesson page, workbook and website page.</p><a href="#/final">open final status</a></div></div>'
        +'</div>');
     });
   });
 }
+
+function ovVideo(d){var vs=d.vids;if(!vs.length)return '';var o=vwCount(vs,redoMap(d.sync));
+  return '<p class="small">Video editing <b>'+pctOf(o.e,o.n)+'%</b> · YouTube <b>'+pctOf(o.y,o.n)+'%</b> · Wix <b>'+pctOf(o.w,o.n)+'%</b>'+(o.redo?' · <span class="chip redo">'+o.redo+' being made again</span>':'')+'</p>'}
 
 /* ---------- contracts ---------- */
 function pContracts(){
@@ -444,8 +462,43 @@ function cellPct(key,cell,vs){if(key==='wix_program'&&vs.length)return wxAvg(vs)
 function itemPct(cells,km,vs){return cells.reduce(function(a,c){return a+(WEIGHT[km[c.component_id]]||0)*cellPct(km[c.component_id],c,vs)/100},0)}
 function overallOf(cells,comps,vids){if(!cells.length)return 0;var km=keyMap(comps),by={},n=0,t=0;cells.forEach(function(c){(by[c.course_id]=by[c.course_id]||[]).push(c)});
   Object.keys(by).forEach(function(id){t+=itemPct(by[id],km,vids.filter(function(v){return v.course_id===id}));n++});return t/n}
+function getSync(){return sb.from('ttwh_settings').select('value').eq('key','video_sync').maybeSingle().then(function(r){return r.error||!r.data?null:r.data.value},function(){return null})}
 function getVids(ids){if(!ids||!ids.length)return Promise.resolve([]);return sb.from('ttwh_videos').select('*').in('course_id',ids).order('position').then(function(r){return r.error?[]:(r.data||[])},function(){return[]})}
-function loadProg(pkg){return Promise.all([sb.from('ttwh_courses').select('*').eq('package_id',pkg.id).order('position'),sb.from('ttwh_components').select('*').order('position')]).then(function(r){var courses=must(r[0]),comps=must(r[1]),ids=courses.map(function(c){return c.id});return Promise.all([ids.length?sb.from('ttwh_progress_cells').select('*').in('course_id',ids).then(must):Promise.resolve([]),getVids(ids)]).then(function(x){return {courses:courses,comps:comps,cells:x[0],vids:x[1],pct:Math.round(overallOf(x[0],comps,x[1]))}})})}
+function loadProg(pkg){return Promise.all([sb.from('ttwh_courses').select('*').eq('package_id',pkg.id).order('position'),sb.from('ttwh_components').select('*').order('position')]).then(function(r){var courses=must(r[0]),comps=must(r[1]),ids=courses.map(function(c){return c.id});return Promise.all([ids.length?sb.from('ttwh_progress_cells').select('*').in('course_id',ids).then(must):Promise.resolve([]),getVids(ids),getSync()]).then(function(x){return {courses:courses,comps:comps,cells:x[0],vids:x[1],sync:x[2],pct:Math.round(overallOf(x[0],comps,x[1]))}})})}
+/* ---------- video work: editing, YouTube and Wix per video, and the redo list (kept up to date by the Master System) ---------- */
+var WAITING_RE=/\(waiting for Heidi's video\)/;
+function redoMap(sync){var m={};((sync&&sync.redos)||[]).forEach(function(r){if(r&&r.video_id)m[r.video_id]=r});return m}
+function vwCount(vs,rm){
+  var o={n:vs.length,e:[0,0,0],y:[0,0,0],w:[0,0,0],redo:0,wait:0};
+  vs.forEach(function(v){var r=rm[v.id],open=r&&r.open;if(open)o.redo++;if(WAITING_RE.test(v.title))o.wait++;
+    if(open&&v.stage!=='uploaded')o.e[2]++;else if(v.stage==='uploaded')o.e[0]++;else if(v.stage!=='not_started')o.e[1]++;
+    if(open&&v.yt_stage!=='published')o.y[2]++;else if(v.yt_stage==='published')o.y[0]++;else if(v.yt_stage==='in_draft')o.y[1]++;
+    if(open&&v.wix_stage!=='link_added')o.w[2]++;else if(v.wix_stage==='link_added')o.w[0]++;else if(v.wix_stage==='lesson_card')o.w[1]++});
+  return o}
+function mbar(a,n,label,words){var t=n||1,seg=function(c,k){return k?'<span class="'+c+'" style="width:'+(k*100/t)+'%"></span>':''};
+  return '<div class="mbar" role="img" aria-label="'+esc(label+': '+a[0]+' of '+n+' done'+(a[2]?', '+a[2]+' being made again':''))+'">'+seg('s-dn',a[0])+seg('s-mid',a[1])+seg('s-rd',a[2])+'</div><div class="mlab"><b>'+a[0]+'/'+n+'</b> '+words+(a[2]?' · <span style="color:var(--orange);font-weight:700">'+a[2]+' redo</span>':'')+'</div>'}
+function pctOf(a,n){return n?Math.round(a[0]*100/n):0}
+function syncedLine(sync){return sync&&sync.at?'<p class="small">Video editing, YouTube and Wix are updated by the Master System. Last update: <b>'+esc(fmtDate(sync.at,true))+'</b>.</p>':''}
+function vwRow(name,o,label){return '<div data-l="Editing">'+mbar(o.e,o.n,label+' editing','on Drive')+'</div><div data-l="YouTube">'+mbar(o.y,o.n,label+' YouTube','published')+'</div><div data-l="Wix">'+mbar(o.w,o.n,label+' Wix','embedded')+'</div>'}
+function videoWork(d){
+  var rm=redoMap(d.sync),rows=[],T={n:0,e:[0,0,0],y:[0,0,0],w:[0,0,0],redo:0};
+  d.courses.forEach(function(c){var vs=d.vids.filter(function(v){return v.course_id===c.id});if(!vs.length)return;var o=vwCount(vs,rm);
+    ['e','y','w'].forEach(function(k){for(var i=0;i<3;i++)T[k][i]+=o[k][i]});T.n+=o.n;T.redo+=o.redo;
+    rows.push('<div class="vr"><div class="vn"><a href="#/progress/'+esc(c.id)+'">'+esc(c.title)+'</a>'+(o.redo?' <span class="chip redo" title="videos being made again">'+o.redo+' redo</span>':'')+(o.wait?' <span class="chip wait" title="lessons Heidi has not uploaded yet">'+o.wait+' waiting</span>':'')+'</div>'+vwRow(c.title,o,c.title)+'</div>')});
+  if(!rows.length)return '';
+  var big=function(t,a,cls,words){return '<div class="card '+cls+'"><div class="bar"></div><div class="in"><h3 style="margin-top:0">'+t+'</h3><div class="pc">'+pctOf(a,T.n)+'%</div>'+mbar(a,T.n,t,words)+'</div></div>'};
+  var redos=((d.sync&&d.sync.redos)||[]).slice().sort(function(a,b){return (b.open-a.open)||String(a.course).localeCompare(String(b.course))});
+  var openN=redos.filter(function(r){return r.open}).length;
+  var html='<h3>video work</h3>'+syncedLine(d.sync)+'<div class="big3">'+big('video editing',T.e,'g','on Drive')+big('youtube',T.y,'o','published')+big('wix',T.w,'m','embedded')+'</div>'
+   +'<div class="legend"><span><i style="background:#8FD491"></i>Done</span><span><i style="background:#9CC9F0"></i>In progress</span><span><i style="background:var(--orange)"></i>Being made again (redo)</span><span><i style="background:#fff"></i>Not started</span></div>'
+   +'<div class="vwk"><div class="vr vh"><div>Course</div><div>Editing</div><div>YouTube</div><div>Wix</div></div>'+rows.join('')+'</div>';
+  if(redos.length)html+='<details class="card o"'+(openN?' open':'')+'><summary style="padding:10px 14px">Redo list: <b>'+openN+'</b> being made again, '+(redos.length-openN)+' done again</summary><div class="in rlist">'
+   +redos.map(function(r){return '<div class="rr">'+(r.open?'<span class="chip redo">redo · not done yet</span>':'<span class="chip redone">done again</span>')+'<span class="rt">'+esc(r.title)+'</span><span class="small">'+esc(r.course)+' · made '+esc(r.times)+' times</span><span class="rw">'+esc(r.reason||'')+(r.opened?' · reopened '+esc(fmtDate(r.opened)):'')+(r.closed?' · done again '+esc(fmtDate(r.closed)):'')+'</span></div>'}).join('')+'</div></details>';
+  var ev=(d.sync&&d.sync.events)||[];
+  if(ev.length)html+='<details class="card"><summary style="padding:10px 14px">Recent changes</summary><div class="in"><ul class="feed">'+ev.slice(0,20).map(function(e){return '<li><span class="small">'+esc(fmtDate(e.at,true))+'</span> · <b>'+esc(e.course)+'</b>: '+esc(e.text)+'</li>'}).join('')+'</ul></div></details>';
+  return html}
+function redoChip(v,rm){var r=rm[v.id];if(WAITING_RE.test(v.title))return ' <span class="chip wait">waiting for the video</span>';if(!r)return '';
+  return r.open?' <span class="chip redo" title="'+esc(r.reason||'')+'">redo · made '+esc(r.times)+'×</span>':' <span class="chip redone" title="'+esc(r.reason||'')+'">done again · made '+esc(r.times)+'×</span>'}
 function getPct(){return getPkg().then(function(pkg){return pkg?loadProg(pkg).then(function(d){return d.pct}):0})}
 function stageBar(cells,comps,vids){
   var km=keyMap(comps),c={},L={ns:'Not started',ip:'In progress',ir:'Nearly there',dn:'Done'},n=cells.length||1;
@@ -460,11 +513,11 @@ function pProgress(id){
   if(!pkg){setPage('<h2>progress</h2><p class="small">Nothing here yet.</p>');return}
   return loadProg(pkg).then(function(d){
     var courses=d.courses,comps=d.comps,cells=d.cells,vids=d.vids,map={},km=keyMap(comps);
-    PD={courses:courses,comps:comps,cells:cells,vids:vids,km:km};
+    PD={courses:courses,comps:comps,cells:cells,vids:vids,km:km,sync:d.sync};
     if(OPEN){showCourse();return}SEL={};
     cells.forEach(function(c){map[c.course_id+'|'+c.component_id]=c});
     var overall=Math.round(overallOf(cells,comps,vids));
-    var html='<h2>progress</h2><div class="bar-wrap"><div class="bar-fill" style="width:'+overall+'%"></div></div><p style="margin-top:6px"><b>'+overall+'%</b> overall · '+courses.length+' items. <span class="small">Each item: video editing 35%, workbook 25%, splash page 15%, YouTube 12.5%, Wix program 12.5%. <span class="star">★</span> = not recorded yet. Click an item name for its full breakdown.</span></p>'+stageBar(cells,comps,vids);
+    var html='<h2>progress</h2><div class="bar-wrap"><div class="bar-fill" style="width:'+overall+'%"></div></div><p style="margin-top:6px"><b>'+overall+'%</b> overall · '+courses.length+' items. <span class="small">Each item: video editing 35%, workbook 25%, splash page 15%, YouTube 12.5%, Wix program 12.5%. <span class="star">★</span> = not recorded yet. Click an item name for its full breakdown.</span></p>'+stageBar(cells,comps,vids)+videoWork(d)+'<h3>all items</h3>';
     html+='<div class="tblwrap"><table><thead><tr><th>#</th><th>Item</th>'+comps.map(function(c){return '<th>'+esc(c.label)+'<br><span class="small" style="font-weight:400">'+(WEIGHT[c.key]||0)+'%</span></th>'}).join('')+'<th>%</th><th>Current task</th></tr></thead><tbody>';
     courses.forEach(function(c){
       var cc=comps.map(function(k){return map[c.id+'|'+k.id]}).filter(Boolean),vs=vids.filter(function(v){return v.course_id===c.id});
@@ -493,7 +546,7 @@ function showCourse(){
   var dlg=$('#page');
   var adm=isAdmin(),km=PD.km,cells=PD.cells.filter(function(x){return x.course_id===c.id}),vs=PD.vids.filter(function(v){return v.course_id===c.id}),byKey={};
   cells.forEach(function(x){byKey[km[x.component_id]]=x});
-  var pct=Math.round(itemPct(cells,km,vs));
+  var pct=Math.round(itemPct(cells,km,vs)),RM=redoMap(PD.sync),cRedo=vs.filter(function(v){return RM[v.id]&&RM[v.id].open}).length;
   function compRow(key,title){var cell=byKey[key];if(!cell)return '';var st=stOf(key,cell.stage),cp=cellPct(key,cell,vs);
     var ctl=adm?'<select class="t-'+tierOf(st.pct)+'" data-ck="'+cell.component_id+'">'+(COMP_STAGES[key]||[]).map(function(o){return '<option value="'+o[0]+'"'+(o[0]===st.key?' selected':'')+'>'+esc(o[1])+'</option>'}).join('')+'</select>':'<span class="chip t-'+tierOf(st.pct)+'">'+esc(st.label)+'</span>';
     return '<div class="cs"><div class="ch"><b>'+title+'</b> <span class="small">'+(WEIGHT[key]||0)+'% of the item</span></div><p style="margin:6px 0">'+ctl+approvalUi(cell,cp)+'</p></div>'}
@@ -504,13 +557,13 @@ function showCourse(){
     if(adm)vhtml+='<div class="bulk"><b>Bulk:</b> <label><input type="checkbox" id="vall"> select all</label> <select id="bE"><option value="">Editing status…</option>'+VOPTS.map(function(o){return '<option value="'+o[0]+'">'+o[1]+'</option>'}).join('')+'</select> '+(BR?'<select id="bB"><option value="">Brief status…</option>'+VOPTS.map(function(o){return '<option value="'+o[0]+'">'+o[1]+'</option>'}).join('')+'</select> ':'')+'<select id="bY"><option value="">YouTube status…</option>'+YOPTS.map(function(o){return '<option value="'+o[0]+'">'+o[1]+'</option>'}).join('')+'</select> <select id="bW"><option value="">Wix status…</option>'+WOPTS.map(function(o){return '<option value="'+o[0]+'">'+o[1]+'</option>'}).join('')+'</select> <button class="btn sm go" data-bulk="apply">Apply to selected</button> '+(BR?'<button class="btn sm alt" data-bulk="nb1">Needs brief</button> <button class="btn sm alt" data-bulk="nb0">No brief</button> ':'')+'<button class="btn sm alt" data-bulk="del">Delete</button></div>';
     vhtml+='<div class="tblwrap" style="margin-top:6px"><table class="vt"><thead><tr>'+(adm?'<th></th>':'')+'<th>Video</th><th>Editing</th>'+(BR?'<th>Brief</th>':'')+'<th>YouTube</th><th>Wix lesson</th></tr></thead><tbody>'+vs.map(function(v){
       return '<tr>'+(adm?'<td><input type="checkbox" class="vsel" data-v="'+v.id+'"'+(SEL[v.id]?' checked':'')+' aria-label="Select"></td>':'')
-       +'<td>'+(adm?'<input class="vt-title" data-vt="'+v.id+'" value="'+esc(v.title)+'">':esc(v.title))+(adm&&BR?'<br><label class="small"><input type="checkbox" class="vnb" data-v="'+v.id+'"'+(v.needs_brief?' checked':'')+'> needs a brief</label>':'')+'</td>'
+       +'<td>'+(adm?'<input class="vt-title" data-vt="'+v.id+'" value="'+esc(v.title)+'">':esc(v.title))+redoChip(v,RM)+(adm&&BR?'<br><label class="small"><input type="checkbox" class="vnb" data-v="'+v.id+'"'+(v.needs_brief?' checked':'')+'> needs a brief</label>':'')+'</td>'
        +'<td>'+(adm?vsel('ve',v.stage,v.id):'<span class="chip t-'+tierOf(vp1(v.stage))+'">'+esc(VOPTS.filter(function(o){return o[0]===v.stage})[0][1])+'</span>')+'</td>'
        +(BR?'<td>'+(v.needs_brief?(adm?vsel('vb',v.brief_stage,v.id):'<span class="chip t-'+tierOf(vp1(v.brief_stage))+'">'+esc(VOPTS.filter(function(o){return o[0]===v.brief_stage})[0][1])+'</span>'):'<span class="small">not needed</span>')+'</td>':'')+'<td>'+(adm?'<select class="vy t-'+tierOf(ytp1(v.yt_stage)) +'" data-vid="'+v.id+'">'+YOPTS.map(function(o){return '<option value="'+o[0]+'"'+(o[0]===(v.yt_stage||'not_started')?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select>':'<span class="chip t-'+tierOf(ytp1(v.yt_stage))+'">'+YOPTS.filter(function(o){return o[0]===(v.yt_stage||'not_started')})[0][1]+'</span>')+'<td>'+(adm?'<select class="vw t-'+tierOf(wxp1(v.wix_stage))+'" data-vid="'+v.id+'">'+WOPTS.map(function(o){return '<option value="'+o[0]+'"'+(o[0]===(v.wix_stage||'not_started')?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select>':'<span class="chip t-'+tierOf(wxp1(v.wix_stage))+'">'+WOPTS.filter(function(o){return o[0]===(v.wix_stage||'not_started')})[0][1]+'</span>')+'</td></tr>'}).join('')+'</tbody></table></div>';
   }
   if(adm)vhtml+='<details style="margin-top:8px"><summary class="small">Add videos</summary><textarea id="newv" placeholder="One video name per line" style="min-height:100px"></textarea><p style="margin-top:6px"><button class="btn sm" data-addv="1">Add</button></p></details>';
   vhtml+='</details>';
-  dlg.innerHTML='<div class="cdp"><p><a href="#/progress">← All items</a></p><div class="dh"><h2 style="margin:0">'+esc(c.title)+(c.not_recorded?' <span class="star">★</span>':'')+'</h2></div>'+(c.drive_url?'<p style="margin:8px 0"><a class="drv" href="'+esc(c.drive_url)+'" target="_blank" rel="noopener">📁 Open the Drive folder for this course ↗</a></p>':'<p class="small">No Drive link yet.</p>')+(adm?'<label style="display:flex;gap:8px;font-weight:500;flex-wrap:wrap">Drive link <input id="drv" value="'+esc(c.drive_url||'')+'" placeholder="https://drive.google.com/…" style="flex:1;min-width:220px"></label>':'')+'<p class="small">Item '+c.position+' · <b>'+pct+'%</b> complete'+(c.not_recorded?' · <b>Not recorded yet</b>':'')+'</p>'
+  dlg.innerHTML='<div class="cdp"><p><a href="#/progress">← All items</a></p><div class="dh"><h2 style="margin:0">'+esc(c.title)+(c.not_recorded?' <span class="star">★</span>':'')+'</h2></div>'+(c.drive_url?'<p style="margin:8px 0"><a class="drv" href="'+esc(c.drive_url)+'" target="_blank" rel="noopener">📁 Open the Drive folder for this course ↗</a></p>':'<p class="small">No Drive link yet.</p>')+(adm?'<label style="display:flex;gap:8px;font-weight:500;flex-wrap:wrap">Drive link <input id="drv" value="'+esc(c.drive_url||'')+'" placeholder="https://drive.google.com/…" style="flex:1;min-width:220px"></label>':'')+'<p class="small">Item '+c.position+' · <b>'+pct+'%</b> complete'+(c.not_recorded?' · <b>Not recorded yet</b>':'')+(cRedo?' · <span class="chip redo">'+cRedo+' video(s) being made again</span>':'')+'</p>'+(vs.length?'<div class="vwk"><div class="vr vh"><div>This course</div><div>Editing</div><div>YouTube</div><div>Wix</div></div><div class="vr"><div class="vn">'+vs.length+' videos</div>'+vwRow(c.title,vwCount(vs,RM),c.title)+'</div></div>'+syncedLine(PD.sync):'')
    +(adm?'<label style="display:flex;gap:8px;font-weight:500"><input type="checkbox" id="nrc" '+(c.not_recorded?'checked':'')+' style="width:auto;margin-top:5px"> Not recorded yet (shows ★)</label>':'')
    +vhtml+(vs.length?'':compRow('youtube','YouTube')+compRow('wix_program','Wix program'))+compRow('workbook','Workbook (one for the whole course)')+compRow('splash_page','Splash page (one for the whole course)')+'</div>';
   wireCourse(dlg);
