@@ -172,3 +172,54 @@
 .case-visual video{aspect-ratio:16/9;background:var(--bg-alt)}
 
 .guide-q-sec{text-align:center}.guide-q-sec .label{margin-bottom:20px}.guide-q-sec blockquote.guide-q{margin:0 auto;max-width:820px;padding:0;border:0;text-align:center;background:none}.guide-q-sec blockquote.guide-q::before,.guide-q-sec blockquote.guide-q::after{content:none}.guide-q p{margin:0 auto;max-width:none;font:italic 400 clamp(28px,4.4vw,46px)/1.2 var(--serif);color:var(--fg);letter-spacing:0}.guide-q-note{margin:20px auto 0;color:var(--muted);font-size:16px}
+
+/* ---------- Round 2: proof first, clearer sections ---------- */
+#intro,#how,#questions{scroll-margin-top:72px}
+@media (min-width:768px){.rail-hint{display:none}}
+
+/* Section index on wide screens */
+.toc{display:none}
+@media (min-width:1420px){
+  .toc{position:fixed;right:24px;top:50%;transform:translateY(-50%);z-index:30;display:flex;flex-direction:column;align-items:flex-end;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+  .toc.show{opacity:1;visibility:visible}
+  .toc a{display:flex;align-items:center;gap:10px;min-height:32px;color:var(--fg);font:600 14px/1 var(--body);text-decoration:none}
+  .toc a::after{content:"";width:18px;height:3px;border-radius:2px;background:var(--muted);opacity:.5;transition:width .25s,opacity .25s,background-color .25s}
+  .toc a.on::after{width:32px;opacity:1;background:var(--accent)}
+}
+@media (min-width:1420px) and (max-width:1559px){
+  .toc:not(:hover):not(:focus-within) a{font-size:0}
+}
+
+/* Screenshots sit in their panel like a framed print, not edge to edge with empty bars */
+.case-visual{padding:32px}
+.case-visual img,.case-visual video{border-radius:10px;box-shadow:0 24px 48px -28px rgba(6,28,43,.7)}
+.case-visual img{width:auto;max-width:100%}
+
+/* Steps joined by one line, because the order matters */
+.steps li{position:relative;border-top:0;padding-top:0}
+.steps li::before{content:counter(s);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;margin-bottom:20px;background:var(--fg);color:var(--bg);font:700 18px/1 var(--display);letter-spacing:0;position:relative;z-index:1}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:44px;right:calc(var(--gap) * -1);top:21px;height:2px;background:var(--line)}
+
+/* Questions use the full width */
+@media (min-width:1080px){
+  .faq-split{display:grid;grid-template-columns:4fr 7fr;gap:64px;align-items:start}
+  .faq-split .section-head{margin:0}
+  .faq-split .faq{max-width:none}
+}
+
+/* Closing offer */
+.cta.band{background:#0B3048;border-color:#304F62}
+:root[data-theme="dark"] .cta.band{background:#082638}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cta.band{background:#082638}}
+
+@media (max-width:767px){
+  .case-visual{padding:16px}
+  .steps li{padding:0 0 32px 64px}
+  .steps li::before{position:absolute;left:0;top:0;margin:0}
+  .steps li:not(:last-child)::after{left:21px;right:auto;top:44px;bottom:0;width:2px;height:auto}
+}
+
+/* Fit: ticks for a match, crosses for a miss */
+.fit .panel li{padding-left:40px}
+.fit .panel li::before{content:"\2713";top:11px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--spark);color:#0B3048;font:700 14px/1 var(--body)}
+.fit .panel.no li::before{content:"\00d7";background:var(--accent-soft);color:var(--fg);font-size:18px}
