@@ -55,6 +55,22 @@ button:disabled{color:#8b97a2;cursor:default}
 .pages{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin-top:18px}
 footer{margin-top:56px;padding:22px 0 40px;border-top:1px solid var(--line);color:var(--soft);font-size:15px}
 
+.say{font-size:18px;max-width:68ch;margin:0 0 22px}
+h3{font-family:"Schibsted Grotesk",Arial,sans-serif;font-size:17px;line-height:1.3;font-weight:600;margin:0 0 6px}
+.cmp{max-width:760px}
+.cmp .mark td{background:#fbf1ef}
+.cmp .sub td,.cmp .end td{font-weight:700}
+.cmp .sub td{border-top:1px solid #8b97a2}
+.cmp .end td{border-bottom:2px solid var(--navy)}
+.why{display:grid;grid-template-columns:1fr 1fr;gap:20px 48px;margin-top:30px}
+.why p{margin:0;max-width:52ch}
+.eg{margin:40px 0 12px}
+.hit{color:var(--red);font-weight:600}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+.shots a{color:var(--soft);font-size:15px;text-decoration:none}
+.shots a:hover span{text-decoration:underline}
+.shots img{display:block;width:100%;height:auto;border:1px solid var(--line);margin-bottom:6px}
+
 @media(max-width:860px){
  .wrap{padding:0 18px}
  h1{font-size:29px;margin-top:32px}
@@ -96,6 +112,13 @@ footer{margin-top:56px;padding:22px 0 40px;border-top:1px solid var(--line);colo
  .orders td:nth-child(8){order:-1}
  .orders td:nth-child(3),.orders td:nth-child(4){order:-2}
 
+ .orders.ex td:nth-child(n+3):nth-child(-n+8){order:0}
+ .cmp th,.cmp td{padding:10px 0 10px 8px;font-size:15px}
+ .cmp th:first-child,.cmp td:first-child{white-space:normal;padding-left:0;line-height:1.3}
+ .cmp th{background:none}
+ .why,.shots{grid-template-columns:1fr}
+ .say{font-size:17px}
+
  .bar{gap:12px}
  .bar input,.bar select,button{height:46px}
  .bar input[type=date]{-webkit-appearance:none;appearance:none;min-width:0}
@@ -136,6 +159,66 @@ footer{margin-top:56px;padding:22px 0 40px;border-top:1px solid var(--line);colo
   </table>
   </div>
   <p class="note">Profit is settlement minus product cost. Cancelled orders and fully returned orders are left out, because the product comes back. A few orders have both sizes, so the Queen and King order counts add up to a little more than the total.</p>
+ </section>
+
+ <section id="queen">
+  <h2>Why Queen orders lost money in December</h2>
+  <p class="say">A single Queen sold at RM 50 made about RM 2.44 in November. In December the same order lost about RM 0.33. The selling price and product cost were the same. Delivery and ads cost more.</p>
+  <div class="scroll" tabindex="0" role="region" aria-label="One Queen order, November and December">
+  <table class="cmp">
+   <thead><tr><th class="l">One Queen order, on average</th><th>November</th><th>December</th><th>Change</th></tr></thead>
+   <tbody>
+    <tr><td class="l">Sale price</td><td>49.98</td><td>49.98</td><td>0.00</td></tr>
+    <tr><td class="l">TikTok commission and fees</td><td>-9.31</td><td>-9.05</td><td>0.26</td></tr>
+    <tr><td class="l">Creator commission and cashback</td><td>-6.98</td><td>-6.45</td><td>0.53</td></tr>
+    <tr class="mark"><td class="l">Delivery</td><td>-0.48</td><td>-3.27</td><td class="down">-2.79</td></tr>
+    <tr class="mark"><td class="l">Ads</td><td>-0.27</td><td>-1.04</td><td class="down">-0.77</td></tr>
+    <tr class="sub"><td class="l">You received</td><td>32.94</td><td>30.17</td><td>-2.77</td></tr>
+    <tr><td class="l">Product cost</td><td>-30.50</td><td>-30.50</td><td>0.00</td></tr>
+    <tr class="end"><td class="l">Profit</td><td class="up">2.44</td><td class="down">-0.33</td><td class="down">-2.77</td></tr>
+    <tr><td class="l">Orders that lost money</td><td>5 in 100</td><td>55 in 100</td><td></td></tr>
+   </tbody>
+  </table>
+  </div>
+  <div class="why">
+   <div><h3>1. Delivery cost more</h3><p>In November almost every Queen parcel was charged as 6 kg. In December about 7 in 10 were charged as heavier, mostly 8 to 11 kg. That took delivery on those orders from about RM 0.50 to more than RM 4.</p></div>
+   <div><h3>2. More orders paid for ads</h3><p>When TikTok adds its ads fee, it takes about RM 3.60 from the order. That is more than the whole profit on a Queen. It was on 8 in 100 orders in November and 28 in 100 in December.</p></div>
+  </div>
+
+  <h3 class="eg">Three Queen orders from November</h3>
+  <div class="scroll" tabindex="0" role="region" aria-label="Example orders">
+  <table class="orders ex">
+   <thead><tr><th class=l>Order date</th><th class=l>Order ID</th><th>Sale price</th><th>TikTok fees</th><th>Delivery</th><th>Ads</th><th>You received</th><th>Product cost</th><th>Profit</th></tr></thead>
+   <tbody>
+    <tr><td data-label="Order date" class="l">11 Nov 2026</td><td data-label="Order ID" class="l">587119238457099607</td><td data-label="Sale price">49.98</td><td data-label="TikTok fees">-16.62</td><td data-label="Delivery">-0.43</td><td data-label="Ads">0.00</td><td data-label="You received">32.93</td><td data-label="Product cost">30.50</td><td data-label="Profit" class="up">2.43</td></tr>
+    <tr><td data-label="Order date" class="l">19 Nov 2026</td><td data-label="Order ID" class="l">587259025405740279</td><td data-label="Sale price">49.99</td><td data-label="TikTok fees">-16.34</td><td data-label="Delivery">-0.43</td><td data-label="Ads">0.00</td><td data-label="You received">33.22</td><td data-label="Product cost">30.50</td><td data-label="Profit" class="up">2.72</td></tr>
+    <tr><td data-label="Order date" class="l">26 Nov 2026</td><td data-label="Order ID" class="l">587389358264583184</td><td data-label="Sale price">49.98</td><td data-label="TikTok fees">-16.62</td><td data-label="Delivery">-0.43</td><td data-label="Ads">0.00</td><td data-label="You received">32.93</td><td data-label="Product cost">30.50</td><td data-label="Profit" class="up">2.43</td></tr>
+   </tbody>
+  </table>
+  </div>
+  <div class="shots">
+   <a href="/TikTok-December/orders/587119238457099607.jpg" target="_blank" rel="noopener"><img src="/TikTok-December/orders/587119238457099607.jpg" width="825" height="564" loading="lazy" alt="TikTok settlement for order 587119238457099607, received RM 32.93"><span>11 Nov 2026, profit 2.43</span></a>
+   <a href="/TikTok-December/orders/587259025405740279.jpg" target="_blank" rel="noopener"><img src="/TikTok-December/orders/587259025405740279.jpg" width="825" height="564" loading="lazy" alt="TikTok settlement for order 587259025405740279, received RM 33.22"><span>19 Nov 2026, profit 2.72</span></a>
+   <a href="/TikTok-December/orders/587389358264583184.jpg" target="_blank" rel="noopener"><img src="/TikTok-December/orders/587389358264583184.jpg" width="825" height="564" loading="lazy" alt="TikTok settlement for order 587389358264583184, received RM 32.93"><span>26 Nov 2026, profit 2.43</span></a>
+  </div>
+
+  <h3 class="eg">Three Queen orders from December that lost money</h3>
+  <div class="scroll" tabindex="0" role="region" aria-label="Example orders">
+  <table class="orders ex">
+   <thead><tr><th class=l>Order date</th><th class=l>Order ID</th><th>Sale price</th><th>TikTok fees</th><th>Delivery</th><th>Ads</th><th>You received</th><th>Product cost</th><th>Profit</th></tr></thead>
+   <tbody>
+    <tr><td data-label="Order date" class="l">7 Dec 2026</td><td data-label="Order ID" class="l">587630457595856743</td><td data-label="Sale price">49.98</td><td data-label="TikTok fees">-16.19</td><td data-label="Delivery">-0.43</td><td data-label="Ads" class="hit">-3.76</td><td data-label="You received">29.60</td><td data-label="Product cost">30.50</td><td data-label="Profit" class="down">-0.90</td></tr>
+    <tr><td data-label="Order date" class="l">13 Dec 2026</td><td data-label="Order ID" class="l">587765626674512919</td><td data-label="Sale price">49.99</td><td data-label="TikTok fees">-16.27</td><td data-label="Delivery" class="hit">-4.58</td><td data-label="Ads">0.00</td><td data-label="You received">29.14</td><td data-label="Product cost">30.50</td><td data-label="Profit" class="down">-1.36</td></tr>
+    <tr><td data-label="Order date" class="l">18 Dec 2026</td><td data-label="Order ID" class="l">587875185851729822</td><td data-label="Sale price">49.99</td><td data-label="TikTok fees">-16.17</td><td data-label="Delivery" class="hit">-4.58</td><td data-label="Ads" class="hit">-3.60</td><td data-label="You received">25.64</td><td data-label="Product cost">30.50</td><td data-label="Profit" class="down">-4.86</td></tr>
+   </tbody>
+  </table>
+  </div>
+  <div class="shots">
+   <a href="/TikTok-December/orders/587630457595856743.jpg" target="_blank" rel="noopener"><img src="/TikTok-December/orders/587630457595856743.jpg" width="825" height="564" loading="lazy" alt="TikTok settlement for order 587630457595856743, received RM 29.60"><span>7 Dec 2026, ads fee, loss 0.90</span></a>
+   <a href="/TikTok-December/orders/587765626674512919.jpg" target="_blank" rel="noopener"><img src="/TikTok-December/orders/587765626674512919.jpg" width="825" height="564" loading="lazy" alt="TikTok settlement for order 587765626674512919, received RM 29.14"><span>13 Dec 2026, higher delivery, loss 1.36</span></a>
+   <a href="/TikTok-December/orders/587875185851729822.jpg" target="_blank" rel="noopener"><img src="/TikTok-December/orders/587875185851729822.jpg" width="825" height="564" loading="lazy" alt="TikTok settlement for order 587875185851729822, received RM 25.64"><span>18 Dec 2026, both, loss 4.86</span></a>
+  </div>
+  <p class="note">Screenshots are from TikTok Seller Center, before product cost. Tap one to enlarge it. The averages use orders of one Queen sold at RM 50: 2,300 settled in November and 2,098 settled in December.</p>
  </section>
 
  <section>
