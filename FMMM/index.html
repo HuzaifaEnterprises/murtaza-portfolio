@@ -23,7 +23,7 @@
 var root=MM.root,ICON=MM.ICON,esc=MM.esc,today=MM.today,addDays=MM.addDays,diff=MM.diff,fmt=MM.fmt,toast=MM.toast,clock=MM.clock,dur=MM.dur;
 var VIDEO='https://www.youtube.com/shorts/u9OQMBPrFgI';
 var DAYS=14;
-var sb,me,partner,tasks=[],cats=[],stats={},goals=[],logs=[],exs=[],works=[],moments=[],whose='me',allWorks=false,allLogs={},poll,ticker;
+var sb,me,partner,tasks=[],cats=[],stats={},goals=[],logs=[],exs=[],works=[],moments=[],whose='me',sess=null,allWorks=false,allLogs={},poll,ticker;
 
 /* ---------- data ---------- */
 async function load(){
@@ -38,7 +38,7 @@ async function load(){
     sb.from('couple_moments').select('*').order('day')
   ]);
   if(r.some(function(x){return x.error}))return false;
-  tasks=r[0].data;cats=r[1].data;stats={};(r[2].data||[]).forEach(function(x){stats[x.user_id]=x});
+  tasks=r[0].data;cats=r[1].data.sort(function(a,b){return MM.az(a.name,b.name)});stats={};(r[2].data||[]).forEach(function(x){stats[x.user_id]=x});
   goals=r[3].data;logs=r[4].data;exs=r[5].data;works=r[6].data;moments=r[7].data;return true;
 }
 async function reload(){if(!me)return;if(await load())render();else toast('Could not refresh. Check your connection.')}
@@ -80,10 +80,10 @@ function taskRow(t){
     '<button class="ib" data-a="move" title="'+(t.status!=='doing'?'Mark in progress':t.progress<50?'Mark half done':'Back to to do')+'" aria-label="Change progress">'+ICON.half+'</button></div></li>';
 }
 function tasksSec(){
-  var f=focusTasks();
-  return '<section class="panel" id="tasks"><div class="ph"><h2>Tasks</h2><a class="more" href="/FMMM/tasks">All '+f.length+' tasks</a></div>'+
+  var f=focusTasks(),top=f.slice(0,7).sort(MM.byTitle);
+  return '<section class="panel" id="tasks"><div class="ph"><h2>Tasks</h2><a class="more" href="/FMMM/tasks">Open task page</a></div>'+
     '<form class="qa" id="qa"><label class="sr" for="qt">New task</label><input id="qt" maxlength="200" placeholder="Add a task" autocomplete="off" required><label class="sr" for="ql">Category</label><select id="ql">'+cats.map(function(c){return '<option>'+esc(c.name)+'</option>'}).join('')+'</select><button class="btn">Add</button></form>'+
-    (f.length?'<ul class="tl">'+f.slice(0,7).map(taskRow).join('')+'</ul>':'<p class="none">Nothing open. Add a task, or rest.</p>')+'</section>';
+    (f.length?'<ul class="tl">'+top.map(taskRow).join('')+'</ul>'+(f.length>7?'<p class="hint tlh">Your 7 most urgent, A to Z. <a class="more" href="/FMMM/tasks">See all '+f.length+'</a></p>':''):'<p class="none">Nothing open. Add a task, or rest.</p>')+'</section>';
 }
 function goalCard(g){
   var unit=g.unit?' '+esc(g.unit):'',total=goalSum(g),L=logs.filter(function(l){return l.goal_id===g.id}),shown=allLogs[g.id]?L:L.slice(0,3),tog=g.mode==='together',body;
@@ -126,18 +126,26 @@ function track(){
 }
 function amt(e){return (e.sets>1?e.sets+' × ':'')+(e.mode==='time'?(e.amount>=60&&e.amount%60===0?e.amount/60+' min':e.amount+' sec'):e.amount+' reps')}
 function estimate(l){return l.reduce(function(a,e){return a+e.sets*((e.mode==='time'?e.amount:e.amount*3)+e.rest_seconds)},0)}
+function seg(attr,on,label){return partner?'<div class="seg" role="group" aria-label="'+label+'">'+people().map(function(p,i){var k=i?'them':'me';return '<button data-'+attr+'="'+k+'"'+(on===k?' class="on" aria-pressed="true"':' aria-pressed="false"')+'>'+esc(i?p.display_name:'Mine')+'</button>'}).join('')+'</div>':''}
+/* Did each of us exercise today? */
+function todayEx(){
+  return '<div class="tx">'+people().map(function(p){var w=works.filter(function(x){return x.user_id===p.user_id&&x.workout_date===today()}),s=streak(p.user_id),secs=w.reduce(function(a,x){return a+(x.duration_seconds||0)},0),last=works.find(function(x){return x.user_id===p.user_id});
+    return '<div class="'+(w.length?'on':'')+'"><span class="mk'+(w.length?' on':'')+'">'+(w.length?ICON.check:'')+'</span><p><b>'+esc(nameOf(p))+': '+(w.length?'done today':'not yet today')+'</b><small>'+(w.length?(secs?dur(secs)+', ':'')+s+' day'+(s===1?'':'s')+' in a row':last?'Last session '+esc(fmt(last.workout_date).replace(/^Yesterday$/,'yesterday')):'No sessions yet')+'</small></p></div>'}).join('')+'</div>';
+}
 function sessions(){
-  var W=works.filter(function(w){return w.user_id===me.user_id}),shown=allWorks?W:W.slice(0,3);
-  return W.length?'<h3 class="sh">Your sessions</h3><ul class="logs">'+shown.map(function(w){var dn=(w.items||[]).filter(function(x){return x.done});return '<li><span><b>'+esc(fmt(w.workout_date))+'</b>'+(w.duration_seconds?' · '+dur(w.duration_seconds):'')+(dn.length?' · '+dn.length+' exercise'+(dn.length>1?'s':''):'')+(w.note?' · '+esc(w.note):'')+'</span><span class="when">'+(w.source==='timer'?'timed':'')+'</span><button class="ib" data-wk="'+w.id+'" aria-label="Edit session">'+ICON.edit+'</button></li>'}).join('')+'</ul>'+(W.length>3?'<p><button class="more" id="wall">'+(allWorks?'Show fewer':'Show all '+W.length)+'</button></p>':''):'';
+  function of(p){return works.filter(function(w){return w.user_id===p.user_id})}
+  if(!works.length)return '';
+  var k=sess||(partner&&!of(me).length?'them':'me'),mine=k==='me'||!partner,W=of(mine?me:partner),shown=allWorks?W:W.slice(0,3);
+  return '<div class="sh2"><h3 class="sh">Past sessions</h3>'+seg('sw',k,'Whose sessions')+'</div>'+(W.length?'<ul class="logs">'+shown.map(function(w){var dn=(w.items||[]).filter(function(x){return x.done});return '<li><span><b>'+esc(fmt(w.workout_date))+'</b>'+(w.duration_seconds?' · '+dur(w.duration_seconds):'')+(dn.length?' · '+dn.length+' exercise'+(dn.length>1?'s':''):'')+(w.note?' · '+esc(w.note):'')+'</span><span class="when">'+(w.source==='timer'?'timed':'')+'</span>'+(mine?'<button class="ib" data-wk="'+w.id+'" aria-label="Edit session">'+ICON.edit+'</button>':'<span></span>')+'</li>'}).join('')+'</ul>'+(W.length>3?'<p><button class="more" id="wall">'+(allWorks?'Show fewer':'Show all '+W.length)+'</button></p>':''):'<p class="hint">'+(mine?'You have':esc(partner.display_name)+' has')+' not logged a session yet.</p>');
 }
 function exSec(){
   var uid=whose==='me'||!partner?me.user_id:partner.user_id,mine=uid===me.user_id,list=exs.filter(function(e){return e.user_id===uid}),st=streak(me.user_id);
   var week=works.filter(function(w){return w.user_id===me.user_id&&diff(w.workout_date)>-7}),saved=readSession();
   return '<section class="ex" id="exercise"><div class="exl"><div class="ph"><h2>Exercise</h2></div>'+
     '<div class="exn"><b>'+st+'</b><span>day'+(st===1?'':'s')+' in a row<br><small>'+week.length+' session'+(week.length===1?'':'s')+' in 7 days'+(week.some(function(w){return w.duration_seconds})?', '+dur(week.reduce(function(a,w){return a+(w.duration_seconds||0)},0)):'')+'</small></span></div>'+
-    '<div class="exb"><button class="btn spark" id="go">'+ICON.play+(saved?'Resume session':'Start session')+'</button><button class="btn" id="past">Log a past day</button></div>'+
+    todayEx()+'<div class="exb"><button class="btn spark" id="go">'+ICON.play+(saved?'Resume session':'Start session')+'</button><button class="btn" id="past">Log a past day</button></div>'+
     track()+'<p class="hint">Missed logging a day? Tap it to fill it in.</p>'+sessions()+'</div>'+
-    '<div class="exr"><div class="ph"><h2>Routine</h2>'+(partner?'<div class="seg" role="group" aria-label="Whose routine">'+people().map(function(p,i){var k=i?'them':'me';return '<button data-w="'+k+'"'+(whose===k?' class="on" aria-pressed="true"':' aria-pressed="false"')+'>'+esc(i?p.display_name:'Mine')+'</button>'}).join('')+'</div>':'')+'</div>'+
+    '<div class="exr"><div class="ph"><h2>Routine</h2>'+seg('w',whose,'Whose routine')+'</div>'+
     (list.length?'<ol class="rl">'+list.map(function(e,i){return '<li data-e="'+e.id+'"><div><b>'+esc(e.name)+'</b><span>'+esc(amt(e))+(e.rest_seconds?', rest '+e.rest_seconds+' sec':'')+(e.note?' · '+esc(e.note):'')+'</span></div>'+(mine?'<div class="acts"><button class="ib" data-up aria-label="Move up"'+(i?'':' disabled')+'>'+ICON.up+'</button><button class="ib" data-dn aria-label="Move down"'+(i<list.length-1?'':' disabled')+'>'+ICON.down+'</button><button class="ib" data-ee aria-label="Edit '+esc(e.name)+'">'+ICON.edit+'</button></div>':'')+'</li>'}).join('')+'</ol>'
       :'<p class="none">'+(mine?'Add each exercise from your workout and the session timer will take you through them. Until then, Start session runs as a plain stopwatch.':esc(partner.display_name)+' has not added a routine yet.')+'</p>')+
     '<div class="exf">'+(mine?'<button class="btn ghost" id="ea">Add exercise</button>':list.length?'<button class="btn ghost" id="ecopy">Copy to my routine</button>':'')+(mine&&me.username==='murtaza'?'<a class="more" href="'+VIDEO+'" target="_blank" rel="noopener">Watch the workout video</a>':'')+(list.length?'<span class="hint">About '+dur(estimate(list))+'</span>':'')+'</div>'+'</div></section>';
@@ -182,6 +190,7 @@ function bind(){
   on('go',startSession);on('past',function(){logWork()});on('ea',function(){editEx()});on('ecopy',copyRoutine);on('wall',function(){allWorks=!allWorks;render()});
   each('[data-day]',function(b){b.onclick=function(){var w=works.find(function(x){return x.user_id===me.user_id&&x.workout_date===b.dataset.day});logWork(w,b.dataset.day)}});
   each('[data-w]',function(b){b.onclick=function(){whose=b.dataset.w;render()}});
+  each('[data-sw]',function(b){b.onclick=function(){sess=b.dataset.sw;allWorks=false;render()}});
   each('[data-wk]',function(b){b.onclick=function(){logWork(works.find(function(w){return w.id===b.dataset.wk}))}});
   each('[data-e]',function(li){var e=exs.find(function(x){return x.id===li.dataset.e}),b=li.querySelector('[data-ee]');if(!b)return;
     b.onclick=function(){editEx(e)};li.querySelector('[data-up]').onclick=function(){moveEx(e,-1)};li.querySelector('[data-dn]').onclick=function(){moveEx(e,1)}});

@@ -188,6 +188,8 @@
     { "source": "/Tasks", "destination": "/FMMM", "permanent": false },
     { "source": "/fmmm", "destination": "/FMMM", "permanent": false },
     { "source": "/Fmmm", "destination": "/FMMM", "permanent": false },
+    { "source": "/FMMM/task", "destination": "/FMMM/tasks", "permanent": false },
+    { "source": "/fmmm/task", "destination": "/FMMM/tasks", "permanent": false },
     { "source": "/fmmm/tasks", "destination": "/FMMM/tasks", "permanent": false },
     { "source": "/TTWH-MM/podcast-outreach", "destination": "/podcast-outreach", "permanent": false },
     { "source": "/ttwh-mm", "destination": "/TTWH-MM", "permanent": false },
