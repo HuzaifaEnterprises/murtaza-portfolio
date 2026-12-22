@@ -102,11 +102,11 @@ function render(){
  var r=route(),tabn=(r==='shaheen'?'team':r),tabs=[['playbook','Playbook'],['research','Research'],['backend','Backend'],['scripts','Scripts'],['team','Team']];
  var nav='<nav class="nav"><div class="in"><div class="brand"><span class="dot"></span>Reels automation</div>'+tabs.map(function(t){return'<a class="tab'+(tabn===t[0]?' on':'')+'" href="#/'+t[0]+'">'+t[1]+'</a>'}).join('')+'<button class="tab" id="so">Sign out</button></div></nav>';
  var body='';
- if(pages[r]){body='<div class="md">'+md(pages[r].body)+'</div>';
+ if(r==='shaheen'){body=shaheenView()}
+ else if(pages[r]){body='<div class="md">'+md(pages[r].body)+'</div>';
   if(r==='playbook')body+='<div class="bar" style="margin-top:28px"><a class="btn" href="'+DOC+'" target="_blank" rel="noopener">Open the living Playbook doc</a><a class="btn ghost" href="#/scripts">See the scripts</a></div>'+stats();
  }else if(r==='scripts'){body=scriptsView()}
  else if(r==='team'){body=teamView()}
- else if(r==='shaheen'){body=shaheenView()}
  else body='<p>Page not found.</p>';
  root.innerHTML=nav+'<div class="wrap">'+body+'</div>';
  document.getElementById('so').onclick=async function(){await sb.auth.signOut();loginView()};
