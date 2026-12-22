@@ -79,11 +79,11 @@ footer{margin-top:56px;padding:22px 0 40px;border-top:1px solid var(--line);colo
   <h1>Cadar 7-in-1 settlement report</h1>
   <p class="lead">Orders settled 1 to 22 December 2026. All amounts in RM.</p>
   <dl class="figs">
-   <div><dt>Settlement received</dt><dd>157,879.71</dd></div>
+   <div><dt>Settlement received</dt><dd>158,935.97</dd></div>
    <div><dt>Product cost</dt><dd>150,641.50</dd></div>
-   <div><dt>Profit</dt><dd>7,238.21</dd></div>
-   <div><dt>Settled orders</dt><dd>4,133</dd></div>
-   <div><dt>Profit per order</dt><dd>1.75</dd></div>
+   <div><dt>Profit</dt><dd>8,294.47</dd></div>
+   <div><dt>Settled orders</dt><dd>4,082</dd></div>
+   <div><dt>Profit per order</dt><dd>2.03</dd></div>
   </dl>
  </div>
 </header>
@@ -95,13 +95,13 @@ footer{margin-top:56px;padding:22px 0 40px;border-top:1px solid var(--line);colo
   <table class="sizes">
    <thead><tr><th class="l">Size</th><th>Orders</th><th>Units</th><th>Cost per unit</th><th>Settlement</th><th>Product cost</th><th>Profit</th><th>Profit per order</th></tr></thead>
    <tbody>
-    <tr><td class="l">Queen</td><td>2,959</td><td>3,473</td><td>30.50</td><td>107,536.90</td><td>105,926.50</td><td class="up">1,610.40</td><td>0.54</td></tr>
-    <tr><td class="l">King</td><td>1,217</td><td>1,355</td><td>33.00</td><td>50,342.81</td><td>44,715.00</td><td class="up">5,627.81</td><td>4.62</td></tr>
-    <tr><td class="l">Total</td><td>4,133</td><td>4,828</td><td></td><td>157,879.71</td><td>150,641.50</td><td class="up">7,238.21</td><td>1.75</td></tr>
+    <tr><td class="l">Queen</td><td>2,959</td><td>3,473</td><td>30.50</td><td>108,376.86</td><td>105,926.50</td><td class="up">2,450.36</td><td>0.83</td></tr>
+    <tr><td class="l">King</td><td>1,217</td><td>1,355</td><td>33.00</td><td>50,559.11</td><td>44,715.00</td><td class="up">5,844.11</td><td>4.80</td></tr>
+    <tr><td class="l">Total</td><td>4,082</td><td>4,828</td><td></td><td>158,935.97</td><td>150,641.50</td><td class="up">8,294.47</td><td>2.03</td></tr>
    </tbody>
   </table>
   </div>
-  <p class="note">Profit is settlement minus product cost. A few orders have both sizes, so the Queen and King order counts add up to a little more than the total.</p>
+  <p class="note">Profit is settlement minus product cost. Cancelled orders and fully returned orders are left out, because the product comes back. A few orders have both sizes, so the Queen and King order counts add up to a little more than the total.</p>
  </section>
 
  <section>
@@ -110,7 +110,7 @@ footer{margin-top:56px;padding:22px 0 40px;border-top:1px solid var(--line);colo
    <label class="find">Order ID<input id="q" type="search" inputmode="numeric" autocomplete="off" placeholder="Search order ID"></label>
    <label>From<input id="from" type="date" min="2026-11-10" max="2026-12-18"></label>
    <label>To<input id="to" type="date" min="2026-11-10" max="2026-12-18"></label>
-   <label>Show<select id="show"><option value="all">All orders</option><option value="queen">Queen only</option><option value="king">King only</option><option value="both">Queen and King</option><option value="none">Fully returned</option><option value="loss">Orders at a loss</option></select></label>
+   <label>Show<select id="show"><option value="all">All orders</option><option value="queen">Queen only</option><option value="king">King only</option><option value="both">Queen and King</option><option value="loss">Orders at a loss</option></select></label>
    <button type="reset">Clear</button>
   </form>
   <p class="sum" id="sum" aria-live="polite">Loading orders…</p>
@@ -121,7 +121,7 @@ footer{margin-top:56px;padding:22px 0 40px;border-top:1px solid var(--line);colo
   </table>
   </div>
   <div class="pages"><button type="button" id="prev" disabled>Previous</button><span id="page"></span><button type="button" id="next" disabled>Next</button></div>
-  <p class="note">Order date is the day the customer placed the order. Some November orders are here because they were settled in December. Orders showing 0 Queen and 0 King were fully returned.</p>
+  <p class="note">Order date is the day the customer placed the order. Some November orders are here because they were settled in December.</p>
  </section>
  <footer>Alzo Home, December 2026</footer>
 </main>
