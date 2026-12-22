@@ -29,19 +29,26 @@
     counters.forEach(function (el) { cio.observe(el); });
   }
 
-  // Pointer glow on case studies (mouse and pen only).
-  if (!reduce && window.matchMedia('(hover: hover)').matches) {
-    $$('.case').forEach(function (c) {
-      c.addEventListener('pointermove', function (e) {
-        var r = c.getBoundingClientRect();
-        c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-        c.style.setProperty('--my', (e.clientY - r.top) + 'px');
-      });
-    });
+  // Before and after: sorts itself once when it comes into view, then the two buttons control it.
+  var stage = $('.stage'), flips = $$('[data-flip]'), touched = false;
+  function flip(on) {
+    stage.classList.toggle('on', on);
+    flips.forEach(function (b) { b.setAttribute('aria-pressed', String((b.getAttribute('data-flip') === '1') === on)); });
+  }
+  if (stage) {
+    flips.forEach(function (b) { b.addEventListener('click', function () { touched = true; flip(b.getAttribute('data-flip') === '1'); }); });
+    if (!reduce && 'IntersectionObserver' in window) {
+      var sio = new IntersectionObserver(function (e) {
+        if (!e[0].isIntersecting) return;
+        sio.disconnect();
+        setTimeout(function () { if (!touched) flip(true); }, 1400);
+      }, { threshold: 0.6 });
+      sio.observe(stage);
+    }
   }
 
-  // Scroll-driven bits in one rAF: progress bar, nav shadow and hide, hero drift, sticky dock.
-  var bar = $('.progress'), nav = $('.nav'), hero = $('.hero-visual'), dock = $('#dock');
+  // Scroll-driven bits in one rAF: progress bar, nav shadow and hide, sticky dock.
+  var bar = $('.progress'), nav = $('.nav'), dock = $('#dock');
   var heroBtns = $('.hero .btns'), finalCta = $('.cta'), menu = $('#nav-links');
   var ticking = false, lastY = window.scrollY || 0;
   function frame() {
@@ -57,7 +64,6 @@
     }
     lastY = y;
     markToc();
-    if (hero && !reduce && y < vh * 1.2) hero.style.setProperty('--py', Math.min(40, y * 0.06).toFixed(1));
     if (dock) {
       var past = heroBtns ? heroBtns.getBoundingClientRect().bottom < 0 : y > 500;
       var ctaR = finalCta ? finalCta.getBoundingClientRect() : null;
