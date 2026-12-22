@@ -2,65 +2,31 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow"><title>Cadar 7-in-1 Settlement Report | December 2026</title>
 <style>
-:root{--bg:#f6f7f9;--card:#fff;--ink:#14213d;--mute:#5b6577;--line:#e3e6ec;--a:#1f6feb;--b:#e08a1e;--good:#16875a;--bad:#c0392b}
-*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
-.wrap{max-width:1040px;margin:0 auto;padding:28px 18px 60px}
-h1{font-size:26px;margin:0 0 4px}h2{font-size:17px;margin:0 0 12px}.sub{color:var(--mute);margin:0 0 22px}
-.grid{display:grid;gap:14px}.k{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;overflow-x:auto}
-.kl{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}.kv{font-size:26px;font-weight:700;margin-top:4px;font-variant-numeric:tabular-nums}
-.ks{font-size:12.5px;color:var(--mute);margin-top:2px}.good{color:var(--good)}
-section{margin-top:22px}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-th,td{padding:9px 6px;font-size:14px;text-align:right;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}
-th{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}tfoot td{font-weight:700;border-bottom:0}
-.two{grid-template-columns:repeat(auto-fit,minmax(420px,1fr))}svg{width:100%;height:auto;display:block}
-.note{font-size:13px;color:var(--mute)}.note li{margin:4px 0}
-.bar{height:26px;border-radius:6px;display:flex;overflow:hidden;font-size:12px;color:#fff;font-weight:600}
-.bar span{display:flex;align-items:center;padding-left:8px;white-space:nowrap}
-.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
-</style></head><body><div class="wrap">
-<h1>Cadar 7-in-1 settlement report</h1>
-<p class="sub">TikTok Shop Malaysia &middot; orders settled 1&ndash;22 December 2026 &middot; amounts in MYR</p>
-<div class="grid k" id="kpis"></div>
-<section class="card"><h2>Where each settled ringgit went</h2><div class="bar" id="split"></div>
-<p class="note" id="splitnote"></p></section>
-<section class="card"><h2>Settlement received per day</h2><div id="daily"></div><p class="note">By the day TikTok settled the order. Bars show the Cadar share of each settlement.</p></section>
-<section class="grid two">
-<div class="card"><h2>By size</h2><table id="size"></table></div>
-<div class="card"><h2>Order funnel</h2><table id="funnel"></table></div></section>
-<section class="card"><h2>How this was calculated</h2><ul class="note">
-<li>Income report order IDs were matched to the order sheet by Order ID. Only Cadar 7-in-1 items were kept, and orders that have not settled yet were left out.</li>
-<li>Cancelled orders are excluded. Returned units are excluded from cost of goods.</li>
-<li>An order can have several settlement rows (settlement, refund reversal, adjustment). Net settlement is their sum.</li>
-<li>Orders that also contain another product: the settlement is split by the Cadar share of the item value.</li>
-<li>Cost price per unit is from the November COGS sheet: Queen RM30.50, King RM33.00.</li>
-<li>Profit here is settlement minus product cost only. Ad spend, packaging and other overheads are not included.</li>
-<li>32 income rows (RM502.81) were for orders missing from the December order sheet, so they could not be assigned to a product and are not counted.</li></ul></section>
+body{margin:0;font:16px/1.5 Arial,Helvetica,sans-serif;color:#222;background:#fff}
+.w{max-width:760px;margin:0 auto;padding:36px 20px 60px}
+h1{font-size:24px;margin:0 0 4px}.s{color:#666;margin:0 0 28px}
+.big{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:30px}
+.b{flex:1;min-width:200px;border:1px solid #ddd;border-radius:8px;padding:16px}
+.b small{display:block;color:#666;font-size:13px}.b strong{display:block;font-size:26px;margin-top:2px}
+h2{font-size:18px;margin:0 0 10px}
+table{width:100%;border-collapse:collapse}th,td{padding:10px 8px;text-align:right;border-bottom:1px solid #e4e4e4}
+th:first-child,td:first-child{text-align:left}th{font-size:13px;color:#555;font-weight:600;background:#f5f5f5}
+tr.t td{font-weight:700;border-bottom:0}.g{color:#13795b}
+.n{color:#777;font-size:13px;margin-top:14px}
+</style></head><body><div class="w">
+<h1>Cadar 7-in-1: what we earned</h1>
+<p class="s">Settled orders, 1 to 22 December 2026. All amounts in RM.</p>
+<div class="big">
+<div class="b"><small>Settlement received</small><strong>157,879.71</strong></div>
+<div class="b"><small>Total profit</small><strong class="g">7,238.21</strong></div>
+<div class="b"><small>Profit per order</small><strong>1.75</strong></div>
 </div>
-<script>
-const D={"kpi": {"Cadar orders matched in income report": 4571, "of which cancelled (settlement 0, excluded)": 438, "Settled orders (not cancelled)": 4133, "of which also contain other products": 36, "Units ordered (settled orders, before returns)": 4914, "Units returned": 86, "Net units sold (after returns)": 4828, "Net settlement received (MYR)": 157879.707732601, "Cost of goods (MYR)": 150641.5, "Profit (MYR)": 7238.20773260095, "Margin % of settlement": 0.0458463461615993, "Profit per net unit (MYR)": 1.49921452622223, "Avg settlement per net unit (MYR)": 32.7008508145404}, "size": [["Queen", 30.5, 3473, 107536.899523681, 105926.5, 1610.39952368138], ["King", 33, 1355, 50342.8082089196, 44715, 5627.80820891956], ["Total", null, 4828, 157879.707732601, 150641.5, 7238.20773260094]], "daily": [["2026/12/01", 7351.02190747911, 181], ["2026/12/02", 1916.6, 50], ["2026/12/03", 2352.4796800064, 60], ["2026/12/04", 2883.00797080617, 69], ["2026/12/05", 2631.13385299273, 84], ["2026/12/06", 6965.09704993332, 201], ["2026/12/07", 5803.05648049285, 149], ["2026/12/08", 16802.1362649255, 642], ["2026/12/09", 9158.60224149625, 519], ["2026/12/10", 8139.67881461339, 345], ["2026/12/11", 5015.00065685001, 246], ["2026/12/12", 3885.94413825405, 165], ["2026/12/13", 4623.27, 120], ["2026/12/14", 3969.21663204748, 110], ["2026/12/15", 4213.42016848127, 235], ["2026/12/16", 9059.70151138982, 256], ["2026/12/17", 19609.62, 540], ["2026/12/18", 22791.7376914027, 569], ["2026/12/19", 10286.5046404589, 393], ["2026/12/20", 3987.63803097107, 122], ["2026/12/21", 2784.54, 89], ["2026/12/22", 3650.3, 145]]};
-const f=(n,d=2)=>n.toLocaleString('en-MY',{minimumFractionDigits:d,maximumFractionDigits:d});
-const K=D.kpi;
-const tiles=[['Net settlement',"RM "+f(K['Net settlement received (MYR)']),'Received after TikTok fees and refunds'],
-['Cost of goods',"RM "+f(K['Cost of goods (MYR)']),f(K['Net units sold (after returns)'],0)+' net units'],
-['Profit',"RM "+f(K['Profit (MYR)']),f(K['Margin % of settlement']*100,1)+'% of settlement','good'],
-['Profit per unit',"RM "+f(K['Profit per net unit (MYR)']),'Average settlement RM '+f(K['Avg settlement per net unit (MYR)'])],
-['Settled orders',f(K['Settled orders (not cancelled)'],0),f(K['Cadar orders matched in income report'],0)+' in income, '+f(K['of which cancelled (settlement 0, excluded)'],0)+' cancelled'],
-['Units returned',f(K['Units returned'],0),'of '+f(K['Units ordered (settled orders, before returns)'],0)+' ordered']];
-document.getElementById('kpis').innerHTML=tiles.map(t=>`<div class="card"><div class="kl">${t[0]}</div><div class="kv ${t[3]||''}">${t[1]}</div><div class="ks">${t[2]}</div></div>`).join('');
-const S=K['Net settlement received (MYR)'],C=K['Cost of goods (MYR)'],P=K['Profit (MYR)'];
-document.getElementById('split').innerHTML=`<span style="background:#6b7a99;width:${C/S*100}%">Product cost ${f(C/S*100,1)}%</span><span style="background:#16875a;width:${P/S*100}%"></span>`;
-document.getElementById('splitnote').innerHTML=`<span class="sw" style="background:#6b7a99"></span>Product cost RM ${f(C)} &nbsp; <span class="sw" style="background:#16875a"></span>Profit RM ${f(P)} (${f(P/S*100,1)}%) &nbsp; of RM ${f(S)} settled`;
-// size table
-let h='<thead><tr><th>Size</th><th>Cost/unit</th><th>Net units</th><th>Settlement</th><th>Cost</th><th>Profit</th></tr></thead><tbody>';
-D.size.slice(0,2).forEach(r=>h+=`<tr><td>${r[0]}</td><td>${f(r[1])}</td><td>${f(r[2],0)}</td><td>${f(r[3])}</td><td>${f(r[4])}</td><td>${f(r[5])}</td></tr>`);
-const t=D.size[2];h+=`</tbody><tfoot><tr><td>Total</td><td></td><td>${f(t[2],0)}</td><td>${f(t[3])}</td><td>${f(t[4])}</td><td>${f(t[5])}</td></tr></tfoot>`;
-document.getElementById('size').innerHTML=h;
-document.getElementById('funnel').innerHTML=`<tbody><tr><td>Cadar orders in income report</td><td>${f(K['Cadar orders matched in income report'],0)}</td></tr><tr><td>Cancelled (excluded)</td><td>${f(K['of which cancelled (settlement 0, excluded)'],0)}</td></tr><tr><td>Settled orders</td><td>${f(K['Settled orders (not cancelled)'],0)}</td></tr><tr><td>Units ordered</td><td>${f(K['Units ordered (settled orders, before returns)'],0)}</td></tr><tr><td>Units returned</td><td>${f(K['Units returned'],0)}</td></tr><tr><td><b>Net units sold</b></td><td><b>${f(K['Net units sold (after returns)'],0)}</b></td></tr><tr><td>Orders also holding other products</td><td>${f(K['of which also contain other products'],0)}</td></tr></tbody>`;
-// daily chart
-const W=960,H=260,m={l:56,r:10,t:10,b:30},n=D.daily.length,mx=Math.max(...D.daily.map(r=>r[1]));
-const nice=Math.ceil(mx/5000)*5000,bw=(W-m.l-m.r)/n;let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Daily Cadar settlement in MYR">`;
-for(let i=0;i<=5;i++){const v=nice/5*i,y=H-m.b-(H-m.t-m.b)*v/nice;s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y}" y2="${y}" stroke="#e3e6ec"/><text x="${m.l-6}" y="${y+4}" text-anchor="end" font-size="11" fill="#5b6577">${f(v/1000,0)}k</text>`}
-D.daily.forEach((r,i)=>{const hh=(H-m.t-m.b)*r[1]/nice,x=m.l+i*bw+bw*.15;s+=`<rect x="${x}" y="${H-m.b-hh}" width="${bw*.7}" height="${hh}" rx="3" fill="#1f6feb"><title>${r[0]}: RM ${f(r[1])}</title></rect><text x="${x+bw*.35}" y="${H-10}" text-anchor="middle" font-size="10.5" fill="#5b6577">${r[0].slice(8)}</text>`});
-document.getElementById('daily').innerHTML=s+'</svg>';
-</script></body></html>
+<h2>Queen and King</h2>
+<table>
+<tr><th></th><th>Orders</th><th>Units</th><th>Settlement</th><th>Cost</th><th>Profit</th><th>Per order</th></tr>
+<tr><td>Queen</td><td>2,959</td><td>3,473</td><td>107,536.90</td><td>105,926.50</td><td>1,610.40</td><td>0.54</td></tr>
+<tr><td>King</td><td>1,217</td><td>1,355</td><td>50,342.81</td><td>44,715.00</td><td>5,627.81</td><td>4.62</td></tr>
+<tr class="t"><td>Total</td><td>4,133</td><td>4,828</td><td>157,879.71</td><td>150,641.50</td><td>7,238.21</td><td>1.75</td></tr>
+</table>
+<p class="n">Profit is settlement minus product cost (Queen 30.50, King 33.00 per unit). A few orders include both sizes, so the Queen and King order counts add up to slightly more than the total.</p>
+</div></body></html>
