@@ -1,4 +1,4 @@
-/* Shared by /tasks (MM home) and /tasks/fmmm (FMMM board): sign in, theme, dates, toast, dialogs, task timer. */
+/* Shared by /FMMM (the central page) and /FMMM/tasks (the full task board): sign in, theme, dates, toast, dialogs, task timer. */
 window.MM=(function(){
 var SB_URL='https://qypzizczwdtrzwgirjns.supabase.co';
 var SB_KEY='sb_publishable_CvdCOw8OMt3FP9TPMSxAGA_eovSaV2q';
@@ -64,7 +64,7 @@ function loginView(msg){
   if(hooks.leave)hooks.leave();
   root.innerHTML='<div class="login"><form class="lcard" id="lf" autocomplete="on">'+
   '<span class="label">Murtaza &amp; Fatema</span>'+
-  '<h1>Our <span class="accent-word">board</span></h1><p>Tasks, our goal and exercise in one place. Sign in to your side.</p>'+BEAT+
+  '<h1><span class="accent-word">FMMM</span></h1><p>Tasks, our goal and exercise in one place. Sign in to your side.</p>'+BEAT+
   '<div class="field"><label class="label" for="un">Username</label><input id="un" autocomplete="username" autocapitalize="none" spellcheck="false" required></div>'+
   '<div class="field"><label class="label" for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required></div>'+
   '<button class="btn full" id="lb">Sign in</button><div class="err" id="er">'+esc(msg||'')+'</div>'+
@@ -102,8 +102,8 @@ function init(h){
 /* ---------- top bar ---------- */
 function nav(here){
   function a(k,href,t){return '<a class="nl'+(here===k?' on':'')+'" href="'+href+'"'+(here===k?' aria-current="page"':'')+'>'+t+'</a>'}
-  return '<header class="nav '+here+'"><div class="in"><a class="brand" href="/tasks"><span class="dot"></span><span class="bn">Murtaza &amp; Fatema</span></a>'+
-    '<nav class="nls" aria-label="Pages">'+a('home','/tasks','Home')+a('fmmm','/tasks/fmmm','FMMM')+'</nav>'+
+  return '<header class="nav '+here+'"><div class="in"><a class="brand" href="/FMMM"><span class="dot"></span>FMMM</a>'+
+    '<nav class="nls" aria-label="Pages">'+a('home','/FMMM','Home')+a('board','/FMMM/tasks','Tasks')+'</nav>'+
     '<button class="icon-btn" id="th" aria-label="Switch theme">'+(isDark()?SUN:MOON)+'</button><button class="btn so" id="so">Sign out</button></div></header>';
 }
 function bindNav(){

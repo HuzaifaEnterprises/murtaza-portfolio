@@ -1,4 +1,4 @@
-/* MM/TASKS: shared by the main page and the FMMM board. Portfolio tokens only. */
+/* FMMM: shared by the central page and the task board. Portfolio tokens only. */
 @font-face{font-family:"Schibsted Grotesk";font-weight:400 900;font-display:swap;src:url(/assets/fonts/schibsted-grotesk.woff2) format("woff2")}
 @font-face{font-family:"Source Sans 3";font-weight:200 900;font-display:swap;src:url(/assets/fonts/source-sans-3.woff2) format("woff2")}
 @font-face{font-family:"IBM Plex Mono";font-weight:500;font-display:swap;src:url(/assets/fonts/ibm-plex-mono-500.woff2) format("woff2")}
@@ -428,7 +428,7 @@ button.dy:hover{border-color:#B9F12F;background:#14425F}
 @media (min-width:1100px){.nav.home .in{max-width:1200px;padding-left:24px;padding-right:24px}.hub.wrap{max-width:1200px;padding-left:24px;padding-right:24px}}
 @media (max-width:960px){.two,.ex{grid-template-columns:minmax(0,1fr)}.hh{grid-template-columns:1fr;gap:20px;align-items:start}.tt{width:100%}}
 @media (max-width:640px){
-  .nav .in{gap:8px}.bn{display:none}.nl{padding:0 10px}.nls{margin-right:auto}.nav .brand{margin-right:4px}
+  .nav .in{gap:8px}.nl{padding:0 10px}.nls{margin-right:auto}.nav .brand{margin-right:4px}
   .hub.wrap{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
   .hh{padding:28px 0 20px}
   .tt th,.tt td{padding-left:12px}
@@ -447,3 +447,5 @@ button.dy:hover{border-color:#B9F12F;background:#14425F}
 }
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.nav .so{white-space:nowrap}
+@media (max-width:640px){.nav .in{gap:6px}.nav .nl{padding:0 8px}.nav .so{padding:0 10px;font-size:15px}.nls{gap:0}}

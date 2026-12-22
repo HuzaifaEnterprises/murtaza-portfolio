@@ -6,10 +6,10 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0B3048">
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<title>FMMM · Murtaza &amp; Fatema</title>
+<title>Tasks · FMMM</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 28S3 20 3 11a6.5 6.5 0 0 1 13-1 6.5 6.5 0 0 1 13 1c0 9-13 17-13 17z' fill='%230B3048'/%3E%3Cpath d='M6 15h6l2-4 3 8 2-4h7' fill='none' stroke='%23B9F12F' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preload" href="/assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/tasks/mm.css">
+<link rel="stylesheet" href="/FMMM/mm.css">
 
 </head>
 <body>
@@ -17,7 +17,7 @@
 <main id="root"></main>
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="/tasks/mm-core.js"></script>
+<script src="/FMMM/mm-core.js"></script>
 <script>
 (function(){
 var root=MM.root,TZ=MM.TZ,REDUCED=MM.REDUCED,ICON=MM.ICON,BEAT=MM.BEAT,shown=MM.shown;
@@ -143,7 +143,7 @@ function render(){
   var allOpen=tasks.filter(function(t){return t.status!=='done'});
   var late=allOpen.filter(function(t){var d=diff(t.due_date);return d!==null&&d<0});
   var soon=allOpen.filter(function(t){var d=diff(t.due_date);return d!==null&&d>=0&&d<=1});
-  document.title=(late.length?'('+late.length+') ':'')+'FMMM · Murtaza & Fatema';
+  document.title=(late.length?'('+late.length+') ':'')+'Tasks · FMMM';
   var k=0;
   function sec(title,sub,arr,b){return '<div class="col"><div class="sec"><h2>'+title+'</h2><span class="serif">'+sub+'</span><span class="ln"></span><span class="n">'+arr.length+'</span></div><div class="list" data-bucket="'+b+'">'+arr.map(function(t){return row(t,k++)}).join('')+'</div></div>'}
   var counts={};tasks.forEach(function(t){if(t.status!=='done')counts[t.list_name]=(counts[t.list_name]||0)+1});
@@ -178,7 +178,7 @@ function render(){
     (done.length?(q?'<div class="sec"><h2>Finished</h2><span class="ln"></span><span class="n">'+done.length+'</span></div>'+done.map(function(t){return row(t,0)}).join(''):'<button class="btn ghost donebtn" id="sd">'+(showDone?'Hide':'Show')+' finished ('+done.length+')</button>'+(showDone?'<div class="donelist">'+done.map(function(t){return row(t,0)}).join('')+'</div>':'')):'')+
     (q&&!open.length&&!done.length?'<div class="empty"><span class="serif">Nothing found.</span>Try another word.</div>':'');
   }
-  var h=MM.nav('fmmm')+
+  var h=MM.nav('board')+
   '<div class="wrap"><div class="layout">'+side+'<main class="main">'+views+main+'</main></div>'+
   '<footer class="foot"><span>Murtaza &amp; Fatema</span><span class="label" style="margin:0">Lists are private · only progress and remarks are shared</span></footer>'+
   '</div>';
