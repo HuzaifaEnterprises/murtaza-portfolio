@@ -7,6 +7,10 @@
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     },
     {
+      "source": "/TikTok-December/(.*)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
       "source": "/farooqkalmati",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     },

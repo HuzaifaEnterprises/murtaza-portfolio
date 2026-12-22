@@ -1,32 +1,170 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex, nofollow"><title>Cadar 7-in-1 Settlement Report | December 2026</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#12304a">
+<title>Cadar 7-in-1 Settlement Report | December 2026</title>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-body{margin:0;font:16px/1.5 Arial,Helvetica,sans-serif;color:#222;background:#fff}
-.w{max-width:760px;margin:0 auto;padding:36px 20px 60px}
-h1{font-size:24px;margin:0 0 4px}.s{color:#666;margin:0 0 28px}
-.big{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:30px}
-.b{flex:1;min-width:200px;border:1px solid #ddd;border-radius:8px;padding:16px}
-.b small{display:block;color:#666;font-size:13px}.b strong{display:block;font-size:26px;margin-top:2px}
-h2{font-size:18px;margin:0 0 10px}
-table{width:100%;border-collapse:collapse}th,td{padding:10px 8px;text-align:right;border-bottom:1px solid #e4e4e4}
-th:first-child,td:first-child{text-align:left}th{font-size:13px;color:#555;font-weight:600;background:#f5f5f5}
-tr.t td{font-weight:700;border-bottom:0}.g{color:#13795b}
-.n{color:#777;font-size:13px;margin-top:14px}
-</style></head><body><div class="w">
-<h1>Cadar 7-in-1: what we earned</h1>
-<p class="s">Settled orders, 1 to 22 December 2026. All amounts in RM.</p>
-<div class="big">
-<div class="b"><small>Settlement received</small><strong>157,879.71</strong></div>
-<div class="b"><small>Total profit</small><strong class="g">7,238.21</strong></div>
-<div class="b"><small>Profit per order</small><strong>1.75</strong></div>
-</div>
-<h2>Queen and King</h2>
-<table>
-<tr><th></th><th>Orders</th><th>Units</th><th>Settlement</th><th>Cost</th><th>Profit</th><th>Per order</th></tr>
-<tr><td>Queen</td><td>2,959</td><td>3,473</td><td>107,536.90</td><td>105,926.50</td><td>1,610.40</td><td>0.54</td></tr>
-<tr><td>King</td><td>1,217</td><td>1,355</td><td>50,342.81</td><td>44,715.00</td><td>5,627.81</td><td>4.62</td></tr>
-<tr class="t"><td>Total</td><td>4,133</td><td>4,828</td><td>157,879.71</td><td>150,641.50</td><td>7,238.21</td><td>1.75</td></tr>
-</table>
-<p class="n">Profit is settlement minus product cost (Queen 30.50, King 33.00 per unit). A few orders include both sizes, so the Queen and King order counts add up to slightly more than the total.</p>
-</div></body></html>
+@font-face{font-family:"Source Sans 3";src:url(/assets/fonts/source-sans-3.woff2) format("woff2");font-weight:200 900;font-display:swap}
+@font-face{font-family:"Schibsted Grotesk";src:url(/assets/fonts/schibsted-grotesk.woff2) format("woff2");font-weight:400 900;font-display:swap}
+:root{--navy:#12304a;--ink:#1b2733;--soft:#5a6875;--line:#dde3e8;--tint:#f4f6f8;--green:#12704f;--red:#b3301f}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 "Source Sans 3",Arial,sans-serif;color:var(--ink);background:#fff}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+h1,h2,.top b,.figs dd{font-family:"Schibsted Grotesk",Arial,sans-serif}
+
+header{background:var(--navy);color:#fff}
+.top{display:flex;justify-content:space-between;gap:16px;padding:18px 0;border-bottom:1px solid #ffffff2b;font-size:15px;color:#c9d6e1}
+.top b{color:#fff;font-weight:600}
+h1{font-size:36px;line-height:1.15;letter-spacing:-.015em;font-weight:600;margin:44px 0 8px}
+.lead{margin:0;color:#c9d6e1;font-size:17px}
+.figs{display:grid;grid-template-columns:1.25fr 1.25fr 1fr .8fr .8fr;margin:40px 0 0;padding:0 0 40px}
+.figs div{padding:0 20px;border-left:1px solid #ffffff2b}
+.figs div:first-child{padding-left:0;border-left:0}
+.figs dt{font-size:15px;color:#c9d6e1}
+.figs dd{margin:4px 0 0;font-size:27px;line-height:1.2;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+
+section{padding:48px 0 0}
+h2{font-size:21px;line-height:1.3;font-weight:600;letter-spacing:-.01em;margin:0 0 16px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums lining-nums}
+th,td{padding:11px 14px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
+th{font-size:14px;font-weight:600;color:var(--soft);background:var(--tint)}
+th.l,td.l{text-align:left}
+.sizes td{font-size:17px}
+.sizes tr:last-child td{font-weight:700;border-bottom:2px solid var(--navy)}
+.up{color:var(--green)}.down{color:var(--red)}
+.up,.down{font-weight:600}
+.note{color:var(--soft);font-size:15px;margin:14px 0 0;max-width:75ch}
+
+.bar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px;margin-bottom:18px}
+.bar label{font-size:14px;color:var(--soft)}
+.bar input,.bar select{display:block;margin-top:4px;height:42px;padding:0 12px;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1px solid #b9c4cd;border-radius:4px}
+.bar .find{flex:1 1 220px}.bar .find input{width:100%}
+button{font:inherit;color:var(--navy);background:#fff;border:1px solid #b9c4cd;border-radius:4px;height:42px;padding:0 16px;cursor:pointer}
+button:hover:not(:disabled){background:var(--tint)}
+button:disabled{color:#8b97a2;cursor:default}
+:focus-visible{outline:2px solid #2b78b8;outline-offset:2px}
+.sum{margin:0 0 12px}
+.orders td{padding-top:9px;padding-bottom:9px}
+.orders tbody tr:hover{background:var(--tint)}
+.pages{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin-top:18px}
+footer{margin-top:56px;padding:22px 0 40px;border-top:1px solid var(--line);color:var(--soft);font-size:15px}
+
+@media(max-width:860px){
+ .wrap{padding:0 18px}
+ h1{font-size:29px;margin-top:32px}
+ .figs{grid-template-columns:1fr 1fr;gap:22px 0;margin-top:30px;padding-bottom:30px}
+ .figs div{padding:0 0 0 16px}
+ .figs div:nth-child(odd){padding-left:0;border-left:0}
+ .figs dd{font-size:23px}
+ section{padding-top:38px}
+ th,td{padding-left:10px;padding-right:10px}
+ .bar .find{flex-basis:100%}
+ .bar label:not(.find){flex:1 1 135px}
+ .bar label input,.bar select{width:100%}
+ .pages{justify-content:space-between}
+}
+@media print{.bar,.pages{display:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="top"><b>Alzo Home</b><span>TikTok Shop Malaysia</span></div>
+  <h1>Cadar 7-in-1 settlement report</h1>
+  <p class="lead">Orders settled 1 to 22 December 2026. All amounts in RM.</p>
+  <dl class="figs">
+   <div><dt>Settlement received</dt><dd>157,879.71</dd></div>
+   <div><dt>Product cost</dt><dd>150,641.50</dd></div>
+   <div><dt>Profit</dt><dd>7,238.21</dd></div>
+   <div><dt>Settled orders</dt><dd>4,133</dd></div>
+   <div><dt>Profit per order</dt><dd>1.75</dd></div>
+  </dl>
+ </div>
+</header>
+
+<main class="wrap">
+ <section>
+  <h2>Queen and King</h2>
+  <div class="scroll" tabindex="0" role="region" aria-label="Queen and King totals">
+  <table class="sizes">
+   <thead><tr><th class="l">Size</th><th>Orders</th><th>Units</th><th>Cost per unit</th><th>Settlement</th><th>Product cost</th><th>Profit</th><th>Profit per order</th></tr></thead>
+   <tbody>
+    <tr><td class="l">Queen</td><td>2,959</td><td>3,473</td><td>30.50</td><td>107,536.90</td><td>105,926.50</td><td class="up">1,610.40</td><td>0.54</td></tr>
+    <tr><td class="l">King</td><td>1,217</td><td>1,355</td><td>33.00</td><td>50,342.81</td><td>44,715.00</td><td class="up">5,627.81</td><td>4.62</td></tr>
+    <tr><td class="l">Total</td><td>4,133</td><td>4,828</td><td></td><td>157,879.71</td><td>150,641.50</td><td class="up">7,238.21</td><td>1.75</td></tr>
+   </tbody>
+  </table>
+  </div>
+  <p class="note">Profit is settlement minus product cost. A few orders have both sizes, so the Queen and King order counts add up to a little more than the total.</p>
+ </section>
+
+ <section>
+  <h2>Settled orders</h2>
+  <form class="bar" id="bar">
+   <label class="find">Order ID<input id="q" type="search" inputmode="numeric" autocomplete="off" placeholder="Search order ID"></label>
+   <label>From<input id="from" type="date" min="2026-11-10" max="2026-12-18"></label>
+   <label>To<input id="to" type="date" min="2026-11-10" max="2026-12-18"></label>
+   <label>Show<select id="show"><option value="all">All orders</option><option value="queen">Queen only</option><option value="king">King only</option><option value="both">Queen and King</option><option value="none">Fully returned</option><option value="loss">Orders at a loss</option></select></label>
+   <button type="reset">Clear</button>
+  </form>
+  <p class="sum" id="sum" aria-live="polite">Loading orders…</p>
+  <div class="scroll" tabindex="0" role="region" aria-label="Settled orders">
+  <table class="orders">
+   <thead><tr><th class="l">Order date</th><th class="l">Order ID</th><th>Queen</th><th>King</th><th>Revenue</th><th>Fees</th><th>Settlement</th><th>Cost price</th><th>Profit</th></tr></thead>
+   <tbody id="rows"></tbody>
+  </table>
+  </div>
+  <div class="pages"><button type="button" id="prev" disabled>Previous</button><span id="page"></span><button type="button" id="next" disabled>Next</button></div>
+  <p class="note">Order date is the day the customer placed the order. Some November orders are here because they were settled in December. Orders showing 0 Queen and 0 King were fully returned.</p>
+ </section>
+ <footer>Alzo Home, December 2026</footer>
+</main>
+
+<script>
+(function(){
+ var $=function(id){return document.getElementById(id)}, all=[], list=[], page=0, size=50;
+ var months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+ function money(n){return (Math.abs(n)<.005?0:n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+ function day(d){var p=d.split('-');return +p[2]+' '+months[p[1]-1]+' '+p[0]}
+ function total(i){return list.reduce(function(t,o){return t+o[i]},0)}
+ function draw(){
+  var last=Math.max(1,Math.ceil(list.length/size)), body=$('rows');
+  body.textContent='';
+  list.slice(page*size,page*size+size).forEach(function(o){
+   var tr=body.insertRow();
+   [day(o[0]),o[1],o[2],o[3],money(o[4]),money(o[5]),money(o[6]),money(o[7]),money(o[8])].forEach(function(v,i){
+    var td=tr.insertCell(); td.textContent=v;
+    if(i<2)td.className='l';
+    if(i===8)td.className=o[8]<0?'down':'up';
+   });
+  });
+  $('sum').textContent=list.length?list.length.toLocaleString('en-US')+(list.length===1?' order':' orders')+', settlement '+money(total(6))+', profit '+money(total(8)):'No orders match. Try another date or order ID.';
+  $('page').textContent='Page '+(page+1)+' of '+last;
+  $('prev').disabled=page===0; $('next').disabled=page+1>=last;
+ }
+ function filter(){
+  var q=$('q').value.replace(/\D/g,''), a=$('from').value, b=$('to').value, s=$('show').value;
+  list=all.filter(function(o){
+   return (!q||o[1].indexOf(q)>-1)&&(!a||o[0]>=a)&&(!b||o[0]<=b)&&
+    (s==='all'||(s==='queen'&&o[2]>0&&!o[3])||(s==='king'&&o[3]>0&&!o[2])||(s==='both'&&o[2]>0&&o[3]>0)||(s==='none'&&!o[2]&&!o[3])||(s==='loss'&&o[8]<0));
+  });
+  page=0; draw();
+ }
+ $('bar').addEventListener('input',filter);
+ $('bar').addEventListener('reset',function(){setTimeout(filter)});
+ $('bar').addEventListener('submit',function(e){e.preventDefault()});
+ $('prev').onclick=function(){page--;draw()};
+ $('next').onclick=function(){page++;draw()};
+ fetch('/TikTok-December/orders.json').then(function(r){if(!r.ok)throw 0;return r.json()})
+  .then(function(d){all=d;filter()})
+  .catch(function(){$('sum').textContent='The orders could not load. Please refresh the page.'});
+})();
+</script>
+</body>
+</html>
