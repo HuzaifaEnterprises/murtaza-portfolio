@@ -23,6 +23,7 @@ const LINKEDIN = 'https://www.linkedin.com/in/murtaza-mustafa2911';
 const DEMO = 'https://importdeskpro.vercel.app';
 const LOOM = 'https://www.loom.com/share/bba57e99701e4fc896fb9cb9f97edd1b';
 const BBB_SITE = 'https://bubblebathbar.vercel.app';
+const OFFICE = '/office';
 // Cache-busting stamp: changes only when an asset file changes, so repeat visitors keep their cache.
 const assetDir = join(OUT, 'assets');
 const ASSETS = readdirSync(assetDir).filter((f) => statSync(join(assetDir, f)).isFile()).sort();
@@ -208,6 +209,7 @@ ${card('05', 'Automated client onboarding: Gnrich Studios', v[3], arrow('Read th
 ${card('06', 'Bubble Bath Bars', v[4], arrow('Read the case study', CS + 'bubble-bath-bars'), h,
   thumb('bbb-stall-1.webp', 1200, 900, 'The Bubble Bath Bars stall at an event', '50% 40%'))}
 <article class="card feature">${thumb('thumb-tiktok.webp', 800, 500, 'The Alzo Home TikTok Shop analytics chart with amounts hidden', '50% 0')}<div class="feature-body"><span class="label">07</span><${h || 'h3'} class="card-title">TikTok Shop growth</${h || 'h3'}><p>${v[5]}</p><div class="links">${arrow('Read the case study', CS + 'tiktok-shop-growth')}</div></div></article>
+<article class="card feature">${thumb('office-overview.webp', 1350, 860, 'My 3D virtual office seen from above, with a room for every project', '60% 40%')}<div class="feature-body"><span class="label">08</span><${h || 'h3'} class="card-title">My virtual office</${h || 'h3'}><p>I run several projects at once, so I built a 3D office where each one has its own room, with its tasks, goals and playbook inside. <strong>Walk in with the demo login.</strong></p><div class="links">${arrow('Read the case study', CS + 'virtual-office')}${arrow('Visit the office', OFFICE)}</div></div></article>
 </div>`;
 
 const ericFull = quote(
@@ -616,6 +618,58 @@ ${sec('Watch it work', null, `
 ${btns(btn('Watch the walkthrough on Loom', LOOM, false, true))}`)}
 
 ${cta('Is onboarding eating your week?', '', btns(review(true), call(false)))}
+`,
+});
+
+/* 7c. Virtual office. Pictures come from the public demo at /office (sample data). */
+pages.push({
+  path: '/case-studies/virtual-office/',
+  title: 'My Virtual Office: A 3D Project Dashboard in the Browser',
+  description: 'I built a 3D virtual office to run all my projects: one room for each, with live tasks, goals, reviews and playbooks inside. Try the demo.',
+  body: `
+${pageHero('Case study', 'I built my own office: a 3D dashboard with a room for every project',
+  'I run several projects at the same time. Instead of one more list, I built a place I can walk into. Each project has its own room, and the room shows what needs doing.',
+  btns(btn('Visit the office', OFFICE, true)) + '<p class="muted" style="margin-top:16px">Demo login: username <strong>demo</strong>, password <strong>126</strong></p>' + stats([
+    ['11', 'rooms, each for a project or a part of my work'],
+    ['Same day', 'from the plan to the first live version'],
+    ['3D', 'in the browser, with nothing to install'],
+  ]))}
+
+<section class="section" style="border-top:0;padding-top:0"><div class="wrap reveal">
+  <figure class="frame"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i></div><a href="${OFFICE}">${img('office-overview.webp', 1350, 860, 'The virtual office from above: eleven labelled rooms around a central hall, with a card listing what is due today', true)}</a></figure>
+  <p class="small muted" style="margin-top:12px">The office from above. The number on each room is its open tasks, and pink means something is late.</p>
+</div></section>
+
+${sec('The problem', 'Many projects, and no single place to start the day', `
+<p>Each project has its own tasks, its own goals and its own way of working. A normal list mixes them together, and the notes on how each one runs end up somewhere else.</p>
+<p>I wanted one page to open every morning that answers three things: what is due, which project needs me first, and how that project works.</p>`)}
+
+${sec('What I built', 'A room for each project, with the real work inside', `
+<ul>
+  <li><strong>A day card</strong> that shows what is due and what is late, then walks me through the rooms that need me</li>
+  <li><strong>Live boards on the walls</strong> for tasks, priorities and 2027 goals. Tick a task off and it is done on my task board too</li>
+  <li><strong>A computer in every room</strong> that holds the project's playbook. Older versions are kept</li>
+  <li><strong>A review calendar</strong> that counts the days since my last review and starts the next one from what I finished</li>
+  <li><strong>A small robot</strong> that greets you at the gate and walks you to each room</li>
+</ul>
+<p>I built it with Claude, three.js, Supabase, GitHub and Vercel. On a device that can't show 3D, the rooms become simple buttons.</p>`)}
+
+${wide('Take a look inside', null, gallery([
+  shot('office-gate.webp', 1350, 860, 'A robot waves at the open gate of the virtual office', 'You arrive at the gate, and the robot lets you in.'),
+  shot('office-ceo.webp', 1350, 860, 'The CEO office with a board of tasks due today, a priorities board and a 2027 goals board', 'The CEO Office brings together what is due across every room.'),
+  shot('office-room.webp', 1350, 860, 'The Import Operations room with task notes, a computer and stacked boxes', 'A project room. The boards, the computer and the cabinet all open.'),
+  shot('office-computer.webp', 1350, 860, 'A playbook open on the old-style computer screen inside a room', "The computer holds the project's playbook."),
+  shot('office-night.webp', 1350, 860, 'The virtual office at night with lights on in the rooms', 'The sky follows the clock. This is the office in the evening.', 'span-2'),
+], 'cols-2'), '<p class="muted">Screens from the public demo. Every task, goal and playbook shown is made up.</p>')}
+
+${sec('Private by design', 'The demo has no way into my real office', `
+<p>My own office is behind a private login, and its data can only be read by my account. The demo is a separate copy with sample data held in the page and no database behind it. Click anything, and it all resets when you reload.</p>`)}
+
+${sec('See it yourself', null, `
+<p>Sign in with username <strong>demo</strong> and password <strong>126</strong>, then press "Take the tour".</p>
+${btns(btn('Visit the office', OFFICE, true))}`)}
+
+${cta('Is your work spread over too many places?', '', btns(review(true), call(false)))}
 `,
 });
 
