@@ -183,18 +183,19 @@ footer{text-align:center;font-size:13px;opacity:.7;margin-top:30px}
 </section>
 
 <section id="gdoc">
-<h2>4b · google doc format (the "1a pattern")</h2>
-<p>Heidi's notes docs must look exactly like tab <b>1a</b> of the Divination Baby workbook doc (checked and approved by Murtaza, 20 Dec 2026). Every lesson tab follows it:</p>
+<h2>4b · google doc format (the "DIY 1a pattern")</h2>
+<p>Heidi's notes docs must match tab <b>1a</b> of the <a href="https://docs.google.com/document/d/17S5jQkhlIkVjUU8jJE4_9-r2k1V-1zHWTDOQqBk-WWo/edit" target="_blank" rel="noopener">DIY Witch Kit Workbook (Updated)</a> doc. Heidi named it the correct format in her comments of 20 to 22 Dec 2026. It replaces the tighter pattern used on 20 Dec. Every lesson tab follows it:</p>
 <ol class="steps">
-<li>Title: bold Arial 11, a thin grey rule (0.5 pt, #8c8c8c, 4 pt padding) under it, then one blank line</li>
-<li>Body paragraphs: plain, no borders, no space after; bullet lists tight, and a paragraph straight after a list has no gap</li>
-<li>Every section heading (bold, Title Case) and the "Video length" line: one blank line, then a blank line carrying the grey rule, then the heading. So the rule sits above the heading with one blank line each side</li>
-<li>One empty paragraph at the very end of the tab. No stray borders, no extra space after paragraphs</li>
-<li>Bullet lists: every item is its own bullet. Items that were joined by semicolons without a space ("a;b;c") are split into separate bullets (Murtaza, 20 Dec 2026). Semicolons followed by a space inside a sentence stay</li>
+<li>Title: bold Arial 11, then a real horizontal line (Insert › Horizontal line, not a paragraph border)</li>
+<li>Paragraphs: 12 pt of space before and after, no borders, no empty paragraphs used as spacing. The same gap goes between a paragraph and a list, and between a paragraph and a chart</li>
+<li>Bullet lists: tight inside the list, one bullet per item. Items joined by semicolons without a space ("a;b;c") are split into separate bullets (Murtaza, 20 Dec 2026)</li>
+<li>A horizontal line before every section heading (bold, Title Case) and before the last line, which reads "Video length: 12.3 minutes long."</li>
+<li>Charts: visible grey borders, 5 pt padding, left-aligned text, bold header row</li>
+<li>Unit title pages: "Course Workbook" on the top line, "Unit N: name" under it, both bold Arial 11, with a thin grey rule below</li>
 </ol>
-<p><b>Fixed so far (20 Dec 2026):</b> Divination Baby workbook doc, every lesson tab (1b, 2a to 6d); Baby Witch workshop workbook doc, every lesson tab. Unit title-page tabs were left alone. Text was not changed.</p>
-<p><b>Steps for a new doc:</b> (1) in the doc open Extensions › Apps Script, tick "Show appsscript.json" in Project Settings and add the Docs advanced service (<code>enabledAdvancedServices: Docs v1</code>) to the manifest; (2) paste the script (functions <code>dryRun</code>, <code>runFormat</code>, <code>splitDry</code>, <code>splitRun</code>) and set the doc id; (3) run <code>dryRun</code> and read the execution log: each tab lists T title, H heading, L bullet, P body, E empty; skip unit title-page tabs; (4) Murtaza clicks Allow once on Google's permission screen; (5) run <code>runFormat</code>, then <code>splitRun</code>; (6) check a tab against 1a, then delete the script. Both functions can be run again safely.</p>
-<p><b>How it was done:</b> an Apps Script with the Docs API service (Docs.Documents.batchUpdate, per tab) classified each paragraph (title, heading, bullet, body, empty), deleted empty paragraphs, then rebuilt the blanks and rules above. It ran once per doc after a dry run. The script was added inside the doc and needs a one-time Allow click from the signed-in TTWH Google account. Keyboard or paint-format editing was too slow and error-prone. Do not use alt shortcuts such as ctrl+alt+c in Docs through automation: they type letters into the text.</p>
+<p><b>Video lengths in the docs</b> come from the portal's course pages (/ttwh), rounded to one decimal (Murtaza, 23 Dec 2026). A lesson that is not ready on the portal keeps what the doc says.</p>
+<p><b>Fixed so far (23 Dec 2026):</b> PTS Intro, Baby Witch, Divination Baby, DIY Witch Kit (Updated), Ritual Baby and Psychic Baby: every lesson and title page. Healing Baby is on hold until Heidi has finished writing in it. Lesson text was not changed.</p>
+<p><b>How to do a new doc:</b> the Apps Script inside the Divination Baby doc (Extensions › Apps Script) is allowed for Murtaza's account and edits any of the docs by id. <code>run(doc)</code> puts in the lines, lengths and title pages and can be run again safely; <code>lint(doc)</code> lists tabs with missing lines, leftover borders or tight paragraphs. Horizontal lines need DocumentApp, because the Docs API cannot insert them; spacing and borders use the Docs API service. Heidi's comments survive the edit. Check a few tabs by eye afterwards. Do not use alt shortcuts such as ctrl+alt+c in Docs through automation: they type letters into the text.</p>
 </section>
 
 <section id="wixlesson">
@@ -241,9 +242,11 @@ footer{text-align:center;font-size:13px;opacity:.7;margin-top:30px}
 <h2>6 · open questions</h2>
 <div class="q"><b>Bold table cells (Baby Witch):</b> in Heidi's doc every cell of the Four Directions table and the moon table is bold, not only the header row. Kept as in the doc for now. Should only the header row (and first column) be bold?</div>
 <div class="q"><b>Advanced Psychic Development 5:</b> added to the Baby Witch pathway by name only; Heidi's description is needed.</div>
-<div class="q"><b>Missing video lengths:</b> DIY Witch Kit (all 37 lessons), Psychic Baby (5) and Healing Baby (4). Needed before those courses are linked.</div>
+<div class="q"><b>Missing video lengths:</b> Healing Baby 3g, 3gi, 3gii, 3h, 3i and 4a still have blanks in the doc. DIY Witch Kit and Psychic Baby were filled in the docs on 23 Dec; their online workbooks need the same minutes.</div>
 <div class="q"><b>PTS Intro, "welcome to pts" lesson in Wix:</b> the old workbook PDF is still attached. Remove it?</div>
-<div class="q"><b>PTS Intro video lengths:</b> the doc's minutes are a little longer than the YouTube videos (e.g. 12.3 against 11.6). The doc's minutes are used. Switch to the YouTube ones?</div>
+<div class="q"><b>Online workbooks against the docs:</b> the docs now carry the portal's minutes (23 Dec). The online workbooks and the Wix lessons were built with the older, slightly longer minutes and need updating.</div>
+<div class="q"><b>Two DIY Witch Kit docs:</b> "Updated" is the one Heidi typed in and the one that was fixed. Can the older one be archived? Healing Baby also has an older "Updated" copy that Heidi is not using.</div>
+<div class="q"><b>Psychic Baby 4c, plants:</b> the portal lists two videos (27.6 and 30.2 minutes). The doc says 27.6. Which one is right?</div>
 </section>
 
 <section id="log">
@@ -252,6 +255,7 @@ footer{text-align:center;font-size:13px;opacity:.7;margin-top:30px}
 <tr><th>Date</th><th>Change</th></tr>
 <tr><td>20 Dec 2026</td><td>Page created from the Baby Witch build: Heidi's rules, added rules, doc-to-page steps, first decisions, built workbooks, open questions</td></tr>
 <tr><td>20 Dec 2026</td><td>Added "Google Doc format" (1a pattern); both Divination Baby and Baby Witch docs reformatted to it; semicolon-joined bullets split into one bullet each (Divination Baby, 26 tabs)</td></tr>
+<tr><td>23 Dec 2026</td><td>Google Doc format replaced with Heidi's DIY 1a pattern; six of the seven notes docs fixed to it, with title pages and the portal's video lengths. Open questions updated</td></tr>
 <tr><td>23 Dec 2026</td><td>Page brought up to date: section 3 now holds the full steps of the workbook skill; 3b describes the current workbook; 4d student login; section 5 lists all seven workbooks; grammar and spelling rule added. Removed: the old source.json / paginate / build steps, uploading PDFs to Wix, and the 98-page PTS Intro</td></tr>
 <tr><td>23 Dec 2026</td><td>PTS Intro rebuilt from the latest doc (92 pages) and linked in its Wix program. Added 3b (live workbooks), 4c ("here's your workbook" lesson, standard button and wording) and the video-time rule for units and Wix lessons</td></tr>
 </table>
