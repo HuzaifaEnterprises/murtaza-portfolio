@@ -194,7 +194,8 @@ footer{text-align:center;font-size:13px;opacity:.7;margin-top:30px}
 <li>Unit title pages: "Course Workbook" on the top line, "Unit N: name" under it, both bold Arial 11, with a thin grey rule below</li>
 </ol>
 <p><b>Video lengths in the docs</b> come from the portal's course pages (/ttwh), rounded to one decimal (Murtaza, 23 Dec 2026). A lesson that is not ready on the portal keeps what the doc says.</p>
-<p><b>Fixed so far (23 Dec 2026):</b> PTS Intro, Baby Witch, Divination Baby, DIY Witch Kit (Updated), Ritual Baby and Psychic Baby: every lesson and title page. Healing Baby is on hold until Heidi has finished writing in it. Lesson text was not changed.</p>
+<p><b>Fixed so far (23 Dec 2026):</b> PTS Intro, Baby Witch, Divination Baby, DIY Witch Kit (Updated), Ritual Baby and Psychic Baby: every lesson and title page. Healing Baby: the 20 lessons whose videos are ready, and title pages 2 to 4. Its other lessons wait for their videos. The text of existing lessons was not changed.</p>
+<p><b>A video with no lesson page</b> (Murtaza, 23 Dec 2026): write the page from the video's transcript in the style of the other lessons in that doc, using Heidi's own points and nothing invented, then ask Heidi to review it. Transcripts are in each course's "Transcript" folder in Drive; Psychic Baby has none, so its YouTube captions were used. A lesson page with no video gets flagged, not removed.</p>
 <p><b>How to do a new doc:</b> the Apps Script inside the Divination Baby doc (Extensions › Apps Script) is allowed for Murtaza's account and edits any of the docs by id. <code>run(doc)</code> puts in the lines, lengths and title pages and can be run again safely; <code>lint(doc)</code> lists tabs with missing lines, leftover borders or tight paragraphs. Horizontal lines need DocumentApp, because the Docs API cannot insert them; spacing and borders use the Docs API service. Heidi's comments survive the edit. Check a few tabs by eye afterwards. Do not use alt shortcuts such as ctrl+alt+c in Docs through automation: they type letters into the text.</p>
 </section>
 
@@ -250,9 +251,10 @@ footer{text-align:center;font-size:13px;opacity:.7;margin-top:30px}
 <div class="q"><b>PTS Intro wording, for Heidi:</b> Unit 2 says the Free Tutoring lesson is "coming up", but it is in Unit 1. The course is described as "around ten hours", while its videos add up to about 4 hours. "Disordered attachment" is usually called "disorganized attachment". The foundation list says "Baby Witch Intro", while the course is called "Baby Witch Workshop". All four are left as written.</div>
 <div class="q"><b>PTS Intro, "welcome to pts" lesson in Wix:</b> the old workbook PDF is still attached. Remove it?</div>
 <div class="q"><b>Online workbooks against the docs:</b> the docs now carry the portal's minutes (23 Dec). PTS Intro is updated, workbook and Wix lessons. The other six online workbooks still have the older, slightly longer minutes.</div>
-<div class="q"><b>Two DIY Witch Kit docs:</b> only "Updated" is in use. The older one is an earlier draft of the same 37 lessons with different wording, so it was kept. Can it go to the trash?</div>
-<div class="q"><b>Videos with no workbook lesson (checked 23 Dec):</b> Psychic Baby 2ci, 4bi, the shorter 4c "connecting with plants" (27.6 min), 4ci, 4di, 5bi and 5ci. Do these exercise and tutoring videos need their own workbook pages?</div>
-<div class="q"><b>Workbook lessons with no video (checked 23 Dec):</b> Healing Baby 3g, 3gi, 3gii, 3h, 3i and 4a are written in the doc but not listed on the portal. Every other lesson in the seven docs has a video listed.</div>
+<div class="q"><b>Psychic Baby drafts for Heidi to review:</b> 2ci, 4bi, 4ci, 4di, 5bi and 5ci were written from the videos on 23 Dec. They are in the doc but not yet in the online workbook.</div>
+<div class="q"><b>Psychic Baby 4c has two recordings</b> (27.6 and 30.2 min) of the same plants lesson. The doc uses 27.6, which matches the length Heidi typed. Which one should students see?</div>
+<div class="q"><b>Workbook lessons with no video (checked 23 Dec):</b> Healing Baby 3g, 3gi, 3gii, 3h, 3i and 4a are written in the doc, but the master system and portal list no video for them. Every other lesson in the seven docs has a video listed.</div>
+<div class="q"><b>Healing Baby title pages:</b> the Unit 1 title page is blank and there is no Unit 5 title page. Heidi needs to give both unit names. 2g, 3a, 3b, 3c, 3ci and 3cii are not formatted until their videos are ready.</div>
 </section>
 
 <section id="log">
@@ -262,6 +264,7 @@ footer{text-align:center;font-size:13px;opacity:.7;margin-top:30px}
 <tr><td>23 Dec 2026</td><td>Student login built for real students (4d): workbooks, PDFs and answers open only after sign-in, old open addresses closed, old sample workbooks removed from this site. PTS Intro read in full again, minutes matched to the portal, Wix button now goes to the sign-in</td></tr>
 <tr><td>20 Dec 2026</td><td>Page created from the Baby Witch build: Heidi's rules, added rules, doc-to-page steps, first decisions, built workbooks, open questions</td></tr>
 <tr><td>20 Dec 2026</td><td>Added "Google Doc format" (1a pattern); both Divination Baby and Baby Witch docs reformatted to it; semicolon-joined bullets split into one bullet each (Divination Baby, 26 tabs)</td></tr>
+<tr><td>23 Dec 2026</td><td>Six missing Psychic Baby lessons drafted from the videos; 20 Healing Baby lessons formatted; 4c length corrected to 27.6. The older DIY Witch Kit doc stays in its folder and is not used (Murtaza)</td></tr>
 <tr><td>23 Dec 2026</td><td>All seven docs matched against the portal's video list; the gaps are in the open questions</td></tr>
 <tr><td>23 Dec 2026</td><td>Google Doc format replaced with Heidi's DIY 1a pattern; six of the seven notes docs fixed to it, with title pages and the portal's video lengths. Open questions updated</td></tr>
 <tr><td>23 Dec 2026</td><td>Page brought up to date: section 3 now holds the full steps of the workbook skill; 3b describes the current workbook; 4d student login; section 5 lists all seven workbooks; grammar and spelling rule added. Removed: the old source.json / paginate / build steps, uploading PDFs to Wix, and the 98-page PTS Intro</td></tr>
