@@ -61,10 +61,10 @@ function shell(){
   document.getElementById('pr').onclick=DEMO?tour:promptDialog;
   root.querySelectorAll('.rb').forEach(function(c){c.onclick=function(){go(c.dataset.r,true)}});
   var stage=root.querySelector('.stage');
-  scene=window.BrainScene&&BrainScene(stage,ROOMS,{reduced:MM.REDUCED,phase:phase,demo:!!DEMO,onPick:function(id){go(id,false)},onHot:openHot,data:boardData});
+  scene=window.BrainScene&&BrainScene(stage,ROOMS,{reduced:MM.REDUCED,phase:phase,demo:!!DEMO,onPick:function(id){go(id,false)},onHot:openHot,onPhoto:function(){if(!DEMO&&window.BrainPhoto)BrainPhoto.pick(sb,function(){return scene})},data:boardData});
   paintChips(badges());
   if(!scene){root.querySelector('.office').classList.add('flat');return}
-  window.brainScene=scene;
+  window.brainScene=scene;if(!DEMO&&window.BrainPhoto)BrainPhoto.load(sb,scene);
   document.getElementById('sk').onclick=function(){scene.skip()};
   scene.start();scene.intro(arrive);
 }

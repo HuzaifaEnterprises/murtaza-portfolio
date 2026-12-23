@@ -8,7 +8,12 @@ This repository is public, so this folder holds code only. Playbooks, goals, pri
 |---|---|
 | `rooms.js` | One line per project: room name, place, colour, and which FMMM task categories show inside it |
 | `demo/` | The visitor demo at `/office`: same page, own neutral room list and invented data in `demo/demo.js`, no database. Put no real client, task or person in it |
-| `scene.js` | The 3D world: gate, city, sky by time of day (`SKY`), bot, people, rooms, the view inside a room (`buildShell`) and its live boards (`DRAW`), camera |
+| `scene.js` | The 3D world and camera: gate, garden, lobby, rooms (`buildRoom`, `PROP`), the live boards (`DRAW`), walking, light by time of day (`SKY`), who works where (`CAST`) |
+| `kit.js` | Materials drawn in code, furniture, and the batcher that joins still things into a few draw calls |
+| `people.js` | Loads the realistic people and moves them: motion clips, typing, waving, holding the broom, looking at you |
+| `photo.js` | The owner's photo for the CEO office, from private storage. Not loaded by the demo |
+| `office.css` | The receptionist's question, the loading line, the badge |
+| `assets/` | People, moves and furniture models. Sources and licences: `assets/CREDITS.md` |
 | `brain.js` | Login check, the day card, the round, the card inside a room, files, playbook versions, review drafts |
 | `enhance-prompt.md` | A prompt to paste into Claude to improve this page further |
 | `markdown.js`, `markdown.css` | Turns saved Markdown into safe, tidy HTML: tables, nested lists, checklists, links |
@@ -17,6 +22,7 @@ This repository is public, so this folder holds code only. Playbooks, goals, pri
 
 ## Data (Supabase)
 - `brain_playbooks`: every version of every room's playbook. Save only with `brain_save_playbook(room, title, body, source)`, which keeps older versions.
+- Storage bucket `brain-private`: the owner's photo, `<user id>/ceo.jpg`. Only the owner's login can read or write it.
 - `brain_docs`: goals, priorities, notes, reviews.
 - `todo_tasks`: the FMMM tasks. Here they can only be marked done (with undo). Add and edit them on `/FMMM/tasks`.
 
