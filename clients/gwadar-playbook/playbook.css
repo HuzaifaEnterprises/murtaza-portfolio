@@ -73,4 +73,4 @@ main{padding:26px 18px 60px}
 details.s>div{padding-left:18px}dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:10px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media print{.top,.side,.next,.btns,.noprint{display:none!important}.shell{display:block}main{padding:0}body{background:#fff;font-size:12pt}.pagebreak{break-before:page}.box,.tw,details.s{break-inside:avoid}}
+@media print{.top,.side,.next,.btns,.noprint{display:none!important}.shell{display:block}main{padding:0}body{background:#fff;font-size:12pt}.pagebreak{break-before:page}.box,.tw,.stop,.note,details.s{break-inside:avoid}h2,h3{break-after:avoid}}
