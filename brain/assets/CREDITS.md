@@ -7,7 +7,7 @@
 | `plant.glb` | "Diffuse Transmission Plant", (c) 2024 Darmstadt Graphics Group GmbH, from [glTF Sample Assets](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/DiffuseTransmissionPlant) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | `chair.glb` | "Sheen Chair", (c) 2020 Wayfair, LLC, by Eric Chadwick, from [glTF Sample Assets](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/SheenChair) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 
-Changes made: textures made smaller and saved as WebP, meshes simplified and compressed, some material effects and small parts removed, colours changed, motion clips cut to short loops.
+Changes made: textures made smaller and saved as WebP, meshes simplified and compressed, some material effects and small parts removed, colours changed (the CEO's cap, shirt and trousers too), motion clips cut to short loops.
 `people/m` is for laptops, `people/s` for phones. Everything else in the office is drawn by `kit.js` and `scene.js`.
 
 ## MIT License (Microsoft Rocketbox)

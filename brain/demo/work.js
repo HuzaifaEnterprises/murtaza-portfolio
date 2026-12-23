@@ -9,6 +9,8 @@ var A='/assets/',V='?v=541a03a5';
 function p(f,t){return [A+f+'.webp'+V,t]}
 window.OFFICE={
   company:'Murtaza AI Automation',
+  /* what Murtaza says when a visitor walks into the CEO Office. Only what the site already says */
+  greet:'Hi, I\'m Murtaza. Welcome! I help small businesses run leaner with AI automation.',
   does:['Murtaza helps small businesses run leaner with operations and AI automation.','He finds where the money and hours leak, and builds the system that stops it.'],
   book:'/free-process-review#book',
   contact:[['Book a free 20-minute call','/free-process-review#book','You show one process. You keep a one-page map of where time and money leak.'],
@@ -52,7 +54,7 @@ window.BRAIN_ROOMS=[
     pics:[p('app-dashboard-1349','The app. Customer names and amounts are changed for privacy.'),p('app-reports-1349','Reports: the average days to get paid, and who pays late.'),p('app-ledger-788','A ledger for every customer.')],
     links:[['Try the live demo','https://importdeskpro.vercel.app'],['Read the case study','/case-studies/import-desk-pro']]}]},
   {id:'ceo',name:'CEO Office',color:'#B9F12F',ceo:true,about:'Meet Murtaza: a business grad and AI automation consultant in Karachi, working with the US, Canada and Europe.',shows:[{
-    title:'Meet Murtaza Mustafa',kind:'Who you would work with',wall:p('murtaza-mustafa-680'),wallText:['How it works','Free process review: 20 minutes on Google Meet','He builds the fix: a workflow or a small app','Your team starts using it the same week'],
+    title:'Meet Murtaza Mustafa',kind:'Who you would work with',sign:true,wallText:['How it works','Free process review: 20 minutes on Google Meet','He builds the fix: a workflow or a small app','Your team starts using it the same week'],
     stats:[['20+','hours a week saved for a timber importer'],['15+','automation workflows built'],['10x','TikTok Shop revenue in 6 months']],
     video:['/assets/video/murtaza-intro-16x9.mp4','/assets/video/murtaza-intro-16x9-poster.webp','Who he helps and what he has built, in under 80 seconds.'],
     problem:'Sales, billing, cash and delivery each keep their own version of the truth, so good people spend their week reconciling them.',problemTitle:'What he fixes',

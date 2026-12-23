@@ -53,18 +53,19 @@ function shell(){
   document.body.classList.add('brain');
   var d=new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'});
   root.innerHTML='<div class="office"><header class="bn"><a class="brand" href="'+(DEMO?DEMO.home:'/FMMM')+'"><span class="dot"></span>Murtaza AI Automation</a>'+(DEMO?'':'<span class="sub">'+esc(d)+'</span>')+
-    '<button class="btn" id="pr">'+(DEMO?'Take the tour':'Playbook prompt')+'</button><button class="icon-btn" id="th" aria-label="Switch day and night">'+(isNight()?MM.SUN:MM.MOON)+'</button><button class="btn" id="so">Sign out</button></header>'+(DEMO?'<p class="smp">'+esc(DEMO.sample)+'</p>':'')+
+    '<details class="menu"><summary>Menu</summary><div><button id="pr">'+(DEMO?'Take the tour':'Playbook prompt')+'</button><button id="th">'+(isNight()?'Switch to day':'Switch to night')+'</button><button id="so">Sign out</button></div></details></header>'+
     '<div class="stage"><canvas id="sc" aria-hidden="true"></canvas><button class="btn skip" id="sk">Skip</button><section class="day" id="day" aria-label="Your day"></section><section class="rcard" id="rc" aria-label="This room" hidden></section></div>'+
     '<nav class="rbar" aria-label="Rooms">'+ROOMS.map(function(r){return '<button class="rb'+(r.ceo?' ceo':'')+'" data-r="'+r.id+'" style="--c:'+r.color+'"><i></i>'+esc(r.name)+'<b hidden></b></button>'}).join('')+'</nav></div>';
   document.getElementById('so').onclick=async function(){await sb.auth.signOut();MM.loginView()};
-  document.getElementById('th').onclick=function(){phase=isNight()?'day':'night';var t=isNight()?'dark':'light';document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('theme',t)}catch(e){}this.innerHTML=isNight()?MM.SUN:MM.MOON;if(scene)scene.setPhase(phase)};
+  document.getElementById('th').onclick=function(){phase=isNight()?'day':'night';var t=isNight()?'dark':'light';document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('theme',t)}catch(e){}this.textContent=isNight()?'Switch to day':'Switch to night';if(scene)scene.setPhase(phase)};
   document.getElementById('pr').onclick=DEMO?tour:promptDialog;
+  var mn=root.querySelector('.menu');document.addEventListener('click',function(e){if(mn.open&&!mn.querySelector('summary').contains(e.target))mn.open=false});
   root.querySelectorAll('.rb').forEach(function(c){c.onclick=function(){go(c.dataset.r,true)}});
   var stage=root.querySelector('.stage');
-  scene=window.BrainScene&&BrainScene(stage,ROOMS,{reduced:MM.REDUCED,phase:phase,demo:!!DEMO,onPick:function(id){go(id,false)},onHot:openHot,onPhoto:function(){if(!DEMO&&window.BrainPhoto)BrainPhoto.pick(sb,function(){return scene})},data:boardData});
+  scene=window.BrainScene&&BrainScene(stage,ROOMS,{reduced:MM.REDUCED,phase:phase,demo:!!DEMO,onPick:function(id){go(id,false)},onHot:openHot,data:boardData});
   paintChips(badges());
   if(!scene){root.querySelector('.office').classList.add('flat');return}
-  window.brainScene=scene;if(!DEMO&&window.BrainPhoto)BrainPhoto.load(sb,scene);
+  window.brainScene=scene;
   document.getElementById('sk').onclick=function(){scene.skip()};
   scene.start();scene.intro(arrive);
 }
@@ -117,13 +118,13 @@ function paintCard(){
   var r=room(cur),l=r.ceo?dueTasks():roomTasks(r),nx=round&&round.list[round.i+1];
   el.style.setProperty('--c',r.color);
   el.innerHTML='<h2>'+esc(r.name)+(round?'<small>Room '+(round.i+1)+' of '+round.list.length+'</small>':'')+'</h2>'+(r.about?'<p class="ab">'+esc(r.about)+'</p>':'')+
-    (l.length?'<ul>'+l.slice(0,3).map(function(t){return '<li><button class="tk" data-t="'+t.id+'" aria-label="Mark done: '+esc(t.title)+'">'+MM.ICON.check+'</button><span>'+esc(t.title)+'</span>'+(isLate(t)?'<em>late</em>':'')+'</li>'}).join('')+'</ul>'+(l.length>3?'<button class="lk" id="mo">See all '+l.length+'</button>':''):'<p>'+(r.ceo?'Nothing due today.':'No open tasks here.')+'</p>')+
-    '<div class="go"><button class="btn ghost" id="of">← Office</button>'+(round?'<button class="btn" id="nx">'+(nx?'Next room →':round.tour?'Finish tour':'Finish round')+'</button>':'<button class="btn" id="co">Open computer</button>')+'</div>';
-  el.querySelector('#of').onclick=toOffice;
+    '<p>'+(l.length?plural(l.length,r.ceo?'task':'open task')+(r.ceo?' for today':'')+(l.some(isLate)?', '+l.filter(isLate).length+' late':'')+'. Next: '+esc(l[0].title):r.ceo?'Nothing due today.':'No open tasks here.')+'</p>'+
+    /* three buttons at most. Everything else is on the computer, or by clicking the boards */
+    (round?'<button class="btn full" id="nx">'+(nx?'Next room →':'Finish')+'</button>':'<button class="btn full" id="co">Open computer</button>')+'<div class="go"><button class="btn ghost" id="mo">Tasks</button><button class="btn ghost" id="of">All rooms</button></div>';
+  el.querySelector('#of').onclick=toOffice;el.querySelector('#mo').onclick=function(){openHot('tasks')};
   var q=el.querySelector('#co');if(q)q.onclick=function(){openHot('computer')};
-  q=el.querySelector('#mo');if(q)q.onclick=function(){openHot('tasks')};
-  q=el.querySelector('#nx');if(q)q.onclick=function(){if(!nx){var end=round.tour?'That is the whole office. Click any room to go back in.':'Round done. You have seen every room that needs you today.';toOffice();if(scene)scene.say(end,7000);return}round.i++;go(nx,true)};
-  el.querySelectorAll('.tk').forEach(function(b){b.onclick=function(){finish(b.dataset.t,b)}})}
+  q=el.querySelector('#nx');if(q)q.onclick=function(){if(!nx){toOffice();if(scene)scene.say(round_end,7000);return}round.i++;go(nx,true)}}
+var round_end='Round done. You have seen every room that needs you today.';
 async function finish(id,b){
   var t=tasks.filter(function(x){return x.id===id})[0];if(!t)return;b.disabled=true;
   var q=b.getBoundingClientRect(),was={status:t.status,completed_at:null,progress:t.progress||0,tracked_seconds:t.tracked_seconds||0,timer_started_at:t.timer_started_at};
@@ -137,7 +138,7 @@ function arrive(){
   paintDay(wide());
   var have=ROOMS.filter(function(r){return curPb(r.id)}).length;
   if(DEMO){if(scene)scene.say(DEMO.hello,9000);return}
-  if(scene)scene.say(MM.greet()+', Murtaza. '+(needy().length?'Hands are up in the rooms that need you.':have<ROOMS.length?have+' of '+ROOMS.length+' rooms have a playbook.':'Everything is calm.'),8000)}
+  if(scene)scene.say(MM.greet()+', Murtaza. '+(needy().length?'Some rooms need you today.':have<ROOMS.length?have+' of '+ROOMS.length+' rooms have a playbook.':'Everything is calm.'),8000)}
 
 /* ---------- room screen ---------- */
 function openRoom(id){
