@@ -753,7 +753,8 @@ ${pageHero('404', 'Page not found', 'That link is broken or the page has moved.'
 
 /* ---------- write files ---------- */
 for (const page of pages) {
-  const file = join(OUT, page.path, 'index.html');
+  // Site pages live in /website (rewritten back to their clean URLs in vercel.json); the home page stays at the root.
+  const file = join(OUT, page.path === '/' ? '' : 'website', page.path, 'index.html');
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, layout(page));
 }
@@ -761,5 +762,5 @@ writeFileSync(join(OUT, '404.html'), layout(notFound));
 writeFileSync(join(OUT, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages
     .map((p) => `  <url><loc>${SITE}${url(p.path)}</loc><lastmod>${TODAY}</lastmod></url>`).join('\n')}\n</urlset>\n`);
-writeFileSync(join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
+writeFileSync(join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /tarot/\nDisallow: /personal/\nDisallow: /clients/\nDisallow: /website/\n\nSitemap: ${SITE}/sitemap.xml\n`);
 console.log(`Built ${pages.length} pages + 404 into ${OUT} for ${SITE}`);
