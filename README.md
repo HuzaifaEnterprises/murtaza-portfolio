@@ -21,6 +21,10 @@ Files are grouped in folders, and `vercel.json` rewrites keep every public addre
 
 Set `SITE_URL` (for example `https://example.com`) when a custom domain is connected, so canonical links, Open Graph tags and the sitemap use it.
 
+## Gwadar course playbook
+
+`/gwadar-playbook` lives in `clients/gwadar-playbook`, one HTML file per page. To add a page, copy an existing one, change its text and `data-page`, then add one line to `PAGES` in `playbook.js`. The menu, index and next/back buttons build themselves from that list. This repository is public: no student names, photos, venue or travel details.
+
 ## Workbooks
 
 The course workbooks are not in this repository. They live in the private ttwh-app repository and open only after signing in.
