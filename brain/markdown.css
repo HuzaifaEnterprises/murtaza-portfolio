@@ -1,0 +1,12 @@
+/* Tables and nested lists made by markdown.js. Load after brain.css. */
+.md .tw{overflow-x:auto;margin:12px 0;max-width:100%;border:1px solid #CFCBBB;border-radius:6px;background:#FBFAF5}
+.md .tw:focus-visible{outline:3px solid #0B3048;outline-offset:2px}
+.md .tw table{display:table;width:100%;margin:0;border-collapse:collapse}
+.md .tw th,.md .tw td{border:0;border-bottom:1px solid #DEDACB;border-right:1px solid #E8E5DA;padding:8px 12px;text-align:left;vertical-align:top;font-size:15px;line-height:1.45;min-width:110px;color:#0B3048;overflow-wrap:break-word}
+.md .tw th{background:#0B3048;color:#fff;font-weight:600;white-space:nowrap}
+.md .tw tr>:last-child{border-right:0}
+.md .tw tbody tr:last-child td{border-bottom:0}
+.md .tw tbody tr:nth-child(even) td{background:#F1EFE6}
+.md .tw td a{word-break:normal;overflow-wrap:anywhere}
+.md li>ul,.md li>ol{margin:3px 0}
+.md li>.tw,.md li>pre{margin:8px 0}

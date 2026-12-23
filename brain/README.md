@@ -9,6 +9,7 @@ This repository is public, so this folder holds code only. Playbooks, goals, pri
 | `rooms.js` | One line per project: room name, place, colour, and which FMMM task categories show inside it |
 | `scene.js` | The 3D world: gate, bot, people, rooms, camera |
 | `brain.js` | Login check, room screens, files, playbook versions |
+| `markdown.js`, `markdown.css` | Turns saved Markdown into safe, tidy HTML: tables, nested lists, checklists, links |
 | `playbook-prompt.md` | The prompt to paste into other Claude projects. The page shows this same file |
 | `vendor/` | three.js 0.188.0 (MIT), bundled with only the parts used |
 
@@ -19,5 +20,5 @@ This repository is public, so this folder holds code only. Playbooks, goals, pri
 
 ## Add a project
 1. Add a line to `rooms.js` with the next free `spot`.
-2. Add its id to the `room` check on table `brain_playbooks`.
+2. Add its id to the `room` checks on tables `brain_playbooks` and `brain_docs`, and to the room list inside the function `brain_save_playbook`.
 3. Add its id to the list in `playbook-prompt.md`.
