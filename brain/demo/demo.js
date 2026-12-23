@@ -6,7 +6,7 @@
 var USER='demo',PASS='126'; /* public on purpose: it opens sample data only */
 var KEY='office-demo';
 window.BRAIN_DEMO={
-  name:'Virtual office',home:'/case-studies',
+  name:'Virtual office',home:'/case-studies/virtual-office',
   intro:'Every project I run has its own room. Everything you see here is sample data.',
   hello:'Welcome to my office. Take the tour, or click any room to walk in.',
   login:{label:'Virtual office',title:'Come on in',text:'A 3D office where every project has its own room. Visitors: username <b>demo</b>, password <b>126</b>.',
