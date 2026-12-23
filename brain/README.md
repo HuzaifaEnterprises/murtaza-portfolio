@@ -34,6 +34,7 @@ This repository is public, so this folder holds code only. Playbooks, goals, pri
 ## Speed
 - Everything uses one simple material (`K.mat`). Rich materials need large shaders, and some laptops took more than a minute to prepare them.
 - Shaders are prepared in the background (`prepare`) while a photo of the gate (`assets/gate-*.jpg`) shows. After 4.5 seconds the reception opens anyway.
+- The demo's arrival (`opt.arrive` in `scene.js`) starts when everything it needs is there, always plays to the end and has no skip. A bar shows the real progress. If loading fails or stands still, the visitor goes straight to the receptionist, and without the 3D files to the list of rooms. `/brain` keeps its skip.
 - Standing still, only the people near you are drawn again (`keep`, `onTop`). A person is downloaded when you enter their room.
 - Without a graphics chip (`SOFT`) the office is less sharp and changes rooms with a cut. `?full` turns that off for testing.
 - `?speed` in the address shows a readout to screenshot: pictures a second, opening time and the graphics chip.

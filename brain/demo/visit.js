@@ -19,6 +19,14 @@ try{who=tidy(sessionStorage.getItem(KEY));look=LOOKS[sessionStorage.getItem(KEY+
 var phase=(function(h){return h>=5&&h<9?'dawn':h>=9&&h<17?'day':h>=17&&h<20?'dusk':'night'})(new Date().getHours());
 function isNight(){return phase==='night'||phase==='dusk'}
 
+/* the 3D files, see index.html. Each one says when it is there, with its share of the bar; 0 = it failed.
+   Without them, or when nothing arrives for 20 seconds, the visit goes on with the list of rooms */
+var LIB=window.officeFiles={sum:0,bad:false,over:false,cb:null,
+  got:function(n){this.sum+=n;if(!n)this.bad=true;if(this.cb){fill('ld',.25*this.sum/100);this.watch()}this.end()},
+  end:function(x){if(!this.over&&this.cb&&(x||this.bad||this.sum>=100)){this.over=true;clearTimeout(this.t);this.cb()}},
+  watch:function(){var s=this;clearTimeout(s.t);if(!s.over)s.t=setTimeout(function(){s.end(true)},20000)},
+  ready:function(cb){this.cb=cb;fill('ld',Math.max(.03,.25*this.sum/100));this.watch();this.end()}};
+
 /* ---------- pictures: fetched only when a room or a project is opened ---------- */
 var pics={};
 function pic(src){var i=pics[src];if(!i){i=pics[src]=new Image();i.onload=function(){if(scene)scene.repaint()};i.src=src}return i.complete&&i.naturalWidth?i:null}
@@ -45,19 +53,35 @@ function boardData(id){var p=room(id).shows[0];return {work:p,labels:{tasks:p.pl
 function shell(){
   document.body.classList.add('brain','visit');
   root.innerHTML='<div class="office"><header class="bn"><a class="brand" href="/"><span class="dot"></span>'+esc(O.company)+'</a><button class="btn" id="fd">Front desk</button><button class="icon-btn" id="th" aria-label="Switch day and night">'+(isNight()?SUN:MOON)+'</button><button class="btn cta" id="bk">Book a call</button></header>'+
-    '<div class="stage"><canvas id="sc" aria-hidden="true"></canvas><button class="btn skip" id="sk">Skip</button><div class="tip" id="tip" role="status" hidden></div><section class="rcard" id="rc" aria-label="This room" hidden></section></div>'+
+    '<div class="stage"><canvas id="sc" aria-hidden="true"></canvas><div class="veil3'+(isNight()?' dark':'')+'" id="ve"></div>'+bar('ld','Opening the gate for '+who)+bar('rl','')+'<div class="tip" id="tip" role="status" hidden></div><section class="rcard" id="rc" aria-label="This room" hidden></section></div>'+
     '<nav class="rbar" aria-label="Rooms">'+ROOMS.map(function(r){return '<button class="rb'+(r.ceo?' ceo':'')+'" data-r="'+r.id+'" style="--c:'+r.color+'"><i></i>'+esc(r.name)+'</button>'}).join('')+'</nav></div>';
   $('#th').onclick=function(){phase=isNight()?'day':'night';this.innerHTML=isNight()?SUN:MOON;if(scene)scene.setPhase(phase)};
   $('#bk').onclick=contact;$('#fd').onclick=function(){frontDesk()};
   root.querySelectorAll('.rb').forEach(function(b){b.onclick=function(){tour=-1;go(b.dataset.r,true)}});
-  scene=window.BrainScene&&BrainScene($('.stage'),ROOMS,{reduced:REDUCED,phase:phase,demo:true,visitor:LOOKS[look],draw:BOARDS,data:boardData,desk:reception,greet:O.greet.replace('{name}',function(){return who}),onHot:hot,onPick:function(id){tour=-1;go(id)}});
-  if(!scene){root.querySelector('.office').classList.add('flat');$('#fd').hidden=true;return}
-  window.brainScene=scene;$('#sk').onclick=function(){scene.skip()};
+  /* no buttons in the top bar until you stand at the reception: the arrival plays to the end */
+  $('.office').classList.add('arriving');fill('ld',.03);LIB.ready(begin)}
+function begin(){
+  scene=window.BrainScene&&BrainScene($('.stage'),ROOMS,{reduced:REDUCED,phase:phase,arrive:{progress:function(f){fill('ld',.25+f*.75)},done:arrived},demo:true,visitor:LOOKS[look],draw:BOARDS,data:boardData,desk:reception,greet:O.greet.replace('{name}',function(){return who}),onHot:hot,onPick:function(id){tour=-1;go(id)}});
+  if(!scene){arrived(true);$('.office').classList.remove('arriving');$('.office').classList.add('flat');$('#fd').hidden=true;return}
+  window.brainScene=scene;
   scene.start();
-  /* a link such as /office#huzaifa opens that room directly */
-  var id=location.hash.slice(1);
-  if(room(id)){scene.intro(function(){});go(id,true)}
-  else scene.intro(function(){scene.say('Hi '+who+', how can I help?',5000)})}
+  /* a link such as /office#huzaifa goes on to that room after the arrival */
+  var id=location.hash.slice(1);if(!room(id))id='';
+  scene.intro(function(){$('.office').classList.remove('arriving');if(id)go(id,true);else scene.say('Hi '+who+', how can I help?',5000)})}
+
+/* ---------- loading: the 3D files come in while you are at the door, everything else after it. The bar shows how much is really there ---------- */
+function bar(id,t){return '<div class="load4" id="'+id+'" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Loading" hidden><b>'+esc(t)+'</b><i><u></u></i></div>'}
+function fill(id,f,t){var e=$('#'+id);if(!e)return;var p=Math.round(Math.min(1,f)*100);e.hidden=false;if(t)e.firstChild.textContent=t;e.setAttribute('aria-valuenow',p);$('u',e).style.transform='scaleX('+p/100+')'}
+/* clear = the 3D picture is ready to be seen, so the photo of the gate can go too */
+function arrived(clear){var l=$('#ld'),e=$('#ve');if(l)l.hidden=true;if(clear&&e){e.classList.add('off');setTimeout(function(){e.remove()},500)}}
+/* a room whose person or picture is still on the way. The card already works, so nobody has to wait for this. Then calls next */
+function settle(id,next){
+  var n=0,w=room(id).shows[0].wall;clearInterval(settle.t);$('#rl').hidden=true;
+  function step(){if(cur!==id){clearInterval(settle.t);$('#rl').hidden=true;return}
+    var f=scene.loading(id);if(w&&!pic(w[0]))f=pics[w[0]].complete?f:f*.7;
+    if(f>=1||++n>100){clearInterval(settle.t);if(n>4)fill('rl',1);setTimeout(function(){if(cur===id){$('#rl').hidden=true;next()}},n>4?350:0);return true}
+    if(n>3)fill('rl',f,'Getting '+room(id).name+' ready')}
+  if(!step())settle.t=setInterval(step,100)}
 
 /* the receptionist. The scene shows and hides this panel; we fill it */
 function reception(el){
@@ -77,9 +101,9 @@ function leave(){cur=null;card();mark();hash()}
 /* direct = straight in, else you are walked there */
 function go(id,direct){
   if(!scene){cur=id;project(0);return}
-  close();if(!direct&&scene.isBusy()){scene.skip();return}
+  close();if(!direct&&scene.isBusy())return;
   cur=null;card();tip();scene.say('');
-  scene[direct?'enter':'visit'](id,function(){cur=id;card();mark();hash();if(!room(id).ceo)tip('room','You can also tap the boards and the computer.')})}
+  scene[direct?'enter':'visit'](id,function(){cur=id;card();mark();hash();settle(id,function(){if(!room(id).ceo)tip('room','You can also tap the boards and the computer.')})})}
 function hash(){history.replaceState(null,'',cur?'#'+cur:location.pathname)}
 function mark(){root.querySelectorAll('.rb').forEach(function(b){var on=b.dataset.r===cur;b.classList.toggle('on',on);if(on)b.parentNode.scrollTo({left:b.offsetLeft-(innerWidth-b.offsetWidth)/2,behavior:REDUCED?'auto':'smooth'})})}
 
@@ -133,7 +157,7 @@ function contact(end){
     c.slice(1).map(function(x){return '<a class="btn ghost"'+out(x[1])+'>'+esc(x[0])+'</a>'}).join('')+'</div><p class="sm">Calls are 7am to 2pm US Central Time, Monday to Friday. Replies within 24 hours.</p><button class="lk2" data-x>Keep looking around</button></div>',back)}
 
 document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;if(document.getElementById('pane'))close();else if(cur&&scene&&!scene.isBusy())overview()});
-addEventListener('hashchange',function(){var id=location.hash.slice(1);if(room(id)&&id!==cur){tour=-1;go(id,true)}});
+addEventListener('hashchange',function(){var id=location.hash.slice(1);if(room(id)&&id!==cur&&!$('.arriving')){tour=-1;go(id,true)}});
 
 /* ---------- the front door ---------- */
 function door(){
