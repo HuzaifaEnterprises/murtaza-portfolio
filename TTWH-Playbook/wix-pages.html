@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TTWH Wix Pages Playbook · Tarot Times with Heidi</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="How to build, swap, publish and sell a course or program page on the TTWH Wix site.">
+<link rel="stylesheet" href="/TTWH-Playbook/playbook.css">
+</head>
+<body>
+<header class="top">
+<img src="/TTWH-Playbook/img/logo.png" alt="">
+<span class="t">ttwh wix pages playbook</span>
+<nav>
+<a href="/TTWH-Playbook">Master playbook</a><a href="/TTWH-Playbook/workbook">Workbooks</a><a href="#before">Rules</a><a href="#live">Live pages</a><a href="#method">Method</a><a href="#code">Code</a><a href="#layout">Page content</a><a href="#heights">Heights</a><a href="#menus">Menus</a><a href="#seo">Search</a><a href="#publish">Publish</a><a href="#sell">Sell</a><a href="#open">Open</a><a href="#log">Log</a>
+</nav>
+</header>
+<main>
+
+<div class="hero">
+<h1>Tarot Times With Heidi · Wix pages playbook</h1>
+<p>How to build, swap, publish and sell a course or program page on Heidi's Wix site. Each of these pages is one HTML block inside the Wix Classic Editor.</p>
+<span class="pill">Last reviewed 23 Dec 2026</span><span class="pill">Part of the <a href="/TTWH-Playbook">master playbook</a></span>
+<div class="warn"><b>Handling note.</b> Public URL (noindex). No passwords, codes, student data or contract amounts.</div>
+</div>
+
+<section id="before">
+<h2>1. Rules before you touch Wix</h2>
+<p class="use"><b>Use when:</b> starting any page work. These rules always apply.</p>
+<ul>
+<li><b>Approval:</b> do not publish a course or page before Heidi has approved it.</li>
+<li><b>Publish covers the whole site.</b> Before publishing, open Site › Site History and list every unpublished change, including drafts that would open. A hidden draft opens for anyone who has its link.</li>
+<li><b>Saving:</b> on the "Your changes are saved" dialog choose Done, never Publish Now. Autosave is on.</li>
+<li><b>Address changes can go live on save</b>, before any publish. Check the live site after every slug change.</li>
+<li><b>One editor session at a time.</b> Check for other open editor tabs first, and close yours before the next page.</li>
+<li><b>Design:</b> the approved Vercel preview is the exact spec. No new design elements without a proposal.</li>
+<li><b>Text:</b> report every wording change to Murtaza, who tells Heidi.</li>
+<li><b>Work on drafts:</b> build on a hidden copy, not on the live page, until the swap.</li>
+</ul>
+</section>
+
+<section id="live">
+<h2>2. Pages that are live</h2>
+<p class="use"><b>Use when:</b> you need an address, price or block height. All addresses were opened on 23 Dec 2026.</p>
+<table>
+<tr><th>Page</th><th>Address</th><th>Price shown (CAD)</th><th>Block height, laptop / phone (px)</th><th>Notes</th></tr>
+<tr><td>PTS Intro</td><td>/pts-intro</td><td>free</td><td>5548 / 7060</td><td>Old page at /pts-intro-old. /pts-intro-html and /psychic-training-school-intro redirect to the live page</td></tr>
+<tr><td>Baby Witch Workshop</td><td>/babywitchworkshop</td><td>unchanged from the old page</td><td>6500 / 9720</td><td>Shows 5.92 hours, from the old page</td></tr>
+<tr><td>Divination Baby</td><td>/divinationbabycourse</td><td>$195</td><td>4440 / 5490</td><td>Wix charges $184</td></tr>
+<tr><td>DIY Witch Kit</td><td>/diywitchkit</td><td>$162, deep dive $297</td><td>4950 / 6570</td><td>Shows 4.04 hours. Buy buttons go to the course and the bundles page</td></tr>
+<tr><td>Ritual Baby</td><td>/ritualbabycourse</td><td>$357 / $177 / $88.50</td><td>5930 / 8900</td><td>No old page existed</td></tr>
+<tr><td>Psychic Baby</td><td>/psychicbabycourse</td><td>$976.80 / $616.80 / $370</td><td>7780 / 11045</td><td>Old page at /psychicbabycourse-old. The old single $188 price was removed</td></tr>
+<tr><td>Healing Baby</td><td>/healingbabycourse</td><td>course $210, deep dive $330, basic $126</td><td>4560 / 6060</td><td>Basic is 60% of the course price</td></tr>
+<tr><td>Relationships + Regulation</td><td>/relationships-and-regulation</td><td>program tiers</td><td>6060 / 8640</td><td>Built from /r+r/program1. Old page at /relationships-regulation-old; /relationships-regulation redirects to the new page</td></tr>
+</table>
+<ul>
+<li><b>Old pages</b> are kept, hidden from the menu and not indexed, at the same address plus <code>-old</code>.</li>
+<li><b>Program addresses for buying:</b> /challenge-page/ritual-baby-course, /challenge-page/psychic-baby-course, /challenge-page/healing-baby-course.</li>
+<li><b>Basic plans</b> of Ritual, Psychic and Healing Baby do not unlock the program, because Basic has no teaching videos. Those buyers get nothing automatically: someone must send their material.</li>
+<li><b>Source files:</b> project files, folders <code>pts-course-pages</code> (seven course pages, build scripts, lessons.md) and <code>rr-program-page</code> (R+R).</li>
+</ul>
+</section>
+
+<section id="method">
+<h2>3. Choose the method</h2>
+<p class="use"><b>Use when:</b> you know which page you are making and need the order of work.</p>
+<h3>Method A: the course already has a page (preferred: in-place swap)</h3>
+<p>The address, phone menu entry and every Wix link keep working, so no redirect is needed.</p>
+<ol class="steps">
+<li>Finish the new page as a hidden draft (method B, steps 1 to 5)</li>
+<li>Duplicate the old page as "&lt;page&gt; (old)", address <code>&lt;slug&gt;-old</code>, indexing off</li>
+<li>Copy the Section from the finished draft and paste it into the original page</li>
+<li>Delete the old sections one by one. Before each delete, read the name and H field so the new section is never the one selected</li>
+<li>Set heights and anchors, laptop first (<a href="#heights">section 6</a>)</li>
+<li>Read the new anchor ids and put them in the code. Pasting a section always changes them</li>
+<li>Hide the "(old)" page on laptop and in the phone editor</li>
+</ol>
+<h3>Method B: a new page with no old version</h3>
+<ol class="steps">
+<li>Pages panel › "..." on a finished course page (or "PTS Intro Html") › Duplicate. The menu item is off screen, so click it with a JavaScript dispatch</li>
+<li>Rename it "&lt;Course&gt; (new draft)", hide it from the menu, turn off "Let search engines index this page"</li>
+<li>Set the slug in Pages › "..." › SEO basics. Type it for real, then press Tab. A duplicate starts with a slug such as <code>copy-of-pts-intro-html</code></li>
+<li>Replace the code (<a href="#code">section 4</a>), then set laptop heights and anchors, then the phone layout last</li>
+<li>Change what the duplicate copied: title, search description, social share text, share image, and the "What's in the embed?" name in the HTML box</li>
+<li>When approved: set the final address, turn indexing on, add it to all menus</li>
+</ol>
+<h3>Method C: a new page replaces an old one at a different address</h3>
+<p>Used for R+R. Choose A when you can.</p>
+<ol class="steps">
+<li>Check Site History</li>
+<li>In Pages, drag the new page next to the old one, choose Show in menu, and hide the old one</li>
+<li>Rename the old page "(old)", turn off indexing, change its address to <code>&lt;slug&gt;-old</code></li>
+<li>Re-point buttons that link to the old page. A Wix link follows the page, not the address. The home page has separate laptop and phone buttons</li>
+<li>Publish</li>
+<li>Wix redirects the old address to the <code>-old</code> page by itself. Edit that line in SEO &amp; GEO › URL Redirect Manager to point to the new page. It is live at once but can take a few minutes to show</li>
+<li>Check the links in the laptop and phone versions of the live site</li>
+</ol>
+<h3>Roll back</h3>
+<ul>
+<li><b>Method A page:</b> give the "-old" page the original address and the new page another one, show the old page in the menus, re-point links, publish.</li>
+<li><b>Method C page (R+R):</b> show the old page in the menu, hide the new one, then change the redirect and the two home buttons.</li>
+</ul>
+</section>
+
+<section id="code">
+<h2>4. Put the code in the HTML block</h2>
+<p class="use"><b>Use when:</b> pasting or editing page code in the Wix editor.</p>
+<ol class="steps">
+<li>Turn on Tools › Toolbar and Layers. In Layers expand Section, then Strip, then select "HTML"</li>
+<li>Open Edit Code and wait until the old code has loaded. The main block holds about 44,000 characters; about 4,700 means you opened the small hover-menu embed</li>
+<li>Set the code with <code>document.querySelector('.CodeMirror').CodeMirror.setValue(html)</code></li>
+<li>In the code box type one space, then Backspace, so the Update button appears. Do this only while the code box is focused, because Backspace deletes a selected element</li>
+<li>Click Update. Close and reopen Edit Code before each further Update, or old code can overwrite the new</li>
+<li>Fetch the block's filesusr address from inside the editor tab to confirm the new code is served</li>
+</ol>
+<ul>
+<li><b>Reading code:</b> the browser tool will not copy code out of the editor. Fetch the filesusr address and transform the code inside the page, or edit the file in project files.</li>
+<li><b>Prepare a Vercel preview:</b> remove its own header, footer, preview ribbon and robots tag. Keep fonts and images on Heidi's Wix media.</li>
+<li><b>Keep a copy</b> of every version in project files.</li>
+</ul>
+</section>
+
+<section id="layout">
+<h2>5. What the page code must contain</h2>
+<p class="use"><b>Use when:</b> writing or checking the code of a course page.</p>
+<ul>
+<li><b>Roadmap block:</b> keep the "psychic training school" block from PTS Intro: Phase 1 to 4 tabs with dots, the Phase 1 pill row (Intro · Baby Witch Workshop · Divination Baby · DIY Witch Kit · Healing Baby · Psychic Baby · Ritual Baby), then "View full course roadmap + course descriptions". Do not replace it with a "Keep going" text line.</li>
+<li><b>Pills:</b> the current course is the purple pill (<code>li.here</code>, no link). The others link with <code>target="_top"</code> to the live addresses in <a href="#live">section 2</a>, Ritual Baby included.</li>
+<li><b>Two tab sets on one page</b> (units and phases): give the phase tabs their own ids (<code>pts-tab-N</code>, <code>pts-panel-N</code>) and scope the tab script per tablist, or clicking one set switches the other.</li>
+<li><b>Text on the ruled lines:</b> the lines repeat every 32 px. Keep the style block "ruled" and script "ruledjs" at the end of the code. Paragraphs and tick-list items use <code>line-height:32px</code>, tick items have no padding, and the script snaps each first baseline to 4 px above a line. Check by script: baseline mod 32 = 28 on laptop, mod 26 = 22 on phone.</li>
+<li><b>End of the code:</b> keep the fwjs, fit-height and ruled blocks, with this page's own anchor ids in <code>IDS</code>. Without fwjs the side tabs do not jump.</li>
+<li><b>Jump links:</b> use Wix anchors as full page links (<code>page address#comp-id</code>) with target <code>_top</code>. They work on the live page only, not in Preview.</li>
+<li><b>Phones:</b> Wix renders 320 px wide. Check every line that wraps at 320, and give images <code>height:auto</code>.</li>
+<li><b>Phone prices:</b> add <code>@media(max-width:820px){.v3 .tier+.tier{border-left:0}}</code> at the end of the last style block, or a stray line shows beside the second price.</li>
+<li><b>No sticky menus or scroll effects:</b> a full-height block never scrolls. Hide the block's own scrollbar in CSS.</li>
+<li><b>Long "see all" lists:</b> if opening one leaves a big gap or moves the jump links, show the full list on laptop too (Psychic Baby does).</li>
+<li><b>PTS Intro banner:</b> smaller, inset with white space left and right, rounded corners (Heidi, 18 Dec 2026). The rules are in the style block marked "banner: smaller, inset" at the end of the code. The coloured tabs on its right edge are hidden.</li>
+<li><b>Look:</b> the ruled notebook look is for course pages only, never for a main program page (<a href="/TTWH-Playbook#rr-branding">R+R branding</a>).</li>
+</ul>
+</section>
+
+<section id="heights">
+<h2>6. Heights and anchors</h2>
+<p class="use"><b>Use when:</b> the page is cut off, leaves a gap, or side tabs jump to the wrong place.</p>
+<ul>
+<li><b>Order:</b> laptop first, phone last. Any laptop height or anchor change moves the phone layout.</li>
+<li><b>Block height limit:</b> a block can only be as tall as the page around it. Growing: raise Section, then Strip, then HTML, then move the anchors. Shrinking on phone: HTML, Strip, anchors, then Section last.</li>
+<li><b>Set a height:</b> select the item in Layers and type in the toolbar's H field. A value set by JavaScript followed by Enter also works. Give Section, Strip and HTML the same number, or the footer covers the page or a gap is left.</li>
+<li><b>Measure the real height:</b> use a temporary script that posts <code>main.getBoundingClientRect().bottom + scrollY</code> and the section tops, with the tallest tab open. <code>scrollHeight</code> alone is capped by the frame. Remove the script afterwards. Headless Chrome lacks Futura and the hand font, so its heights are about 1% low.</li>
+<li><b>Without touching the block:</b> load the code in a hidden srcdoc iframe at 1251, 980 and 320 px wide. Use the 980 px height for laptop, because tablets get it.</li>
+<li><b>Course page anchors:</b> pts-start, pts-school, pts-inside, pts-foryou, pts-pricing. The order in Layers can differ from the order on the page, so read the real ids. A page with more sections needs more anchors: duplicate one and rename it.</li>
+<li><b>Anchor position:</b> about 9 px above its section. Y = section top + 159 on laptop, + 87 on phone. Set it in the toolbar's Y field, and re-measure after any code change.</li>
+<li><b>Find anchor ids:</b> in the #preview iframe, inside the page's own section, every element whose id starts with <code>comp-</code> and is 21 px high on laptop is an anchor, in order.</li>
+<li><b>Lost anchors:</b> copy the Section from a finished live page. All its anchors come with it, with new ids.</li>
+<li><b>Phone block position:</b> after a paste the HTML block can land too low. Set its Y to 96.</li>
+</ul>
+</section>
+
+<section id="menus">
+<h2>7. Menus</h2>
+<p class="use"><b>Use when:</b> a page must appear in, or disappear from, a menu. There are three separate places.</p>
+<table>
+<tr><th>Place</th><th>Controls</th><th>How</th></tr>
+<tr><td>Pages panel, laptop editor</td><td>Phone menu entry</td><td>"Show in menu"</td></tr>
+<tr><td>Pages panel, phone editor</td><td>Hiding on phones</td><td>"..." › Hide on mobile. Needed for every "(old)" page too</td></tr>
+<tr><td>Laptop top bar</td><td>Laptop menu, a hand-made list that does not follow the site menu</td><td>Click the header menu › Manage Menu › + Add Menu Item › Site pages › tick the page › Apply. Then drag it under "programs + workshops", or use its "..." › Move under</td></tr>
+</table>
+<ul>
+<li><b>Never use Reset to Site Pages.</b> It wipes Heidi's arrangement.</li>
+<li><b>Dragging in the laptop bar:</b> a new item lands at the bottom. With both rows visible, use a real mouse drag from the item's name to the lower part of the target row, 10 to 30 px to the right so it becomes a sub-item. A long way up can need two or three moves.</li>
+<li><b>Hover the laptop menu in Preview</b> before publishing.</li>
+</ul>
+</section>
+
+<section id="seo">
+<h2>8. Search and share settings</h2>
+<ul>
+<li><b>Set:</b> slug, title, search description, social share text (separate from the search description), share image and the indexing switch. The switch can need a second click.</li>
+<li><b>Share image:</b> old pages may carry the wrong "culty situations" picture or none. Heidi's Site Files hold a banner for each course: search the course name.</li>
+</ul>
+</section>
+
+<section id="publish">
+<h2>9. Preview, publish, check</h2>
+<ol class="steps">
+<li>Preview laptop and phone from top to bottom, with the real fonts. Preview can need two clicks and about 15 seconds</li>
+<li>Check that Site History shows only your own saves</li>
+<li>Get the go-ahead, then use the top-right Publish button. It takes 2 to 3 minutes to show</li>
+<li>On the live page test every link, tab and price switch in both views. For the phone view on a laptop add <code>?showMobileView=true</code> to the address</li>
+<li>Scan every page in the sitemap, laptop and phone, for links that contain "-old" or "new-draft"</li>
+<li>If the browser refuses to open the live site, check it with <code>chk.py</code> (project files, pts-course-pages), headless Chrome and Wix Preview</li>
+</ol>
+<ul>
+<li><b>Cards with several links:</b> a card can hold links on its title, description and arrow. List every link with its target before and after a fix.</li>
+</ul>
+</section>
+
+<section id="sell">
+<h2>10. Put a course on sale</h2>
+<p class="use"><b>Use when:</b> a program needs plans or prices. Order matters.</p>
+<ol class="steps">
+<li>Check what already exists: plans, prices and published state</li>
+<li>Check that every lesson has a video that opens</li>
+<li>Create the plans</li>
+<li>Connect the plans to the program</li>
+<li>Only then publish the program. A published program with no price and no connected plan is free for everyone</li>
+<li>If the program has an old single price, remove it once the plans are connected (ask Murtaza first), or people can still buy at the old amount</li>
+<li>Point the buy buttons at the program page (/challenge-page/...), which shows only its own plans, and check that it lists them</li>
+</ol>
+<ul>
+<li><b>Several programs or bundles:</b> link to /pricing-plans/list. Wix makes a new checkout address on each click, so a single plan cannot be linked.</li>
+<li><b>Prices:</b> keep the old page's prices unless Murtaza says otherwise (22 Dec 2026).</li>
+<li><b>Program image:</b> set it in the Wix dashboard; the API refuses it.</li>
+<li><b>R+R plans</b> exist but unlock nothing yet. Connect them when each course goes on sale.</li>
+<li><b>Workbook lesson:</b> every program needs one. See <a href="/TTWH-Playbook/workbook#wixlesson">workbook playbook, 4c</a>.</li>
+</ul>
+</section>
+
+<section id="open">
+<h2>11. Open points</h2>
+<h3>For Murtaza or Heidi to decide</h3>
+<div class="q"><b>Divination Baby price:</b> the page shows $195, Wix charges $184.</div>
+<div class="q"><b>DIY Witch Kit:</b> the page shows $162 and 4.04 hours; Heidi's doc says $125 and 3.5 hours.</div>
+<div class="q"><b>Baby Witch Workshop hours:</b> the page shows 5.92; Heidi's doc says 8.</div>
+<div class="q"><b>Ritual Baby Basic</b> is 50% of Standard; Heidi's rule is about 60%.</div>
+<div class="q"><b>Basic buyers</b> of Ritual, Psychic and Healing Baby: how do they get the workbook and tutoring videos?</div>
+<h3>To fix</h3>
+<div class="q"><b>/roadmap</b> still says "Coming soon" under Ritual Baby (checked 23 Dec 2026).</div>
+<div class="q"><b>Ritual Baby pill</b> is plain text on the course pages built before it. Link it to /ritualbabycourse.</div>
+<div class="q"><b>Phone price line:</b> PTS Intro and Baby Witch Workshop still show the stray line (fix in <a href="#layout">section 5</a>).</div>
+<div class="q"><b>PTS Intro share text</b> says "over 5 hours" and "98-page workbook"; the videos add up to about 4 hours and the workbook has 92 pages (checked 23 Dec 2026). Check the page itself too.</div>
+<div class="q"><b>Share text</b> of Baby Witch Workshop and DIY Witch Kit still comes from "culty situations".</div>
+<div class="q"><b>Not tested:</b> no real phone and no test purchase.</div>
+</section>
+
+<section id="log">
+<h2>Change log</h2>
+<table>
+<tr><th>Date</th><th>Change</th></tr>
+<tr><td>23 Dec 2026</td><td>Page created from section 7 of the master playbook. The notes from each page build were merged into one method, and steps that later builds replaced were removed</td></tr>
+</table>
+</section>
+
+<footer>TTWH Wix pages playbook · kept with the <a href="/TTWH-Playbook">master playbook</a></footer>
+</main>
+</body>
+</html>
