@@ -321,7 +321,9 @@
     { "source": "/free-process-review", "destination": "/website/free-process-review" },
     { "source": "/free-process-review/:path*", "destination": "/website/free-process-review/:path*" },
     { "source": "/murtaza-can-do", "destination": "/website/murtaza-can-do" },
-    { "source": "/murtaza-can-do/:path*", "destination": "/website/murtaza-can-do/:path*" }
+    { "source": "/murtaza-can-do/:path*", "destination": "/website/murtaza-can-do/:path*" },
+    { "source": "/TikTok-December", "destination": "/clients/TikTok-December" },
+    { "source": "/TikTok-December/:path*", "destination": "/clients/TikTok-December/:path*" }
   ],
   "redirects": [
     { "source": "/tasks", "destination": "/FMMM", "permanent": false },
