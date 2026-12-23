@@ -10,9 +10,8 @@ This repository is public, so this folder holds code only. Playbooks, goals, pri
 | `demo/` | The public visit at `/office` (visitor login, no database). `work.js` is what each room shows, `visit.js` the front door, receptionist, tour, project pages and contact box, `visit.css` the look. Only work that is already public on the main site goes in `work.js`: no new claims, results or quotes, no proposal pages, nothing from the private office |
 | `scene.js` | The 3D world and camera: gate, garden, lobby, rooms (`buildRoom`, `PROP`), the live boards (`DRAW`), walking, light by time of day (`SKY`), who works where (`CAST`) |
 | `kit.js` | Materials drawn in code, furniture, and the batcher that joins still things into a few draw calls |
-| `people.js` | Loads the realistic people and moves them: motion clips, typing, waving, holding the broom, looking at you |
-| `photo.js` | The owner's photo for the CEO office, from private storage. Not loaded by the demo |
-| `office.css` | The receptionist's question, the loading line, the badge |
+| `people.js` | Loads the realistic people and moves them: motion clips, typing, waving, looking at you. In `/brain` you walk as the CEO. In the demo a visitor walks, and the CEO sits in his own office |
+| `office.css` | The receptionist's question, the loading picture, the menu, the list of rooms on phones |
 | `assets/` | People, moves and furniture models. Sources and licences: `assets/CREDITS.md`. After changing a file here, raise `VER` in `people.js`: browsers keep these files for a year (`vercel.json`). The same goes for `vendor/` and its `?v=` in both `index.html` files |
 | `brain.js` | Login check, the day card, the round, the card inside a room, files, playbook versions, review drafts |
 | `enhance-prompt.md` | A prompt to paste into Claude to improve this page further |
@@ -22,7 +21,6 @@ This repository is public, so this folder holds code only. Playbooks, goals, pri
 
 ## Data (Supabase)
 - `brain_playbooks`: every version of every room's playbook. Save only with `brain_save_playbook(room, title, body, source)`, which keeps older versions.
-- Storage bucket `brain-private`: the owner's photo, `<user id>/ceo.jpg`. Only the owner's login can read or write it.
 - `brain_docs`: goals, priorities, notes, reviews.
 - `todo_tasks`: the FMMM tasks. Here they can only be marked done (with undo). Add and edit them on `/FMMM/tasks`.
 
@@ -32,6 +30,14 @@ This repository is public, so this folder holds code only. Playbooks, goals, pri
 3. Add its id to the list in `playbook-prompt.md`.
 4. If visitors may see it, add the room to `demo/work.js` with work that is already public. Ask the owner before naming a new client there.
 
+## Speed
+- Everything uses one simple material (`K.mat`). Rich materials need large shaders, and some laptops took more than a minute to prepare them.
+- Shaders are prepared in the background (`prepare`) while a photo of the gate (`assets/gate-*.jpg`) shows. After 4.5 seconds the reception opens anyway.
+- Standing still, only the people near you are drawn again (`keep`, `onTop`). A person is downloaded when you enter their room.
+- Without a graphics chip (`SOFT`) the office is less sharp and changes rooms with a cut. `?full` turns that off for testing.
+- `?speed` in the address shows a readout to screenshot: pictures a second, opening time and the graphics chip.
+- Keep it to three buttons at most inside a room.
+
 ## Views
-Overview (all rooms) → inside a room (`cur` is set, boards and labels open files) → the computer (all files, playbook). Escape goes one step back.
+Overview (all rooms) → inside a room (`cur` is set, boards open files) → the computer (all files, playbook). Escape goes one step back.
 After changing a file, raise its `?v=` number in `index.html` and `demo/index.html`.

@@ -30,7 +30,9 @@ function woodTex(light,dark,planks,metres){var A=rgb(light),B=rgb(dark);return m
   var pu=planks?Math.floor(u*planks):0,fu=u*(planks||1)%1,off=perm[pu*13%512],jv=planks?(v+off)%1:v,seam=planks&&(fu<.012||fu>.988||jv<.0022);
   var g=fbm(u*1.0+off,v*.06+off,64,3),ring=.5+.5*Math.sin((u*(planks?26:14)+fbm(u,v*.5,4,3)*5+off*9)*6.28),tone=planks?perm[(pu*29+Math.floor(v+off)*7)%512]*.45:0;
   var k=Math.min(1,Math.max(0,.25*ring+.55*g+tone-.12)),c=mix(A,B,k);if(seam)c=mix(c,[.12,.08,.05],.75);return [c[0],c[1],c[2],seam?0:.7+g*.12]},planks?5:.7)}
-function std(o){return new T.MeshStandardMaterial(Object.assign({vertexColors:true,roughness:.8,metalness:0},o))}
+/* one simple kind of material for everything. The rich kind (reflections, bumps) needs many large shaders, and some laptops take a minute or more to prepare those */
+K.mat=function(o){o=Object.assign({},o);var m=o.metalness||0;delete o.roughness;delete o.metalness;delete o.normalMap;delete o.envMapIntensity;var x=new T.MeshLambertMaterial(o);if(m>.5)x.color.multiplyScalar(.82);return x};
+function std(o){return K.mat(Object.assign({vertexColors:true,roughness:.8,metalness:0},o))}
 function def(name,o,metre){var m=std(o);m.name=name;m.userData.metre=metre!==false;mats[name]=m;return m}
 
 def('oak',Object.assign({roughness:.5},woodTex('#CDA673','#93683C',8,1.6)));
@@ -50,7 +52,7 @@ def('card',Object.assign({roughness:.92},make(128,.8,function(u,v){var n=fbm(u,v
 def('matte',{roughness:.95},false);
 mats.glow=new T.MeshBasicMaterial({vertexColors:true,toneMapped:false});
 mats.lamp=new T.MeshBasicMaterial({color:'#FFF4DE',toneMapped:false}); /* ceiling lights: brightness set by the scene */
-mats.glass=new T.MeshStandardMaterial({color:'#DCEBEE',roughness:.05,metalness:.1,transparent:true,opacity:.16,depthWrite:false,envMapIntensity:1.6});
+mats.glass=K.mat({color:'#DCEBEE',roughness:.05,metalness:.1,transparent:true,opacity:.16,depthWrite:false,envMapIntensity:1.6});
 
 /* ---- batcher ---- */
 var tmpC=new T.Color(),UP=new T.Vector3(0,1,0);

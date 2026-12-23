@@ -24,6 +24,7 @@ function lines(c,t,w){var o=[],l='';String(t).split(' ').forEach(function(x){var
 function fit(c,t,x,y,w,h,max,face){for(var s=max;s>14;s-=2){c.font=face.replace('#',s);var l=lines(c,t,w);if(l.length*s*1.2<=h&&l.every(function(q){return c.measureText(q).width<=w}))break}l.forEach(function(q,i){c.fillText(q,x,y+s+i*s*1.2)});return y+l.length*s*1.2}
 var BOARDS={
   tasks:function(c,w,h,d){var p=d.work;c.fillStyle='#F2F0E9';c.fillRect(0,0,w,h);
+    if(p.sign){c.fillStyle='#0B3048';c.fillRect(0,0,w,h);c.fillStyle='#B9F12F';c.beginPath();c.arc(60,70,22,0,7);c.fill();c.fillStyle='#F2F0E9';fit(c,O.company,36,h*.32,w-72,h*.6,84,'700 #px '+FD);return}
     var i=p.wall&&pic(p.wall[0]);if(i){var s=Math.max(w/i.width,h/i.height),iw=i.width*s,ih=i.height*s;c.drawImage(i,(w-iw)/2,(h-ih)*.25,iw,ih);return}
     c.fillStyle='#0B3048';fit(c,p.title,34,h*.22,w-68,h*.6,64,'700 #px '+FD)},
   priority:function(c,w,h,d){var p=d.work,t=p.wallText;c.fillStyle='#FBFBF8';c.fillRect(0,0,w,h);c.fillStyle='#0B3048';c.font='700 36px '+FD;c.fillText(t?t[0]:p.problemTitle||'The problem',32,58);c.fillStyle='#B9F12F';c.fillRect(32,72,120,7);c.fillStyle='#17455F';
@@ -43,48 +44,51 @@ function shell(){
   $('#th').onclick=function(){phase=isNight()?'day':'night';this.innerHTML=isNight()?SUN:MOON;if(scene)scene.setPhase(phase)};
   $('#bk').onclick=contact;$('#fd').onclick=function(){frontDesk()};
   root.querySelectorAll('.rb').forEach(function(b){b.onclick=function(){tour=-1;go(b.dataset.r,true)}});
-  scene=window.BrainScene&&BrainScene($('.stage'),ROOMS,{reduced:REDUCED,phase:phase,demo:true,draw:BOARDS,data:boardData,desk:reception,onHot:hot,onPick:function(id){tour=-1;go(id)}});
+  scene=window.BrainScene&&BrainScene($('.stage'),ROOMS,{reduced:REDUCED,phase:phase,demo:true,draw:BOARDS,data:boardData,desk:reception,greet:O.greet,onHot:hot,onPick:function(id){tour=-1;go(id)}});
   if(!scene){root.querySelector('.office').classList.add('flat');$('#fd').hidden=true;return}
   window.brainScene=scene;$('#sk').onclick=function(){scene.skip()};
   scene.start();
   /* a link such as /office#huzaifa opens that room directly */
   var id=location.hash.slice(1);
   if(room(id)){scene.intro(function(){});go(id,true)}
-  else scene.intro(function(){scene.say('Welcome! What would you like to see?',9000)})}
+  else scene.intro(function(){scene.say('Welcome! How can I help?',5000)})}
 
 /* the receptionist. The scene shows and hides this panel; we fill it */
 function reception(el){
   if(el.querySelector('.does'))return;
   el.classList.add('greet');
-  el.innerHTML='<h2>Welcome to '+esc(O.company)+'</h2><p class="does">'+esc(O.does[0])+' <span>'+esc(O.does[1])+'</span></p><button class="btn go" data-tour>Show me the best work<small>A guided walk through '+O.tour.length+' rooms</small></button><h3>Or tell me what brings you in</h3><div class="opts">'+
-    O.needs.map(function(n){return '<button data-r="'+n[1]+'" style="--c:'+room(n[1]).color+'"><i></i><span>'+esc(n[0])+'</span></button>'}).join('')+'</div><button class="all3">Look around on my own</button>';
-  el.querySelector('[data-tour]').onclick=function(){tour=0;go(O.tour[0])};
-  el.querySelectorAll('[data-r]').forEach(function(b){b.onclick=function(){tour=-1;go(b.dataset.r)}});
-  el.querySelector('.all3').onclick=overview}
+  /* three choices. The list of needs opens on the second one */
+  function first(){
+    el.innerHTML='<h2>Welcome to '+esc(O.company)+'</h2><p class="does">'+esc(O.does[0])+' <span>'+esc(O.does[1])+'</span></p><button class="btn go" data-tour>Show me the best work<small>A guided walk through '+O.tour.length+' rooms</small></button><button class="btn alt" data-needs>I need help with something</button><button class="btn alt" data-all>Look around on my own</button>';
+    $('[data-tour]',el).onclick=function(){tour=0;go(O.tour[0])};$('[data-needs]',el).onclick=function(){needs();$('.opts button',el).focus({preventScroll:true})};$('[data-all]',el).onclick=overview}
+  function needs(){
+    el.innerHTML='<h2>What brings you in?</h2><div class="opts does">'+O.needs.map(function(n){return '<button data-r="'+n[1]+'" style="--c:'+room(n[1]).color+'"><i></i><span>'+esc(n[0])+'</span></button>'}).join('')+'</div><button class="all3">Back</button>';
+    el.querySelectorAll('[data-r]').forEach(function(b){b.onclick=function(){tour=-1;go(b.dataset.r)}});$('.all3',el).onclick=first}
+  first()}
 function frontDesk(){tour=-1;close();leave();scene.desk();scene.say('Where to next?',6000)}
-function overview(){tour=-1;close();leave();scene.say('');scene.leave();tip('map','This is the whole office. Click a room to walk in.')}
+function overview(){tour=-1;close();leave();scene.say('');scene.leave();tip('map','This is the whole office. Pick a room to walk in.')}
 function leave(){cur=null;card();mark();hash()}
 /* direct = straight in, else you are walked there */
 function go(id,direct){
   if(!scene){cur=id;project(0);return}
   close();if(!direct&&scene.isBusy()){scene.skip();return}
   cur=null;card();tip();scene.say('');
-  scene[direct?'enter':'visit'](id,function(){cur=id;card();mark();hash();tip('room','Look around. Click the picture, a board or the computer to see the work.')})}
+  scene[direct?'enter':'visit'](id,function(){cur=id;card();mark();hash();tip('room','You can also tap the boards and the computer.')})}
 function hash(){history.replaceState(null,'',cur?'#'+cur:location.pathname)}
 function mark(){root.querySelectorAll('.rb').forEach(function(b){var on=b.dataset.r===cur;b.classList.toggle('on',on);if(on)b.parentNode.scrollTo({left:b.offsetLeft-(innerWidth-b.offsetWidth)/2,behavior:REDUCED?'auto':'smooth'})})}
 
 /* one short hint the first time you reach each place */
 var seen={};
-function tip(k,t){var e=$('#tip');if(!e)return;if(!k||seen[k]){e.hidden=true;return}seen[k]=1;e.classList.toggle('low',k==='map');e.innerHTML='<span>'+esc(t)+'</span><button>Got it</button>';e.lastChild.onclick=function(){e.hidden=true};e.hidden=false}
+function tip(k,t){var e=$('#tip');if(!e)return;if(!k||seen[k]){e.hidden=true;return}seen[k]=1;e.classList.toggle('low',k==='map');e.textContent=t;e.hidden=false;clearTimeout(tip.t);tip.t=setTimeout(function(){e.hidden=true},5000)}
 
 /* the card in a room */
 function card(){
-  var el=$('#rc');el.hidden=!cur;if(!cur){el.innerHTML='';return}
+  $('.office').classList.toggle('in',!!cur);var el=$('#rc');el.hidden=!cur;if(!cur){el.innerHTML='';return}
   var r=room(cur),p=r.shows[0],on=tour>-1,last=on&&tour===O.tour.length-1;el.style.setProperty('--c',r.color);
   el.innerHTML='<h2>'+esc(r.name)+(on?'<small>Stop '+(tour+1)+' of '+O.tour.length+'</small>':'')+'</h2><p class="ab">'+esc(r.about)+'</p>'+
-    '<button class="btn full" id="see">'+(p.plain?'About this room':r.ceo?'Meet Murtaza':'See the project')+'</button><div class="go"><button class="btn ghost" id="ov">All rooms</button><button class="btn ghost" id="nx">'+(on?last?'Finish':'Next room →':'Get in touch')+'</button></div>';
+    '<button class="btn full" id="see">'+(p.plain?'About this room':r.ceo?'Meet Murtaza':'See the project')+'</button><div class="go">'+(on?'<button class="btn ghost" id="nx">'+(last?'Finish':'Next room →')+'</button>':'')+'<button class="btn ghost" id="ov">All rooms</button></div>';
   $('#see').onclick=function(){hot('computer')};$('#ov').onclick=overview;
-  $('#nx').onclick=!on?contact:function(){if(last){overview();contact(true);return}tour++;go(O.tour[tour])}}
+  if(on)$('#nx').onclick=function(){if(last){overview();contact(true);return}tour++;go(O.tour[tour])}}
 function hot(k){tip();if(k==='review'||k==='note')return contact();
   if(k==='computer')scene.computer(function(){project(0);scene.pause()});else project(0)}
 
