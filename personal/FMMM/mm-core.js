@@ -108,7 +108,7 @@ function init(h){
 function nav(here){
   function a(k,href,t){return '<a class="nl'+(here===k?' on':'')+'" href="'+href+'"'+(here===k?' aria-current="page"':'')+'>'+t+'</a>'}
   return '<header class="nav '+here+'"><div class="in"><a class="brand" href="/FMMM"><span class="dot"></span>FMMM</a>'+
-    '<nav class="nls" aria-label="Pages">'+a('home','/FMMM','Home')+a('board','/FMMM/tasks','Tasks')+(me&&me.user_id==='ac4a171c-c653-4a58-841b-c81679b52209'?a('brain','/brain','Brain'):'')+'</nav>'+
+    '<nav class="nls" aria-label="Pages">'+a('home','/FMMM','Home')+a('board','/FMMM/tasks','Tasks')+(me&&me.user_id==='ac4a171c-c653-4a58-841b-c81679b52209'?a('brain','/brain','<span class="nl-l">Murtaza AI Automation</span><span class="nl-s">Office</span>'):'')+'</nav>'+
     '<button class="icon-btn" id="th" aria-label="Switch theme">'+(isDark()?SUN:MOON)+'</button><button class="btn so" id="so">Sign out</button></div></header>';
 }
 function bindNav(){

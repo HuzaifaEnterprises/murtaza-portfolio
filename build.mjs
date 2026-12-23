@@ -209,7 +209,7 @@ ${card('05', 'Automated client onboarding: Gnrich Studios', v[3], arrow('Read th
 ${card('06', 'Bubble Bath Bars', v[4], arrow('Read the case study', CS + 'bubble-bath-bars'), h,
   thumb('bbb-stall-1.webp', 1200, 900, 'The Bubble Bath Bars stall at an event', '50% 40%'))}
 <article class="card feature">${thumb('thumb-tiktok.webp', 800, 500, 'The Alzo Home TikTok Shop analytics chart with amounts hidden', '50% 0')}<div class="feature-body"><span class="label">07</span><${h || 'h3'} class="card-title">TikTok Shop growth</${h || 'h3'}><p>${v[5]}</p><div class="links">${arrow('Read the case study', CS + 'tiktok-shop-growth')}</div></div></article>
-<article class="card feature">${thumb('office-overview.webp', 1350, 860, 'My 3D virtual office seen from above, with a room for every project', '60% 40%')}<div class="feature-body"><span class="label">08</span><${h || 'h3'} class="card-title">My virtual office</${h || 'h3'}><p>I run several projects at once, so I built a 3D office where each one has its own room, with its tasks, goals and playbook inside. <strong>Walk in with the demo login.</strong></p><div class="links">${arrow('Read the case study', CS + 'virtual-office')}${arrow('Visit the office', OFFICE)}</div></div></article>
+<article class="card feature">${thumb('office-overview.webp', 1350, 860, 'My 3D virtual office seen from above, with a room for every project', '60% 40%')}<div class="feature-body"><span class="label">08</span><${h || 'h3'} class="card-title">Murtaza AI Automation: my virtual office</${h || 'h3'}><p>I run several projects at once, so I built a 3D office where each one has its own room, with its tasks, goals and playbook inside. <strong>Walk in with the demo login.</strong></p><div class="links">${arrow('Read the case study', CS + 'virtual-office')}${arrow('Visit the office', OFFICE)}</div></div></article>
 </div>`;
 
 const ericFull = quote(
@@ -628,15 +628,15 @@ pages.push({
   description: 'I built a 3D virtual office to run all my projects: one room for each, with live tasks, goals, reviews and playbooks inside. Try the demo.',
   body: `
 ${pageHero('Case study', 'I built my own office: a 3D dashboard with a room for every project',
-  'I run several projects at the same time. Instead of one more list, I built a place I can walk into. Each project has its own room, and the room shows what needs doing.',
+  'I run several projects at the same time. Instead of one more list, I built a place I can walk into. I named it Murtaza AI Automation. Each project has its own room, and the room shows what needs doing.',
   btns(btn('Visit the office', OFFICE, true)) + '<p class="muted" style="margin-top:16px">Demo login: username <strong>demo</strong>, password <strong>126</strong></p>' + stats([
-    ['11', 'rooms, each for a project or a part of my work'],
+    ['12', 'rooms in the demo, each for a client, a project or a part of my day'],
     ['Same day', 'from the plan to the first live version'],
     ['3D', 'in the browser, with nothing to install'],
   ]))}
 
 <section class="section" style="border-top:0;padding-top:0"><div class="wrap reveal">
-  <figure class="frame"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i></div><a href="${OFFICE}">${img('office-overview.webp', 1350, 860, 'The virtual office from above: eleven labelled rooms around a central hall, with a card listing what is due today', true)}</a></figure>
+  <figure class="frame"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i></div><a href="${OFFICE}">${img('office-overview.webp', 1350, 860, 'The virtual office from above: twelve labelled rooms around a central hall, with a card listing what is due today', true)}</a></figure>
   <p class="small muted" style="margin-top:12px">The office from above. The number on each room is its open tasks, and pink means something is late.</p>
 </div></section>
 
@@ -658,11 +658,11 @@ ${wide('Take a look inside', null, gallery([
   shot('office-gate.webp', 1350, 860, 'A visitor in a suit walks up to the open gate of the virtual office', 'You arrive at the gate and walk in.'),
   shot('office-desk.webp', 1350, 860, 'A receptionist behind a marble desk, with a list of rooms to choose from', 'The receptionist asks where you would like to go.'),
   shot('office-ceo.webp', 1350, 860, 'The CEO office with a board of tasks due today, a priorities board and a 2027 goals board', 'The CEO Office brings together what is due across every room.'),
-  shot('office-room.webp', 1350, 860, 'The Import Operations room with a person at the desk, task notes on the wall, a computer and boxes', 'A project room. The boards, the computer and the cabinet all open.'),
-  shot('office-computer.webp', 1350, 860, 'A playbook open on the old-style computer screen inside a room', "The computer holds the project's playbook."),
-  shot('office-lounge.webp', 1350, 860, 'The Fun Lounge with a pool table', 'The Fun Lounge, because work is not everything.'),
+  shot('office-room.webp', 1350, 860, 'The Huzaifa Enterprises room with a person at the desk, task notes on the wall, a computer and boxes', 'A client room with sample tasks. The boards, the computer and the cabinet all open.'),
+  shot('office-computer.webp', 1350, 860, 'A playbook open on the old-style computer screen inside a room', "The computer holds the project's playbook. This one is a sample."),
+  shot('office-lounge.webp', 1350, 860, 'The Personal Room with a pool table', 'The Personal Room, because work is not everything.'),
   shot('office-night.webp', 1350, 860, 'The virtual office at night with lights on in the rooms', 'The sky follows the clock. This is the office in the evening.', 'span-2'),
-], 'cols-2'), '<p class="muted">Screens from the public demo. Every task, goal and playbook shown is made up.</p>')}
+], 'cols-2'), '<p class="muted">Screens from the public demo. The room names are real clients and projects. The staff, tasks, goals and playbooks inside are made up.</p>')}
 
 ${sec('Private by design', 'The demo has no way into my real office', `
 <p>My own office is behind a private login, and its data can only be read by my account. The demo is a separate copy with sample data held in the page and no database behind it. Click anything, and it all resets when you reload.</p>`)}

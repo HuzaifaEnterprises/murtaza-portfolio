@@ -1,13 +1,13 @@
-# Brain
+# Murtaza AI Automation (the office)
 
-The 3D office at `/brain`, and the central map of every project. Sign in with the FMMM login.
+The 3D office at `/brain`, and the central map of every project. The office is named Murtaza AI Automation; "brain" stays in the address, folder, table and function names because saved prompts use them. Sign in with the FMMM login.
 
 This repository is public, so this folder holds code only. Playbooks, goals, priorities, notes and reviews live in Supabase and only the owner's account can read them. Never commit them here.
 
 | File | What it is |
 |---|---|
 | `rooms.js` | One line per project: room name, place, colour, and which FMMM task categories show inside it |
-| `demo/` | The visitor demo at `/office`: same page, own neutral room list and invented data in `demo/demo.js`, no database. Put no real client, task or person in it |
+| `demo/` | The visitor demo at `/office`: same page, own room list and invented data in `demo/demo.js`, no database. The owner approved showing the client names there, nothing else: no real tasks, results, prices, links, contact details or quotes |
 | `scene.js` | The 3D world and camera: gate, garden, lobby, rooms (`buildRoom`, `PROP`), the live boards (`DRAW`), walking, light by time of day (`SKY`), who works where (`CAST`) |
 | `kit.js` | Materials drawn in code, furniture, and the batcher that joins still things into a few draw calls |
 | `people.js` | Loads the realistic people and moves them: motion clips, typing, waving, holding the broom, looking at you |
@@ -30,7 +30,7 @@ This repository is public, so this folder holds code only. Playbooks, goals, pri
 1. Add a line to `rooms.js` with the next free `spot`.
 2. Add its id to the `room` checks on tables `brain_playbooks` and `brain_docs`, and to the room list inside the function `brain_save_playbook`.
 3. Add its id to the list in `playbook-prompt.md`.
-4. Add a matching room with a neutral name to `demo/demo.js`.
+4. If visitors may see it, add the room to `demo/demo.js` with sample data. Ask the owner before naming a new client there.
 
 ## Views
 Overview (all rooms) → inside a room (`cur` is set, boards and labels open files) → the computer (all files, playbook). Escape goes one step back.
