@@ -15,6 +15,14 @@
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     },
     {
+      "source": "/gwadar-playbook",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
+      "source": "/gwadar-playbook/(.*)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
       "source": "/tarletta",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     },
@@ -296,6 +304,8 @@
     { "source": "/farooqkalmati/:path*", "destination": "/clients/farooqkalmati/:path*" },
     { "source": "/growise", "destination": "/clients/growise" },
     { "source": "/growise/:path*", "destination": "/clients/growise/:path*" },
+    { "source": "/gwadar-playbook", "destination": "/clients/gwadar-playbook" },
+    { "source": "/gwadar-playbook/:path*", "destination": "/clients/gwadar-playbook/:path*" },
     { "source": "/hadarbarzakai", "destination": "/clients/hadarbarzakai" },
     { "source": "/hadarbarzakai/:path*", "destination": "/clients/hadarbarzakai/:path*" },
     { "source": "/ismail-landed-cost", "destination": "/clients/ismail-landed-cost" },
