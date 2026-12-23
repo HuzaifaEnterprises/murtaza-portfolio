@@ -4,5 +4,6 @@ Disallow: /tarot/
 Disallow: /personal/
 Disallow: /clients/
 Disallow: /website/
+Disallow: /brain/
 
 Sitemap: https://murtazamustafa.vercel.app/sitemap.xml

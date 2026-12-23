@@ -762,5 +762,5 @@ writeFileSync(join(OUT, '404.html'), layout(notFound));
 writeFileSync(join(OUT, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages
     .map((p) => `  <url><loc>${SITE}${url(p.path)}</loc><lastmod>${TODAY}</lastmod></url>`).join('\n')}\n</urlset>\n`);
-writeFileSync(join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /tarot/\nDisallow: /personal/\nDisallow: /clients/\nDisallow: /website/\n\nSitemap: ${SITE}/sitemap.xml\n`);
+writeFileSync(join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /tarot/\nDisallow: /personal/\nDisallow: /clients/\nDisallow: /website/\nDisallow: /brain/\n\nSitemap: ${SITE}/sitemap.xml\n`);
 console.log(`Built ${pages.length} pages + 404 into ${OUT} for ${SITE}`);

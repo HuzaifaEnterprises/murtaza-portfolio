@@ -27,6 +27,14 @@
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     },
     {
+      "source": "/brain",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
+      "source": "/brain/(.*)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
       "source": "/FMMM",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     },
@@ -356,6 +364,8 @@
     { "source": "/asbaaq/:path*", "destination": "/personal/asbaaq/:path*" }
   ],
   "redirects": [
+    { "source": "/Brain", "destination": "/brain", "permanent": false },
+    { "source": "/BRAIN", "destination": "/brain", "permanent": false },
     { "source": "/tasks", "destination": "/FMMM", "permanent": false },
     { "source": "/tasks/:path*", "destination": "/FMMM", "permanent": false },
     { "source": "/TASKS", "destination": "/FMMM", "permanent": false },
