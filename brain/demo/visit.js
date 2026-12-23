@@ -1,0 +1,136 @@
+/* The public office at /office: a visit to Murtaza AI Automation. No database behind it.
+   The visitor login is the front door only: everything inside is public work, so it protects nothing. The owner hands it out.
+   The receptionist asks what brings you in, walks you to a room, and the room shows real, public work (work.js).
+   Uses the same 3D world as the private office (../scene.js). */
+(function(){
+var O=window.OFFICE,ROOMS=window.BRAIN_ROOMS,root=document.getElementById('root'),scene,cur=null,tour=-1,desk=null;
+var REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var SUN='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',MOON='<svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>';
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]})}
+function $(s,e){return (e||root).querySelector(s)}
+function room(id){return ROOMS.filter(function(r){return r.id===id})[0]}
+function out(h){return ' href="'+esc(h)+'" target="_blank" rel="noopener"'} /* links open beside the office, so the visit is not lost */
+var phase=(function(h){return h>=5&&h<9?'dawn':h>=9&&h<17?'day':h>=17&&h<20?'dusk':'night'})(new Date().getHours());
+function isNight(){return phase==='night'||phase==='dusk'}
+
+/* ---------- pictures: fetched only when a room or a project is opened ---------- */
+var pics={};
+function pic(src){var i=pics[src];if(!i){i=pics[src]=new Image();i.onload=function(){if(scene)scene.repaint()};i.src=src}return i.complete&&i.naturalWidth?i:null}
+
+/* ---------- the boards on the wall ---------- */
+var FD='"Schibsted Grotesk",sans-serif',FB='"Source Sans 3",sans-serif';
+function lines(c,t,w){var o=[],l='';String(t).split(' ').forEach(function(x){var n=l?l+' '+x:x;if(l&&c.measureText(n).width>w){o.push(l);l=x}else l=n});o.push(l);return o}
+/* the largest size at which the words fit the box */
+function fit(c,t,x,y,w,h,max,face){for(var s=max;s>14;s-=2){c.font=face.replace('#',s);var l=lines(c,t,w);if(l.length*s*1.2<=h&&l.every(function(q){return c.measureText(q).width<=w}))break}l.forEach(function(q,i){c.fillText(q,x,y+s+i*s*1.2)});return y+l.length*s*1.2}
+var BOARDS={
+  tasks:function(c,w,h,d){var p=d.work;c.fillStyle='#F2F0E9';c.fillRect(0,0,w,h);
+    var i=p.wall&&pic(p.wall[0]);if(i){var s=Math.max(w/i.width,h/i.height),iw=i.width*s,ih=i.height*s;c.drawImage(i,(w-iw)/2,(h-ih)*.25,iw,ih);return}
+    c.fillStyle='#0B3048';fit(c,p.title,34,h*.22,w-68,h*.6,64,'700 #px '+FD)},
+  priority:function(c,w,h,d){var p=d.work,t=p.wallText;c.fillStyle='#FBFBF8';c.fillRect(0,0,w,h);c.fillStyle='#0B3048';c.font='700 36px '+FD;c.fillText(t?t[0]:p.problemTitle||'The problem',32,58);c.fillStyle='#B9F12F';c.fillRect(32,72,120,7);c.fillStyle='#17455F';
+    if(t){var y=88;t.slice(1).forEach(function(x,i){y=fit(c,(i+1)+'. '+x,32,y,w-64,(h-110)/3,31,'600 #px '+FB)+10})}else fit(c,p.problem,32,86,w-64,h-108,34,'600 #px '+FB)},
+  goal:function(c,w,h,d){var s=d.work.stats;c.fillStyle='#0B3048';c.fillRect(0,0,w,h);c.fillStyle='#B9F12F';var y=fit(c,s[0][0],32,18,w-64,h*.42,120,'700 #px '+FD);c.fillStyle='#F2F0E9';y=fit(c,s[0][1],32,y+6,w-64,h*.24,36,'600 #px '+FB);
+    if(s[1]&&y<h-70){c.fillStyle='#304F62';c.fillRect(32,y+18,w-64,2);c.fillStyle='#F2F0E9';fit(c,s[1][0]+' '+s[1][1],32,y+22,w-64,h-y-40,30,'500 #px '+FB)}},
+  review:function(c,w,h){c.fillStyle='#B9F12F';c.fillRect(0,0,w,h);c.fillStyle='#0B3048';c.textAlign='center';c.font='700 74px '+FD;c.fillText('FREE',w/2,h*.27);c.font='700 120px '+FD;c.fillText('20',w/2,h*.62);c.font='600 38px '+FB;c.fillText('minute call',w/2,h*.8);c.textAlign='left'}
+};
+function boardData(id){var p=room(id).shows[0];return {work:p,labels:{tasks:p.plain?'About this room':room(id).ceo?'Meet Murtaza':'See the project',priority:p.wallText?'How it works':p.problemTitle||'The problem',goal:p.plain?'About this room':p.wallText?'Results':'The result',review:'Free call',note:'Get in touch',computer:'Open computer'}}}
+
+/* ---------- the page ---------- */
+function shell(){
+  document.body.classList.add('brain','visit');
+  root.innerHTML='<div class="office"><header class="bn"><a class="brand" href="/"><span class="dot"></span>'+esc(O.company)+'</a><button class="btn" id="fd">Front desk</button><button class="icon-btn" id="th" aria-label="Switch day and night">'+(isNight()?SUN:MOON)+'</button><button class="btn cta" id="bk">Book a call</button></header>'+
+    '<div class="stage"><canvas id="sc" aria-hidden="true"></canvas><button class="btn skip" id="sk">Skip</button><div class="tip" id="tip" role="status" hidden></div><section class="rcard" id="rc" aria-label="This room" hidden></section></div>'+
+    '<nav class="rbar" aria-label="Rooms">'+ROOMS.map(function(r){return '<button class="rb'+(r.ceo?' ceo':'')+'" data-r="'+r.id+'" style="--c:'+r.color+'"><i></i>'+esc(r.name)+'</button>'}).join('')+'</nav></div>';
+  $('#th').onclick=function(){phase=isNight()?'day':'night';this.innerHTML=isNight()?SUN:MOON;if(scene)scene.setPhase(phase)};
+  $('#bk').onclick=contact;$('#fd').onclick=function(){frontDesk()};
+  root.querySelectorAll('.rb').forEach(function(b){b.onclick=function(){tour=-1;go(b.dataset.r,true)}});
+  scene=window.BrainScene&&BrainScene($('.stage'),ROOMS,{reduced:REDUCED,phase:phase,demo:true,draw:BOARDS,data:boardData,desk:reception,onHot:hot,onPick:function(id){tour=-1;go(id)}});
+  if(!scene){root.querySelector('.office').classList.add('flat');$('#fd').hidden=true;return}
+  window.brainScene=scene;$('#sk').onclick=function(){scene.skip()};
+  scene.start();
+  /* a link such as /office#huzaifa opens that room directly */
+  var id=location.hash.slice(1);
+  if(room(id)){scene.intro(function(){});go(id,true)}
+  else scene.intro(function(){scene.say('Welcome! What would you like to see?',9000)})}
+
+/* the receptionist. The scene shows and hides this panel; we fill it */
+function reception(el){
+  if(el.querySelector('.does'))return;
+  el.classList.add('greet');
+  el.innerHTML='<h2>Welcome to '+esc(O.company)+'</h2><p class="does">'+esc(O.does[0])+' <span>'+esc(O.does[1])+'</span></p><button class="btn go" data-tour>Show me the best work<small>A guided walk through '+O.tour.length+' rooms</small></button><h3>Or tell me what brings you in</h3><div class="opts">'+
+    O.needs.map(function(n){return '<button data-r="'+n[1]+'" style="--c:'+room(n[1]).color+'"><i></i><span>'+esc(n[0])+'</span></button>'}).join('')+'</div><button class="all3">Look around on my own</button>';
+  el.querySelector('[data-tour]').onclick=function(){tour=0;go(O.tour[0])};
+  el.querySelectorAll('[data-r]').forEach(function(b){b.onclick=function(){tour=-1;go(b.dataset.r)}});
+  el.querySelector('.all3').onclick=overview}
+function frontDesk(){tour=-1;close();leave();scene.desk();scene.say('Where to next?',6000)}
+function overview(){tour=-1;close();leave();scene.say('');scene.leave();tip('map','This is the whole office. Click a room to walk in.')}
+function leave(){cur=null;card();mark();hash()}
+/* direct = straight in, else you are walked there */
+function go(id,direct){
+  if(!scene){cur=id;project(0);return}
+  close();if(!direct&&scene.isBusy()){scene.skip();return}
+  cur=null;card();tip();scene.say('');
+  scene[direct?'enter':'visit'](id,function(){cur=id;card();mark();hash();tip('room','Look around. Click the picture, a board or the computer to see the work.')})}
+function hash(){history.replaceState(null,'',cur?'#'+cur:location.pathname)}
+function mark(){root.querySelectorAll('.rb').forEach(function(b){var on=b.dataset.r===cur;b.classList.toggle('on',on);if(on)b.parentNode.scrollTo({left:b.offsetLeft-(innerWidth-b.offsetWidth)/2,behavior:REDUCED?'auto':'smooth'})})}
+
+/* one short hint the first time you reach each place */
+var seen={};
+function tip(k,t){var e=$('#tip');if(!e)return;if(!k||seen[k]){e.hidden=true;return}seen[k]=1;e.classList.toggle('low',k==='map');e.innerHTML='<span>'+esc(t)+'</span><button>Got it</button>';e.lastChild.onclick=function(){e.hidden=true};e.hidden=false}
+
+/* the card in a room */
+function card(){
+  var el=$('#rc');el.hidden=!cur;if(!cur){el.innerHTML='';return}
+  var r=room(cur),p=r.shows[0],on=tour>-1,last=on&&tour===O.tour.length-1;el.style.setProperty('--c',r.color);
+  el.innerHTML='<h2>'+esc(r.name)+(on?'<small>Stop '+(tour+1)+' of '+O.tour.length+'</small>':'')+'</h2><p class="ab">'+esc(r.about)+'</p>'+
+    '<button class="btn full" id="see">'+(p.plain?'About this room':r.ceo?'Meet Murtaza':'See the project')+'</button><div class="go"><button class="btn ghost" id="ov">All rooms</button><button class="btn ghost" id="nx">'+(on?last?'Finish':'Next room →':'Get in touch')+'</button></div>';
+  $('#see').onclick=function(){hot('computer')};$('#ov').onclick=overview;
+  $('#nx').onclick=!on?contact:function(){if(last){overview();contact(true);return}tour++;go(O.tour[tour])}}
+function hot(k){tip();if(k==='review'||k==='note')return contact();
+  if(k==='computer')scene.computer(function(){project(0);scene.pause()});else project(0)}
+
+/* ---------- a project, on the computer screen ---------- */
+function layer(cls,label,html,done){
+  close(true);var e=document.createElement('div');e.className='pane '+cls;e.id='pane';e.setAttribute('role','dialog');e.setAttribute('aria-modal','true');e.setAttribute('aria-label',label);e.tabIndex=-1;e.innerHTML=html;e.done=done;e.from=document.activeElement;
+  document.body.appendChild(e);e.onclick=function(x){if(x.target===e)close()};e.querySelectorAll('[data-x]').forEach(function(b){b.onclick=function(){close()}});e.focus({preventScroll:true});return e}
+/* swap = another layer follows at once, so stay where you are */
+function close(swap){var e=document.getElementById('pane');if(!e)return;e.remove();if(swap)return;if(e.done)e.done();if(e.from&&e.from.isConnected)e.from.focus({preventScroll:true})}
+function project(n){
+  var r=room(cur),p=r.shows[n];
+  function list(t,l){return l&&l.length?'<section><h3>'+esc(t)+'</h3><ul>'+l.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></section>':''}
+  function par(t,x){return x?'<section><h3>'+esc(t)+'</h3><p>'+esc(x)+'</p></section>':''}
+  var e=layer('case',p.title,'<article class="doc"><header><span>'+esc(r.name)+'</span><button data-x>'+(scene?'Back to the room':'Back to the rooms')+'</button></header><div class="in">'+
+    (r.shows.length>1?'<div class="tabs">'+r.shows.map(function(w,i){return '<button data-n="'+i+'"'+(i===n?' aria-current="true"':'')+'>'+esc(w.title)+'</button>'}).join('')+'</div>':'')+
+    '<p class="kind">'+esc(p.kind)+'</p><h2>'+esc(p.title)+'</h2>'+
+    (p.plain?'':'<dl>'+p.stats.map(function(s){return '<div><dt>'+esc(s[0])+'</dt><dd>'+esc(s[1])+'</dd></div>'}).join('')+'</dl>')+
+    (p.video?'<figure><video controls playsinline preload="none" poster="'+p.video[1]+'" src="'+p.video[0]+'"></video><figcaption>'+esc(p.video[2])+'</figcaption></figure>':'')+
+    '<div class="cols">'+par(p.problemTitle||'The problem',p.problem)+list(p.builtTitle||'What he built',p.built)+'</div>'+par(p.resultTitle||'The result',p.result)+
+    (p.pics?'<div class="shots">'+p.pics.map(function(x){return '<figure><img src="'+x[0]+'" alt="'+esc(x[1])+'" loading="lazy" decoding="async"><figcaption>'+esc(x[1])+'</figcaption></figure>'}).join('')+'</div>':'')+
+    (p.quote?'<blockquote><p>'+esc(p.quote[0])+'</p><footer>'+esc(p.quote[1])+'</footer></blockquote>':'')+
+    (p.links.length?'<p class="lks">'+p.links.map(function(l){return '<a class="btn ghost"'+out(l[1])+'>'+esc(l[0])+'</a>'}).join('')+'</p>':'')+
+    '</div><footer class="end"><b>Have a process like this?</b><button class="btn spark" id="ct">Get in touch</button></footer></article>',
+    function(){if(scene)scene.back(card);else cur=null});
+  e.querySelectorAll('[data-n]').forEach(function(b){b.onclick=function(){project(+b.dataset.n)}});
+  e.querySelector('#ct').onclick=function(){contact()}}
+
+/* ---------- get in touch: from the top bar, any room, any project, and at the end of the tour ---------- */
+function contact(end){
+  end=end===true;var c=O.contact,b=c[0],on=document.getElementById('pane'),back=on&&on.done;
+  layer('touch','Get in touch','<div class="box"><h2>'+(end?'Thanks for visiting. Which process should we fix first?':'Pick one process. Murtaza will map it for free.')+'</h2><p>'+esc(b[2])+' It is yours to keep, whether you work together or not.</p><a class="btn spark full"'+out(b[1])+'>'+esc(b[0])+'</a><div class="two">'+
+    c.slice(1).map(function(x){return '<a class="btn ghost"'+out(x[1])+'>'+esc(x[0])+'</a>'}).join('')+'</div><p class="sm">Calls are 7am to 2pm US Central Time, Monday to Friday. Replies within 24 hours.</p><button class="lk2" data-x>Keep looking around</button></div>',back)}
+
+document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;if(document.getElementById('pane'))close();else if(cur&&scene&&!scene.isBusy())overview()});
+addEventListener('hashchange',function(){var id=location.hash.slice(1);if(room(id)&&id!==cur){tour=-1;go(id,true)}});
+
+/* ---------- the front door ---------- */
+var KEY='office-demo';
+function inside(v){try{if(v===undefined)return sessionStorage.getItem(KEY)==='1';v?sessionStorage.setItem(KEY,'1'):sessionStorage.removeItem(KEY)}catch(e){}}
+function door(){
+  document.body.classList.add('visit');
+  root.innerHTML='<div class="door"><div class="view"><a class="brand" href="/"><span class="dot"></span>'+esc(O.company)+'</a></div><form class="entry" id="lf"><h1>Come in and look around</h1><p>A 3D office you can walk through. Meet the receptionist, visit the rooms, and see the work inside each one.</p>'+
+    '<label for="un">Username</label><input id="un" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required><label for="pw">Password</label><input id="pw" name="password" type="password" autocomplete="current-password" required><p class="er" id="er" role="alert"></p><button class="btn spark full" id="lb">Open the door</button>'+
+    '<p class="sm">No login yet? <a'+out('/contact')+'>Ask Murtaza for one</a>.</p></form></div>';
+  $('#lf').onsubmit=function(e){e.preventDefault();var u=$('#un').value.trim().toLowerCase(),p=$('#pw').value.trim();
+    if(u!=='demo'||p!=='126'){$('#er').textContent='That username or password is not right. Check the details you were given.';$('#pw').select();return}
+    inside(true);shell()}}
+inside()?shell():door();
+})();

@@ -662,13 +662,13 @@ ${wide('Take a look inside', null, gallery([
   shot('office-computer.webp', 1350, 860, 'A playbook open on the old-style computer screen inside a room', "The computer holds the project's playbook. This one is a sample."),
   shot('office-lounge.webp', 1350, 860, 'The Personal Room with a pool table', 'The Personal Room, because work is not everything.'),
   shot('office-night.webp', 1350, 860, 'The virtual office at night with lights on in the rooms', 'The sky follows the clock. This is the office in the evening.', 'span-2'),
-], 'cols-2'), '<p class="muted">Screens from the public demo. The room names are real clients and projects. The staff, tasks, goals and playbooks inside are made up.</p>')}
+], 'cols-2'), '<p class="muted">Screens of the office filled with sample data. The room names are real clients and projects. The staff, tasks, goals and playbooks inside are made up.</p>')}
 
 ${sec('Private by design', 'The demo has no way into my real office', `
-<p>My own office is behind a private login, and its data can only be read by my account. The demo is a separate copy with sample data held in the page and no database behind it. Click anything, and it all resets when you reload.</p>`)}
+<p>My own office is behind a private login, and its data can only be read by my account. The demo is a separate copy with no database behind it. Its rooms show my public work instead of my tasks.</p>`)}
 
 ${sec('See it yourself', null, `
-<p>Sign in with username <strong>demo</strong> and password <strong>126</strong>, then press "Take the tour".</p>
+<p>Sign in with username <strong>demo</strong> and password <strong>126</strong>, then press "Show me the best work".</p>
 ${btns(btn('Visit the office', OFFICE, true))}`)}
 
 ${cta('Is your work spread over too many places?', '', btns(review(true), call(false)))}

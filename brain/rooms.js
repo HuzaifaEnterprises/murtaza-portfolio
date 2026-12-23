@@ -2,7 +2,7 @@
    Playbooks, goals, notes and reviews are private: they live in Supabase tables brain_docs and brain_playbooks, readable only after login.
    To add a project: add a line here with side (-1 left, 1 right) and spot (0, 1, 2, 3, 4..., back first).
    Also add the id to the room check on table brain_playbooks and to playbook-prompt.md. See README.md.
-   The visitor demo at /office has its own room list, with sample data only, in demo/demo.js.
+   The public visit at /office has its own room list, with public work only, in demo/work.js.
    lists = names of FMMM task categories whose open tasks show up inside that room. */
 window.BRAIN_ROOMS=[
   {id:'crochet', name:'Crochet by FM',       side:-1,spot:0,color:'#E58BA8',lists:['FM','Crochet','Crochet by FM']},

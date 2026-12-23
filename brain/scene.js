@@ -365,7 +365,7 @@ DRAW.photo=function(c,w,h){ /* your own photo, just cropped to the frame */
   c.fillStyle='#B9B2A3';c.beginPath();c.arc(w/2,h*.38,w*.17,0,7);c.fill();c.beginPath();c.ellipse(w/2,h*.92,w*.34,h*.3,0,0,7);c.fill()};
 function paintBoards(){
   if(!shell||!opt.data)return;var d=opt.data(inRoom);d.labels.photo=photo?'You':'Add your photo';
-  hots.forEach(function(q){var c=q.m.userData.c;if(c){var x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);DRAW[q.k](x,c.width,c.height,d);q.m.material.map.needsUpdate=true}q.el.innerHTML='<span></span>';q.el.firstChild.textContent=d.labels[q.k];q.w=q.el.offsetWidth/2+6})}
+  hots.forEach(function(q){var c=q.m.userData.c;if(c){var x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);(opt.draw&&opt.draw[q.k]||DRAW[q.k])(x,c.width,c.height,d);q.m.material.map.needsUpdate=true}q.el.innerHTML='<span></span>';q.el.firstChild.textContent=d.labels[q.k];q.w=q.el.offsetWidth/2+6})}
 function roomCam(r){ /* eye height, just inside the door */
   var a=W/H,w=r.ceo?CW:RW,z=RD-.12,half=r.ceo?2.95:2.42,f=2*Math.atan(Math.max(Math.tan(.41),half/(z-.1)/a))*57.2958;
   return {p:V(r.cx+(r.ceo?.1:.05),1.66,r.z0+z),l:V(r.cx+(r.ceo?.1:-.02),a<1.15?1.36:1.36,r.z0),f:Math.min(86,f)}}
@@ -428,6 +428,7 @@ var ask=document.createElement('section');ask.className='ask3';ask.setAttribute(
 var meTag=document.createElement('div');meTag.className='me3';meTag.hidden=true;stage.appendChild(meTag);
 function paintAsk(){
   if(mode!=='desk'||introDone){ask.hidden=true;return}
+  if(opt.desk){opt.desk(ask);ask.hidden=false;return} /* the public visit brings its own welcome */
   var l=rooms.slice().sort(function(a,b){return !!late[b.id]-!!late[a.id]||!!b.ceo-!!a.ceo||(counts[b.id]||0)-(counts[a.id]||0)});
   ask.innerHTML='<h2>Where would you like to go?</h2><div class="opts"></div><button class="all3">See the whole office</button>';
   l.forEach(function(r){var b=document.createElement('button');b.style.setProperty('--c',r.color);b.innerHTML='<i></i><span></span>'+(counts[r.id]?'<b class="'+(late[r.id]?'late':'')+'">'+counts[r.id]+'</b>':'');b.querySelector('span').textContent=r.name;b.onclick=function(){opt.onPick(r.id)};ask.querySelector('.opts').appendChild(b)});
