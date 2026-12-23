@@ -1,17 +1,18 @@
 /* What visitors see inside each room of the public office at /office.
-   Every line here is already public on the main site (home page, case studies, about page). Keep it that way:
+   Every project fact here is already public on the main site (home page, case studies, about page). Keep it that way:
    no new claims, results or quotes, no proposal or terms pages, and nothing from the private office.
    A room with no public work says so.
    Room: name, side, spot, colour as in ../rooms.js; about = the line on the card; shows = projects shown on the computer.
+   The CEO page also has lead, build and work: the introduction in the owner's words, and the projects it points to.
    Project: wall = picture on the board, stats[0] = the big number on the board, pics = [file, caption], links = [text, address]. */
 (function(){
 var A='/assets/',V='?v=541a03a5';
 function p(f,t){return [A+f+'.webp'+V,t]}
 window.OFFICE={
   company:'Murtaza AI Automation',
-  /* what Murtaza says when a visitor walks into the CEO Office. Only what the site already says */
-  greet:'Hi {name}, I\'m Murtaza. Welcome! I help small businesses run leaner with AI automation.',
-  does:['Murtaza helps small businesses run leaner with operations and AI automation.','He finds where the money and hours leak, and builds the system that stops it.'],
+  /* what Murtaza says when a visitor walks into the CEO Office, in the owner's words */
+  greet:'Hi {name}, I\'m Murtaza. Welcome! I help agencies put AI to work in their company.',
+  does:['Murtaza helps agencies put AI to work.','He finds where hours and money leak, and builds the system that stops it.'],
   book:'/free-process-review#book',
   contact:[['Book a free 20-minute call','/free-process-review#book','You show one process. You keep a one-page map of where time and money leak.'],
     ['Message on WhatsApp','https://wa.me/923181253085',''],['Email or other ways','/contact','Replies within 24 hours.']],
@@ -53,13 +54,16 @@ window.BRAIN_ROOMS=[
     result:'With every ledger in one place, the company found over $10K in long-unpaid balances. The team saves 20+ hours a week.',
     pics:[p('app-dashboard-1349','The app. Customer names and amounts are changed for privacy.'),p('app-reports-1349','Reports: the average days to get paid, and who pays late.'),p('app-ledger-788','A ledger for every customer.')],
     links:[['Try the live demo','https://importdeskpro.vercel.app'],['Read the case study','/case-studies/import-desk-pro']]}]},
-  {id:'ceo',name:'CEO Office',color:'#B9F12F',ceo:true,about:'Meet Murtaza: a business grad and AI automation consultant in Karachi, working with the US, Canada and Europe.',shows:[{
-    title:'Meet Murtaza Mustafa',kind:'Who you would work with',sign:true,wallText:['How it works','Free process review: 20 minutes on Google Meet','He builds the fix: a workflow or a small app','Your team starts using it the same week'],
+  {id:'ceo',name:'CEO Office',color:'#B9F12F',ceo:true,about:'Murtaza is the CEO. His goal is to bring AI into companies and give people their time back.',shows:[{
+    title:'Meet Murtaza, the CEO',kind:'Murtaza AI Automation',sign:true,wallText:['How it works','Free process review: 20 minutes on Google Meet','We build it: a skill, a connector, a workflow or an app','Your team starts using it the same week'],
     stats:[['20+','hours a week saved for a timber importer'],['15+','automation workflows built'],['10x','TikTok Shop revenue in 6 months']],
-    video:['/assets/video/murtaza-intro-16x9.mp4','/assets/video/murtaza-intro-16x9-poster.webp','Who he helps and what he has built, in under 80 seconds.'],
-    problem:'Sales, billing, cash and delivery each keep their own version of the truth, so good people spend their week reconciling them.',problemTitle:'What he fixes',
-    builtTitle:'How it works',built:['Free process review: 20 minutes on Google Meet. You show one process and keep a one-page map.','He builds the fix: a workflow in Make, n8n or GoHighLevel, or a small app.','Your team starts using it the same week.'],
+    lead:['I\'m Murtaza, CEO of Murtaza AI Automation. My goal is to bring AI into companies by building the skills, connectors and plugins they need.','Think of it as unlimited AI employees working for your company, so you get your time back.'],
+    build:[['Skills','teach AI to do a job the way your company does it.'],['Connectors','link AI to the tools and data you already use.'],['Plugins','pack skills and connectors together, so your whole team can use them.'],['AI employees','take over the repeat work, and ask a person when they need one.']],
+    /* selected work: room, and one line from that room */
+    work:[['huzaifa','One app for a timber importer. It saves 20+ hours a week.'],['tarot','A program of 27 courses: AI video editing, workbooks, course pages and an app.'],['chiro','15+ workflows for 5 US chiropractic clinics.'],['tiktok','TikTok Shop growth for two Malaysian brands. One grew 10x in 6 months.'],['library','Client onboarding for agencies, and Hollerback, a free tool for Claude.'],['bbb','My own bath products brand, with 500+ orders in a month.']],
+    video:['/assets/video/murtaza-intro-16x9.mp4','/assets/video/murtaza-intro-16x9-poster.webp','Murtaza introduces himself in under 80 seconds.'],
     quote:['Murtaza is who made my app for me. He also is the one doing all my long form program development, taking my videos + notes and turning them into proper videos (with subtitles, and little touches), workbooks, and wix course profiles.','Heidi, Tarot Times With Heidi, Vancouver'],
+    ask:'Want AI working in your company?',
     links:[['See the full portfolio','/'],['About Murtaza','/about']]}]},
   {id:'tarot',name:'Tarot Times with Heidi',side:1,spot:2,color:'#B58CF0',about:'Online course production for a program of 27 courses, from raw footage to finished lessons.',shows:[{
     title:'A 27-course program',kind:'Course production',wall:p('ttwh-app-2'),

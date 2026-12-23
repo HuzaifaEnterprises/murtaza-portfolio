@@ -12,8 +12,10 @@ function room(id){return ROOMS.filter(function(r){return r.id===id})[0]}
 function out(h){return ' href="'+esc(h)+'" target="_blank" rel="noopener"'} /* links open beside the office, so the visit is not lost */
 /* the visitor's name, for the greetings and for the owner's visitor book */
 var KEY='office-visitor',MAX=30,who='';
+/* the character you walk as: model, m or f for the way it moves, and what the picture shows. The first one is chosen until you pick another. Kept in this tab only */
+var LOOKS=[['client2','m','Man in a blue shirt'],['client','f','Woman in a dark suit'],['client3','m','Man in a white shirt']],look=0;
 function tidy(s){return String(s||'').replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2066-\u2069<>]/g,' ').replace(/\s+/g,' ').trim().slice(0,MAX).trim()}
-try{who=tidy(sessionStorage.getItem(KEY))}catch(e){}
+try{who=tidy(sessionStorage.getItem(KEY));look=LOOKS[sessionStorage.getItem(KEY+'-look')]?+sessionStorage.getItem(KEY+'-look'):0}catch(e){}
 var phase=(function(h){return h>=5&&h<9?'dawn':h>=9&&h<17?'day':h>=17&&h<20?'dusk':'night'})(new Date().getHours());
 function isNight(){return phase==='night'||phase==='dusk'}
 
@@ -48,7 +50,7 @@ function shell(){
   $('#th').onclick=function(){phase=isNight()?'day':'night';this.innerHTML=isNight()?SUN:MOON;if(scene)scene.setPhase(phase)};
   $('#bk').onclick=contact;$('#fd').onclick=function(){frontDesk()};
   root.querySelectorAll('.rb').forEach(function(b){b.onclick=function(){tour=-1;go(b.dataset.r,true)}});
-  scene=window.BrainScene&&BrainScene($('.stage'),ROOMS,{reduced:REDUCED,phase:phase,demo:true,draw:BOARDS,data:boardData,desk:reception,greet:O.greet.replace('{name}',function(){return who}),onHot:hot,onPick:function(id){tour=-1;go(id)}});
+  scene=window.BrainScene&&BrainScene($('.stage'),ROOMS,{reduced:REDUCED,phase:phase,demo:true,visitor:LOOKS[look],draw:BOARDS,data:boardData,desk:reception,greet:O.greet.replace('{name}',function(){return who}),onHot:hot,onPick:function(id){tour=-1;go(id)}});
   if(!scene){root.querySelector('.office').classList.add('flat');$('#fd').hidden=true;return}
   window.brainScene=scene;$('#sk').onclick=function(){scene.skip()};
   scene.start();
@@ -77,7 +79,7 @@ function go(id,direct){
   if(!scene){cur=id;project(0);return}
   close();if(!direct&&scene.isBusy()){scene.skip();return}
   cur=null;card();tip();scene.say('');
-  scene[direct?'enter':'visit'](id,function(){cur=id;card();mark();hash();tip('room','You can also tap the boards and the computer.')})}
+  scene[direct?'enter':'visit'](id,function(){cur=id;card();mark();hash();if(!room(id).ceo)tip('room','You can also tap the boards and the computer.')})}
 function hash(){history.replaceState(null,'',cur?'#'+cur:location.pathname)}
 function mark(){root.querySelectorAll('.rb').forEach(function(b){var on=b.dataset.r===cur;b.classList.toggle('on',on);if(on)b.parentNode.scrollTo({left:b.offsetLeft-(innerWidth-b.offsetWidth)/2,behavior:REDUCED?'auto':'smooth'})})}
 
@@ -109,15 +111,19 @@ function project(n){
   var e=layer('case',p.title,'<article class="doc"><header><span>'+esc(r.name)+'</span><button data-x>'+(scene?'Back to the room':'Back to the rooms')+'</button></header><div class="in">'+
     (r.shows.length>1?'<div class="tabs">'+r.shows.map(function(w,i){return '<button data-n="'+i+'"'+(i===n?' aria-current="true"':'')+'>'+esc(w.title)+'</button>'}).join('')+'</div>':'')+
     '<p class="kind">'+esc(p.kind)+'</p><h2>'+esc(p.title)+'</h2>'+
+    (p.lead?'<div class="lead">'+p.lead.map(function(x){return '<p>'+esc(x)+'</p>'}).join('')+'</div><section><h3>What we build</h3><ul class="build">'+p.build.map(function(x){return '<li><b>'+esc(x[0])+'</b> '+esc(x[1])+'</li>'}).join('')+'</ul></section>'+
+      '<section><h3>Selected work</h3><div class="work">'+p.work.map(function(x){var w=room(x[0]);return '<button data-go="'+x[0]+'" style="--c:'+w.color+'"><b>'+esc(w.name)+'</b><span>'+esc(x[1])+'</span></button>'}).join('')+'</div></section>':'')+
     (p.plain?'':'<dl>'+p.stats.map(function(s){return '<div><dt>'+esc(s[0])+'</dt><dd>'+esc(s[1])+'</dd></div>'}).join('')+'</dl>')+
     (p.video?'<figure><video controls playsinline preload="none" poster="'+p.video[1]+'" src="'+p.video[0]+'"></video><figcaption>'+esc(p.video[2])+'</figcaption></figure>':'')+
-    '<div class="cols">'+par(p.problemTitle||'The problem',p.problem)+list(p.builtTitle||'What he built',p.built)+'</div>'+par(p.resultTitle||'The result',p.result)+
+    (p.problem||p.built?'<div class="cols">'+par(p.problemTitle||'The problem',p.problem)+list(p.builtTitle||'What he built',p.built)+'</div>':'')+par(p.resultTitle||'The result',p.result)+
     (p.pics?'<div class="shots">'+p.pics.map(function(x){return '<figure><img src="'+x[0]+'" alt="'+esc(x[1])+'" loading="lazy" decoding="async"><figcaption>'+esc(x[1])+'</figcaption></figure>'}).join('')+'</div>':'')+
     (p.quote?'<blockquote><p>'+esc(p.quote[0])+'</p><footer>'+esc(p.quote[1])+'</footer></blockquote>':'')+
     (p.links.length?'<p class="lks">'+p.links.map(function(l){return '<a class="btn ghost"'+out(l[1])+'>'+esc(l[0])+'</a>'}).join('')+'</p>':'')+
-    '</div><footer class="end"><b>Have a process like this?</b><button class="btn spark" id="ct">Get in touch</button></footer></article>',
+    '</div><footer class="end"><b>'+esc(p.ask||'Have a process like this?')+'</b><button class="btn spark" id="ct">Get in touch</button></footer></article>',
     function(){if(scene)scene.back(card);else cur=null});
   e.querySelectorAll('[data-n]').forEach(function(b){b.onclick=function(){project(+b.dataset.n)}});
+  /* straight to the room of that project */
+  e.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){tour=-1;go(b.dataset.go,true)}});
   e.querySelector('#ct').onclick=function(){contact()}}
 
 /* ---------- get in touch: from the top bar, any room, any project, and at the end of the tour ---------- */
@@ -133,10 +139,10 @@ addEventListener('hashchange',function(){var id=location.hash.slice(1);if(room(i
 function door(){
   document.body.classList.add('visit');
   root.innerHTML='<div class="door"><div class="view"><a class="brand" href="/"><span class="dot"></span>'+esc(O.company)+'</a></div><form class="entry" id="lf" novalidate><h1>Come in and look around</h1><p>A 3D office you can walk through. Meet the receptionist, visit the rooms, and see the work inside each one.</p>'+
-    '<label for="vn">Your name</label><input id="vn" name="name" autocomplete="given-name" autocapitalize="words" spellcheck="false" maxlength="'+MAX+'" enterkeyhint="go" aria-describedby="nt er"><p class="sm" id="nt">Murtaza will see your name and when you visited.</p><p class="er" id="er" role="alert"></p><button class="btn spark full" id="lb">Open the door</button></form></div>';
+    '<label for="vn">Your name</label><input id="vn" name="name" autocomplete="given-name" autocapitalize="words" spellcheck="false" maxlength="'+MAX+'" enterkeyhint="go" aria-describedby="nt er"><p class="sm" id="nt">Murtaza will see your name and when you visited.</p><p class="er" id="er" role="alert"></p><fieldset class="looks"><legend>Your character</legend>'+LOOKS.map(function(l,i){return '<label><input type="radio" name="look" value="'+i+'"'+(i===look?' checked':'')+'><img src="/brain/assets/people/'+l[0]+'.webp?v=1" alt="'+l[2]+'" width="72" height="72"></label>'}).join('')+'</fieldset><button class="btn spark full" id="lb">Open the door</button></form></div>';
   var n=$('#vn');if(matchMedia('(hover:hover)').matches)n.focus({preventScroll:true});
   $('#lf').onsubmit=function(e){e.preventDefault();var t=tidy(n.value);if(!t){$('#er').textContent='Please enter your name, so the receptionist can greet you.';n.focus();return}
-    who=t;try{sessionStorage.setItem(KEY,t)}catch(x){}sign(t);shell()}}
+    who=t;look=+$('.looks input:checked').value;try{sessionStorage.setItem(KEY,t);sessionStorage.setItem(KEY+'-look',look)}catch(x){}sign(t);shell()}}
 /* one line in the visitor book: the name, the time and the room of the link, nothing else. This key can only add a line, never read one. If it fails, the door opens all the same */
 function sign(n){try{var r=location.hash.slice(1);fetch('https://qypzizczwdtrzwgirjns.supabase.co/rest/v1/rpc/office_visit',{method:'POST',keepalive:true,headers:{apikey:'sb_publishable_CvdCOw8OMt3FP9TPMSxAGA_eovSaV2q','Content-Type':'application/json'},body:JSON.stringify({p_name:n,p_room:room(r)?r:null})}).catch(function(){})}catch(e){}}
 who?shell():door();

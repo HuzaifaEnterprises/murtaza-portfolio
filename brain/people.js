@@ -4,8 +4,8 @@
 var BASE='/brain/assets/',VER='?v=3'; /* raise VER when a file in assets/ changes: browsers keep them for a year */
 /* phones get the small models: half the texture size, a quarter of the memory */
 var SMALL=Math.min(screen.width,screen.height)<600||(navigator.deviceMemory||8)<4;
-/* the two people you meet first and the moves start downloading while you are still being signed in */
-['people/'+(SMALL?'s':'m')+(/office|demo/.test(location.pathname)?'/client.glb':'/ceo.glb'),'people/'+(SMALL?'s':'m')+'/reception.glb','moves.bin'].forEach(function(u){fetch(BASE+u+VER).catch(function(){})});
+/* the people you meet first and the moves start downloading while you are still at the door. A visitor's own character waits until it is chosen */
+(/office|demo/.test(location.pathname)?[]:['people/'+(SMALL?'s':'m')+'/ceo.glb']).concat('people/'+(SMALL?'s':'m')+'/reception.glb','moves.bin').forEach(function(u){fetch(BASE+u+VER).catch(function(){})});
 window.BrainPeople=function(T,mat){
 var base=BASE,small=SMALL;
 var P={all:[]},ld=new T.GLTFLoader(),clips=null,B='Bip01_';ld.setMeshoptDecoder(T.MeshoptDecoder);

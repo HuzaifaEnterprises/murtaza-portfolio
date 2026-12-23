@@ -260,13 +260,15 @@ function crowd(m,r){var n=m.count,at=[],all=m.instanceMatrix.array.slice();for(v
 function inView(x,y,z,r){sv.set(x,y,z).applyMatrix4(cam.matrixWorldInverse);if(sv.z>r)return false;var e=cam.projectionMatrix.elements;
   function out(a,b,v){return a*v+b*sv.z>r*Math.sqrt(a*a+b*b)}
   return !(out(e[0],1+e[8],sv.x)||out(-e[0],1-e[8],sv.x)||out(e[5],1+e[9],sv.y)||out(-e[5],1-e[9],sv.y))}
+/* in the CEO Office Murtaza speaks to the visitor behind the screen, so their character does not stand in front of the boards */
+function aside(){return !!boss&&mode==='room'&&inRoom===ceo.id}
 function cull(all){ /* all = for the shadows of the building, drawn once */
-  P.all.forEach(function(p){var g=p.g.position,v=!all&&(!inRoom||p===me||p.room===inRoom)&&inView(g.x,.95,g.z,1.35);p.off=!v;p.g.visible=v;if(p.chair)p.chair.visible=v});
+  P.all.forEach(function(p){var g=p.g.position,v=!all&&(!inRoom||p===me&&!aside()||p.room===inRoom)&&inView(g.x,.95,g.z,1.35);p.off=!v;p.g.visible=v;if(p.chair)p.chair.visible=v});
   crowds.forEach(function(c){var key='',n=0,a=c.m.instanceMatrix.array;c.at.forEach(function(q,i){if(all||inView(q[0],c.r*.5,q[1],c.r))key+=i+','});if(key===c.key)return;c.key=key;
     key.split(',').forEach(function(i){if(i!==''){a.set(c.all.subarray(i*16,i*16+16),n*16);n++}});c.m.count=n;c.m.visible=n>0;c.m.instanceMatrix.needsUpdate=true})}
 /* ---- standing still: keep the picture of the office and its depth, and draw only what lives on top ---- */
 var dirty=0,held=null,kept=null,moving=0;
-function live(p){return mode!=='overview'&&(p===me||(mode==='desk'?p===host:p.room===inRoom))}
+function live(p){return mode!=='overview'&&(p===me&&!aside()||(mode==='desk'?p===host:p.room===inRoom))}
 function restKey(){ /* empty while anything big moves */
   if(tween||!core||time<moving||mode!=='desk'&&mode!=='room'&&mode!=='overview')return '';
   return [mode,inRoom,hover,dirty,W,H,phase,Math.round(shift),mode==='overview'?0:Math.floor(Date.now()/6e4)].join()}
@@ -295,7 +297,7 @@ function props(){[['chair',function(){return chairsAt}],['sofa',function(){retur
 /* ---- who works here ---- */
 var CAST={crochet:'crochet:f',bbb:'bbb:f',tiktok:'tiktok:m',huzaifa:'huzaifa:m',tarot:'tarot:f',chiro:'chiro:f',linkedin:'linkedin:f',library:'library:m',tarletta:'extra1:f',trent:'library:m',gta:'tiktok:m',lounge:'extra2:m'},
   /* in the private office you are the CEO. In the public visit you are a client, and the CEO sits in his own office */
-  me=opt.demo?P.add(folk,'client','f',{role:'client'}):P.add(folk,'ceo','m',{role:'ceo'}),boss=opt.demo?P.add(folk,'ceo','m',{room:ceo.id,want:'sit',sit:true,wait:true,onready:function(p){dirty++;blob(p,.8)}}):null,host=P.add(folk,'reception','f',{role:'host',smile:1}),staff=[],bossChair=K.chair(true);
+  me=opt.demo?P.add(folk,opt.visitor[0],opt.visitor[1],{role:'client'}):P.add(folk,'ceo','m',{role:'ceo'}),boss=opt.demo?P.add(folk,'ceo','m',{room:ceo.id,want:'sit',sit:true,wait:true,onready:function(p){dirty++;blob(p,.8)}}):null,host=P.add(folk,'reception','f',{role:'host',smile:1}),staff=[],bossChair=K.chair(true);
 folk.add(bossChair);
 var tier=SMALL;
 function hire(){ /* everyone has a desk. A person is only downloaded when you go to that room, or on a laptop when you look at the whole office */
@@ -317,9 +319,12 @@ function seatAll(){
   seatStaff();P.place(host,-1.35,zL+1.2,0)}
 function seatStaff(){staff.forEach(function(p){var r=byId(p.room);p.hx=r.work[0];p.hz=r.work[1];P.place(p,p.hx,p.hz,Math.PI);p.turn=0})}
 function turnTo(p,y,k){p.g.rotation.y+=Math.atan2(Math.sin(y-p.g.rotation.y),Math.cos(y-p.g.rotation.y))*k}
+/* a place beside the furniture, moved in from the edge of the picture when the screen is narrow */
+function standAt(r){var c=roomCam(r),q=new T.PerspectiveCamera(c.f,W/H,.1,50),x=r.seat.x;q.position.copy(c.p);q.lookAt(c.l);q.updateMatrixWorld();
+  for(var i=0;i<14&&V(x+.34,1.5,r.seat.z).project(q).x>.97;i++)x-=.06;return x}
 /* the CEO: standing with the phone, sitting at the desk, or on the way */
 function pose(id){me.at=id;me.path=[];me.cb=null;var r=byId(id);
-  if(r&&r.ceo&&!boss){P.place(me,r.desk.x,r.desk.z+.02,0);P.play(me,'sit',0);me.sit=true}else{me.sit=false;if(r)P.place(me,r.seat.x,r.seat.z,-.75);else P.place(me,.62,zL+3.0,-2.45);P.play(me,r&&!boss?'text':'idle',0)}}
+  if(r&&r.ceo&&!boss){P.place(me,r.desk.x,r.desk.z+.02,0);P.play(me,'sit',0);me.sit=true}else{me.sit=false;if(r)P.place(me,standAt(r),r.seat.z,-.75);else P.place(me,.62,zL+3.0,-2.45);P.play(me,r&&!boss?'text':'idle',0)}}
 function peopleTick(dt){
   var ease=Math.min(1,dt*5),b=me.g.position;
   if(me.phone)me.phone.visible=me.want==='text';
@@ -402,6 +407,11 @@ function fly(p,l,dur,cb,f){f=f||FOV;if(REDUCED||!dur){cp.copy(p);cl.copy(l);cf=f
 function cut(){stage.classList.remove('cut');void stage.offsetWidth;stage.classList.add('cut')}
 function toOverview(d){if(inRoom)leaveRoom();if(eye)cut();if(me.at===null||!me.at)pose('desk');setEye(false);cp.copy(over.p).lerp(over.l,.16);cl.copy(over.l);cf=FOV;fly(over.p,over.l,d,function(){mode='overview';fill()})}
 function toScreen(r,cb){var p=r.scr;fly(V(p.x,p.y+.02,p.z+.62),V(p.x,p.y,p.z),.6,cb,34)}
+/* at the desk: slide the picture so that both you and the receptionist stay clear of the panel */
+var deskAt=0;function deskShift(){var c=deskCam(),q=new T.PerspectiveCamera(c.f,W/H,.1,50);q.position.copy(c.p);q.lookAt(c.l);q.updateMatrixWorld();q.updateProjectionMatrix();
+  function px(x,z){return (V(x,1.5,z).project(q).x+1)/2*W}
+  var side=W>700,right=side?W-(opt.demo?380:330)-28:W-4,left=side&&!opt.demo?330:side?80:62;
+  deskAt=Math.max(Math.min(side?-44:0,right-px(.62+.3,zL+3)),Math.min(0,left-px(-1.35,zL+1.2)))}
 function deskCam(){var a=W/H;return a<1.15?{p:V(.75,1.62,zL+5.5),l:V(-.75,1.2,zL+1.2),f:58}:{p:V(-.55,1.62,zL+4.95),l:V(-.35,1.36,zL+1.2),f:44}}
 
 /* ---- walking: by the halls, never through walls. The camera follows in your own footsteps ---- */
@@ -461,6 +471,8 @@ function paintList(){list.innerHTML='';[{id:'desk',name:'Reception',color:'#F2F0
 paintList();
 var pv=V(0,0,0);
 function pin(el,x,y,z,m,top){pv.set(x,y,z).project(cam);var off=pv.z>1||Math.abs(pv.x)>1.25;m=m||-1e4;el.style.visibility=off?'hidden':'';el.style.transform='translate(-50%,-100%) translate('+Math.max(m,Math.min(W-m,(pv.x+1)/2*W)).toFixed(1)+'px,'+Math.min(H-6,Math.max(top||-1e4,(1-pv.y)/2*H)).toFixed(1)+'px)'}
+function zWall(p){return p===boss?ceo.z0+.12:zL+.2}
+function beside(el,p){pv.set(p.g.position.x+.34,p.sit?1.2:1.52,p.g.position.z).project(cam);el.style.visibility=pv.z>1?'hidden':'';el.style.transform='translate('+Math.min(W-2*sayW,(pv.x+1)/2*W).toFixed(1)+'px,'+((1-pv.y)/2*H-sayH/2).toFixed(1)+'px)'}
 function setHover(id){if(id===hover)return;hover=id;canvas.style.cursor=id?'pointer':'default';if(!glow)return;glow.visible=!!id&&mode==='overview';if(id){var r=byId(id),w=!r||r.ceo?CW:RW;glow.scale.set(w-.1,1.5,RD-.1);glow.position.set(r?r.cx:0,.78,(r?r.z0:zL)+RD/2)}}
 function say(t,ms,by){sayEl.hidden=!t;sayEl.textContent=t||'';sayT=time+(ms||6000)/1e3;sayW=t?sayEl.offsetWidth/2+8:0;sayH=t?sayEl.offsetHeight+6:0;sayBy=by||(inRoom?me:host)}
 
@@ -485,14 +497,16 @@ function tick(dt,noDraw){
   if(tween){tween.t+=dt/tween.d;var k=Math.min(1,tween.t);k=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;cp.lerpVectors(tween.p0,tween.p,k);cl.lerpVectors(tween.l0,tween.l,k);cf=tween.f0+(tween.f-tween.f0)*k;if(tween.t>=1){var c=tween.cb;tween=null;if(c)c()}}
   else if(mode==='walkin'||mode==='follow')follow(dt);
   cam.position.copy(cp);
-  shift+=((mode==='desk'||eye&&mode==='tween'&&!inRoom?(W>900?-44:0):mode==='overview'||mode==='tween'&&!inRoom?shiftTo:0)-shift)*Math.min(1,REDUCED?1:dt*9);
-  cam.fov=cf;var up=mode==='overview'||mode==='tween'&&!eye?foot/2:inRoom&&W<=700?H*.09:0;if(Math.abs(shift)>.5||up)cam.setViewOffset(W,H,-shift,up,W,H);else cam.clearViewOffset();cam.updateProjectionMatrix();
+  shift+=((mode==='desk'||eye&&mode==='tween'&&!inRoom?deskAt:mode==='overview'||mode==='tween'&&!inRoom?shiftTo:0)-shift)*Math.min(1,REDUCED?1:dt*9);
+  cam.fov=cf;var up=mode==='overview'||mode==='tween'&&!eye?foot/2:inRoom&&W<=700?H*.09:W<=700&&(mode==='desk'||mode==='tween'&&eye)&&!inRoom?H*.08:0;if(Math.abs(shift)>.5||up)cam.setViewOffset(W,H,-shift,up,W,H);else cam.clearViewOffset();cam.updateProjectionMatrix();
   cam.lookAt(cl);cam.updateMatrixWorld();if(mode==='follow'||mode==='walkin'||mode==='gate'||tween)moving=time+.05;sky.position.copy(cam.position);
   if(glow.visible&&mode!=='overview')glow.visible=false;
   stage.classList.toggle('over',mode==='overview');stage.classList.toggle('inroom',mode==='room');if(mode!=='desk'&&!ask.hidden)ask.hidden=true;stage.classList.toggle('atdesk',mode==='desk');
   if(mode==='room')hots.forEach(function(q){pin(q.el,q.x,q.y,q.z,q.w,30);});
   if(mode==='overview'){rooms.forEach(function(r){pin(tags[r.id],r.cx,1.75,r.z0+.1)});pin(tags.desk,-1.35,1.75,zL+.1)}
-  if(!sayEl.hidden){var by=sayBy||me;pin(sayEl,by.g.position.x,by.sit?1.5:1.98,by.g.position.z,sayW,sayH);if(time>sayT)sayEl.hidden=true}
+  if(!sayEl.hidden){var by=sayBy||me;var still=(by===boss&&mode==='room')||(by===host&&mode==='desk');
+    /* someone at a desk speaks beside the head, or on a narrow screen above the wall signs, so that those stay readable */
+    if(still&&W>700)beside(sayEl,by);else pin(sayEl,by.g.position.x,still?(by===boss?2.52:2.62):by.sit?1.5:1.98,still?zWall(by):by.g.position.z,sayW,sayH);if(time>sayT)sayEl.hidden=true}
   if(!noDraw)draw()}
 var gaps=[],was=0,fixed=false,stats={g:[],r:[]};
 function loop(now){if(!running)return;raf=requestAnimationFrame(loop);var gap=now-last,rest=!!held;
@@ -523,7 +537,7 @@ function resize(){
   var n=W/H<1.9?2:3;tall=W/H<1.15;
   if(n!==per){per=n;var was=inRoom||(pending&&pending.id),cb=pending?pending.cb:inRoom&&tween?tween.cb:null,m=mode,early=!!introDone;leaveRoom();build();frameAll();
     if(was){pending=null;tween=null;toRoom(was,cb,false)}else if(early){pose('desk');atDesk(0);finishIntro()}else if(m==='desk'){pose('desk');atDesk(0)}else if(me.at){pose(me.at);tween=null;setEye(false);mode='overview'}}
-  foot=W<=700&&list?Math.round(H*.5):0;frameAll();if(inRoom){var rc=roomCam(byId(inRoom));if(mode==='room'){cp.copy(rc.p);cl.copy(rc.l);cf=rc.f}else if(tween){tween.p=rc.p;tween.l=rc.l;tween.f=rc.f}}
+  foot=W<=700&&list?Math.round(H*.5):0;deskShift();frameAll();if(inRoom){var rc=roomCam(byId(inRoom));if(mode==='room'){cp.copy(rc.p);cl.copy(rc.l);cf=rc.f}else if(tween){tween.p=rc.p;tween.l=rc.l;tween.f=rc.f}}
   else if(mode==='desk'){var dc=deskCam();cp.copy(dc.p);cl.copy(dc.l);cf=dc.f}
   if(mode==='overview'){cf=FOV;cp.copy(over.p);cl.copy(over.l)}
   if(!running)tick(0)}
