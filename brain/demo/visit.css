@@ -1,7 +1,7 @@
 /* The public visit at /office: the welcome, hints, project pages and contact box. The rest is in ../brain.css and ../office.css */
 .visit .bn .cta{background:#B9F12F;border-color:#B9F12F;color:#0B3048}.visit .bn .cta:hover{background:#D2FF62}
 .visit .ask3{width:380px}.visit .ask3 h2{font-size:21px;margin:0 0 6px;text-wrap:balance}
-.visit .does{margin:0 0 12px;font:400 15px/1.45 var(--body);color:#D9DEDC}
+.visit .does{margin:0 0 12px;font:400 15px/1.45 var(--body);color:#D9DEDC;text-wrap:pretty}
 .visit .ask3 .go{width:100%;flex:none;flex-direction:column;gap:3px;min-height:56px;background:#B9F12F;color:#0B3048}.visit .ask3 .go:hover{background:#D2FF62}.visit .ask3 .go small{font:500 13px/1.2 var(--body)}
 .visit .ask3 .alt{width:100%;min-height:46px;margin-top:8px;background:transparent;color:#F2F0E9;border-color:#5C7F93}.visit .ask3 .alt:hover{background:#14425F;border-color:#B9F12F}
 .visit .office.in #fd,.visit .office.in #th{display:none}
@@ -19,6 +19,9 @@
 .doc .kind{margin:0 0 4px;color:var(--muted)}.doc h2{margin:0 0 18px;font:600 34px/1.12 var(--display);text-wrap:balance}
 .doc h3{margin:0 0 6px;font:600 19px/1.3 var(--display)}.doc section{margin:0 0 22px}.doc section p{margin:0;max-width:65ch}.doc ul{margin:0;padding-left:20px}.doc li{margin:0 0 5px}
 .doc dl{display:flex;flex-wrap:wrap;gap:14px 40px;margin:0 0 26px;padding:16px 0;border:solid var(--line);border-width:1px 0}.doc dl div{flex:1 1 150px}.doc dt{font:600 28px/1.1 var(--display)}.doc dd{margin:4px 0 0;color:var(--muted);font-size:15px;line-height:1.35}
+.doc .lead{margin:0 0 24px;font-size:21px;line-height:1.42}.doc .lead p{margin:0 0 10px;max-width:46ch;text-wrap:pretty}
+.doc .build{padding:0;list-style:none}.doc .build li{padding:9px 0;margin:0;border-top:1px solid var(--line)}.doc .build b{font-weight:700}
+.doc .work{display:grid;grid-template-columns:1fr 1fr;gap:10px}.doc .work button{padding:13px 16px;border:1px solid var(--line);border-left:5px solid var(--c);border-radius:8px;background:#fff;color:var(--fg);text-align:left;font:400 16px/1.4 var(--body)}.doc .work button:hover,.doc .work button:focus-visible{border-color:var(--fg)}.doc .work b{display:block;margin:0 0 2px;font:600 17px/1.3 var(--display)}
 .doc .cols{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}.doc .cols section:only-child{grid-column:1/-1}
 .doc figure{margin:0 0 22px}.doc img,.doc video{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line);background:#fff}.doc video{aspect-ratio:16/9;background:#0B3048}.doc figcaption{margin-top:6px;color:var(--muted);font-size:14px;line-height:1.4}
 .doc .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 20px;align-items:start}.doc .shots img{max-height:330px;object-fit:cover;object-position:top}
@@ -31,18 +34,22 @@
 .box{width:min(480px,100%);padding:28px;border-radius:14px;background:var(--bg);font:400 17px/1.5 var(--body)}.box h2{margin:0 0 10px;font:600 26px/1.18 var(--display);text-wrap:balance}.box p{margin:0 0 18px}.box .full{width:100%}
 .box .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 16px}.box .two .btn{min-height:46px;padding:0 10px;text-align:center}.box .sm{margin:0 0 10px;color:var(--muted);font-size:14.5px}
 .lk2{min-height:44px;padding:0;border:0;background:none;color:var(--fg);font:600 16px/1 var(--body);text-decoration:underline;text-underline-offset:4px}
+@media (min-width:701px) and (max-width:1120px) and (min-height:600px){.visit .ask3{top:auto;bottom:14px}} /* below the visitor's face */
 @media (max-width:700px){
   .visit .ask3{width:auto}.visit .ask3 h2{font-size:18px}.visit p.does{font-size:15px;margin-bottom:10px}.visit p.does span{display:none}.visit .rcard{width:auto}.visit #fd,.visit #th{display:none}.visit .ask3 .opts button{min-height:50px}
   .tip{top:8px;font-size:14px}
-  .doc{inset:6px 4px 0;border-width:5px}.doc .in{padding:18px 16px 22px;font-size:16px}.doc h2{font-size:27px}.doc .cols{grid-template-columns:1fr}.doc dt{font-size:23px}.doc>header{padding-left:12px}.doc .end{padding-left:14px;padding-right:12px}
+  .doc{inset:6px 4px 0;border-width:5px}.doc .in{padding:18px 16px 22px;font-size:16px}.doc h2{font-size:27px}.doc .cols,.doc .work{grid-template-columns:1fr}.doc .lead{font-size:18px}.doc dt{font-size:23px}.doc>header{padding-left:12px}.doc .end{padding-left:14px;padding-right:12px}
   .box{padding:22px 18px}.box .two{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){.pane{animation:none}}
 /* the front door */
 .door{min-height:100dvh;display:grid;grid-template-columns:1fr 460px;background:#F2F0E9;color:#0B3048}
-.door .view{background:#0B3048 url(/assets/office-door.jpg?v=2) 50% 50%/cover;padding:22px 26px}.door .brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;border-radius:8px;background:#0B3048;color:#F2F0E9;font:600 18px/1.1 var(--display);text-decoration:none}.door .dot{width:10px;height:10px;border-radius:50%;background:#B9F12F}
+.door .view{background:#0B3048 url(/assets/office-door.jpg?v=3) 50% 50%/cover;padding:22px 26px}.door .brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;border-radius:8px;background:#0B3048;color:#F2F0E9;font:600 18px/1.1 var(--display);text-decoration:none}.door .dot{width:10px;height:10px;border-radius:50%;background:#B9F12F}
 .entry{align-self:center;padding:32px 44px;font:400 17px/1.5 var(--body)}.entry h1{margin:0 0 12px;font:600 38px/1.08 var(--display);letter-spacing:-.015em;text-wrap:balance}.entry p{margin:0 0 22px}
 .entry label{display:block;margin:0 0 6px;font:600 15px/1.2 var(--body)}.entry input{width:100%;min-height:50px;margin:0 0 16px;padding:0 14px;border:1px solid #5B7482;border-radius:8px;background:#fff;color:#0B3048;font:500 17px/1 var(--body)}.entry input:focus{outline:3px solid #B9F12F;outline-offset:0;border-color:#0B3048}
 .entry .er{margin:0 0 12px;color:#A3202F;font-weight:600;font-size:15px}.entry .er:empty{display:none}.entry .full{width:100%;min-height:52px;background:#0B3048;color:#F2F0E9}.entry .full:hover{background:#1A4A66}
+.entry .looks{display:flex;gap:12px;margin:0 0 20px;padding:0;border:0}.entry .looks legend{margin:0 0 8px;padding:0;font:600 15px/1.2 var(--body)}
+.entry .looks label{position:relative;margin:0;cursor:pointer}.entry .looks input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;opacity:0;cursor:pointer}
+.entry .looks img{display:block;width:72px;height:72px;border-radius:12px;background:#C9DDE4;box-shadow:0 0 0 1px #5B7482}.entry .looks label:hover img{box-shadow:0 0 0 2px #0B3048}.entry .looks input:checked+img{box-shadow:0 0 0 3px #F2F0E9,0 0 0 6px #0B3048}.entry .looks input:focus-visible+img{outline:3px solid #B9F12F;outline-offset:6px}
 .entry .sm{margin:-8px 0 16px;font-size:15px}.entry a{color:inherit;text-underline-offset:3px}
-@media (max-width:860px){.door{grid-template-columns:1fr;grid-template-rows:minmax(190px,36dvh) auto}.door .view{padding:14px}.entry{align-self:start;width:min(520px,100%);margin:0 auto;padding:24px 20px 32px}.entry h1{font-size:30px}.entry p{margin-bottom:18px}}
+@media (max-width:860px){.door{grid-template-columns:1fr;grid-template-rows:minmax(130px,26dvh) auto}.door .view{padding:14px}.entry{align-self:start;width:min(520px,100%);margin:0 auto;padding:24px 20px 32px}.entry h1{font-size:30px}.entry p{margin-bottom:14px}.entry .looks{margin-bottom:16px}}
