@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /tarot/
+Disallow: /personal/
 
 Sitemap: https://murtazamustafa.vercel.app/sitemap.xml
