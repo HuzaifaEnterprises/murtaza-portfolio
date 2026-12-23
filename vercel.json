@@ -311,7 +311,17 @@
     { "source": "/unstuck-engine", "destination": "/clients/unstuck-engine" },
     { "source": "/unstuck-engine/:path*", "destination": "/clients/unstuck-engine/:path*" },
     { "source": "/yaseen-studio", "destination": "/clients/yaseen-studio" },
-    { "source": "/yaseen-studio/:path*", "destination": "/clients/yaseen-studio/:path*" }
+    { "source": "/yaseen-studio/:path*", "destination": "/clients/yaseen-studio/:path*" },
+    { "source": "/about", "destination": "/website/about" },
+    { "source": "/about/:path*", "destination": "/website/about/:path*" },
+    { "source": "/case-studies", "destination": "/website/case-studies" },
+    { "source": "/case-studies/:path*", "destination": "/website/case-studies/:path*" },
+    { "source": "/contact", "destination": "/website/contact" },
+    { "source": "/contact/:path*", "destination": "/website/contact/:path*" },
+    { "source": "/free-process-review", "destination": "/website/free-process-review" },
+    { "source": "/free-process-review/:path*", "destination": "/website/free-process-review/:path*" },
+    { "source": "/murtaza-can-do", "destination": "/website/murtaza-can-do" },
+    { "source": "/murtaza-can-do/:path*", "destination": "/website/murtaza-can-do/:path*" }
   ],
   "redirects": [
     { "source": "/tasks", "destination": "/FMMM", "permanent": false },
