@@ -1,6 +1,6 @@
-/* The public office at /office: a visit to Murtaza AI Automation. No database behind it.
-   The visitor login is the front door only: everything inside is public work, so it protects nothing. The owner hands it out.
-   The receptionist asks what brings you in, walks you to a room, and the room shows real, public work (work.js).
+/* The public office at /office: a visit to Murtaza AI Automation. It reads no database. The only thing it saves is the visitor's name (sign).
+   Visitors only enter their name at the front door. Everything inside is public work, so there is nothing to protect.
+   The receptionist greets you by name, asks what brings you in, walks you to a room, and the room shows real, public work (work.js).
    Uses the same 3D world as the private office (../scene.js). */
 (function(){
 var O=window.OFFICE,ROOMS=window.BRAIN_ROOMS,root=document.getElementById('root'),scene,cur=null,tour=-1,desk=null;
@@ -10,6 +10,10 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){retur
 function $(s,e){return (e||root).querySelector(s)}
 function room(id){return ROOMS.filter(function(r){return r.id===id})[0]}
 function out(h){return ' href="'+esc(h)+'" target="_blank" rel="noopener"'} /* links open beside the office, so the visit is not lost */
+/* the visitor's name, for the greetings and for the owner's visitor book */
+var KEY='office-visitor',MAX=30,who='';
+function tidy(s){return String(s||'').replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2066-\u2069<>]/g,' ').replace(/\s+/g,' ').trim().slice(0,MAX).trim()}
+try{who=tidy(sessionStorage.getItem(KEY))}catch(e){}
 var phase=(function(h){return h>=5&&h<9?'dawn':h>=9&&h<17?'day':h>=17&&h<20?'dusk':'night'})(new Date().getHours());
 function isNight(){return phase==='night'||phase==='dusk'}
 
@@ -44,14 +48,14 @@ function shell(){
   $('#th').onclick=function(){phase=isNight()?'day':'night';this.innerHTML=isNight()?SUN:MOON;if(scene)scene.setPhase(phase)};
   $('#bk').onclick=contact;$('#fd').onclick=function(){frontDesk()};
   root.querySelectorAll('.rb').forEach(function(b){b.onclick=function(){tour=-1;go(b.dataset.r,true)}});
-  scene=window.BrainScene&&BrainScene($('.stage'),ROOMS,{reduced:REDUCED,phase:phase,demo:true,draw:BOARDS,data:boardData,desk:reception,greet:O.greet,onHot:hot,onPick:function(id){tour=-1;go(id)}});
+  scene=window.BrainScene&&BrainScene($('.stage'),ROOMS,{reduced:REDUCED,phase:phase,demo:true,draw:BOARDS,data:boardData,desk:reception,greet:O.greet.replace('{name}',function(){return who}),onHot:hot,onPick:function(id){tour=-1;go(id)}});
   if(!scene){root.querySelector('.office').classList.add('flat');$('#fd').hidden=true;return}
   window.brainScene=scene;$('#sk').onclick=function(){scene.skip()};
   scene.start();
   /* a link such as /office#huzaifa opens that room directly */
   var id=location.hash.slice(1);
   if(room(id)){scene.intro(function(){});go(id,true)}
-  else scene.intro(function(){scene.say('Welcome! How can I help?',5000)})}
+  else scene.intro(function(){scene.say('Hi '+who+', how can I help?',5000)})}
 
 /* the receptionist. The scene shows and hides this panel; we fill it */
 function reception(el){
@@ -59,7 +63,7 @@ function reception(el){
   el.classList.add('greet');
   /* three choices. The list of needs opens on the second one */
   function first(){
-    el.innerHTML='<h2>Welcome to '+esc(O.company)+'</h2><p class="does">'+esc(O.does[0])+' <span>'+esc(O.does[1])+'</span></p><button class="btn go" data-tour>Show me the best work<small>A guided walk through '+O.tour.length+' rooms</small></button><button class="btn alt" data-needs>I need help with something</button><button class="btn alt" data-all>Look around on my own</button>';
+    el.innerHTML='<h2>Welcome, '+esc(who)+'</h2><p class="does">'+esc(O.does[0])+' <span>'+esc(O.does[1])+'</span></p><button class="btn go" data-tour>Show me the best work<small>A guided walk through '+O.tour.length+' rooms</small></button><button class="btn alt" data-needs>I need help with something</button><button class="btn alt" data-all>Look around on my own</button>';
     $('[data-tour]',el).onclick=function(){tour=0;go(O.tour[0])};$('[data-needs]',el).onclick=function(){needs();$('.opts button',el).focus({preventScroll:true})};$('[data-all]',el).onclick=overview}
   function needs(){
     el.innerHTML='<h2>What brings you in?</h2><div class="opts does">'+O.needs.map(function(n){return '<button data-r="'+n[1]+'" style="--c:'+room(n[1]).color+'"><i></i><span>'+esc(n[0])+'</span></button>'}).join('')+'</div><button class="all3">Back</button>';
@@ -126,15 +130,14 @@ document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;if(do
 addEventListener('hashchange',function(){var id=location.hash.slice(1);if(room(id)&&id!==cur){tour=-1;go(id,true)}});
 
 /* ---------- the front door ---------- */
-var KEY='office-demo';
-function inside(v){try{if(v===undefined)return sessionStorage.getItem(KEY)==='1';v?sessionStorage.setItem(KEY,'1'):sessionStorage.removeItem(KEY)}catch(e){}}
 function door(){
   document.body.classList.add('visit');
-  root.innerHTML='<div class="door"><div class="view"><a class="brand" href="/"><span class="dot"></span>'+esc(O.company)+'</a></div><form class="entry" id="lf"><h1>Come in and look around</h1><p>A 3D office you can walk through. Meet the receptionist, visit the rooms, and see the work inside each one.</p>'+
-    '<label for="un">Username</label><input id="un" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required><label for="pw">Password</label><input id="pw" name="password" type="password" autocomplete="current-password" required><p class="er" id="er" role="alert"></p><button class="btn spark full" id="lb">Open the door</button>'+
-    '<p class="sm">No login yet? <a'+out('/contact')+'>Ask Murtaza for one</a>.</p></form></div>';
-  $('#lf').onsubmit=function(e){e.preventDefault();var u=$('#un').value.trim().toLowerCase(),p=$('#pw').value.trim();
-    if(u!=='demo'||p!=='126'){$('#er').textContent='That username or password is not right. Check the details you were given.';$('#pw').select();return}
-    inside(true);shell()}}
-inside()?shell():door();
+  root.innerHTML='<div class="door"><div class="view"><a class="brand" href="/"><span class="dot"></span>'+esc(O.company)+'</a></div><form class="entry" id="lf" novalidate><h1>Come in and look around</h1><p>A 3D office you can walk through. Meet the receptionist, visit the rooms, and see the work inside each one.</p>'+
+    '<label for="vn">Your name</label><input id="vn" name="name" autocomplete="given-name" autocapitalize="words" spellcheck="false" maxlength="'+MAX+'" enterkeyhint="go" aria-describedby="nt er"><p class="sm" id="nt">Murtaza will see your name and when you visited.</p><p class="er" id="er" role="alert"></p><button class="btn spark full" id="lb">Open the door</button></form></div>';
+  var n=$('#vn');if(matchMedia('(hover:hover)').matches)n.focus({preventScroll:true});
+  $('#lf').onsubmit=function(e){e.preventDefault();var t=tidy(n.value);if(!t){$('#er').textContent='Please enter your name, so the receptionist can greet you.';n.focus();return}
+    who=t;try{sessionStorage.setItem(KEY,t)}catch(x){}sign(t);shell()}}
+/* one line in the visitor book: the name, the time and the room of the link, nothing else. This key can only add a line, never read one. If it fails, the door opens all the same */
+function sign(n){try{var r=location.hash.slice(1);fetch('https://qypzizczwdtrzwgirjns.supabase.co/rest/v1/rpc/office_visit',{method:'POST',keepalive:true,headers:{apikey:'sb_publishable_CvdCOw8OMt3FP9TPMSxAGA_eovSaV2q','Content-Type':'application/json'},body:JSON.stringify({p_name:n,p_room:room(r)?r:null})}).catch(function(){})}catch(e){}}
+who?shell():door();
 })();

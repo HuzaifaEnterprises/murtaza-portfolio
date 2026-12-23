@@ -629,7 +629,7 @@ pages.push({
   body: `
 ${pageHero('Case study', 'I built my own office: a 3D dashboard with a room for every project',
   'I run several projects at the same time. Instead of one more list, I built a place I can walk into. I named it Murtaza AI Automation. Each project has its own room, and the room shows what needs doing.',
-  btns(btn('Visit the office', OFFICE, true)) + '<p class="muted" style="margin-top:16px">Demo login: username <strong>demo</strong>, password <strong>126</strong></p>' + stats([
+  btns(btn('Visit the office', OFFICE, true)) + '<p class="muted" style="margin-top:16px">No login needed. Enter your name and walk in.</p>' + stats([
     ['12', 'rooms in the demo, each for a client, a project or a part of my day'],
     ['Same day', 'from the plan to the first live version'],
     ['3D', 'in the browser, with nothing to install'],
@@ -665,10 +665,10 @@ ${wide('Take a look inside', null, gallery([
 ], 'cols-2'), '<p class="muted">Screens of the office filled with sample data. The room names are real clients and projects. The staff, tasks, goals and playbooks inside are made up.</p>')}
 
 ${sec('Private by design', 'The demo has no way into my real office', `
-<p>My own office is behind a private login, and its data can only be read by my account. The demo is a separate copy with no database behind it. Its rooms show my public work instead of my tasks.</p>`)}
+<p>My own office is behind a private login, and its data can only be read by my account. The demo is a separate copy that can't read any of it. The only thing it saves is the name you enter at the door. Its rooms show my public work instead of my tasks.</p>`)}
 
 ${sec('See it yourself', null, `
-<p>Sign in with username <strong>demo</strong> and password <strong>126</strong>, then press "Show me the best work".</p>
+<p>Enter your name at the door, then press "Show me the best work".</p>
 ${btns(btn('Visit the office', OFFICE, true))}`)}
 
 ${cta('Is your work spread over too many places?', '', btns(review(true), call(false)))}

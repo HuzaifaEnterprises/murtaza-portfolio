@@ -10,7 +10,7 @@ function p(f,t){return [A+f+'.webp'+V,t]}
 window.OFFICE={
   company:'Murtaza AI Automation',
   /* what Murtaza says when a visitor walks into the CEO Office. Only what the site already says */
-  greet:'Hi, I\'m Murtaza. Welcome! I help small businesses run leaner with AI automation.',
+  greet:'Hi {name}, I\'m Murtaza. Welcome! I help small businesses run leaner with AI automation.',
   does:['Murtaza helps small businesses run leaner with operations and AI automation.','He finds where the money and hours leak, and builds the system that stops it.'],
   book:'/free-process-review#book',
   contact:[['Book a free 20-minute call','/free-process-review#book','You show one process. You keep a one-page map of where time and money leak.'],
