@@ -205,6 +205,7 @@ function setEye(v){eye=v;tops.visible=v;caps.visible=!v;doors.forEach(function(d
 /* ---- the whole world, laid out for this screen shape ---- */
 M.road=M.concrete.clone();M.road.userData={metre:true};M.road.name='road';
 function clearWorld(){if(!world)return;clearShell();S.remove(world);crowds=[];world.traverse(function(m){if(m.isMesh||m.isInstancedMesh){if(!m.userData.keep&&m.geometry!==sgeo)m.geometry.dispose();if(m.material.map&&m.userData.c)m.material.map.dispose()}});world=null}
+var furnished=null;
 function build(){
   clearWorld();world=new T.Group();tops=new T.Group();caps=new T.Group();S.add(world);world.add(tops);world.add(caps);
   B=new K.Batch();U=new K.Batch();C=new K.Batch();shades=[];hits=[];gate=[];doors=[];dyn=[];clocks=[];plants=[];chairsAt=[];sofas=[];
@@ -245,7 +246,7 @@ function build(){
   rooms.forEach(function(r){var w=r.ceo?CW:RW,hit=new T.Mesh(new T.BoxGeometry(w,1.7,RD),new T.MeshBasicMaterial({visible:false}));hit.position.set(r.cx,.85,r.z0+RD/2);hit.userData.id=r.id;world.add(hit);hits.push(hit)});
   var hl=new T.Mesh(new T.BoxGeometry(CW,1.7,RD),new T.MeshBasicMaterial({visible:false}));hl.position.set(0,.85,zL+RD/2);hl.userData.id='desk';world.add(hl);hits.push(hl);
   glow=new T.Mesh(new T.BoxGeometry(1,1,1),new T.MeshBasicMaterial({color:LIME,transparent:true,opacity:.16,depthWrite:false,toneMapped:false}));glow.visible=false;world.add(glow);
-  props();seatAll();lk='';light();setEye(eye);dirty++}
+  furnished=props();seatAll();lk='';light();setEye(eye);dirty++}
 var doorMesh,doorBar,gO=new T.Object3D();
 function moveDoors(dt){var turned=false,b=me.g.position,h=eye?2.2:CUT-.02;
   doors.forEach(function(d,i){var want=inRoom===d.id||Math.abs(b.x-d.x)<1.2&&Math.abs(b.z-d.z)<1.5?1:0;d.k+=(want-d.k)*Math.min(1,dt*6);var v=Math.round(d.k*200);if(v===d.was)return;d.was=v;turned=true;moving=time+.12;
@@ -289,11 +290,14 @@ function draw(){
   if(!k){held='';sharp(MOVE[quality]);cull();R.render(S,cam);return}
   if(k!==held){sharp(SMALL?2:1.75);keep();held=k}else if(mode==='overview')return;
   onTop()}
-function props(){[['chair',function(){return chairsAt}],['sofa',function(){return sofas}],['plant',function(){return plants}]].forEach(function(q){
-  (files[q[0]]=files[q[0]]||P.model(q[0]+'.glb')).then(function(g){P.plain(g.scene);if(dead||!world)return;var list=q[1]();if(!list.length)return;g.scene.updateMatrixWorld(true);
+/* how far everything is that the arrival needs: name: [weight, 0 to 1]. Only counted when the page shows a loading bar (opt.arrive) */
+var loads={me:[250,0],host:[330,0],moves:[300,0],chair:[190,0],sofa:[40,0],plant:[230,0],paint:[400,0],ready:[260,0]},told=0;
+function got(k,f){if(!opt.arrive||!loads[k])return;loads[k][1]=Math.max(loads[k][1],f);var a=0,b=0;for(var i in loads){a+=loads[i][0]*loads[i][1];b+=loads[i][0]}if(a/b>told){told=a/b;opt.arrive.progress(told)}}
+function props(){var all=Promise.all([['chair',function(){return chairsAt}],['sofa',function(){return sofas}],['plant',function(){return plants}]].map(function(q){
+  return (files[q[0]]=files[q[0]]||P.model(q[0]+'.glb',function(f){got(q[0],f)})).then(function(g){P.plain(g.scene);if(dead||!world)return;var list=q[1]();if(!list.length)return;g.scene.updateMatrixWorld(true);
     g.scene.traverse(function(n){if(!n.isMesh)return;var m=new T.InstancedMesh(n.geometry,n.material,list.length),o=new T.Object3D();if(n.material.alphaTest||n.material.transparent){n.material.transparent=false;n.material.alphaTest=.5;n.material.side=T.DoubleSide}if(/fabric_navy/.test(n.material.name))n.material.color.set('#28598F');if(/Mango/.test(n.material.name))n.material.color.set('#A8502E')
-      list.forEach(function(p,i){var pl=q[0]==='plant';o.position.set(p[0],.01,p[1]);o.rotation.y=pl?i*2.1:p[2];o.scale.setScalar(pl?p[2]:q[0]==='chair'?1.12:1);o.updateMatrix();m.setMatrixAt(i,o.matrix.clone().multiply(n.matrixWorld))});m.userData.keep=true;m.castShadow=m.receiveShadow=true;m.frustumCulled=false;crowd(m,1.8);world.add(m);shadows=true;dirty++})}).catch(function(e){console.warn('Model not loaded: '+q[0])})});
-  plants.forEach(function(p){shade(p[0],p[1],.6*p[2]/1.4,.6*p[2]/1.4)})}
+      list.forEach(function(p,i){var pl=q[0]==='plant';o.position.set(p[0],.01,p[1]);o.rotation.y=pl?i*2.1:p[2];o.scale.setScalar(pl?p[2]:q[0]==='chair'?1.12:1);o.updateMatrix();m.setMatrixAt(i,o.matrix.clone().multiply(n.matrixWorld))});m.userData.keep=true;m.castShadow=m.receiveShadow=true;m.frustumCulled=false;crowd(m,1.8);world.add(m);shadows=true;dirty++})}).catch(function(e){console.warn('Model not loaded: '+q[0])}).then(function(){got(q[0],1)})}));
+  plants.forEach(function(p){shade(p[0],p[1],.6*p[2]/1.4,.6*p[2]/1.4)});return all}
 /* ---- who works here ---- */
 var CAST={crochet:'crochet:f',bbb:'bbb:f',tiktok:'tiktok:m',huzaifa:'huzaifa:m',tarot:'tarot:f',chiro:'chiro:f',linkedin:'linkedin:f',library:'library:m',tarletta:'extra1:f',trent:'library:m',gta:'tiktok:m',lounge:'extra2:m'},
   /* in the private office you are the CEO. In the public visit you are a client, and the CEO sits in his own office */
@@ -310,6 +314,7 @@ var filling=false;function fill(){ /* the rest, one at a time, while you look at
 var spot=null;function blob(p,w){if(!spot){var c=document.createElement('canvas');c.width=c.height=64;var g=c.getContext('2d'),q=g.createRadialGradient(32,32,2,32,32,31);q.addColorStop(0,'rgba(11,10,8,.62)');q.addColorStop(.5,'rgba(11,10,8,.34)');q.addColorStop(1,'rgba(11,10,8,0)');g.fillStyle=q;g.fillRect(0,0,64,64);
     spot=new T.MeshBasicMaterial({map:new T.CanvasTexture(c),transparent:true,depthWrite:false})}
   var m=new T.Mesh(new T.PlaneGeometry(w,w),spot);m.rotation.x=-Math.PI/2;m.position.set(0,.034,.04);p.g.add(m)}
+me.onload=function(f){got('me',f)};host.onload=function(f){got('host',f)};
 host.onready=function(p){dirty++;blob(p,.8)};
 me.onready=function(){dirty++;blob(me,.8);if(opt.demo)return; /* the phone in your hand */
   var h=me.b.R_Hand,p=new T.Group(),a=new T.Mesh(new T.RoundedBoxGeometry(7.4,15,.9,2,.4),K.mat({color:'#101214',roughness:.2,metalness:.5})),s=new T.Mesh(new T.PlaneGeometry(6.7,14),new T.MeshBasicMaterial({color:'#BFE6FF',toneMapped:false}));s.position.z=.48;p.add(a);p.add(s);p.position.set(10.5,-3.2,-1);p.rotation.set(.1,1.45,1.5);h.add(p);me.phone=p};
@@ -430,10 +435,17 @@ function atDesk(dur){mode='desk';me.at='desk';focus.set(-.2,0,zL+2.8);setEye(tru
 function skip(){
   if(introDone){pose('desk');cut();atDesk(0);finishIntro()}
   else if(pending){var p=pending;pending=null;me.path=[];tween=null;cut();toRoom(p.id,p.cb,true)}}
+function gateCam(){var gz=world.userData.gz;focus.set(0,0,gz);cp.set(tall?.9:1.6,1.75,gz+(tall?5.6:4.7));cl.set(tall?0:-.1,tall?1.55:1.5,gz-3);cf=tall?58:46}
+function atGate(){me.at=null;me.path=[];P.place(me,.15,world.userData.gz+1.5,Math.PI);P.play(me,'idle',0);setEye(true);gateCam();mode='gate';intro.t0=null}
+/* with opt.arrive the arrival waits until everything it needs is there, always plays to the end, and cannot be clicked away.
+   go = everything is ready. late = loading failed or stands still: then straight to the receptionist */
+var go=false;
+function endWait(late){if(go||dead)return;go=true;opt.arrive.done(warm);if(!introDone)return;if(late||opt.reduced||me.failed||!me.ready){skip();return}intro.n=0;intro.play=0}
 function intro(cb){
-  introDone=cb;intro.r0=performance.now();intro.n=0;if(opt.reduced){pose('desk');atDesk(0);finishIntro();return}
-  stage.classList.add('intro');var gz=world.userData.gz;me.at=null;P.place(me,.15,gz+1.5,Math.PI);P.play(me,'idle',0);focus.set(0,0,gz);setEye(true);
-  cp.set(tall?.9:1.6,1.75,gz+(tall?5.6:4.7));cl.set(tall?0:-.1,tall?1.55:1.5,gz-3);cf=tall?58:46;mode='gate';intro.t0=null}
+  introDone=cb;intro.r0=performance.now();intro.n=0;intro.play=0;
+  if(opt.arrive){stage.classList.add('intro');atGate();return}
+  if(opt.reduced){pose('desk');atDesk(0);finishIntro();return}
+  stage.classList.add('intro');atGate()}
 function visit(id,cb){
   if(id==='desk'){desk();return}var was=mode;if(inRoom)leaveRoom();if(REDUCED||me.at===id){pose(id);cut();toRoom(id,cb,true);return}
   pending={id:id,cb:cb};var pts=route(id);if(was==='desk'){P.play(host,'point',.3);host.act=time+3;host.talkT=time+1.2;say('Right this way. '+byId(id).name+'.',2600,host)}else cut();
@@ -449,7 +461,7 @@ function tail(pts,d){var l=pts.slice(),i=l.length-1,left=[l[i]];for(;i>0;i--){va
 function follow(dt){follow.t+=dt;var c=behind(2.35),a=1-Math.exp(-dt*5);cp.lerp(V(c.x,1.76,c.z),a);var h=me.g.rotation.y;cl.lerp(V(me.g.position.x+Math.sin(h)*.9,1.36,me.g.position.z+Math.cos(h)*.9),a);focus.copy(me.g.position);
   if(mode==='follow'&&follow.t>5.2)skip()}
 function enter(id,cb){if(id==='desk'){desk();return}if(introDone){introDone=null;finishIntro()}pending=null;me.path=[];if(inRoom)leaveRoom();cut();toRoom(id,cb,true)}
-function desk(){if(introDone){skip();return}pending=null;tween=null;if(inRoom)leaveRoom();cut();pose('desk');atDesk(0)}
+function desk(){if(introDone){if(!opt.arrive)skip();return}pending=null;tween=null;if(inRoom)leaveRoom();cut();pose('desk');atDesk(0)}
 function computer(cb){if(inRoom)toScreen(byId(inRoom),cb)}
 
 /* ---- labels, speech and the receptionist's question are HTML so they stay sharp and tappable ---- */
@@ -479,9 +491,10 @@ function say(t,ms,by){sayEl.hidden=!t;sayEl.textContent=t||'';sayT=time+(ms||600
 /* ---- every frame ---- */
 function tick(dt,noDraw){
   if(dead)return;time+=dt;
-  if(mode==='gate'&&warm&&(core||performance.now()-intro.r0>2600)){if(intro.t0==null)intro.t0=time;gateT=Math.min(1,Math.max(gateT,(time-intro.t0-.15)/.9));
-    intro.n++;if(gateT>=1&&(REDUCED||intro.n<9)){skip();return} /* too slow to walk: straight to the receptionist */
-    if(gateT>=.6&&!REDUCED&&intro.n>=9){var gz=world.userData.gz;mode='walkin';trail=[V(cp.x,0,cp.z),me.g.position.clone()];walkTo([V(0,0,gz-1.7)],2,function(){ /* from the gate straight to the front door */
+  var full=!!opt.arrive;
+  if(mode==='gate'&&(full?go:warm&&(core||performance.now()-intro.r0>2600))){if(intro.t0==null)intro.t0=time;gateT=Math.min(1,Math.max(gateT,full?(time-intro.t0-.4)/1.5:(time-intro.t0-.15)/.9));
+    intro.n++;if(gateT>=1&&(full?intro.n<8:REDUCED||intro.n<9)){skip();return} /* too slow to walk: straight to the receptionist */
+    if(full?gateT>=1:gateT>=.6&&!REDUCED&&intro.n>=9){var gz=world.userData.gz;mode='walkin';trail=[V(cp.x,0,cp.z),me.g.position.clone()];walkTo([V(0,0,gz-1.7)],2,function(){ /* from the gate straight to the front door */
       jump(V(0,0,front+.5),V(0,0,front+2.8));walkTo([V(.1,0,front-1.1),V(.62,0,zL+3.0)],2,function(){pose('desk');P.play(me,'idle',.3);atDesk(.8);finishIntro()})})}}
   if(mode==='walkin'&&gateT<1)gateT=Math.min(1,gateT+dt*.6);
   var e=gateT*gateT*(3-2*gateT);gate.forEach(function(d){d.g.rotation.y=d.s*e*1.62});
@@ -511,8 +524,8 @@ function tick(dt,noDraw){
 var gaps=[],was=0,fixed=false,stats={g:[],r:[]};
 function loop(now){if(!running)return;raf=requestAnimationFrame(loop);var gap=now-last,rest=!!held;
   if(rest&&gap<(SOFT?90:quality>1?48:31))return; /* standing still needs fewer pictures */
-  last=now;var c=performance.now();tick(Math.min(introDone?.3:.1,gap/1e3),!warm);
-  if(introDone&&c-intro.r0>(warm?8500:4500))skip(); /* never keep anyone waiting at the gate */
+  last=now;var c=performance.now();tick(Math.min(introDone?.3:.1,gap/1e3),!warm||opt.arrive&&!go);
+  if(introDone&&(opt.arrive?go&&(intro.play+=Math.min(gap,1e3))>16e3:c-intro.r0>(warm?8500:4500)))skip(); /* never keep anyone waiting at the gate */
   if(rest&&held)stats.r.push(performance.now()-c);else if(!rest&&core&&warm&&gap<2000){stats.g.push(gap);if(!fixed&&!SOFT)pace(gap)}
   if(meter)meter()}
 /* keep walking smooth. When the usual frame is slower than 42 a second, draw a step less sharp, and remember it for next time.
@@ -536,18 +549,19 @@ function resize(){
   pr=0;held='';sharp(MOVE[quality]);cam.aspect=W/H;cam.updateProjectionMatrix();
   var n=W/H<1.9?2:3;tall=W/H<1.15;
   if(n!==per){per=n;var was=inRoom||(pending&&pending.id),cb=pending?pending.cb:inRoom&&tween?tween.cb:null,m=mode,early=!!introDone;leaveRoom();build();frameAll();
-    if(was){pending=null;tween=null;toRoom(was,cb,false)}else if(early){pose('desk');atDesk(0);finishIntro()}else if(m==='desk'){pose('desk');atDesk(0)}else if(me.at){pose(me.at);tween=null;setEye(false);mode='overview'}}
+    if(was){pending=null;tween=null;toRoom(was,cb,false)}else if(early&&opt.arrive&&mode==='gate')atGate();else if(early){pose('desk');atDesk(0);finishIntro()}else if(m==='desk'){pose('desk');atDesk(0)}else if(me.at){pose(me.at);tween=null;setEye(false);mode='overview'}}
   foot=W<=700&&list?Math.round(H*.5):0;deskShift();frameAll();if(inRoom){var rc=roomCam(byId(inRoom));if(mode==='room'){cp.copy(rc.p);cl.copy(rc.l);cf=rc.f}else if(tween){tween.p=rc.p;tween.l=rc.l;tween.f=rc.f}}
   else if(mode==='desk'){var dc=deskCam();cp.copy(dc.p);cl.copy(dc.l);cf=dc.f}
+  else if(mode==='gate')gateCam();
   if(mode==='overview'){cf=FOV;cp.copy(over.p);cl.copy(over.l)}
-  if(!running)tick(0)}
+  if(!running)tick(0,opt.arrive&&!go)}
 var ray=new T.Raycaster(),v2=new T.Vector2();
 function pick(e){var b=canvas.getBoundingClientRect();v2.set((e.clientX-b.left)/b.width*2-1,1-(e.clientY-b.top)/b.height*2);ray.setFromCamera(v2,cam);var h=ray.intersectObjects(hits)[0];return h?h.object.userData.id:null}
 function pickHot(e){pick(e);var h=ray.intersectObjects(hots.map(function(q){return q.m}))[0];return h?h.object.userData.hot:null}
 canvas.addEventListener('pointermove',function(e){if(e.pointerType==='touch')return;if(mode==='room'){var k=pickHot(e);canvas.style.cursor=k?'pointer':'default';hots.forEach(function(q){q.el.classList.toggle('on',q.k===k)});return}
   setHover(mode==='overview'?pick(e):null)});
 canvas.addEventListener('pointerleave',function(){setHover(null)});
-canvas.addEventListener('click',function(e){if(introDone||pending){skip();return}if(mode==='room'){var k=pickHot(e);if(k)openHot(k);return}
+canvas.addEventListener('click',function(e){if(introDone||pending){if(!opt.arrive)skip();return}if(mode==='room'){var k=pickHot(e);if(k)openHot(k);return}
   if(mode!=='overview')return;var id=pick(e);if(id==='desk')desk();else if(id)opt.onPick(id)});
 var ro=new ResizeObserver(resize);
 function vis(){if(document.hidden)stop();else if(!paused)start()}
@@ -556,19 +570,29 @@ buildSky();light();
 /* a short wait at the gate while the first people are fetched */
 var core=false,load=document.createElement('div');load.className='load3';load.innerHTML='<b>Opening the office</b><i></i>';
 /* a photo of the gate stands in until the graphics chip has prepared everything. That happens in the background, so buttons keep working */
-var veil=document.createElement('div');veil.className='veil3'+(phase==='night'||phase==='dusk'?' dark':'');veil.appendChild(load);canvas.after(veil);
+var veil=document.createElement('div');veil.className='veil3'+(phase==='night'||phase==='dusk'?' dark':'');veil.appendChild(load);if(!opt.arrive)canvas.after(veil); /* with opt.arrive the page has its own picture and loading bar */
 var warm=false;function prepare(o){return R.compileAsync(o,cam,S).catch(function(){})}
 K.painted.then(function(){dirty++});
 resize();ro.observe(stage);
-prepare(S).then(function(){warm=true;opened=performance.now();if(dead)return;veil.classList.add('off');setTimeout(function(){veil.remove()},500);if(!running)tick(0)});
+var painted=prepare(S).then(function(){warm=true;got('paint',1);opened=performance.now();if(dead)return;veil.classList.add('off');setTimeout(function(){veil.remove()},500);if(opt.arrive&&go)opt.arrive.done(true);if(!running)tick(0,opt.arrive&&!go)});
 var ready=Promise.all([me.done,host.done]).then(function(){return prepare(folk)}).then(function(){core=true;dirty++;if(dead)return;hire()});
+if(opt.arrive)(function(){
+  P.moves().then(function(){got('moves',1)}).catch(function(){});me.done.then(function(){got('me',1)});host.done.then(function(){got('host',1)});
+  /* all there: draw the lobby and the gate once behind the picture, so that the walk does not stop to fetch them */
+  Promise.all([painted,ready,furnished]).then(function(){return prepare(S)}).then(function(){
+    if(dead||go)return;if(introDone&&!opt.reduced){pose('desk');atDesk(0);tick(0);atGate();tick(0)}got('ready',1);setTimeout(function(){endWait(false)},300)});
+  /* nothing new for 12 seconds, or 40 seconds in all: do not wait any longer. Time in a hidden tab does not count */
+  var seen=-1,idle=0,all=0,t=setInterval(function(){if(go||dead){clearInterval(t);return}if(document.hidden)return;all+=.5;idle=told>seen?0:idle+.5;seen=told;if(idle>=12||all>=40)endWait(true)},500)})();
 return {start:start,stop:stop,tick:tick,intro:intro,skip:skip,visit:visit,enter:enter,desk:desk,ready:ready,
   isBusy:function(){return !!(introDone||pending||tween)},
   pause:function(){paused=true;stop()},
   leave:function(){paused=false;start();toOverview(.6)}, /* back to the overview */
   computer:computer,
   back:function(cb){paused=false;start();var c=roomCam(byId(inRoom));fly(c.p,c.l,.45,function(){mode='room';if(cb)cb()},c.f)}, /* from the computer back into the room */
-  inside:function(){return inRoom},repaint:function(){paintBoards();paintAsk()},
+  inside:function(){return inRoom},
+  /* how far the person who works in this room is, 0 to 1 */
+  loading:function(id){var p=staff.concat(boss||[]).filter(function(q){return q.room===id})[0];return !p||p.ready||p.failed?1:Math.min(.95,p.got||0)},
+  fetch:fetchFor,repaint:function(){paintBoards();paintAsk()},
   setShift:function(px){shiftTo=px;frameAll();if(tween&&!inRoom&&!eye){tween.p=over.p;tween.l=over.l}else if(mode==='overview'){cp.copy(over.p);cl.copy(over.l)}},
   info:function(){return {soft:SOFT,warm:warm,core:core,opened:opened,calls:R.info.render.calls,tris:R.info.render.triangles,textures:R.info.memory.textures,mode:mode,quality:quality,programs:R.info.programs.length,held:held,people:P.all.filter(function(p){return p.ready}).length}},
   setPhase:function(p){phase=p;light();if(!running)tick(0)},

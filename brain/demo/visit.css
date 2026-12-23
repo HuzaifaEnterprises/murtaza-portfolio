@@ -53,3 +53,11 @@
 .entry .looks img{display:block;width:72px;height:72px;border-radius:12px;background:#C9DDE4;box-shadow:0 0 0 1px #5B7482}.entry .looks label:hover img{box-shadow:0 0 0 2px #0B3048}.entry .looks input:checked+img{box-shadow:0 0 0 3px #F2F0E9,0 0 0 6px #0B3048}.entry .looks input:focus-visible+img{outline:3px solid #B9F12F;outline-offset:6px}
 .entry .sm{margin:-8px 0 16px;font-size:15px}.entry a{color:inherit;text-underline-offset:3px}
 @media (max-width:860px){.door{grid-template-columns:1fr;grid-template-rows:minmax(130px,26dvh) auto}.door .view{padding:14px}.entry{align-self:start;width:min(520px,100%);margin:0 auto;padding:24px 20px 32px}.entry h1{font-size:30px}.entry p{margin-bottom:14px}.entry .looks{margin-bottom:16px}}
+
+/* the arrival: a photo of the gate and a bar with the real progress. The second bar is for a room */
+.arriving .bn .btn,.arriving .bn .icon-btn{visibility:hidden}
+.load4{position:absolute;left:50%;bottom:9%;transform:translateX(-50%);z-index:5;box-sizing:border-box;width:min(360px,calc(100% - 32px));padding:16px 18px 18px;border-radius:12px;background:#0B3048;color:#F2F0E9;font:600 17px/1.3 var(--body);text-align:center;overflow-wrap:anywhere;box-shadow:0 10px 28px rgba(0,0,0,.35);pointer-events:none}.load4[hidden]{display:none}
+.load4 b{display:block;margin:0 0 11px;font-weight:600}.load4 i{display:block;height:8px;border-radius:4px;background:#234A62;overflow:hidden}
+.load4 u{display:block;height:100%;border-radius:4px;background:#B9F12F;transform:scaleX(0);transform-origin:0 50%;transition:transform .35s ease-out}
+#rl{top:14px;bottom:auto;width:min(290px,calc(100% - 28px));padding:10px 14px 12px;font-size:15px}#rl b{margin-bottom:8px}#rl i,#rl u{height:5px}
+@media (prefers-reduced-motion:reduce){.load4 u{transition:none}}
