@@ -518,7 +518,7 @@ function pProgress(id){
   if(!pkg){setPage('<h2>progress</h2><p class="small">Nothing here yet.</p>');return}
   return loadProg(pkg).then(function(d){
     var courses=d.courses,comps=d.comps,cells=d.cells,vids=d.vids,map={},km=keyMap(comps);
-    PD={courses:courses,comps:comps,cells:cells,vids:vids,km:km,sync:d.sync};
+    PD={courses:courses,comps:comps,cells:cells,vids:vids,km:km,sync:d.sync,lens:d.lens};
     if(OPEN){showCourse();return}SEL={};
     cells.forEach(function(c){map[c.course_id+'|'+c.component_id]=c});
     var overall=Math.round(overallOf(cells,comps,vids));
