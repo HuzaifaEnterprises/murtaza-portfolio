@@ -22,7 +22,7 @@ This repository is public, so this folder holds code only. Playbooks, goals, pri
 ## Data (Supabase)
 - `brain_playbooks`: every version of every room's playbook. Save only with `brain_save_playbook(room, title, body, source)`, which keeps older versions.
 - `brain_docs`: goals, priorities, notes, reviews.
-- `office_visits`: the visitor book of `/office`: name, time, and the room if the link had one. Visitors can only add a line, through `office_visit(name, room)`, which cleans the name and stops at 60 visits an hour and 300 a day. Only the owner's login can read it (Menu > Visitors, or the computer in the CEO Office).
+- `office_visits`: the visitor book of `/office`: name, time, and the room if the link had one. Visitors can only add a line, through `office_visit(name, room)`, which cleans the name and stops at 300 visits an hour and 1,000 a day. Only the owner's login can read it (Menu > Visitors, or the computer in the CEO Office).
 - `todo_tasks`: the FMMM tasks. Here they can only be marked done (with undo). Add and edit them on `/FMMM/tasks`.
 
 ## Add a project
