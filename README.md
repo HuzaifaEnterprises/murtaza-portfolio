@@ -11,7 +11,7 @@ Files are grouped in folders, and `vercel.json` rewrites keep every public addre
 
 - `clients/`: pages made for people and companies (applications, proposals, briefings)
 - `tarot/`: Tarot Times with Heidi pages
-- `website/`: the main site pages (`about`, `case-studies`, `contact`, `free-process-review`, `murtaza-can-do`). The home page, `assets/`, `hollerback/` and `asbaaq/` stay at the root
+- `website/`: the main site pages (`about`, `case-studies`, `contact`, `free-process-review`, `murtaza-can-do`). The home page, `assets/`, and `hollerback/` (in `website/`) and `asbaaq/` (in `personal/`)
 - `personal/`: private tools such as `FMMM`
 
 ## Rebuilding the portfolio pages
