@@ -154,6 +154,13 @@
       ]
     },
     {
+      "source": "/personal/asbaaq/sw.js",
+      "headers": [
+        { "key": "Service-Worker-Allowed", "value": "/asbaaq" },
+        { "key": "Cache-Control", "value": "no-cache" }
+      ]
+    },
+    {
       "source": "/asbaaq/sw.js",
       "headers": [
         {
@@ -329,7 +336,9 @@
     { "source": "/r%2Br", "destination": "/tarot/r+r" },
     { "source": "/r%2Br/:path*", "destination": "/tarot/r+r/:path*" },
     { "source": "/hollerback", "destination": "/website/hollerback" },
-    { "source": "/hollerback/:path*", "destination": "/website/hollerback/:path*" }
+    { "source": "/hollerback/:path*", "destination": "/website/hollerback/:path*" },
+    { "source": "/asbaaq", "destination": "/personal/asbaaq" },
+    { "source": "/asbaaq/:path*", "destination": "/personal/asbaaq/:path*" }
   ],
   "redirects": [
     { "source": "/tasks", "destination": "/FMMM", "permanent": false },
