@@ -25,6 +25,34 @@ body.brain{overflow:hidden;height:100dvh}
 .rb i{width:9px;height:9px;border-radius:50%;background:var(--c)}
 .rb b{font:500 12px/1 var(--mono);background:#B9F12F;color:#0B3048;border-radius:10px;padding:3px 7px}
 .rb:hover{border-color:#B9F12F;background:#14425F}.rb.ceo{border-color:#B9F12F}
+/* your day, and the card inside a room */
+.day,.rcard{position:absolute;left:14px;z-index:4;width:252px;background:#0B3048;color:#F2F0E9;border:1px solid #304F62;border-radius:12px;font:500 15px/1.35 var(--body);box-shadow:0 10px 28px rgba(0,0,0,.35)}
+.day{top:14px}.day[hidden],.rcard[hidden],.stage.intro .day{display:none}.rcard{bottom:14px;padding:12px 14px;width:290px;border-left:5px solid var(--c)}
+.day .dayh{display:flex;align-items:center;gap:8px;width:100%;padding:11px 14px;background:none;border:0;text-align:left;color:inherit;min-height:44px}
+.day .dayh b{font:600 17px/1.2 var(--display)}.day .dayh i{margin-left:auto;width:8px;height:8px;border:solid #B1BABC;border-width:0 2px 2px 0;transform:rotate(45deg)}.day.open .dayh i{transform:rotate(-135deg)}
+.day em,.rcard em,.lt{font:500 11px/1 var(--mono);background:#FF8FA3;color:#3A0A14;border-radius:8px;padding:3px 6px;font-style:normal;white-space:nowrap}
+.day .dayb{display:none;padding:0 14px 12px}.day.open .dayb{display:block}.day:empty{display:none}
+.day ul,.rcard ul{list-style:none;margin:0 0 10px;padding:0}.day li button{display:flex;align-items:center;gap:8px;width:100%;min-height:36px;background:none;border:0;border-top:1px solid #234A62;color:inherit;text-align:left;padding:0}
+.day li button:hover{color:#B9F12F}.day li i{width:9px;height:9px;border-radius:50%;background:var(--c)}.day li span{margin-left:auto;font:500 12px/1 var(--mono);color:#B1BABC}
+.day .btn,.rcard .btn{min-height:40px;font-size:15px;padding:0 14px;background:#B9F12F;border-color:#B9F12F;color:#0B3048}.day .btn:hover,.rcard .btn:hover{background:#D2FF62}
+.rcard .btn.ghost{background:transparent;color:#F2F0E9;border-color:#4C6C80}.rcard .btn.ghost:hover{background:#14425F}
+.day dl{margin:12px 0 0}.day dl div{display:flex;justify-content:space-between;padding:3px 0}.day dt{color:#B1BABC}.day dd{margin:0;font-weight:600}
+.lk{background:none;border:0;padding:6px 0;color:#B9F12F;text-decoration:underline;text-underline-offset:3px;text-align:left;font-size:15px}.day p,.rcard p{margin:4px 0 10px;color:#B1BABC}
+.rcard h2{margin:0 0 8px;font:600 18px/1.2 var(--display);display:flex;justify-content:space-between;align-items:baseline;gap:8px}.rcard h2 small{font:500 12px/1 var(--mono);color:#B1BABC;white-space:nowrap}
+.rcard li{display:flex;align-items:center;gap:9px;padding:4px 0}.rcard li span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tk{width:28px;height:28px;flex:none;border:2px solid #6F93A8;border-radius:7px;background:transparent;padding:0;display:grid;place-items:center}.tk svg{width:16px;height:16px;fill:none;stroke:#B9F12F;stroke-width:3;opacity:0}.tk:hover,.tk:focus-visible{border-color:#B9F12F}.tk:hover svg{opacity:.45}.tk:disabled svg{opacity:1}
+.rcard .go{display:flex;gap:8px}.rcard .go .btn{flex:1;white-space:nowrap;padding:0 10px}
+/* labels on the things inside a room */
+.hot{position:absolute;left:0;top:0;z-index:2;opacity:0;pointer-events:none;min-height:28px;padding:0 10px;border-radius:14px;border:1.5px solid var(--c);background:#0B3048;color:#F2F0E9;font:600 13px/1 var(--body);white-space:nowrap;transition:opacity .25s,background-color .15s}
+.stage.inroom .hot{opacity:1;pointer-events:auto}.hot:hover,.hot.on,.hot:focus-visible{background:#B9F12F;color:#0B3048}
+.hot::before{content:"";position:absolute;inset:-8px 0}
+.stage.cut canvas{animation:cut .5s both}@keyframes cut{from{opacity:0}to{opacity:1}}
+.tag3 b.late,.rb b.late{background:#FF8FA3;color:#3A0A14}.rb.on{background:#B9F12F;color:#0B3048;border-color:#B9F12F}.rb.on i{background:#0B3048}.rb.on b:not(.late){background:#0B3048;color:#B9F12F}
+/* a file held up as a big page */
+.sheet{position:absolute;inset:0;z-index:6;background:rgba(6,32,47,.62)}.sheet .win{inset:14px 24px;animation:paper .4s var(--ease) both}
+@keyframes paper{from{opacity:0;transform:translateY(70px) scale(.72) rotate(-3deg)}to{opacity:1;transform:none}}
+.items .ck:not(.on):hover svg{opacity:.5}
+#toast .undo{margin-left:10px;min-height:32px;padding:0 12px;border:1px solid #B9F12F;border-radius:5px;background:transparent;color:#B9F12F;font-weight:600}
 /* no 3D on this device: the room buttons become the page */
 .flat .stage{display:none}.flat .rbar{flex:1;flex-wrap:wrap;align-content:center;justify-content:center;border:0;gap:12px;overflow:auto}.flat .rb{min-height:64px;padding:0 22px;font-size:17px;margin:0}
 
@@ -85,8 +113,9 @@ body.brain{overflow:hidden;height:100dvh}
   .bn .sub{display:none}.tag3{font-size:11px;padding:4px 7px}
   .crt .body{flex-direction:column;overflow:auto}.crt .desk{flex:none;overflow:visible}.glance{width:auto;overflow:visible;border-left:0;border-top:1px dashed #2E6B50}
   .room{padding:6px 6px 0}.table3{margin:6px -6px 0}.crt{border-width:6px;border-radius:14px}
-  .win{inset:44px 6px 6px}.win .wb{padding:14px 14px 24px}
+  .win{inset:44px 6px 6px}.sheet .win{inset:8px}
+  .rcard{left:8px;right:8px;bottom:8px;width:auto}.day{left:8px;top:8px;width:auto;min-width:210px}.day.open{right:8px}.hot{font-size:12px;padding:0 8px;min-height:26px}.win .wb{padding:14px 14px 24px}
   .crt .desk{grid-template-columns:repeat(3,1fr);gap:8px;padding:10px}
 }
 @media (max-height:620px){.crt .top{padding:8px 14px}.crt .top h2{font-size:17px}.crt .desk{padding:10px 14px}.fi svg{width:38px;height:38px}.win{inset:46px 24px 12px}}
-@media (prefers-reduced-motion:reduce){.room,.win{animation:none}}
+@media (prefers-reduced-motion:reduce){.room,.win,.sheet .win,.stage.cut canvas{animation:none}}

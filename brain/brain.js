@@ -2,7 +2,7 @@
 (function(){
 var OWNER='ac4a171c-c653-4a58-841b-c81679b52209';
 var ROOMS=window.BRAIN_ROOMS,esc=MM.esc,root=MM.root,toast=MM.toast;
-var sb,scene,docs=[],pbs=[],tasks=[],cur=null,reopen=null;
+var sb,scene,docs=[],pbs=[],tasks=[],doneTasks=[],cur=null,reopen=null,round=null;
 function room(id){return ROOMS.filter(function(r){return r.id===id})[0]}
 var IC={
   doc:'<svg viewBox="0 0 48 48"><path d="M12 5h16l9 9v29H12z"/><path d="M28 5v9h9M18 24h14M18 31h14M18 38h9"/></svg>',
@@ -15,104 +15,136 @@ var IC={
   sun:'<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="8"/><path d="M24 6v6M24 36v6M6 24h6M36 24h6M11 11l4 4M33 33l4 4M11 37l4-4M33 15l4-4"/></svg>'
 };
 var KIND={
-  goal:{label:'Goals 2027',ic:'star',due:true,check:true,ph:'A goal for 2027, in one line',empty:'No goals yet. Add the 2027 goals for this room.'},
-  priority:{label:'Priorities now',ic:'flag',due:true,check:true,ph:'What matters most right now',empty:'No priorities yet.'},
-  note:{label:'Notes',ic:'note',ph:'Title',empty:'No notes yet.'},
-  review:{label:'Reviews',ic:'clock',ph:'Review title',empty:'No review yet. Plan one every 7 to 10 days.'}
+  goal:{label:'Goals 2027',one:'goal',ic:'star',due:true,check:true,ph:'A goal for 2027, in one line',empty:'No goals yet. Add the 2027 goals for this room.'},
+  priority:{label:'Priorities now',one:'priority',ic:'flag',due:true,check:true,ph:'What matters most right now',empty:'No priorities yet.'},
+  note:{label:'Notes',one:'note',ic:'note',ph:'Title',empty:'No notes yet.'},
+  review:{label:'Reviews',one:'review',ic:'clock',ph:'Review title',empty:'No review yet. Plan one every 7 to 10 days.'}
 };
 var ALLROOMS={ceo:['goal','priority','review']}; /* the CEO office sees these across every room */
 
-/* ---------- tiny safe Markdown ---------- */
-function inline(s){
-  s=esc(s);
-  s=s.replace(/`([^`]+)`/g,'<code>$1</code>');
-  s=s.replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/(^|[\s(])_([^_]+)_(?=[\s).,;:]|$)/g,'$1<i>$2</i>').replace(/\*([^*\s][^*]*)\*/g,'<i>$1</i>');
-  s=s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+|mailto:[^\s)]+)\)/g,function(m,t,u){return '<a href="'+u+'" target="_blank" rel="noopener noreferrer">'+t+'</a>'});
-  s=s.replace(/(^|[\s>(])(https?:\/\/[^\s<)]+)/g,function(m,p,u){return p+'<a href="'+u+'" target="_blank" rel="noopener noreferrer">'+u+'</a>'});
-  return s}
-function md(src){
-  var L=String(src||'').replace(/\r/g,'').split('\n'),out=[],i=0;
-  function cells(l){return l.trim().replace(/^\||\|$/g,'').split('|').map(function(c){return c.trim()})}
-  while(i<L.length){
-    var l=L[i];
-    if(/^```/.test(l)){var b=[];i++;while(i<L.length&&!/^```/.test(L[i]))b.push(L[i++]);i++;out.push('<pre><code>'+esc(b.join('\n'))+'</code></pre>');continue}
-    var h=l.match(/^(#{1,4})\s+(.*)$/);if(h){var n=Math.min(3,h[1].length);out.push('<h'+n+'>'+inline(h[2])+'</h'+n+'>');i++;continue}
-    if(/^\s*(---+|\*\*\*+)\s*$/.test(l)){out.push('<hr>');i++;continue}
-    if(/^\s*\|.*\|\s*$/.test(l)&&i+1<L.length&&/^\s*\|?\s*:?-{2,}/.test(L[i+1])){
-      var hd=cells(l);i+=2;var rows=[];while(i<L.length&&/^\s*\|.*\|\s*$/.test(L[i]))rows.push(cells(L[i++]));
-      out.push('<table><thead><tr>'+hd.map(function(c){return '<th>'+inline(c)+'</th>'}).join('')+'</tr></thead><tbody>'+rows.map(function(r){return '<tr>'+r.map(function(c){return '<td>'+inline(c)+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table>');continue}
-    if(/^>\s?/.test(l)){var q=[];while(i<L.length&&/^>\s?/.test(L[i]))q.push(L[i++].replace(/^>\s?/,''));out.push('<blockquote>'+inline(q.join(' '))+'</blockquote>');continue}
-    if(/^\s*([-*+]|\d+\.)\s+/.test(l)){
-      var re=/^(\s*)([-*+]|\d+\.)\s+(.*)$/,ord=/^\s*\d+\./.test(l),it=[],m;
-      while(i<L.length&&(m=L[i].match(re))){
-        var dep=Math.min(4,Math.floor(m[1].replace(/\t/g,'  ').length/2));if(!dep&&/\d/.test(m[2])!==ord)break;i++;
-        var cb=m[3].match(/^\[( |x|X)\]\s*(.*)$/);it.push('<li'+(dep?' class="d'+dep+'"':ord?' value="'+parseInt(m[2],10)+'"':'')+'>'+(cb?'<input type="checkbox" disabled'+(cb[1]!==' '?' checked':'')+'>'+inline(cb[2]):inline(m[3]))+'</li>')}
-      out.push((ord?'<ol>':'<ul>')+it.join('')+(ord?'</ol>':'</ul>'));continue}
-    if(!l.trim()){i++;continue}
-    var p=[];while(i<L.length&&L[i].trim()&&!/^(#{1,4}\s|```|>|\s*([-*+]|\d+\.)\s+|\s*\|)/.test(L[i]))p.push(L[i++]);
-    if(!p.length){p=[L[i++]]}
-    out.push('<p>'+inline(p.join(' '))+'</p>')}
-  return '<div class="md">'+out.join('')+'</div>'}
+var md=window.brainMd; /* markdown.js */
 
 /* ---------- data ---------- */
 async function load(){
   var r=await Promise.all([
     sb.from('brain_docs').select('*').order('created_at'),
     sb.from('brain_playbooks').select('id,room,version,title,body,is_current,source,created_at').order('version'),
-    sb.from('todo_tasks').select('id,title,list_name,due_date,status,priority').neq('status','done')]);
-  if(r[0].error||r[1].error||r[2].error){toast('Could not load the Brain data. Reload the page.');return false}
-  docs=r[0].data||[];pbs=r[1].data||[];tasks=r[2].data||[];return true}
-function roomTasks(r){var set=r.lists.map(function(x){return x.toLowerCase()});return tasks.filter(function(t){return set.indexOf(String(t.list_name).toLowerCase())>-1})}
-function dueTasks(){var d=MM.today();return tasks.filter(function(t){return t.status==='doing'||(t.due_date&&t.due_date<=d)})}
+    sb.from('todo_tasks').select('id,title,list_name,due_date,status,priority,progress,tracked_seconds,timer_started_at').neq('status','done'),
+    sb.from('todo_tasks').select('id,title,list_name,status,completed_at').eq('status','done').gte('completed_at',new Date(Date.now()-60*864e5).toISOString()).order('completed_at',{ascending:false})]);
+  if(r[0].error||r[1].error||r[2].error||r[3].error){toast('Could not load the Brain data. Reload the page.');return false}
+  docs=r[0].data||[];pbs=r[1].data||[];tasks=r[2].data||[];doneTasks=r[3].data||[];return true}
+function inRoom(r,l){var set=r.lists.map(function(x){return x.toLowerCase()});return l.filter(function(t){return set.indexOf(String(t.list_name).toLowerCase())>-1})}
+function byDue(a,b){return String(a.due_date||'9999').localeCompare(String(b.due_date||'9999'))||MM.az(a.title,b.title)}
+function roomTasks(r){return inRoom(r,tasks).sort(byDue)}
+function isLate(t){return !!t.due_date&&t.due_date<MM.today()}
+function isDue(t){return t.status==='doing'||(!!t.due_date&&t.due_date<=MM.today())}
+function dueTasks(){return tasks.filter(isDue).sort(byDue)}
+/* rooms that need you today, the most late work first */
+function needy(){return ROOMS.map(function(r){var l=roomTasks(r).filter(isDue);return {r:r,due:l.length,late:l.filter(isLate).length}}).filter(function(x){return x.due}).sort(function(a,b){return b.late-a.late||b.due-a.due})}
+function doneSince(days,r){var t=Date.now()-days*864e5,l=doneTasks.filter(function(x){return x.completed_at&&new Date(x.completed_at)>t});return r&&!r.ceo?inRoom(r,l):l}
+function plural(n,w){return n+' '+w+(n===1?'':'s')}
 function curPb(id){return pbs.filter(function(p){return p.room===id&&p.is_current})[0]}
-function badges(){var b={};ROOMS.forEach(function(r){b[r.id]=r.ceo?dueTasks().length:roomTasks(r).length});if(scene)scene.setBadges(b);return b}
-function lastReviewDays(){var rv=docs.filter(function(d){return d.kind==='review'});if(!rv.length)return null;var m=rv.reduce(function(a,d){return d.created_at>a?d.created_at:a},'');return Math.floor((Date.now()-new Date(m))/864e5)}
+function badges(){var b={},l={};ROOMS.forEach(function(r){b[r.id]=r.ceo?dueTasks().length:roomTasks(r).length;l[r.id]=roomTasks(r).some(isLate)});if(scene)scene.setBadges(b,l);b.late=l;return b}
+function lastReviewDays(id){var rv=docs.filter(function(d){return d.kind==='review'&&(!id||id==='ceo'||d.room===id)});if(!rv.length)return null;var m=rv.reduce(function(a,d){return d.created_at>a?d.created_at:a},'');return Math.floor((Date.now()-new Date(m))/864e5)}
 
 /* ---------- app shell ---------- */
 function shell(){
   document.body.classList.add('brain');
   var d=new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'});
   root.innerHTML='<div class="office"><header class="bn"><a class="brand" href="/FMMM"><span class="dot"></span>Brain</a><span class="sub">'+esc(d)+'</span>'+
-    '<button class="btn" id="pr">Playbook prompt</button><button class="icon-btn" id="th" aria-label="Switch day and night">'+(night()?MM.SUN:MM.MOON)+'</button><button class="btn" id="so">Sign out</button></header>'+
-    '<div class="stage"><canvas id="sc" aria-hidden="true"></canvas><button class="btn skip" id="sk">Skip</button></div>'+
+    '<button class="btn" id="pr">Playbook prompt</button><button class="icon-btn" id="th" aria-label="Switch day and night">'+(isNight()?MM.SUN:MM.MOON)+'</button><button class="btn" id="so">Sign out</button></header>'+
+    '<div class="stage"><canvas id="sc" aria-hidden="true"></canvas><button class="btn skip" id="sk">Skip</button><section class="day" id="day" aria-label="Your day"></section><section class="rcard" id="rc" aria-label="This room" hidden></section></div>'+
     '<nav class="rbar" aria-label="Rooms">'+ROOMS.map(function(r){return '<button class="rb'+(r.ceo?' ceo':'')+'" data-r="'+r.id+'" style="--c:'+r.color+'"><i></i>'+esc(r.name)+'<b hidden></b></button>'}).join('')+'</nav></div>';
   document.getElementById('so').onclick=async function(){await sb.auth.signOut();MM.loginView()};
-  document.getElementById('th').onclick=function(){var t=night()?'light':'dark';document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('theme',t)}catch(e){}this.innerHTML=t==='light'?MM.MOON:MM.SUN;if(scene)scene.setNight(t==='dark')};
+  document.getElementById('th').onclick=function(){phase=isNight()?'day':'night';var t=isNight()?'dark':'light';document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('theme',t)}catch(e){}this.innerHTML=isNight()?MM.SUN:MM.MOON;if(scene)scene.setPhase(phase)};
   document.getElementById('pr').onclick=promptDialog;
   root.querySelectorAll('.rb').forEach(function(c){c.onclick=function(){go(c.dataset.r,true)}});
   var stage=root.querySelector('.stage');
-  scene=window.BrainScene&&BrainScene(stage,ROOMS,{reduced:MM.REDUCED,night:night(),onPick:function(id){go(id,false)}});
+  scene=window.BrainScene&&BrainScene(stage,ROOMS,{reduced:MM.REDUCED,phase:phase,onPick:function(id){go(id,false)},onHot:openHot,data:boardData});
   paintChips(badges());
   if(!scene){root.querySelector('.office').classList.add('flat');return}
   window.brainScene=scene;
   document.getElementById('sk').onclick=function(){scene.skip()};
-  scene.start();scene.intro(greet);
+  scene.start();scene.intro(arrive);
 }
-function night(){var t=document.documentElement.getAttribute('data-theme');return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches}
+/* the sky follows the real clock when you arrive; the sun and moon button changes it */
+var phase=(function(h){return h>=5&&h<9?'dawn':h>=9&&h<17?'day':h>=17&&h<20?'dusk':'night'})(new Date().getHours());
+function isNight(){return phase==='night'||phase==='dusk'}
 /* direct = from the room buttons: no walk, straight in */
 function go(id,direct){
   if(!scene){openRoom(id);return}
   if(!direct&&scene.isBusy()){scene.skip();return}
-  scene.say('');scene[direct?'enter':'visit'](id,function(){openRoom(id);scene.pause()})}
-function paintChips(b){root.querySelectorAll('.rb').forEach(function(c){var n=b[c.dataset.r],e=c.querySelector('b');if(n){e.hidden=false;e.textContent=n}else e.hidden=true})}
-function greet(){
-  var n=dueTasks().length,days=lastReviewDays(),have=ROOMS.filter(function(r){return curPb(r.id)}).length;
-  var s=MM.greet()+', Murtaza. '+(n?n+' task'+(n>1?'s':'')+' due or in progress today.':'Nothing due today.');
-  s+=days===null?' No review yet. Time for the first one.':days>=7?' Your last review was '+days+' days ago. One is due.':'';
-  if(have<ROOMS.length)s+=' '+have+' of '+ROOMS.length+' rooms have a playbook.';
-  if(scene)scene.say(s,9000)}
+  closeSheet();cur=null;paintCard();scene.say('');document.getElementById('day').hidden=true;scene.setShift(0);
+  scene[direct?'enter':'visit'](id,function(){cur=id;paintCard();mark()})}
+function mark(){root.querySelectorAll('.rb').forEach(function(c){var on=c.dataset.r===cur;c.classList.toggle('on',on);if(on)c.parentNode.scrollTo({left:c.offsetLeft-(innerWidth-c.offsetWidth)/2,behavior:MM.REDUCED?'auto':'smooth'})})}
+function toOffice(){closeSheet();cur=null;round=null;paintCard();mark();if(scene){scene.say('');scene.leave()}paintDay(wide())}
+function wide(){return innerWidth>900}
+
+/* ---------- your day: the card you see when you arrive ---------- */
+function paintDay(open){
+  var el=document.getElementById('day');if(!el||!scene)return;el.hidden=!!cur;if(cur)return;
+  var due=dueTasks(),lt=due.filter(isLate).length,n=needy(),goals=docs.filter(function(d){return d.kind==='goal'}),gd=goals.filter(function(d){return d.status==='done'}).length,days=lastReviewDays();
+  el.classList.toggle('open',!!open);
+  el.innerHTML='<button class="dayh" aria-expanded="'+!!open+'"><b>'+(due.length?due.length+' to do today':'Nothing due today')+'</b>'+(lt?'<em>'+lt+' late</em>':'')+'<i aria-hidden="true"></i></button><div class="dayb">'+
+    (n.length?'<ul>'+n.slice(0,4).map(function(x){return '<li><button data-r="'+x.r.id+'" style="--c:'+x.r.color+'"><i></i>'+esc(x.r.name)+'<span>'+(x.late?x.late+' late':x.due+' due')+'</span></button></li>'}).join('')+'</ul><button class="btn full" id="rd">'+(n.length>1?'Walk through these '+n.length+' rooms':'Go to that room')+'</button>':'')+
+    '<dl><div><dt>Done in 7 days</dt><dd>'+doneSince(7).length+'</dd></div><div><dt>2027 goals</dt><dd>'+(goals.length?gd+' of '+goals.length:'none yet')+'</dd></div></dl>'+
+    (days===null||days>=7?'<button class="lk" id="rv">'+(days===null?'Write your first review':'Last review was '+days+' days ago. Write one')+'</button>':'<p>Last review '+(days?plural(days,'day')+' ago':'today')+'</p>')+'</div>';
+  scene.setShift(open&&wide()?96:0);
+  el.querySelector('.dayh').onclick=function(){paintDay(!open)};
+  el.querySelectorAll('[data-r]').forEach(function(b){b.onclick=function(){go(b.dataset.r,false)}});
+  var q=el.querySelector('#rd');if(q)q.onclick=function(){round={list:n.map(function(x){return x.r.id}),i:0};go(round.list[0],false)};
+  q=el.querySelector('#rv');if(q)q.onclick=function(){docDialog('review',null,'*')}}
+
+/* ---------- inside a room ---------- */
+function boardData(id){
+  var r=room(id),all=ALLROOMS[id]||[],l=r.ceo?dueTasks():roomTasks(r);
+  function of(k){return docs.filter(function(d){return d.kind===k&&(all.indexOf(k)>-1||d.room===id)})}
+  var pr=of('priority').filter(function(d){return d.status!=='done'}),g=of('goal'),nn=of('note').length;
+  return {tasks:l.map(function(t){return {t:t.title,late:isLate(t),due:t.due_date?(isLate(t)?'late: ':'')+MM.fmt(t.due_date):t.status==='doing'?'in progress':''}}),tasksEmpty:r.ceo?'Nothing due today':'No open tasks',
+    pri:pr.map(function(d){return d.title}),goals:g.map(function(d){return {t:d.title,done:d.status==='done'}}),review:lastReviewDays(id),
+    labels:{tasks:(r.ceo?'Today':'Tasks')+(l.length?' '+l.length:''),priority:'Priorities',goal:'Goals 2027',review:'Reviews',note:'Notes'+(nn?' '+nn:''),computer:curPb(id)?'Computer: playbook':'Computer: add playbook'}}}
+function openHot(k){
+  if(!cur)return;scene.say('');
+  if(k==='computer'){scene.computer(function(){openRoom(cur);scene.pause()});return}
+  var all=ALLROOMS[cur]||[];if(k==='tasks')tasksWin(!!room(cur).ceo);else listWin(k,all.indexOf(k)>-1?'*':cur)}
+/* the card in a room: next tasks you can tick off, and the way on */
+function paintCard(){
+  var el=document.getElementById('rc');if(!el)return;el.hidden=!cur;if(!cur){el.innerHTML='';return}
+  var r=room(cur),l=r.ceo?dueTasks():roomTasks(r),nx=round&&round.list[round.i+1];
+  el.style.setProperty('--c',r.color);
+  el.innerHTML='<h2>'+esc(r.name)+(round?'<small>Room '+(round.i+1)+' of '+round.list.length+'</small>':'')+'</h2>'+
+    (l.length?'<ul>'+l.slice(0,3).map(function(t){return '<li><button class="tk" data-t="'+t.id+'" aria-label="Mark done: '+esc(t.title)+'">'+MM.ICON.check+'</button><span>'+esc(t.title)+'</span>'+(isLate(t)?'<em>late</em>':'')+'</li>'}).join('')+'</ul>'+(l.length>3?'<button class="lk" id="mo">See all '+l.length+'</button>':''):'<p>'+(r.ceo?'Nothing due today.':'No open tasks here.')+'</p>')+
+    '<div class="go"><button class="btn ghost" id="of">← Office</button>'+(round?'<button class="btn" id="nx">'+(nx?'Next room →':'Finish round')+'</button>':'<button class="btn" id="co">Open computer</button>')+'</div>';
+  el.querySelector('#of').onclick=toOffice;
+  var q=el.querySelector('#co');if(q)q.onclick=function(){openHot('computer')};
+  q=el.querySelector('#mo');if(q)q.onclick=function(){openHot('tasks')};
+  q=el.querySelector('#nx');if(q)q.onclick=function(){if(!nx){toOffice();scene.say('Round done. You have seen every room that needs you today.',7000);return}round.i++;go(nx,true)};
+  el.querySelectorAll('.tk').forEach(function(b){b.onclick=function(){finish(b.dataset.t,b)}})}
+async function finish(id,b){
+  var t=tasks.filter(function(x){return x.id===id})[0];if(!t)return;b.disabled=true;
+  var q=b.getBoundingClientRect(),was={status:t.status,completed_at:null,progress:t.progress||0,tracked_seconds:t.tracked_seconds||0,timer_started_at:t.timer_started_at};
+  var x=await sb.from('todo_tasks').update(Object.assign({status:'done',completed_at:new Date().toISOString(),progress:0},MM.stopPatch(t))).eq('id',id);
+  if(x.error){b.disabled=false;return toast('Could not save. Try again.')}
+  MM.burst(q.left+13,q.top+13);await refresh();
+  toast('Done: '+esc(t.title)+' <button class="undo" id="un">Undo</button>',7000);
+  var u=document.getElementById('un');if(u)u.onclick=async function(){u.disabled=true;var y=await sb.from('todo_tasks').update(was).eq('id',id);if(y.error)return toast('Could not undo. Change it on the task board.');await refresh();toast('Back on the list')}}
+function paintChips(b){root.querySelectorAll('.rb').forEach(function(c){var n=b[c.dataset.r],e=c.querySelector('b');if(n){e.hidden=false;e.textContent=n;e.className=b.late[c.dataset.r]?'late':''}else e.hidden=true})}
+function arrive(){
+  paintDay(wide());
+  var have=ROOMS.filter(function(r){return curPb(r.id)}).length;
+  if(scene)scene.say(MM.greet()+', Murtaza. '+(needy().length?'Hands are up in the rooms that need you.':have<ROOMS.length?have+' of '+ROOMS.length+' rooms have a playbook.':'Everything is calm.'),8000)}
 
 /* ---------- room screen ---------- */
 function openRoom(id){
-  cur=id;var r=room(id);closeRoom(true);
+  var r=room(id);closeRoom(true);closeSheet();cur=id;
   var el=document.createElement('div');el.className='room';el.id='room';
-  el.innerHTML='<section class="crt" aria-label="'+esc(r.name)+'"><div class="top"><button class="back">← Office</button><h2>'+esc(r.name)+'</h2></div><div class="body"><div class="desk" id="desk"></div><aside class="glance" id="gl"></aside></div><div class="status" id="st"></div></section><div class="table3" aria-hidden="true"><i class="kb"></i><i class="ms"></i></div>';
+  el.innerHTML='<section class="crt" aria-label="'+esc(r.name)+'"><div class="top"><button class="back">'+(scene?'← Back to the room':'← Rooms')+'</button><h2>'+esc(r.name)+'</h2></div><div class="body"><div class="desk" id="desk"></div><aside class="glance" id="gl"></aside></div><div class="status" id="st"></div></section><div class="table3" aria-hidden="true"><i class="kb"></i><i class="ms"></i></div>';
   document.body.appendChild(el);
   el.querySelector('.back').onclick=function(){closeRoom()};
   renderDesk();
   var f=el.querySelector('.fi');if(f&&matchMedia('(hover:hover)').matches)f.focus({preventScroll:true});
 }
-function closeRoom(silent){var e=document.getElementById('room');if(e)e.remove();reopen=null;if(!silent&&e){cur=null;if(scene)scene.leave()}}
+function closeRoom(silent){var e=document.getElementById('room');if(e)e.remove();reopen=null;if(!silent&&e){if(scene){scene.back();paintCard()}else cur=null}}
 function file(ic,label,n,fn,cls,sub){var b=document.createElement('button');b.className='fi '+(cls||'');b.innerHTML=IC[ic]+'<span>'+esc(label)+'</span>'+(sub?'<small>'+esc(sub)+'</small>':'')+(n?'<span class="n">'+n+'</span>':'');b.onclick=fn;return b}
 function renderDesk(){
   var r=room(cur),desk=document.getElementById('desk');if(!desk)return;desk.innerHTML='';
@@ -126,24 +158,28 @@ function renderDesk(){
   /* what matters in this room, without opening anything */
   function pick(k){return docs.filter(function(d){return d.kind===k&&d.status!=='done'&&(all.indexOf(k)>-1||d.room===cur)}).map(function(d){return d.title})}
   function sec(t,l){return '<h3>'+t+'</h3>'+(l.length?'<ul>'+l.slice(0,4).map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'+(l.length>4?'<p>and '+(l.length-4)+' more</p>':''):'<p>Nothing yet.</p>')}
-  document.getElementById('gl').innerHTML=sec('Priorities',pick('priority'))+sec(r.ceo?'Today':'Next tasks',(r.ceo?dueTasks():roomTasks(r)).sort(function(a,b){return String(a.due_date||'9999').localeCompare(String(b.due_date||'9999'))}).map(function(t){return t.title}))+sec('Goals 2027',pick('goal'));
+  document.getElementById('gl').innerHTML=sec('Priorities',pick('priority'))+sec(r.ceo?'Today':'Next tasks',(r.ceo?dueTasks():roomTasks(r)).map(function(t){return t.title}))+sec('Goals 2027',pick('goal'));
   var have=pbs.filter(function(p){return p.room===cur}).length;
   document.getElementById('st').innerHTML='<span>'+(pb?'Playbook v'+pb.version+', saved '+MM.ago(pb.created_at):'No playbook yet')+'</span><span>'+roomTasks(r).length+' open task'+(roomTasks(r).length===1?'':'s')+'</span>'+(have>1?'<span>'+have+' versions kept</span>':'')+(r.ceo?'':'<span>Task categories shown here: '+esc(r.lists.slice(0,2).join(', '))+'</span>')}
 
 /* ---------- windows ---------- */
 function win(title,html,tools){
-  var crt=document.querySelector('#room .crt');if(!crt)return;var old=crt.querySelector('.win');if(old)old.remove();
+  /* on the computer screen if it is open, else as a big page held up in the room */
+  var crt=document.querySelector('#room .crt');
+  if(!crt){crt=document.getElementById('sheet');if(!crt){crt=document.createElement('div');crt.id='sheet';crt.className='sheet';crt.onclick=function(e){if(e.target===crt)closeSheet()};root.querySelector('.stage').appendChild(crt)}}
+var old=crt.querySelector('.win');if(old)old.remove();
   var w=document.createElement('div');w.className='win';w.setAttribute('role','dialog');w.setAttribute('aria-label',title);
   w.innerHTML='<div class="tb"><span>'+esc(title)+'</span><button data-x>Close ✕</button></div><div class="wb">'+(tools||'')+html+'</div>';
-  crt.appendChild(w);w.querySelector('[data-x]').onclick=function(){w.remove();reopen=null};w.querySelector('.wb').scrollTop=0;return w}
+  crt.appendChild(w);w.querySelector('[data-x]').onclick=function(){if(crt.id==='sheet')closeSheet();else{w.remove();reopen=null}};w.querySelector('.wb').scrollTop=0;return w}
+function closeSheet(){var e=document.getElementById('sheet');if(e){e.remove();reopen=null}}
 function tasksWin(today){
   reopen=function(){tasksWin(today)};
   var r=room(cur),list=today?dueTasks():roomTasks(r);
-  list=list.slice().sort(function(a,b){return String(a.due_date||'9999').localeCompare(String(b.due_date||'9999'))||MM.az(a.title,b.title)});
   var w=win(today?'Today: due or in progress':r.name+': open tasks',
-    (list.length?'<ul class="items">'+list.map(function(t){return '<li><div class="it"><b>'+esc(t.title)+'</b><small>'+esc(t.list_name)+(t.due_date?' · '+esc(MM.fmt(t.due_date)):'')+(t.status==='doing'?' · in progress':'')+'</small></div></li>'}).join('')+'</ul>':
+    (list.length?'<ul class="items">'+list.map(function(t){return '<li><button class="ck" data-t="'+t.id+'" aria-label="Mark done: '+esc(t.title)+'"><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg></button><div class="it"><b>'+esc(t.title)+'</b><small>'+(isLate(t)?'<em class="lt">late</em> ':'')+esc(t.list_name)+(t.due_date?' · '+esc(MM.fmt(t.due_date)):'')+(t.status==='doing'?' · in progress':'')+'</small></div></li>'}).join('')+'</ul>':
     '<p class="empty">'+(today?'Nothing due today.':'No open tasks here. This room shows the task categories named '+esc(r.lists.join(', '))+'. Add tasks to one of them on the task page.')+'</p>'),
-    '<div class="wtools"><a class="btn" href="/FMMM/tasks">Open the task board</a></div>')}
+    '<div class="wtools"><a class="btn" href="/FMMM/tasks">Open the task board</a></div>');
+  w.querySelectorAll('[data-t]').forEach(function(b){b.onclick=function(){finish(b.dataset.t,b)}})}
 function playbookWin(ver){
   reopen=function(){playbookWin(ver)};
   var all=pbs.filter(function(p){return p.room===cur}).sort(function(a,b){return b.version-a.version});
@@ -169,15 +205,21 @@ function listWin(kind,scope){
     var r=await sb.from('brain_docs').update({status:ns}).eq('id',d.id);if(r.error)return toast('Could not save. Try again.');d.status=ns;if(ns==='done'&&!MM.REDUCED){var q=b.getBoundingClientRect();MM.burst(q.left+13,q.top+13)}refresh()}})}
 
 /* ---------- dialogs ---------- */
-async function refresh(){await load();paintChips(badges());if(cur){renderDesk();if(reopen)reopen()}}
+async function refresh(){if(!await load())return;paintChips(badges());paintDay(document.getElementById('day').classList.contains('open'));if(scene)scene.repaint();if(cur){paintCard();renderDesk();if(reopen)reopen()}}
+/* a review starts from the facts: what was finished since the last one */
+function reviewDraft(id){
+  var r=room(id),last=lastReviewDays(id),days=last===null?10:Math.max(1,last+1),l=doneSince(days,r),g=docs.filter(function(d){return d.kind==='goal'&&(r.ceo||d.room===id)}),gd=g.filter(function(d){return d.status==='done'}).length,lt=(r.ceo?tasks:roomTasks(r)).filter(isLate).length;
+  return '**The last '+plural(days,'day')+'**\n- '+plural(l.length,'task')+' done, '+lt+' late now\n- 2027 goals: '+(g.length?gd+' of '+g.length+' done':'none written yet')+'\n'+
+    (l.length?'\n**Finished**\n'+l.slice(0,12).map(function(t){return '- '+t.title}).join('\n')+(l.length>12?'\n- and '+(l.length-12)+' more':'')+'\n':'')+
+    '\n**Went well**\n- \n\n**To improve**\n- \n\n**Next 7 to 10 days**\n- '}
 function docDialog(kind,d,scope){
   var cfg=KIND[kind],all=scope==='*',rid=d?d.room:(all?'ceo':scope);
   var inner=MM.field('Title','<input name="title" maxlength="200" placeholder="'+esc(cfg.ph)+'" value="'+esc(d?d.title:kind==='review'?'Review '+MM.today():'')+'">')+
-    MM.field(kind==='review'?'What went well, what to improve, next focus':'Details (optional, Markdown works)','<textarea name="body" rows="'+(kind==='review'?9:5)+'">'+esc(d?d.body:kind==='review'?'**Went well**\n- \n\n**To improve**\n- \n\n**Next 7 to 10 days**\n- ':'')+'</textarea>')+
+    MM.field(kind==='review'?'What went well, what to improve, next focus':'Details (optional, Markdown works)','<textarea name="body" rows="'+(kind==='review'?12:5)+'">'+esc(d?d.body:kind==='review'?reviewDraft(rid):'')+'</textarea>')+
     (cfg.due?MM.field('Due date (optional)','<input type="date" name="due" value="'+esc(d&&d.due_date||'')+'">'):'')+
     (all&&!d?MM.field('Room','<select name="room">'+ROOMS.map(function(r){return '<option value="'+r.id+'"'+(r.id===rid?' selected':'')+'>'+esc(r.name)+'</option>'}).join('')+'</select>'):'')+
     (d&&cfg.check?'<label class="fl" style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="done" style="width:auto;min-height:0"'+(d.status==='done'?' checked':'')+'> Done</label>':'');
-  MM.dialog((d?'Edit ':'Add ')+cfg.label.toLowerCase().replace(/ 2027$/,''),inner,{cls:kind==='review'?'wide':'',
+  MM.dialog((d?'Edit ':'Add ')+cfg.one,inner,{cls:kind==='review'?'wide':'',
     onsave:async function(v){
       if(!v.title&&!v.body)return 'Give it a title.';
       var p={title:v.title||'',body:v.body||'',due_date:v.due||null};if(d&&cfg.check)p.status=v.done?'done':'open';
@@ -201,11 +243,14 @@ async function promptDialog(){
   var d=MM.dialog('Playbook prompt','<p class="hint">Paste this into each of your other Claude projects. It writes the playbook and saves it here.</p><textarea class="promptbox" readonly>'+esc(t)+'</textarea><p><button type="button" class="btn" id="cp">Copy the prompt</button></p>',{cls:'wide',save:false});
   d.querySelector('#cp').onclick=async function(){try{await navigator.clipboard.writeText(t);toast('Copied')}catch(e){var a=d.querySelector('textarea');a.select();document.execCommand('copy');toast('Copied')}}}
 
-document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;var w=document.querySelector('#room .win');if(w){w.remove();reopen=null}else if(document.getElementById('room')&&!document.querySelector('dialog[open]'))closeRoom()});
+document.addEventListener('keydown',function(e){
+  if(e.key!=='Escape'||document.querySelector('dialog[open]'))return;
+  var w=document.querySelector('#room .win');
+  if(w){w.remove();reopen=null}else if(document.getElementById('room'))closeRoom();else if(document.getElementById('sheet'))closeSheet();else if(cur&&scene&&!scene.isBusy())toOffice()});
 
 /* ---------- start ---------- */
 MM.init({
-  leave:function(){document.body.classList.remove('brain');closeRoom(true);cur=null;if(scene)scene.destroy();scene=null},
+  leave:function(){document.body.classList.remove('brain');closeRoom(true);cur=null;round=null;if(scene)scene.destroy();scene=null},
   ready:async function(){
     sb=MM.sb;
     if(MM.me.user_id!==OWNER){root.innerHTML='<div class="login"><div class="lcard"><h1>Private</h1><p>The Brain office is only for Murtaza.</p><a class="btn full" href="/FMMM">Back to FMMM</a></div></div>';return}
