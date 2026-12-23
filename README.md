@@ -12,9 +12,7 @@ Personal site of Murtaza Mustafa. Plain static HTML, deployed on Vercel from the
 
 Set `SITE_URL` (for example `https://example.com`) when a custom domain is connected, so canonical links, Open Graph tags and the sitemap use it.
 
-## Workbooks (`/workbooks/<course>`)
+## Workbooks
 
-Each course workbook is a page built from `workbooks/<course>/content.json` with `node workbooks/build.mjs`.
-Shared look and behaviour live in `workbooks/assets/` (`workbook.css`, `workbook.js`, doodles in `img/`).
-To add a workbook: write `workbooks/<course>/source.json` from Heidi's notes doc (units, lessons, blocks: h1, h2, hr, p, ul, ol, table, reflection), serve the repo root on port 8765 (`python3 -m http.server 8765`), run `node workbooks/paginate.mjs <course>` to lay it out into `content.json` (page types: cover, intentions, unit, lesson, where, reflections, ruled) following the workbook page rules, then run the build and push to `main`. PTS Intro has no `source.json`; edit its `content.json` directly.
-`/PTS-Workbook` redirects to `/workbooks/pts-intro` and `/Baby-Witch-Workbook` to `/workbooks/baby-witch`.
+The course workbooks are not in this repository. They live in the private ttwh-app repository and open only after signing in.
+`/PTS-Workbook`, `/Baby-Witch-Workbook` and `/workbooks/...` redirect to the sign-in page.

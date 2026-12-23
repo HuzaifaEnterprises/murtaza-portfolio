@@ -39,10 +39,6 @@
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     },
     {
-      "source": "/workbooks/(.*)",
-      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
-    },
-    {
       "source": "/Lumiere",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     },
@@ -202,8 +198,9 @@
     { "source": "/TTWH-MM/podcast-outreach", "destination": "/podcast-outreach", "permanent": false },
     { "source": "/ttwh-mm", "destination": "/TTWH-MM", "permanent": false },
     { "source": "/lumiere", "destination": "/Lumiere", "permanent": false },
-    { "source": "/PTS-Workbook", "destination": "/workbooks/pts-intro", "permanent": false },
-    { "source": "/Baby-Witch-Workbook", "destination": "/workbooks/baby-witch", "permanent": false },
+    { "source": "/PTS-Workbook", "destination": "https://tarottimeswithheidi.vercel.app/my-workbooks/pts-intro", "permanent": false },
+    { "source": "/Baby-Witch-Workbook", "destination": "https://tarottimeswithheidi.vercel.app/my-workbooks/baby-witch", "permanent": false },
+    { "source": "/workbooks/:path*", "destination": "https://tarottimeswithheidi.vercel.app/my-workbooks", "permanent": false },
     { "source": "/ttwh-playbook/workbook", "destination": "/TTWH-Playbook/workbook", "permanent": false },
     { "source": "/Natalie", "destination": "/natalie", "permanent": false },
     { "source": "/claudepager", "destination": "/hollerback", "permanent": true },

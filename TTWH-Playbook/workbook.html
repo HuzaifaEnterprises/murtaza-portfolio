@@ -117,15 +117,15 @@ footer{text-align:center;font-size:13px;opacity:.7;margin-top:30px}
 <li>The text goes in the ttwh-app repo, <code>content/workbooks/&lt;course&gt;/</code>: one <code>unit-N.md</code> per unit plus <code>config.json</code> with <code>"justify": true</code></li>
 <li>Keep every existing answer id such as <code>{#u1l03r01}</code> on the same question. Never reuse or renumber one: students' answers are saved under it</li>
 <li>Use all of Heidi's text. Leave nothing out and add nothing new</li>
-<li>Fix grammar and spelling as in section 2, and keep the list of changes</li>
+<li>Read every paragraph, bullet and sentence. Fix grammar and spelling as in section 2, and keep the list of changes</li>
 <li>End every lesson with its video length. If the doc has none, use the real length of that lesson's video or flag it. Never guess. Unit totals add themselves up</li>
 </ol>
 <h3>Check and publish</h3>
 <ol class="steps">
 <li>Compare the doc and the unit files line by line. Only the listed changes may differ</li>
-<li>Run the tests, the privacy check and the build. Look at the pages on laptop and phone: no page may overflow</li>
+<li>Run the tests, the privacy check and the build. Look at the pages on laptop and phone: no page may overflow. Then try every address signed out: nothing may open (see <a href="#login">4d</a>)</li>
 <li>Push to main. Vercel publishes it, and a GitHub job remakes both PDFs a few minutes later</li>
-<li>Check the live page: page count, fonts, minutes per unit, both PDFs</li>
+<li>Check the live page after signing in: page count, fonts, minutes per unit, both PDFs</li>
 </ol>
 <h3>Link it in Wix</h3>
 <ol class="steps">
@@ -155,8 +155,8 @@ footer{text-align:center;font-size:13px;opacity:.7;margin-top:30px}
 <section id="version">
 <h2>3b · what the current workbook does <small>the same for all seven courses</small></h2>
 <ul>
-<li><b>Address:</b> tarottimeswithheidi.vercel.app/pts-workbook/&lt;course&gt;. Laptops show it as a book, phones one page at a time, and both have a scrolling read view</li>
-<li><b>Writing:</b> students type on the lines and in table cells. Long answers open up while typing. Answers save by themselves, for now in the browser they were typed in (see <a href="#login">login</a>)</li>
+<li><b>Address:</b> tarottimeswithheidi.vercel.app/my-workbooks/&lt;course&gt;, behind the <a href="#login">student login</a>. Laptops show it as a book, phones one page at a time, and both have a scrolling read view</li>
+<li><b>Writing:</b> students type on the lines and in table cells. Long answers open up while typing. Answers save by themselves to the student's account and open on any device</li>
 <li><b>Download pdf</b> asks two questions: colour or black and white, then blank or with my answers. Blank PDFs are ready-made and download at once. A PDF with answers goes through the print box, and answers too long for their box are added in full at the back</li>
 <li><b>Black and white</b> means a white page, black text and outlines instead of solid blocks, to save ink</li>
 <li><b>Video time:</b> minutes at the end of every lesson and a total per unit in the contents, e.g. "unit 1 · about 72 min of video"</li>
@@ -203,24 +203,26 @@ footer{text-align:center;font-size:13px;opacity:.7;margin-top:30px}
 <ul>
 <li><b>Where:</b> the last lesson of the first section (Unit 1) of the course's program. A change to a published program is live at once, with no site Publish</li>
 <li><b>What is in it:</b> one short paragraph saying what the workbook holds, the button, then a "How to use it" list</li>
-<li><b>Button:</b> "open your workbook", purple #8341AB, white text, 12 px corners, centred, original size, opens in a new tab. Same button and size in every course (Murtaza, 23 Dec 2026)</li>
-<li><b>How to use it, exact wording:</b> "Write on the page: click any lined space and type. Your answers save as you go." / "Prefer paper, or want a copy to keep? Choose download pdf at the top. You can pick colour or black and white, blank or with your answers." / "Go at your own pace: you do not need to answer every question. Choose the ones that feel useful."</li>
-<li>Do not write that answers stay in one browser or on one device (Murtaza, 23 Dec 2026), and do not promise other devices until the <a href="#login">login</a> is open to students</li>
-<li><b>Video length:</b> add "Video length: about N minutes" under the video of every lesson, with the minutes from the workbook</li>
+<li><b>Button:</b> "open your workbook", purple #8341AB, white text, 12 px corners, centred, original size, opens in a new tab. It links to tarottimeswithheidi.vercel.app/my-workbooks/&lt;course&gt;. Same button and size in every course (Murtaza, 23 Dec 2026)</li>
+<li><b>How to use it, exact wording:</b> "Sign in: use the email you joined this course with. We email you a code, so there is no password to remember." / "Write on the page: click any lined space and type. Your answers save as you go, and you can open them on any device." / "Prefer paper, or want a copy to keep? Choose download pdf at the top. You can pick colour or black and white, blank or with your answers." / "Go at your own pace: you do not need to answer every question. Choose the ones that feel useful."</li>
+<li>Do not write that answers stay in one browser or on one device (Murtaza, 23 Dec 2026)</li>
+<li><b>Video length:</b> add "Video length: about N minutes" under the video of every lesson, with the exact minutes from Heidi's doc, which come from the portal</li>
 </ul>
 </section>
 
 <section id="login">
-<h2>4d · student login and saved answers <small>trial since 23 Dec 2026, made-up students only</small></h2>
+<h2>4d · student login and saved answers <small>built for real students, 23 Dec 2026</small></h2>
 <ul>
-<li><b>How it works (Murtaza's choice, 23 Dec 2026):</b> the student enters the email they used in Wix and types a one-time code. No password, and sign-up and sign-in are the same step</li>
-<li><b>Who gets in:</b> only emails with an active enrolment. An unknown email sees the same message as any other. When a student is removed from the program, the workbook closes</li>
+<li><b>How it works (Murtaza's choice, 23 Dec 2026):</b> the student enters the email they joined the course with and types a one-time code sent to it. No password, and sign-up and sign-in are the same step. After signing in they land in the workbook they clicked</li>
+<li><b>Who gets in:</b> only emails with an active enrolment in the matching Wix program, checked with Wix at sign-in and again daily. An unknown email sees the same message as any other. When a student is removed from the program, the workbook closes</li>
+<li><b>A new course needs nothing extra:</b> all seven programs are already matched to their workbooks. Each student sees only the courses they joined</li>
+<li><b>No open links:</b> workbook pages, PDFs and answers open only after sign-in. Old addresses go to the sign-in page. After every change to the workbook pages, try each address signed out: page, old addresses, both PDFs and the saved answers</li>
 <li><b>Answers</b> are saved to the student's account and open on any device. If the same answer was changed on two devices, the student chooses which to keep. Offline answers wait and save later. Students can download or delete their answers</li>
-<li><b>Private:</b> the database itself stops one student from reading another's answers. Heidi sees who is enrolled, not what they wrote, unless Heidi decides otherwise</li>
-<li><b>Today:</b> the trial has PTS Intro and refuses real email addresses. The workbooks in the table below still open without a login</li>
-<li><b>Before real students:</b> Heidi approves the cost, the privacy notice, a privacy officer and how long answers are kept; student data moves to a new database in Canada; code emails are sent from Heidi's domain; Wix enrolments are connected with a nightly check</li>
+<li><b>Private:</b> the database itself stops one student from reading another's answers. Answers are stored in the United States, and the privacy notice says so</li>
+<li><b>Heidi and Murtaza</b> see a workbook the same way as a student: with an email that has joined the program</li>
+<li><b>Still for Heidi:</b> approve the privacy notice, name the privacy officer, and decide how long answers are kept after a student leaves</li>
 <li><b>Cost (Murtaza, 23 Dec 2026):</b> free plans while there are few students, with our own keep-awake job and a nightly encrypted backup kept for 90 days. Upgrade later in this order: Vercel Pro US$20 a month, then Supabase Pro US$25, plus tax. Known risk: Vercel's free plan is meant for non-commercial use only</li>
-<li><b>Backups:</b> the backup needs its two secrets added before the first real student. Deleted answers can stay in backup copies for up to 90 days, and the privacy notice says so</li>
+<li><b>Backups:</b> deleted answers can stay in backup copies for up to 90 days, and the privacy notice says so</li>
 </ul>
 </section>
 
@@ -228,15 +230,15 @@ footer{text-align:center;font-size:13px;opacity:.7;margin-top:30px}
 <h2>5 · workbooks built <small>counted 23 Dec 2026</small></h2>
 <table>
 <tr><th>Course</th><th>Pages</th><th>Shape</th><th>Video lengths</th><th>Changes made to Heidi's text</th><th>Linked in Wix the new way</th></tr>
-<tr><td><a href="https://tarottimeswithheidi.vercel.app/pts-workbook/pts-intro">PTS Intro</a></td><td>92</td><td>4 units, 18 lessons, justified</td><td>all 18</td><td><b>Rebuilt 23 Dec from Heidi's latest doc.</b> Garbled program name fixed; channeling→channelling (2); practice→practise as a verb (about 55); one comma</td><td>Yes: "here's your workbook", minutes in all 18 lessons</td></tr>
-<tr><td><a href="https://tarottimeswithheidi.vercel.app/pts-workbook/baby-witch">Baby Witch Workshop</a></td><td>90</td><td>4 units, 28 lessons, justified</td><td>all 28</td><td>Unit 1 named from the outline; realise→realize (2), recognise→recognize (4), organising→organizing (1), "Afterward"→"Afterwards"; "You may hear me describe about three days in my own practice." → "In my own practice, you may hear me say this takes about three days."; Advanced Psychic Development 5 added to the pathway (20 Dec)</td><td>Not started</td></tr>
-<tr><td><a href="https://tarottimeswithheidi.vercel.app/pts-workbook/divination-baby">Divination Baby</a></td><td>76</td><td>6 units, 30 lessons</td><td>all 30</td><td>Not yet checked with the grammar rule</td><td>Not started</td></tr>
-<tr><td><a href="https://tarottimeswithheidi.vercel.app/pts-workbook/diy-witch-kit">DIY Witch Kit</a></td><td>166</td><td>8 units, 37 lessons</td><td><b>none</b>, 37 blank</td><td>Not yet checked with the grammar rule</td><td>Not started</td></tr>
-<tr><td><a href="https://tarottimeswithheidi.vercel.app/pts-workbook/ritual-baby">Ritual Baby</a></td><td>136</td><td>4 units, 21 lessons</td><td>all 21</td><td>Not yet checked with the grammar rule</td><td>Not started</td></tr>
-<tr><td><a href="https://tarottimeswithheidi.vercel.app/pts-workbook/psychic-baby">Psychic Baby</a></td><td>228</td><td>7 units, 37 lessons</td><td>32 of 37</td><td>Not yet checked with the grammar rule</td><td>Has a "download your workbook" lesson (23 Dec); to be changed to the standard lesson</td></tr>
-<tr><td><a href="https://tarottimeswithheidi.vercel.app/pts-workbook/healing-baby">Healing Baby</a></td><td>84</td><td>5 units, 26 lessons</td><td>22 of 26</td><td>Not yet checked with the grammar rule</td><td>Not started</td></tr>
+<tr><td><a href="https://tarottimeswithheidi.vercel.app/my-workbooks/pts-intro">PTS Intro</a></td><td>92</td><td>4 units, 18 lessons, justified</td><td>all 18</td><td><b>Rebuilt 23 Dec from Heidi's latest doc.</b> Garbled program name fixed; channeling→channelling (2); practice→practise as a verb (about 55). <b>Second full read, 23 Dec:</b> about 25 more small fixes (missing words, commas, lower-case course names, practice as a noun). Video minutes now match the portal exactly</td><td>Yes: "here's your workbook", minutes in all 18 lessons</td></tr>
+<tr><td><a href="https://tarottimeswithheidi.vercel.app/my-workbooks/baby-witch">Baby Witch Workshop</a></td><td>90</td><td>4 units, 28 lessons, justified</td><td>all 28</td><td>Unit 1 named from the outline; realise→realize (2), recognise→recognize (4), organising→organizing (1), "Afterward"→"Afterwards"; "You may hear me describe about three days in my own practice." → "In my own practice, you may hear me say this takes about three days."; Advanced Psychic Development 5 added to the pathway (20 Dec)</td><td>Not started</td></tr>
+<tr><td><a href="https://tarottimeswithheidi.vercel.app/my-workbooks/divination-baby">Divination Baby</a></td><td>76</td><td>6 units, 30 lessons</td><td>all 30</td><td>Not yet checked with the grammar rule</td><td>Not started</td></tr>
+<tr><td><a href="https://tarottimeswithheidi.vercel.app/my-workbooks/diy-witch-kit">DIY Witch Kit</a></td><td>166</td><td>8 units, 37 lessons</td><td><b>none</b>, 37 blank</td><td>Not yet checked with the grammar rule</td><td>Not started</td></tr>
+<tr><td><a href="https://tarottimeswithheidi.vercel.app/my-workbooks/ritual-baby">Ritual Baby</a></td><td>136</td><td>4 units, 21 lessons</td><td>all 21</td><td>Not yet checked with the grammar rule</td><td>Not started</td></tr>
+<tr><td><a href="https://tarottimeswithheidi.vercel.app/my-workbooks/psychic-baby">Psychic Baby</a></td><td>228</td><td>7 units, 37 lessons</td><td>32 of 37</td><td>Not yet checked with the grammar rule</td><td>Has a "download your workbook" lesson (23 Dec); to be changed to the standard lesson</td></tr>
+<tr><td><a href="https://tarottimeswithheidi.vercel.app/my-workbooks/healing-baby">Healing Baby</a></td><td>84</td><td>5 units, 26 lessons</td><td>22 of 26</td><td>Not yet checked with the grammar rule</td><td>Not started</td></tr>
 </table>
-<p class="small">The first web versions at /PTS-Workbook (98 pages) and /Baby-Witch-Workbook on murtazamustafa.vercel.app are old samples. Do not link or update them.</p>
+<p class="small">The first web versions at /PTS-Workbook (98 pages) and /Baby-Witch-Workbook on murtazamustafa.vercel.app are old samples. They were removed on 23 Dec 2026 and now go to the sign-in page.</p>
 </section>
 
 <section id="open">
@@ -244,8 +246,9 @@ footer{text-align:center;font-size:13px;opacity:.7;margin-top:30px}
 <div class="q"><b>Bold table cells (Baby Witch):</b> in Heidi's doc every cell of the Four Directions table and the moon table is bold, not only the header row. Kept as in the doc for now. Should only the header row (and first column) be bold?</div>
 <div class="q"><b>Advanced Psychic Development 5:</b> added to the Baby Witch pathway by name only; Heidi's description is needed.</div>
 <div class="q"><b>Missing video lengths:</b> Healing Baby 3g, 3gi, 3gii, 3h, 3i and 4a still have blanks in the doc. DIY Witch Kit and Psychic Baby were filled in the docs on 23 Dec; their online workbooks need the same minutes.</div>
+<div class="q"><b>PTS Intro wording, for Heidi:</b> Unit 2 says the Free Tutoring lesson is "coming up", but it is in Unit 1. The course is described as "around ten hours", while its videos add up to about 4 hours. "Disordered attachment" is usually called "disorganized attachment". The foundation list says "Baby Witch Intro", while the course is called "Baby Witch Workshop". All four are left as written.</div>
 <div class="q"><b>PTS Intro, "welcome to pts" lesson in Wix:</b> the old workbook PDF is still attached. Remove it?</div>
-<div class="q"><b>Online workbooks against the docs:</b> the docs now carry the portal's minutes (23 Dec). The online workbooks and the Wix lessons were built with the older, slightly longer minutes and need updating.</div>
+<div class="q"><b>Online workbooks against the docs:</b> the docs now carry the portal's minutes (23 Dec). PTS Intro is updated, workbook and Wix lessons. The other six online workbooks still have the older, slightly longer minutes.</div>
 <div class="q"><b>Two DIY Witch Kit docs:</b> only "Updated" is in use. The older one is an earlier draft of the same 37 lessons with different wording, so it was kept. Can it go to the trash?</div>
 <div class="q"><b>Videos with no workbook lesson (checked 23 Dec):</b> Psychic Baby 2ci, 4bi, the shorter 4c "connecting with plants" (27.6 min), 4ci, 4di, 5bi and 5ci. Do these exercise and tutoring videos need their own workbook pages?</div>
 <div class="q"><b>Workbook lessons with no video (checked 23 Dec):</b> Healing Baby 3g, 3gi, 3gii, 3h, 3i and 4a are written in the doc but not listed on the portal. Every other lesson in the seven docs has a video listed.</div>
@@ -255,6 +258,7 @@ footer{text-align:center;font-size:13px;opacity:.7;margin-top:30px}
 <h2>change log</h2>
 <table>
 <tr><th>Date</th><th>Change</th></tr>
+<tr><td>23 Dec 2026</td><td>Student login built for real students (4d): workbooks, PDFs and answers open only after sign-in, old open addresses closed, old sample workbooks removed from this site. PTS Intro read in full again, minutes matched to the portal, Wix button now goes to the sign-in</td></tr>
 <tr><td>20 Dec 2026</td><td>Page created from the Baby Witch build: Heidi's rules, added rules, doc-to-page steps, first decisions, built workbooks, open questions</td></tr>
 <tr><td>20 Dec 2026</td><td>Added "Google Doc format" (1a pattern); both Divination Baby and Baby Witch docs reformatted to it; semicolon-joined bullets split into one bullet each (Divination Baby, 26 tabs)</td></tr>
 <tr><td>23 Dec 2026</td><td>All seven docs matched against the portal's video list; the gaps are in the open questions</td></tr>
