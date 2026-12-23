@@ -5,7 +5,7 @@ window.BrainScene=function(stage,rooms,opt){
 var T=window.THREE;if(!T||!window.BrainKit||!window.BrainPeople)return null;
 var canvas=stage.querySelector('canvas'),R;
 try{R=new T.WebGLRenderer({canvas:canvas,antialias:true,powerPreference:'high-performance'})}catch(e){return null}
-var REDUCED=!!opt.reduced,LIME='#B9F12F',NAVY='#0B3048',BASE='/brain/assets/';
+var REDUCED=!!opt.reduced,LIME='#B9F12F',NAVY='#0B3048',COMPANY='Murtaza AI Automation',BASE='/brain/assets/';
 /* phones get the small models: half the texture size, a quarter of the memory */
 var SMALL=Math.min(screen.width,screen.height)<600||(navigator.deviceMemory||8)<4;
 R.shadowMap.enabled=true;R.shadowMap.type=T.PCFShadowMap;R.shadowMap.autoUpdate=false;R.toneMapping=T.NeutralToneMapping;R.toneMappingExposure=.86;R.outputColorSpace=T.SRGBColorSpace;
@@ -80,6 +80,13 @@ var PROP={
   /* marketing: a screen on a stand with a campaign chart, and a megaphone */
   tarletta:function(b){b.box('dark',0,.62,-.15,1.25,.74,.045,'#121416',{r:.012});b.box('matte',0,.655,-.126,1.19,.67,.004,'#13344A');[.16,.24,.2,.34,.42,.52].forEach(function(h,i){b.box('glow',-.45+i*.13,.7,-.122,.08,h,.004,i===5?LIME:'#5FA9C9')});b.box('glow',.44,1.12,-.122,.2,.1,.004,'#F2A65A');b.box('dark',0,0,-.15,.06,.62,.05,'#24282B');b.box('dark',0,0,-.1,.7,.03,.4,'#24282B',{r:.01});
     b.box('ash',.35,0,.45,.42,.42,.36);b.put('gloss',new T.CylinderGeometry(.035,.12,.26,24,1,true),.35,.54,.45,'#D9485F',0,.6,1.5708);b.cyl('plastic',.27,.42,.45,.018,.018,.1,'#F4F2EC')},
+  /* research: a server rack with small lights and a drawing of connected systems on an easel */
+  trent:function(b){b.box('dark',-.35,0,0,.56,1.5,.6,'#1B1F23',{r:.012});for(var i=0;i<8;i++){b.box('metal',-.35,.12+i*.165,.302,.48,.13,.008,'#39424A');for(var k=0;k<3;k++)b.box('glow',-.53+k*.045,.175+i*.165,.308,.016,.016,.004,(i*3+k*5)%4?LIME:'#5FA9C9')}
+    b.box('ash',.45,.62,-.05,.86,.66,.03);b.box('matte',.45,.65,-.032,.8,.6,.004,'#F6F3EA');[[.2,1.08],[.45,1.08],[.7,1.08],[.32,.8],[.58,.8]].forEach(function(q,i){b.box('matte',q[0],q[1]-.045,-.028,.15,.09,.004,['#2F5E86','#C9A35A','#2F7A4C','#28506F','#D9485F'][i])});b.box('matte',.45,.955,-.028,.52,.008,.004,'#39424A');[.2,.45,.7].forEach(function(x){b.box('matte',x,.955,-.028,.008,.08,.004,'#39424A')});[.32,.58].forEach(function(x){b.box('matte',x,.89,-.028,.008,.07,.004,'#39424A')});[-1,1].forEach(function(s){b.box('ash',.45+s*.34,0,-.02,.035,.64,.035)})},
+  /* gaming: a big screen with a sunset drive, a console and two controllers. Drawn here, no artwork from any game */
+  gta:function(b){b.box('walnut',0,0,-.1,1.45,.42,.42);b.box('dark',0,.5,-.18,1.35,.8,.05,'#101214',{r:.012});b.box('dark',0,.42,-.18,.3,.08,.16,'#101214');['#3B1F5C','#6D2E78','#B8447F','#EE6C6A','#F7A35C'].forEach(function(c,i){b.box('glow',0,1.146-i*.09,-.152,1.27,.092,.004,c)});b.box('glow',0,.54,-.152,1.27,.25,.004,'#241238');b.put('glow',new T.CircleGeometry(.13,28,0,Math.PI),.12,.79,-.146,'#FFE3A0');
+    for(var i=0;i<4;i++)b.box('glow',0,.56+i*.062,-.146,.03-i*.006,.035,.004,'#F7E7B0');[-.42,.44].forEach(function(x,j){b.box('glow',x,.79,-.145,.014,.24,.004,'#160A22');for(var k=0;k<5;k++)b.box('glow',x+(k-2)*.045,1.01-Math.abs(k-2)*.022,-.144,.055,.018,.004,'#160A22')});
+    b.box('gloss',-.45,.42,-.02,.3,.06,.22,'#F1F2F3',{r:.01});b.box('glow',-.45,.448,.092,.22,.006,.004,'#B58CF0');[[.3,.06,'#F1F2F3'],[.56,.02,'#1B1D1F']].forEach(function(q){b.box('plastic',q[0],.42,q[1],.12,.035,.06,q[2],{r:.014});[-1,1].forEach(function(s){b.ball('plastic',q[0]+s*.055,.437,q[1]+.03,.024,q[2])})})},
   /* a games table to play at. The sofa stands next to it, see buildRoom */
   lounge:function(b){b.box('walnut',0,.74,0,1.35,.1,.74,'#ffffff',{r:.02});b.box('fabric',0,.835,0,1.2,.012,.6,'#2F6B4B');[[-1,-1],[-1,1],[1,-1],[1,1]].forEach(function(s){b.box('walnut',s[0]*.6,0,s[1]*.3,.08,.74,.08)});for(var i=0;i<9;i++)b.ball('gloss',-.35+(i*37%70)/100,.872,-.2+(i*53%40)/100,.026,['#D9B43C','#2C4C9B','#C23B34','#5B2C83','#E07B2C','#2F7A4C','#7E2F33','#141414','#F6F3EA'][i]);b.put('ash',new T.CylinderGeometry(.006,.013,1.2,10),.1,.9,.2,'#ffffff',0,.35,1.52)}
 };
@@ -121,13 +128,12 @@ function buildRoom(r,n){
     var s=outer===1?-1:1;if(outer!==s){var pic=put(plane(.8,.58,function(c,a,b){c.fillStyle='#F3EFE6';c.fillRect(0,0,a,b);[r.color,'#2B3A44','#D9B45C',soft(r.color,.5)].forEach(function(k,i){c.fillStyle=k;c.globalAlpha=.85;c.beginPath();c.ellipse(a*(.28+i*.16),b*(.62-i*.09*(i%2?1:-1)),a*(.2-.02*i),b*(.3-.03*i),i*.7,0,7);c.fill()})},256),x+s*(hw-.128),1.72,z+2.7,-s*Math.PI/2,tops);pic.material.toneMapped=true;U.box('dark',x+s*(hw-.115),1.4,z+2.7,.02,.64,.86,'#1F2326')}
   }
 }
-PROP.imports=PROP.huzaifa;PROP.marketing=PROP.tarletta; /* the demo at /office uses neutral ids */
 
 /* ---- lobby: stone floor, slatted wall, the desk ---- */
 function buildLobby(){
   var z=zL,dx=-1.35,dz=z+1.95;
   wall('x',-CW/2,.35,z+.05,.1,'#E9E4DA');for(var i=0;i<30;i++)vbox('walnut',-2.95+i*.108,z+.125,.055,.045,.02,WH-.02,'#ffffff');
-  var logo=put(plane(2.3,.5,function(c,w,h){c.fillStyle='#F6F1E6';c.font='700 '+h*.62+'px "Schibsted Grotesk",sans-serif';c.textAlign='center';c.textBaseline='middle';c.shadowColor='rgba(0,0,0,.6)';c.shadowBlur=12;c.shadowOffsetY=5;c.fillText('THE BRAIN',w/2,h*.55,w-20)},1024),dx,2.28,z+.16,0,tops);
+  var logo=put(plane(2.95,.4,function(c,w,h){c.fillStyle='#F6F1E6';c.font='700 '+h*.62+'px "Schibsted Grotesk",sans-serif';c.textAlign='center';c.textBaseline='middle';c.shadowColor='rgba(0,0,0,.6)';c.shadowBlur=12;c.shadowOffsetY=5;c.fillText(COMPANY,w/2,h*.55,w-20)},1024),dx,2.28,z+.16,0,tops);
   U.box('glow',dx,WH-.05,z+.2,3.1,.02,.04,'#FFE9C4');
   B.box('walnut',dx,0,dz,2.6,1.0,.62);for(i=0;i<43;i++)B.box('walnut',dx-1.27+i*.0605,.1,dz+.325,.034,.88,.03,'#EAD8C8');B.box('dark',dx,0,dz+.33,2.6,.09,.02,'#14171A');B.box('glow',dx,.965,dz+.352,2.56,.014,.012,'#FFE3B0');
   B.box('stone',dx,1,dz,2.76,.045,.78,'#ffffff',{r:.008});B.box('stone',dx,.72,dz-.42,2.5,.03,.5,'#ffffff');shade(dx,dz,2.8,1);
@@ -209,7 +215,7 @@ function build(){
   buildLobby();rooms.forEach(buildRoom);
   /* the glass front of the building, with doors that open for you */
   glassFront(0,front-.05,CW,1.9);doors.push({id:'entry',x:0,z:front-.05,k:0,was:-1,o:1.9});U.box('concrete',0,WH+.08,front-.1,ends[rowsN-1][0]+ends[rowsN-1][1]+.4,.75,.5,'#C9C5BB');B.box('stone',0,-.06,front+.55,3.4,.06,1.1,'#D8D5CE');
-  var sg=put(plane(3.6,.55,function(c,w,h){c.fillStyle='#FFF7E4';c.shadowColor='#FFDFA0';c.shadowBlur=18;c.font='700 '+h*.7+'px "Schibsted Grotesk",sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('THE BRAIN',w/2,h*.54,w-30)},1024),0,WH+.46,front+.17,0,tops);
+  var sg=put(plane(3.6,.45,function(c,w,h){c.fillStyle='#FFF7E4';c.shadowColor='#FFDFA0';c.shadowBlur=18;c.font='700 '+h*.7+'px "Schibsted Grotesk",sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(COMPANY,w/2,h*.54,w-30)},1024),0,WH+.46,front+.17,0,tops);
   /* fence and gate */
   function rail(a,b){for(var x=a;x<b-.01;x+=.17)B.box('dark',x,-.05,gz,.022,1.55,.022,'#1E2326');[.12,1.38].forEach(function(y){B.box('dark',(a+b)/2,y,gz,b-a,.04,.04,'#1E2326')})}
   rail(-edge-4,-2.25);rail(2.25,edge+4);
@@ -243,7 +249,7 @@ function props(){[['chair',function(){return chairsAt}],['sofa',function(){retur
       list.forEach(function(p,i){var pl=q[0]==='plant';o.position.set(p[0],.01,p[1]);o.rotation.y=pl?i*2.1:p[2];o.scale.setScalar(pl?p[2]:q[0]==='chair'?1.12:1);o.updateMatrix();m.setMatrixAt(i,o.matrix.clone().multiply(n.matrixWorld))});m.userData.keep=true;m.castShadow=m.receiveShadow=true;m.frustumCulled=false;world.add(m)})}).catch(function(e){console.warn('Model not loaded: '+q[0])})});
   plants.forEach(function(p){shade(p[0],p[1],.6*p[2]/1.4,.6*p[2]/1.4)})}
 /* ---- who works here ---- */
-var CAST={crochet:'crochet:f',bbb:'bbb:f',tiktok:'tiktok:m',huzaifa:'huzaifa:m',imports:'huzaifa:m',tarot:'tarot:f',chiro:'chiro:f',linkedin:'linkedin:f',library:'library:m',tarletta:'extra1:f',marketing:'extra1:f',lounge:'extra2:m'},
+var CAST={crochet:'crochet:f',bbb:'bbb:f',tiktok:'tiktok:m',huzaifa:'huzaifa:m',tarot:'tarot:f',chiro:'chiro:f',linkedin:'linkedin:f',library:'library:m',tarletta:'extra1:f',trent:'guest:m',gta:'tiktok:m',lounge:'extra2:m'},
   me=P.add(folk,'ceo','m',{role:'ceo'}),host=P.add(folk,'reception','f',{role:'host',smile:1}),staff=[],walkers=[],cleaner,visitor,broom,bossChair=K.chair(true);
 folk.add(bossChair);
 function hire(){ /* the two you meet first are loaded first, the others follow */

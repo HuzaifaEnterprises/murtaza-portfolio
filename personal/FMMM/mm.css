@@ -482,3 +482,5 @@ mark{background:var(--spark);color:#0B3048;border-radius:2px}
 }
 /* three links (Home, Tasks, Brain) on small phones */
 @media(max-width:420px){.nav .in:has(.nl:nth-child(3)){gap:4px;padding:0 10px}.nav .in:has(.nl:nth-child(3)) .nl{padding-left:6px;padding-right:6px;font-size:15px}.nav .in:has(.nl:nth-child(3)) .brand{font-size:16px;gap:7px}.nav .in:has(.nl:nth-child(3)) .btn{padding:0 9px;font-size:14px}}
+
+.nl-s{display:none}@media(max-width:900px){.nl-l{display:none}.nl-s{display:inline}}

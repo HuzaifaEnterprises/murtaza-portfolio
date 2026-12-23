@@ -7,11 +7,13 @@ tiktok = TikTok Shop
 huzaifa = Huzaifa Enterprises
 ceo = CEO Office (my own priorities, goals, reviews)
 tarot = Tarot Times with Heidi
-chiro = Chiropractic Clients
+chiro = Eric Smith (chiropractor client)
 linkedin = LinkedIn Automation
-library = Library & Learning (learning, skills, courses)
+library = Learning Hub (learning, skills, courses)
 tarletta = Tarletta Williams
-lounge = Fun Lounge (fun, breaks, ideas)
+lounge = Personal Room (relaxing, breaks, ideas)
+trent = Trent Rhodes
+gta = GTA VI
 
 STEP 2. Write the playbook in Markdown, using exactly these headings in this order:
 

@@ -32,7 +32,7 @@ async function load(){
     sb.from('brain_playbooks').select('id,room,version,title,body,is_current,source,created_at').order('version'),
     sb.from('todo_tasks').select('id,title,list_name,due_date,status,priority,progress,tracked_seconds,timer_started_at').neq('status','done'),
     sb.from('todo_tasks').select('id,title,list_name,status,completed_at').eq('status','done').gte('completed_at',new Date(Date.now()-60*864e5).toISOString()).order('completed_at',{ascending:false})]);
-  if(r[0].error||r[1].error||r[2].error||r[3].error){toast('Could not load the Brain data. Reload the page.');return false}
+  if(r[0].error||r[1].error||r[2].error||r[3].error){toast('Could not load the office data. Reload the page.');return false}
   docs=r[0].data||[];pbs=r[1].data||[];tasks=r[2].data||[];doneTasks=r[3].data||[];return true}
 function inRoom(r,l){var set=r.lists.map(function(x){return x.toLowerCase()});return l.filter(function(t){return set.indexOf(String(t.list_name).toLowerCase())>-1})}
 function byDue(a,b){return String(a.due_date||'9999').localeCompare(String(b.due_date||'9999'))||MM.az(a.title,b.title)}
@@ -52,8 +52,8 @@ function lastReviewDays(id){var rv=docs.filter(function(d){return d.kind==='revi
 function shell(){
   document.body.classList.add('brain');
   var d=new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'});
-  root.innerHTML='<div class="office"><header class="bn"><a class="brand" href="'+(DEMO?DEMO.home:'/FMMM')+'"><span class="dot"></span>'+(DEMO?DEMO.name:'Brain')+'</a><span class="sub">'+(DEMO?'Demo, sample data':esc(d))+'</span>'+
-    '<button class="btn" id="pr">'+(DEMO?'Take the tour':'Playbook prompt')+'</button><button class="icon-btn" id="th" aria-label="Switch day and night">'+(isNight()?MM.SUN:MM.MOON)+'</button><button class="btn" id="so">Sign out</button></header>'+
+  root.innerHTML='<div class="office"><header class="bn"><a class="brand" href="'+(DEMO?DEMO.home:'/FMMM')+'"><span class="dot"></span>Murtaza AI Automation</a>'+(DEMO?'':'<span class="sub">'+esc(d)+'</span>')+
+    '<button class="btn" id="pr">'+(DEMO?'Take the tour':'Playbook prompt')+'</button><button class="icon-btn" id="th" aria-label="Switch day and night">'+(isNight()?MM.SUN:MM.MOON)+'</button><button class="btn" id="so">Sign out</button></header>'+(DEMO?'<p class="smp">'+esc(DEMO.sample)+'</p>':'')+
     '<div class="stage"><canvas id="sc" aria-hidden="true"></canvas><button class="btn skip" id="sk">Skip</button><section class="day" id="day" aria-label="Your day"></section><section class="rcard" id="rc" aria-label="This room" hidden></section></div>'+
     '<nav class="rbar" aria-label="Rooms">'+ROOMS.map(function(r){return '<button class="rb'+(r.ceo?' ceo':'')+'" data-r="'+r.id+'" style="--c:'+r.color+'"><i></i>'+esc(r.name)+'<b hidden></b></button>'}).join('')+'</nav></div>';
   document.getElementById('so').onclick=async function(){await sb.auth.signOut();MM.loginView()};
@@ -165,7 +165,7 @@ function renderDesk(){
   function sec(t,l){return '<h3>'+t+'</h3>'+(l.length?'<ul>'+l.slice(0,4).map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'+(l.length>4?'<p>and '+(l.length-4)+' more</p>':''):'<p>Nothing yet.</p>')}
   document.getElementById('gl').innerHTML=sec('Priorities',pick('priority'))+sec(r.ceo?'Today':'Next tasks',(r.ceo?dueTasks():roomTasks(r)).map(function(t){return t.title}))+sec('Goals 2027',pick('goal'));
   var have=pbs.filter(function(p){return p.room===cur}).length;
-  document.getElementById('st').innerHTML='<span>'+(pb?'Playbook v'+pb.version+', saved '+MM.ago(pb.created_at):'No playbook yet')+'</span><span>'+roomTasks(r).length+' open task'+(roomTasks(r).length===1?'':'s')+'</span>'+(have>1?'<span>'+have+' versions kept</span>':'')+(r.ceo?'':'<span>Task categories shown here: '+esc(r.lists.slice(0,2).join(', '))+'</span>')}
+  document.getElementById('st').innerHTML=(DEMO?'<span>Sample data, not real work</span>':'')+'<span>'+(pb?'Playbook v'+pb.version+', saved '+MM.ago(pb.created_at):'No playbook yet')+'</span><span>'+roomTasks(r).length+' open task'+(roomTasks(r).length===1?'':'s')+'</span>'+(have>1?'<span>'+have+' versions kept</span>':'')+(r.ceo?'':'<span>Task categories shown here: '+esc(r.lists.slice(0,2).join(', '))+'</span>')}
 
 /* ---------- windows ---------- */
 function win(title,html,tools){
@@ -255,13 +255,13 @@ document.addEventListener('keydown',function(e){
 
 /* ---------- start ---------- */
 MM.init({
-  login:DEMO?DEMO.login:{label:'Murtaza\'s office',title:'Brain',text:'Every project in one 3D office. Sign in to walk in.',note:'<p class="lnote">Visiting? <a href="/office">Take the demo tour</a>.</p>'},
+  login:DEMO?DEMO.login:{label:'Murtaza\'s office',title:'Murtaza AI Automation',text:'Every project in one 3D office. Sign in to walk in.',note:'<p class="lnote">Visiting? <a href="/office">Take the demo tour</a>.</p>'},
   /* the visitor login works here too, and opens the demo, which has no database behind it */
   guest:function(u,p){if(DEMO||u!=='demo'||p!=='126')return false;try{sessionStorage.setItem('office-demo','1')}catch(e){}location.href='/office';return true},
   leave:function(){document.body.classList.remove('brain');closeRoom(true);cur=null;round=null;if(scene)scene.destroy();scene=null},
   ready:async function(){
     sb=MM.sb;
-    if(!DEMO&&MM.me.user_id!==OWNER){root.innerHTML='<div class="login"><div class="lcard"><h1>Private</h1><p>The Brain office is only for Murtaza.</p><a class="btn full" href="/FMMM">Back to FMMM</a></div></div>';return}
+    if(!DEMO&&MM.me.user_id!==OWNER){root.innerHTML='<div class="login"><div class="lcard"><h1>Private</h1><p>This office is only for Murtaza.</p><a class="btn full" href="/FMMM">Back to FMMM</a></div></div>';return}
     if(scene)scene.destroy();scene=null;
     await load();shell()}
 });

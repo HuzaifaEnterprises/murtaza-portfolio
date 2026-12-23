@@ -1,4 +1,4 @@
-Improve my 3D office page, "The Brain". It is live at murtazamustafa.vercel.app/brain and its code is in the folder brain/ of the GitHub repository HuzaifaEnterprises/murtaza-portfolio. Improve what is there. Do not rebuild it from zero.
+Improve my 3D office page, "Murtaza AI Automation". It is live at murtazamustafa.vercel.app/brain and its code is in the folder brain/ of the GitHub repository HuzaifaEnterprises/murtaza-portfolio. Improve what is there. Do not rebuild it from zero.
 
 WHAT I WANT THIS TIME (I fill this in, or leave it empty and you choose):
 -
