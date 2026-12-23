@@ -62,7 +62,7 @@ footer{text-align:center;font-size:13px;opacity:.7;margin-top:30px}
 <img src="/TTWH-Playbook/img/logo.png" alt="">
 <span class="t">ttwh workbook playbook</span>
 <nav>
-<a href="/TTWH-Playbook">Master playbook</a><a href="#rules">Heidi's rules</a><a href="#added">Added rules</a><a href="#build">Doc to page</a><a href="#decisions">Decisions</a><a href="#gdoc">Google Doc format</a><a href="#built">Built</a><a href="#open">Open</a><a href="#log">Log</a>
+<a href="/TTWH-Playbook">Master playbook</a><a href="#rules">Heidi's rules</a><a href="#added">Added rules</a><a href="#build">Doc to page</a><a href="#decisions">Decisions</a><a href="#gdoc">Google Doc format</a><a href="#wixlesson">Wix lesson</a><a href="#built">Built</a><a href="#open">Open</a><a href="#log">Log</a>
 </nav>
 </header>
 <main>
@@ -70,7 +70,7 @@ footer{text-align:center;font-size:13px;opacity:.7;margin-top:30px}
 <div class="hero">
 <h1>tarot times with heidi · workbook playbook</h1>
 <p>Everything about the course workbooks in one place: Heidi's rules, how her notes doc becomes a workbook page, and every decision already made about odd things in a doc. <b>Before building a workbook, read this page.</b> When a new doc has something already listed under Decisions, apply that decision without asking. If it is something new, ask Murtaza, then add the answer here.</p>
-<span class="pill">Last reviewed 20 Dec 2026</span><span class="pill">Part of the <a href="/TTWH-Playbook">TTWH master playbook</a></span>
+<span class="pill">Last reviewed 23 Dec 2026</span><span class="pill">Part of the <a href="/TTWH-Playbook">TTWH master playbook</a></span>
 <div class="warn"><b>Handling note.</b> Public URL (noindex). No passwords, codes, student data or contract amounts.</div>
 </div>
 
@@ -98,6 +98,7 @@ footer{text-align:center;font-size:13px;opacity:.7;margin-top:30px}
 <h2>2 · rules added by murtaza</h2>
 <ul>
 <li><b>Video length after each lesson</b> (19 Dec 2026): every lesson ends with its video length in minutes, copied from the doc's line, e.g. "Video length: 10.9 minutes long". If the doc has no line for a lesson, leave it out and flag it. Never guess a length</li>
+<li><b>Video time in every unit</b> (23 Dec 2026): the workbook contents show each unit's total ("unit 1 · about 72 min of video"), added up from its lessons. No total if one lesson has no length. The same minutes go under the video in every Wix lesson as "Video length: about N minutes"</li>
 <li><b>Reflective questions:</b> the question itself is bold, follow-up sentences stay regular (pts instructions), with writing lines under each</li>
 <li><b>Flag first, build second:</b> build with the doc as written, then send one batched list of questions. Anything already decided below is applied without asking</li>
 </ul>
@@ -123,6 +124,17 @@ footer{text-align:center;font-size:13px;opacity:.7;margin-top:30px}
 <tr><td>"Video length: … minutes long"</td><td>Kept as the last line of the lesson</td></tr>
 <tr><td>Web address</td><td>Clickable link, printed in full</td></tr>
 </table>
+</section>
+
+<section id="webbuild">
+<h2>3b · the live workbooks <small>since 20 Dec 2026; use this for every new build or rebuild</small></h2>
+<ol class="steps">
+<li>Find the course's notes doc in Heidi's Drive course folder. If there are two, use the one edited last. Never build from an old PDF: PTS Intro was, and it lost sentences, glued bullets together and broke links</li>
+<li>Download the doc as Markdown (File › Download › Markdown) and turn it into <code>content/workbooks/&lt;course&gt;/unit-1.md…</code> plus <code>config.json</code> in the ttwh-app repo. Keep every existing answer id such as <code>{#u1l03r01}</code>: students' answers hang on them</li>
+<li>Compare doc and unit files line by line. Only the intended fixes may differ; list them for Heidi</li>
+<li>Run the tests, the privacy check and a build, look at the pages, then push to main. Vercel publishes, and a GitHub job remakes the colour and black-and-white PDFs</li>
+<li>Check the live page (tarottimeswithheidi.vercel.app/pts-workbook/&lt;course&gt;): page count, fonts, unit video times, both PDFs</li>
+</ol>
 </section>
 
 <section id="decisions">
@@ -157,11 +169,23 @@ footer{text-align:center;font-size:13px;opacity:.7;margin-top:30px}
 <p><b>How it was done:</b> an Apps Script with the Docs API service (Docs.Documents.batchUpdate, per tab) classified each paragraph (title, heading, bullet, body, empty), deleted empty paragraphs, then rebuilt the blanks and rules above. It ran once per doc after a dry run. The script was added inside the doc and needs a one-time Allow click from the signed-in TTWH Google account. Keyboard or paint-format editing was too slow and error-prone. Do not use alt shortcuts such as ctrl+alt+c in Docs through automation: they type letters into the text.</p>
 </section>
 
+<section id="wixlesson">
+<h2>4c · the "here's your workbook" lesson in wix <small>pilot: PTS Intro, 23 Dec 2026</small></h2>
+<ul>
+<li><b>Where:</b> the last lesson of the first section (Unit 1) of the course's program. A change to a published program is live at once, with no site Publish</li>
+<li><b>What is in it:</b> one short paragraph saying what the workbook holds, the button, then a "How to use it" list</li>
+<li><b>Button:</b> "open your workbook", purple #8341AB, white text, 12 px corners, centred, original size, opens in a new tab. Same button and size in every course (Murtaza, 23 Dec 2026)</li>
+<li><b>How to use it, exact wording:</b> "Write on the page: click any lined space and type. Your answers save as you go." / "Prefer paper, or want a copy to keep? Choose download pdf at the top. You can pick colour or black and white, blank or with your answers." / "Go at your own pace: you do not need to answer every question. Choose the ones that feel useful."</li>
+<li>Do not write that answers stay in one browser or on one device (Murtaza, 23 Dec 2026): student login will save them across devices. Until login is live they are saved only in the browser they were typed in, so do not promise other devices either</li>
+<li><b>Video length:</b> add "Video length: about N minutes" under the video of every lesson, with the minutes from the workbook</li>
+</ul>
+</section>
+
 <section id="built">
 <h2>5 · workbooks built</h2>
 <table>
 <tr><th>Course</th><th>Page</th><th>Pages</th><th>Shape</th><th>Changes made to Heidi's text</th><th>Status</th></tr>
-<tr><td>PTS Intro</td><td><a href="/PTS-Workbook">/PTS-Workbook</a></td><td>98</td><td>4 units, 18 lessons</td><td>Video length lines added (19 Dec)</td><td>Heidi has not seen it yet</td></tr>
+<tr><td>PTS Intro</td><td><a href="https://tarottimeswithheidi.vercel.app/pts-workbook/pts-intro">/pts-workbook/pts-intro</a></td><td>92</td><td>4 units, 18 lessons, justified text</td><td>Rebuilt 23 Dec from Heidi's latest doc. Garbled "The The Relationships + Regulation programprogram" written properly; channeling→channelling (2); practice→practise as a verb (about 55); one comma added. Linked in the Wix program</td><td>Heidi has not seen it yet</td></tr>
 <tr><td>Baby Witch Workshop</td><td><a href="/Baby-Witch-Workbook">/Baby-Witch-Workbook</a></td><td>90</td><td>4 units, 28 lessons, justified text</td><td>Unit 1 named from the outline; realise→realize (2), recognise→recognize (4), organising→organizing (1), "Afterward"→"Afterwards" (1); "You may hear me describe about three days in my own practice." → "In my own practice, you may hear me say this takes about three days."; Advanced Psychic Development 5 added to the pathway (20 Dec)</td><td>Heidi has not seen it yet</td></tr>
 </table>
 </section>
@@ -170,7 +194,7 @@ footer{text-align:center;font-size:13px;opacity:.7;margin-top:30px}
 <h2>6 · open questions</h2>
 <div class="q"><b>Bold table cells (Baby Witch):</b> in Heidi's doc every cell of the Four Directions table and the moon table is bold, not only the header row. Kept as in the doc for now. Should only the header row (and first column) be bold?</div>
 <div class="q"><b>Advanced Psychic Development 5:</b> added to the Baby Witch pathway by name only; Heidi's description is needed.</div>
-<div class="q"><b>PTS Intro, Welcome lesson:</b> no video length in the doc.</div>
+<div class="q"><b>PTS Intro video lengths:</b> the doc's minutes are a little longer than the YouTube videos (e.g. 12.3 against 11.6). The doc's minutes are used. Switch to the YouTube ones?</div>
 </section>
 
 <section id="log">
@@ -179,6 +203,7 @@ footer{text-align:center;font-size:13px;opacity:.7;margin-top:30px}
 <tr><th>Date</th><th>Change</th></tr>
 <tr><td>20 Dec 2026</td><td>Page created from the Baby Witch build: Heidi's rules, added rules, doc-to-page steps, first decisions, built workbooks, open questions</td></tr>
 <tr><td>20 Dec 2026</td><td>Added "Google Doc format" (1a pattern); both Divination Baby and Baby Witch docs reformatted to it; semicolon-joined bullets split into one bullet each (Divination Baby, 26 tabs)</td></tr>
+<tr><td>23 Dec 2026</td><td>PTS Intro rebuilt from the latest doc (92 pages) and linked in its Wix program. Added 3b (live workbooks), 4c ("here's your workbook" lesson, standard button and wording) and the video-time rule for units and Wix lessons</td></tr>
 </table>
 </section>
 <footer>TTWH workbook playbook · kept with the <a href="/TTWH-Playbook">master playbook</a></footer>
