@@ -1,6 +1,7 @@
 /* Brain office page. Public code only: every private word (playbooks, goals, notes, reviews) is read from Supabase after login. */
 (function(){
 var OWNER='ac4a171c-c653-4a58-841b-c81679b52209';
+var DEMO=window.BRAIN_DEMO||null; /* the visitor demo, see demo/demo.js */
 var ROOMS=window.BRAIN_ROOMS,esc=MM.esc,root=MM.root,toast=MM.toast;
 var sb,scene,docs=[],pbs=[],tasks=[],doneTasks=[],cur=null,reopen=null,round=null;
 function room(id){return ROOMS.filter(function(r){return r.id===id})[0]}
@@ -51,16 +52,16 @@ function lastReviewDays(id){var rv=docs.filter(function(d){return d.kind==='revi
 function shell(){
   document.body.classList.add('brain');
   var d=new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'});
-  root.innerHTML='<div class="office"><header class="bn"><a class="brand" href="/FMMM"><span class="dot"></span>Brain</a><span class="sub">'+esc(d)+'</span>'+
-    '<button class="btn" id="pr">Playbook prompt</button><button class="icon-btn" id="th" aria-label="Switch day and night">'+(isNight()?MM.SUN:MM.MOON)+'</button><button class="btn" id="so">Sign out</button></header>'+
+  root.innerHTML='<div class="office"><header class="bn"><a class="brand" href="'+(DEMO?DEMO.home:'/FMMM')+'"><span class="dot"></span>'+(DEMO?DEMO.name:'Brain')+'</a><span class="sub">'+(DEMO?'Demo, sample data':esc(d))+'</span>'+
+    '<button class="btn" id="pr">'+(DEMO?'Take the tour':'Playbook prompt')+'</button><button class="icon-btn" id="th" aria-label="Switch day and night">'+(isNight()?MM.SUN:MM.MOON)+'</button><button class="btn" id="so">Sign out</button></header>'+
     '<div class="stage"><canvas id="sc" aria-hidden="true"></canvas><button class="btn skip" id="sk">Skip</button><section class="day" id="day" aria-label="Your day"></section><section class="rcard" id="rc" aria-label="This room" hidden></section></div>'+
     '<nav class="rbar" aria-label="Rooms">'+ROOMS.map(function(r){return '<button class="rb'+(r.ceo?' ceo':'')+'" data-r="'+r.id+'" style="--c:'+r.color+'"><i></i>'+esc(r.name)+'<b hidden></b></button>'}).join('')+'</nav></div>';
   document.getElementById('so').onclick=async function(){await sb.auth.signOut();MM.loginView()};
   document.getElementById('th').onclick=function(){phase=isNight()?'day':'night';var t=isNight()?'dark':'light';document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('theme',t)}catch(e){}this.innerHTML=isNight()?MM.SUN:MM.MOON;if(scene)scene.setPhase(phase)};
-  document.getElementById('pr').onclick=promptDialog;
+  document.getElementById('pr').onclick=DEMO?tour:promptDialog;
   root.querySelectorAll('.rb').forEach(function(c){c.onclick=function(){go(c.dataset.r,true)}});
   var stage=root.querySelector('.stage');
-  scene=window.BrainScene&&BrainScene(stage,ROOMS,{reduced:MM.REDUCED,phase:phase,onPick:function(id){go(id,false)},onHot:openHot,data:boardData});
+  scene=window.BrainScene&&BrainScene(stage,ROOMS,{reduced:MM.REDUCED,phase:phase,demo:!!DEMO,onPick:function(id){go(id,false)},onHot:openHot,data:boardData});
   paintChips(badges());
   if(!scene){root.querySelector('.office').classList.add('flat');return}
   window.brainScene=scene;
@@ -76,6 +77,8 @@ function go(id,direct){
   if(!direct&&scene.isBusy()){scene.skip();return}
   closeSheet();cur=null;paintCard();scene.say('');document.getElementById('day').hidden=true;scene.setShift(0);
   scene[direct?'enter':'visit'](id,function(){cur=id;paintCard();mark()})}
+/* visitors: walk through every room, the CEO office first */
+function tour(){if(document.getElementById('room'))closeRoom();round={tour:true,list:ROOMS.slice().sort(function(a,b){return (b.ceo?1:0)-(a.ceo?1:0)}).map(function(r){return r.id}),i:0};go(round.list[0],true)}
 function mark(){root.querySelectorAll('.rb').forEach(function(c){var on=c.dataset.r===cur;c.classList.toggle('on',on);if(on)c.parentNode.scrollTo({left:c.offsetLeft-(innerWidth-c.offsetWidth)/2,behavior:MM.REDUCED?'auto':'smooth'})})}
 function toOffice(){closeSheet();cur=null;round=null;paintCard();mark();if(scene){scene.say('');scene.leave()}paintDay(wide())}
 function wide(){return innerWidth>900}
@@ -85,14 +88,15 @@ function paintDay(open){
   var el=document.getElementById('day');if(!el||!scene)return;el.hidden=!!cur;if(cur)return;
   var due=dueTasks(),lt=due.filter(isLate).length,n=needy(),goals=docs.filter(function(d){return d.kind==='goal'}),gd=goals.filter(function(d){return d.status==='done'}).length,days=lastReviewDays();
   el.classList.toggle('open',!!open);
-  el.innerHTML='<button class="dayh" aria-expanded="'+!!open+'"><b>'+(due.length?due.length+' to do today':'Nothing due today')+'</b>'+(lt?'<em>'+lt+' late</em>':'')+'<i aria-hidden="true"></i></button><div class="dayb">'+
-    (n.length?'<ul>'+n.slice(0,4).map(function(x){return '<li><button data-r="'+x.r.id+'" style="--c:'+x.r.color+'"><i></i>'+esc(x.r.name)+'<span>'+(x.late?x.late+' late':x.due+' due')+'</span></button></li>'}).join('')+'</ul><button class="btn full" id="rd">'+(n.length>1?'Walk through these '+n.length+' rooms':'Go to that room')+'</button>':'')+
+  el.innerHTML='<button class="dayh" aria-expanded="'+!!open+'"><b>'+(due.length?due.length+' to do today':'Nothing due today')+'</b>'+(lt?'<em>'+lt+' late</em>':'')+'<i aria-hidden="true"></i></button><div class="dayb">'+(DEMO?'<p>'+esc(DEMO.intro)+'</p><button class="btn full" id="to">Take the tour of '+ROOMS.length+' rooms</button>':'')+
+    (n.length?'<ul>'+n.slice(0,4).map(function(x){return '<li><button data-r="'+x.r.id+'" style="--c:'+x.r.color+'"><i></i>'+esc(x.r.name)+'<span>'+(x.late?x.late+' late':x.due+' due')+'</span></button></li>'}).join('')+'</ul>'+(DEMO?'':'<button class="btn full" id="rd">'+(n.length>1?'Walk through these '+n.length+' rooms':'Go to that room')+'</button>'):'')+
     '<dl><div><dt>Done in 7 days</dt><dd>'+doneSince(7).length+'</dd></div><div><dt>2027 goals</dt><dd>'+(goals.length?gd+' of '+goals.length:'none yet')+'</dd></div></dl>'+
     (days===null||days>=7?'<button class="lk" id="rv">'+(days===null?'Write your first review':'Last review was '+days+' days ago. Write one')+'</button>':'<p>Last review '+(days?plural(days,'day')+' ago':'today')+'</p>')+'</div>';
   scene.setShift(open&&wide()?96:0);
   el.querySelector('.dayh').onclick=function(){paintDay(!open)};
   el.querySelectorAll('[data-r]').forEach(function(b){b.onclick=function(){go(b.dataset.r,false)}});
   var q=el.querySelector('#rd');if(q)q.onclick=function(){round={list:n.map(function(x){return x.r.id}),i:0};go(round.list[0],false)};
+  q=el.querySelector('#to');if(q)q.onclick=tour;
   q=el.querySelector('#rv');if(q)q.onclick=function(){docDialog('review',null,'*')}}
 
 /* ---------- inside a room ---------- */
@@ -112,13 +116,13 @@ function paintCard(){
   var el=document.getElementById('rc');if(!el)return;el.hidden=!cur;if(!cur){el.innerHTML='';return}
   var r=room(cur),l=r.ceo?dueTasks():roomTasks(r),nx=round&&round.list[round.i+1];
   el.style.setProperty('--c',r.color);
-  el.innerHTML='<h2>'+esc(r.name)+(round?'<small>Room '+(round.i+1)+' of '+round.list.length+'</small>':'')+'</h2>'+
+  el.innerHTML='<h2>'+esc(r.name)+(round?'<small>Room '+(round.i+1)+' of '+round.list.length+'</small>':'')+'</h2>'+(r.about?'<p class="ab">'+esc(r.about)+'</p>':'')+
     (l.length?'<ul>'+l.slice(0,3).map(function(t){return '<li><button class="tk" data-t="'+t.id+'" aria-label="Mark done: '+esc(t.title)+'">'+MM.ICON.check+'</button><span>'+esc(t.title)+'</span>'+(isLate(t)?'<em>late</em>':'')+'</li>'}).join('')+'</ul>'+(l.length>3?'<button class="lk" id="mo">See all '+l.length+'</button>':''):'<p>'+(r.ceo?'Nothing due today.':'No open tasks here.')+'</p>')+
-    '<div class="go"><button class="btn ghost" id="of">← Office</button>'+(round?'<button class="btn" id="nx">'+(nx?'Next room →':'Finish round')+'</button>':'<button class="btn" id="co">Open computer</button>')+'</div>';
+    '<div class="go"><button class="btn ghost" id="of">← Office</button>'+(round?'<button class="btn" id="nx">'+(nx?'Next room →':round.tour?'Finish tour':'Finish round')+'</button>':'<button class="btn" id="co">Open computer</button>')+'</div>';
   el.querySelector('#of').onclick=toOffice;
   var q=el.querySelector('#co');if(q)q.onclick=function(){openHot('computer')};
   q=el.querySelector('#mo');if(q)q.onclick=function(){openHot('tasks')};
-  q=el.querySelector('#nx');if(q)q.onclick=function(){if(!nx){toOffice();scene.say('Round done. You have seen every room that needs you today.',7000);return}round.i++;go(nx,true)};
+  q=el.querySelector('#nx');if(q)q.onclick=function(){if(!nx){var end=round.tour?'That is the whole office. Click any room to go back in.':'Round done. You have seen every room that needs you today.';toOffice();if(scene)scene.say(end,7000);return}round.i++;go(nx,true)};
   el.querySelectorAll('.tk').forEach(function(b){b.onclick=function(){finish(b.dataset.t,b)}})}
 async function finish(id,b){
   var t=tasks.filter(function(x){return x.id===id})[0];if(!t)return;b.disabled=true;
@@ -132,6 +136,7 @@ function paintChips(b){root.querySelectorAll('.rb').forEach(function(c){var n=b[
 function arrive(){
   paintDay(wide());
   var have=ROOMS.filter(function(r){return curPb(r.id)}).length;
+  if(DEMO){if(scene)scene.say(DEMO.hello,9000);return}
   if(scene)scene.say(MM.greet()+', Murtaza. '+(needy().length?'Hands are up in the rooms that need you.':have<ROOMS.length?have+' of '+ROOMS.length+' rooms have a playbook.':'Everything is calm.'),8000)}
 
 /* ---------- room screen ---------- */
@@ -178,7 +183,7 @@ function tasksWin(today){
   var w=win(today?'Today: due or in progress':r.name+': open tasks',
     (list.length?'<ul class="items">'+list.map(function(t){return '<li><button class="ck" data-t="'+t.id+'" aria-label="Mark done: '+esc(t.title)+'"><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg></button><div class="it"><b>'+esc(t.title)+'</b><small>'+(isLate(t)?'<em class="lt">late</em> ':'')+esc(t.list_name)+(t.due_date?' · '+esc(MM.fmt(t.due_date)):'')+(t.status==='doing'?' · in progress':'')+'</small></div></li>'}).join('')+'</ul>':
     '<p class="empty">'+(today?'Nothing due today.':'No open tasks here. This room shows the task categories named '+esc(r.lists.join(', '))+'. Add tasks to one of them on the task page.')+'</p>'),
-    '<div class="wtools"><a class="btn" href="/FMMM/tasks">Open the task board</a></div>');
+    DEMO?'':'<div class="wtools"><a class="btn" href="/FMMM/tasks">Open the task board</a></div>');
   w.querySelectorAll('[data-t]').forEach(function(b){b.onclick=function(){finish(b.dataset.t,b)}})}
 function playbookWin(ver){
   reopen=function(){playbookWin(ver)};
@@ -250,10 +255,13 @@ document.addEventListener('keydown',function(e){
 
 /* ---------- start ---------- */
 MM.init({
+  login:DEMO?DEMO.login:{label:'Murtaza\'s office',title:'Brain',text:'Every project in one 3D office. Sign in to walk in.',note:'<p class="lnote">Visiting? <a href="/office">Take the demo tour</a>.</p>'},
+  /* the visitor login works here too, and opens the demo, which has no database behind it */
+  guest:function(u,p){if(DEMO||u!=='demo'||p!=='126')return false;try{sessionStorage.setItem('office-demo','1')}catch(e){}location.href='/office';return true},
   leave:function(){document.body.classList.remove('brain');closeRoom(true);cur=null;round=null;if(scene)scene.destroy();scene=null},
   ready:async function(){
     sb=MM.sb;
-    if(MM.me.user_id!==OWNER){root.innerHTML='<div class="login"><div class="lcard"><h1>Private</h1><p>The Brain office is only for Murtaza.</p><a class="btn full" href="/FMMM">Back to FMMM</a></div></div>';return}
+    if(!DEMO&&MM.me.user_id!==OWNER){root.innerHTML='<div class="login"><div class="lcard"><h1>Private</h1><p>The Brain office is only for Murtaza.</p><a class="btn full" href="/FMMM">Back to FMMM</a></div></div>';return}
     if(scene)scene.destroy();scene=null;
     await load();shell()}
 });

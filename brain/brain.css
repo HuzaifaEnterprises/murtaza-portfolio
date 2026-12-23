@@ -119,3 +119,8 @@ body.brain{overflow:hidden;height:100dvh}
 }
 @media (max-height:620px){.crt .top{padding:8px 14px}.crt .top h2{font-size:17px}.crt .desk{padding:10px 14px}.fi svg{width:38px;height:38px}.win{inset:46px 24px 12px}}
 @media (prefers-reduced-motion:reduce){.room,.win,.sheet .win,.stage.cut canvas{animation:none}}
+/* visitor demo */
+.rcard .ab{margin:-2px 0 8px;color:#F2F0E9;font-size:14px}.lcard .lnote{margin:18px 0 0;font-size:15px}.lnote b{font:600 14px/1 var(--mono);color:var(--fg)}
+.bn .btn{white-space:nowrap}.lcard p b{font:600 15px/1 var(--mono);color:var(--fg)}
+.tag3 span{max-width:112px;white-space:normal;text-align:center;text-wrap:balance}
+@media (max-width:700px){.bn{gap:7px;padding:0 10px}.bn .btn{padding:0 10px;font-size:13px}.bn .brand{font-size:16px;gap:7px}.tag3 span{max-width:92px}}

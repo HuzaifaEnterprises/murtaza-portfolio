@@ -35,6 +35,10 @@
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     },
     {
+      "source": "/office",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
       "source": "/brain",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     },
@@ -228,6 +232,7 @@
     }
   ],
   "rewrites": [
+    { "source": "/office", "destination": "/brain/demo" },
     { "source": "/FMMM", "destination": "/personal/FMMM" },
     { "source": "/FMMM/:path*", "destination": "/personal/FMMM/:path*" },
     { "source": "/TTWH-MM", "destination": "/tarot/TTWH-MM" },
