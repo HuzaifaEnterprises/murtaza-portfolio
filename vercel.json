@@ -323,7 +323,11 @@
     { "source": "/murtaza-can-do", "destination": "/website/murtaza-can-do" },
     { "source": "/murtaza-can-do/:path*", "destination": "/website/murtaza-can-do/:path*" },
     { "source": "/TikTok-December", "destination": "/clients/TikTok-December" },
-    { "source": "/TikTok-December/:path*", "destination": "/clients/TikTok-December/:path*" }
+    { "source": "/TikTok-December/:path*", "destination": "/clients/TikTok-December/:path*" },
+    { "source": "/r\\+r", "destination": "/tarot/r+r" },
+    { "source": "/r\\+r/:path*", "destination": "/tarot/r+r/:path*" },
+    { "source": "/r%2Br", "destination": "/tarot/r+r" },
+    { "source": "/r%2Br/:path*", "destination": "/tarot/r+r/:path*" }
   ],
   "redirects": [
     { "source": "/tasks", "destination": "/FMMM", "permanent": false },
