@@ -218,8 +218,6 @@
     { "source": "/ttwh/:path*", "destination": "/tarot/ttwh/:path*" },
     { "source": "/ttwh-showcase", "destination": "/tarot/ttwh-showcase" },
     { "source": "/ttwh-showcase/:path*", "destination": "/tarot/ttwh-showcase/:path*" },
-    { "source": "/r\\+r", "destination": "/tarot/r+r" },
-    { "source": "/r\\+r/:path*", "destination": "/tarot/r+r/:path*" },
     { "source": "/podcast-outreach", "destination": "/tarot/podcast-outreach" },
     { "source": "/podcast-outreach/:path*", "destination": "/tarot/podcast-outreach/:path*" },
     { "source": "/course-video-system", "destination": "/tarot/course-video-system" },
