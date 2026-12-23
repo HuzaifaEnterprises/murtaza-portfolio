@@ -227,7 +227,8 @@ footer{text-align:center;font-size:13px;opacity:.7;margin-top:30px}
 <li><b>Heidi and Murtaza</b> have team accounts that open all seven workbooks, with an emailed code like everyone else</li>
 <li><b>Still for Heidi:</b> approve the privacy notice (and whether it should say answers are stored in the United States), name the privacy officer, and decide how long answers are kept after a student leaves</li>
 <li><b>Cost (Murtaza, 23 Dec 2026):</b> free plans while there are few students, with our own keep-awake job and a nightly encrypted backup kept for 90 days. Upgrade later in this order: Vercel Pro US$20 a month, then Supabase Pro US$25, plus tax. Known risk: Vercel's free plan is meant for non-commercial use only</li>
-<li><b>Backups:</b> deleted answers can stay in backup copies for up to 90 days, and the privacy notice says so</li>
+<li><b>Keep-awake:</b> in the ttwh-app repo on GitHub, a job runs three times a day, and a daily Vercel job also runs, both opening /api/keepalive (no secrets), so the free database is not paused for inactivity. The old weekly job had failed every run since November because its secrets were never added</li>
+<li><b>Backups:</b> a nightly job makes an encrypted copy, restores it as a test, and keeps it 90 days as a GitHub artifact. Deleted answers can stay in backup copies for up to 90 days, and the privacy notice says so. <b>Still open:</b> no copies are made until Murtaza adds two repo secrets, SUPABASE_DB_URL (the Session pooler string) and BACKUP_PASSPHRASE; this must be done before the first real student. If student data moves to another Supabase project, change SUPABASE_DB_URL and the Vercel keys. Steps: docs/RUNBOOK.md "Backups" in ttwh-app</li>
 </ul>
 </section>
 
@@ -265,6 +266,7 @@ footer{text-align:center;font-size:13px;opacity:.7;margin-top:30px}
 <h2>change log</h2>
 <table>
 <tr><th>Date</th><th>Change</th></tr>
+<tr><td>23 Dec 2026</td><td>4d: keep-awake job and nightly backup described, with the open step of adding the two backup secrets. Repeats removed; code-once-per-device, per-course access, remarks, button size and grammar rule were already in</td></tr>
 <tr><td>23 Dec 2026</td><td>Student login built for real students (4d): workbooks, PDFs and answers open only after sign-in, old open addresses closed, old sample workbooks removed from this site. PTS Intro read in full again, minutes matched to the portal, Wix button now goes to the sign-in</td></tr>
 <tr><td>20 Dec 2026</td><td>Page created from the Baby Witch build: Heidi's rules, added rules, doc-to-page steps, first decisions, built workbooks, open questions</td></tr>
 <tr><td>20 Dec 2026</td><td>Added "Google Doc format" (1a pattern); both Divination Baby and Baby Witch docs reformatted to it; semicolon-joined bullets split into one bullet each (Divination Baby, 26 tabs)</td></tr>
