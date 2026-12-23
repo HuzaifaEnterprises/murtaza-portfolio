@@ -68,6 +68,7 @@ var PROP={
   linkedin:function(x,z){box(x,0,z,1.2,.55,.5,'#3F7FC0');box(x-.3,.55,z,.34,.04,.28,'#F2F0E9',.3);box(x+.15,.55,z,.34,.04,.28,'#F2F0E9',-.2);ball(x+.45,.68,z,.11,'#F2F0E9')},
   library:function(x,z){box(x,0,z,1.2,.5,.7,'#8A5A3C');['#E58BA8','#5CC8E8','#E8C95C'].forEach(function(c,i){box(x+.1,.5+i*.09,z,.5,.09,.36,c,i*.25)})}
 };
+PROP.imports=PROP.huzaifa;PROP.marketing=PROP.tarletta; /* the demo at /office uses neutral ids */
 function buildRoom(r,i){
   var w=r.ceo?CW:RW,x=r.cx,z=r.z0,wall='#EFECE0',wh=r.ceo?1.75:1.35;
   box(x,0,z+RD/2,w,.12,RD,r.ceo?'#8A6242':'#D9D3C0');box(x,.12,z+RD*.66,w-1,.02,1.5,r.color); /* floor, rug */

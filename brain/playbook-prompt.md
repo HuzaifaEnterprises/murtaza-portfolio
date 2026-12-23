@@ -2,14 +2,16 @@ Create a playbook of everything you know about this project, so another Claude c
 
 STEP 1. Pick this project's room key. Use exactly one of these, and ask me if you are unsure which fits:
 crochet = Crochet by FM
-bbb = Bubble Bath Bar
+bbb = Bubble Bath Bars
 tiktok = TikTok Shop
 huzaifa = Huzaifa Enterprises
-ceo = CEO office (my own priorities, goals, reviews)
+ceo = CEO Office (my own priorities, goals, reviews)
 tarot = Tarot Times with Heidi
-chiro = Chiropractor
-linkedin = Personal LinkedIn
-library = Library (learning, skills, courses)
+chiro = Chiropractic Clients
+linkedin = LinkedIn Automation
+library = Library & Learning (learning, skills, courses)
+tarletta = Tarletta Williams
+lounge = Fun Lounge (fun, breaks, ideas)
 
 STEP 2. Write the playbook in Markdown, using exactly these headings in this order:
 

@@ -65,17 +65,19 @@ function byTitle(a,b){return az(a.title,b.title)}
 var hooks={};
 function loginView(msg){
   if(hooks.leave)hooks.leave();
+  var c=hooks.login||{}; /* a page can bring its own words: label, title, text, note (HTML) */
   root.innerHTML='<div class="login"><form class="lcard" id="lf" autocomplete="on">'+
-  '<span class="label">Murtaza &amp; Fatema</span>'+
-  '<h1><span class="accent-word">FMMM</span></h1><p>Tasks, our goal and exercise in one place. Sign in to your side.</p>'+BEAT+
+  '<span class="label">'+(c.label||'Murtaza &amp; Fatema')+'</span>'+
+  '<h1><span class="accent-word">'+(c.title||'FMMM')+'</span></h1><p>'+(c.text||'Tasks, our goal and exercise in one place. Sign in to your side.')+'</p>'+BEAT+
   '<div class="field"><label class="label" for="un">Username</label><input id="un" autocomplete="username" autocapitalize="none" spellcheck="false" required></div>'+
   '<div class="field"><label class="label" for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required></div>'+
   '<button class="btn full" id="lb">Sign in</button><div class="err" id="er">'+esc(msg||'')+'</div>'+
-  '<div class="lfoot label">Small reps, every day</div></form></div>';
+  (c.note||'<div class="lfoot label">Small reps, every day</div>')+'</form></div>';
   var f=document.getElementById('lf');
   f.onsubmit=async function(e){
     e.preventDefault();
     var u=document.getElementById('un').value.trim().toLowerCase().replace(/\s+/g,'');
+    if(hooks.guest&&hooks.guest(u,document.getElementById('pw').value))return;
     var b=document.getElementById('lb');b.disabled=true;b.textContent='Opening…';
     var r=await sb.auth.signInWithPassword({email:u.indexOf('@')>0?u:u+DOMAIN,password:document.getElementById('pw').value});
     if(r.error){b.disabled=false;b.textContent='Sign in';document.getElementById('er').textContent='That username or password is not right.';f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake');return}
