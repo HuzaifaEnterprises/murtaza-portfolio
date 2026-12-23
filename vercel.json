@@ -35,6 +35,10 @@
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     },
     {
+      "source": "/personal/(.*)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
       "source": "/podcast-outreach",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     },
@@ -184,6 +188,10 @@
         }
       ]
     }
+  ],
+  "rewrites": [
+    { "source": "/FMMM", "destination": "/personal/FMMM" },
+    { "source": "/FMMM/:path*", "destination": "/personal/FMMM/:path*" }
   ],
   "redirects": [
     { "source": "/tasks", "destination": "/FMMM", "permanent": false },
