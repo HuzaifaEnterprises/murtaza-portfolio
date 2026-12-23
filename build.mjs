@@ -650,15 +650,17 @@ ${sec('What I built', 'A room for each project, with the real work inside', `
   <li><strong>Live boards on the walls</strong> for tasks, priorities and 2027 goals. Tick a task off and it is done on my task board too</li>
   <li><strong>A computer in every room</strong> that holds the project's playbook. Older versions are kept</li>
   <li><strong>A review calendar</strong> that counts the days since my last review and starts the next one from what I finished</li>
-  <li><strong>A small robot</strong> that greets you at the gate and walks you to each room</li>
+  <li><strong>A front desk</strong> where a receptionist greets you and asks which room you want, with staff at work around the office</li>
 </ul>
-<p>I built it with Claude, three.js, Supabase, GitHub and Vercel. On a device that can't show 3D, the rooms become simple buttons.</p>`)}
+<p>I built it with Claude, three.js, Supabase, GitHub and Vercel. The people and some of the furniture are free, openly licensed 3D models (<a href="https://github.com/HuzaifaEnterprises/murtaza-portfolio/blob/main/brain/assets/CREDITS.md" target="_blank" rel="noopener">credits</a>). On a device that can't show 3D, the rooms become simple buttons.</p>`)}
 
 ${wide('Take a look inside', null, gallery([
-  shot('office-gate.webp', 1350, 860, 'A robot waves at the open gate of the virtual office', 'You arrive at the gate, and the robot lets you in.'),
+  shot('office-gate.webp', 1350, 860, 'A visitor in a suit walks up to the open gate of the virtual office', 'You arrive at the gate and walk in.'),
+  shot('office-desk.webp', 1350, 860, 'A receptionist behind a marble desk, with a list of rooms to choose from', 'The receptionist asks where you would like to go.'),
   shot('office-ceo.webp', 1350, 860, 'The CEO office with a board of tasks due today, a priorities board and a 2027 goals board', 'The CEO Office brings together what is due across every room.'),
-  shot('office-room.webp', 1350, 860, 'The Import Operations room with task notes, a computer and stacked boxes', 'A project room. The boards, the computer and the cabinet all open.'),
+  shot('office-room.webp', 1350, 860, 'The Import Operations room with a person at the desk, task notes on the wall, a computer and boxes', 'A project room. The boards, the computer and the cabinet all open.'),
   shot('office-computer.webp', 1350, 860, 'A playbook open on the old-style computer screen inside a room', "The computer holds the project's playbook."),
+  shot('office-lounge.webp', 1350, 860, 'The Fun Lounge with a pool table', 'The Fun Lounge, because work is not everything.'),
   shot('office-night.webp', 1350, 860, 'The virtual office at night with lights on in the rooms', 'The sky follows the clock. This is the office in the evening.', 'span-2'),
 ], 'cols-2'), '<p class="muted">Screens from the public demo. Every task, goal and playbook shown is made up.</p>')}
 
