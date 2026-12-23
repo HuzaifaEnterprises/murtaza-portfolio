@@ -40,9 +40,9 @@
 @media (prefers-reduced-motion:reduce){.pane{animation:none}}
 /* the front door */
 .door{min-height:100dvh;display:grid;grid-template-columns:1fr 460px;background:#F2F0E9;color:#0B3048}
-.door .view{background:#0B3048 url(/assets/office-door.jpg) 50% 50%/cover;padding:22px 26px}.door .brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;border-radius:8px;background:#0B3048;color:#F2F0E9;font:600 18px/1.1 var(--display);text-decoration:none}.door .dot{width:10px;height:10px;border-radius:50%;background:#B9F12F}
+.door .view{background:#0B3048 url(/assets/office-door.jpg?v=2) 50% 50%/cover;padding:22px 26px}.door .brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;border-radius:8px;background:#0B3048;color:#F2F0E9;font:600 18px/1.1 var(--display);text-decoration:none}.door .dot{width:10px;height:10px;border-radius:50%;background:#B9F12F}
 .entry{align-self:center;padding:32px 44px;font:400 17px/1.5 var(--body)}.entry h1{margin:0 0 12px;font:600 38px/1.08 var(--display);letter-spacing:-.015em;text-wrap:balance}.entry p{margin:0 0 22px}
 .entry label{display:block;margin:0 0 6px;font:600 15px/1.2 var(--body)}.entry input{width:100%;min-height:50px;margin:0 0 16px;padding:0 14px;border:1px solid #5B7482;border-radius:8px;background:#fff;color:#0B3048;font:500 17px/1 var(--body)}.entry input:focus{outline:3px solid #B9F12F;outline-offset:0;border-color:#0B3048}
 .entry .er{margin:0 0 12px;color:#A3202F;font-weight:600;font-size:15px}.entry .er:empty{display:none}.entry .full{width:100%;min-height:52px;background:#0B3048;color:#F2F0E9}.entry .full:hover{background:#1A4A66}
-.entry .sm{margin:18px 0 0;font-size:15px}.entry a{color:inherit;text-underline-offset:3px}
+.entry .sm{margin:-8px 0 16px;font-size:15px}.entry a{color:inherit;text-underline-offset:3px}
 @media (max-width:860px){.door{grid-template-columns:1fr;grid-template-rows:minmax(190px,36dvh) auto}.door .view{padding:14px}.entry{align-self:start;width:min(520px,100%);margin:0 auto;padding:24px 20px 32px}.entry h1{font-size:30px}.entry p{margin-bottom:18px}}

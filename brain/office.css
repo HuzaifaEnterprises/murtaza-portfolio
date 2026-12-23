@@ -9,7 +9,7 @@
 .ask3 .opts button:hover,.ask3 .opts button:focus-visible{border-color:#B9F12F;background:#14425F}.ask3 i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--c)}
 .ask3 .opts b{margin-left:auto;font:500 12px/1 var(--mono);background:#B9F12F;color:#0B3048;border-radius:10px;padding:3px 7px}.ask3 .opts b.late{background:#FF8FA3;color:#3A0A14}
 .ask3 .all3{margin-top:10px;min-height:42px;border:1px solid #B9F12F;border-radius:8px;background:transparent;color:#B9F12F;font:600 15px/1 var(--body)}.ask3 .all3:hover{background:#B9F12F;color:#0B3048}
-.say{z-index:3}
+.say{z-index:3;overflow-wrap:anywhere}.ask3 h2{overflow-wrap:anywhere}
 @media (max-width:700px){.ask3{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:52%;padding:12px}.ask3 .opts{grid-template-columns:1fr 1fr}.ask3 .opts button{font-size:14px;padding:0 9px}}
 @media (prefers-reduced-motion:reduce){.load3 i{animation:none}}
 .stage.atdesk .day ul,.stage.atdesk .day dl,.stage.atdesk .day .lk,.stage.atdesk .day p{display:none}

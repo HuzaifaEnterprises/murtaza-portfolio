@@ -3,7 +3,7 @@
 var OWNER='ac4a171c-c653-4a58-841b-c81679b52209';
 var DEMO=window.BRAIN_DEMO||null; /* the visitor demo, see demo/demo.js */
 var ROOMS=window.BRAIN_ROOMS,esc=MM.esc,root=MM.root,toast=MM.toast;
-var sb,scene,docs=[],pbs=[],tasks=[],doneTasks=[],cur=null,reopen=null,round=null;
+var sb,scene,docs=[],pbs=[],tasks=[],doneTasks=[],visits=[],cur=null,reopen=null,round=null;
 function room(id){return ROOMS.filter(function(r){return r.id===id})[0]}
 var IC={
   doc:'<svg viewBox="0 0 48 48"><path d="M12 5h16l9 9v29H12z"/><path d="M28 5v9h9M18 24h14M18 31h14M18 38h9"/></svg>',
@@ -13,6 +13,7 @@ var IC={
   note:'<svg viewBox="0 0 48 48"><path d="M8 8h32v26l-8 8H8z"/><path d="M32 42v-8h8M15 17h18M15 25h18"/></svg>',
   clock:'<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17"/><path d="M24 13v12l8 5"/></svg>',
   plus:'<svg viewBox="0 0 48 48"><path d="M12 5h16l9 9v29H12z"/><path d="M24 22v14M17 29h14"/></svg>',
+  book:'<svg viewBox="0 0 48 48"><path d="M10 7h25a3 3 0 0 1 3 3v31H13a3 3 0 0 1-3-3z"/><circle cx="24" cy="19" r="4"/><path d="M16 31c1-5 4-7 8-7s7 2 8 7M10 35h28"/></svg>',
   sun:'<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="8"/><path d="M24 6v6M24 36v6M6 24h6M36 24h6M11 11l4 4M33 33l4 4M11 37l4-4M33 15l4-4"/></svg>'
 };
 var KIND={
@@ -31,9 +32,13 @@ async function load(){
     sb.from('brain_docs').select('*').order('created_at'),
     sb.from('brain_playbooks').select('id,room,version,title,body,is_current,source,created_at').order('version'),
     sb.from('todo_tasks').select('id,title,list_name,due_date,status,priority,progress,tracked_seconds,timer_started_at').neq('status','done'),
-    sb.from('todo_tasks').select('id,title,list_name,status,completed_at').eq('status','done').gte('completed_at',new Date(Date.now()-60*864e5).toISOString()).order('completed_at',{ascending:false})]);
+    sb.from('todo_tasks').select('id,title,list_name,status,completed_at').eq('status','done').gte('completed_at',new Date(Date.now()-60*864e5).toISOString()).order('completed_at',{ascending:false}),
+    readVisits()]);
   if(r[0].error||r[1].error||r[2].error||r[3].error){toast('Could not load the office data. Reload the page.');return false}
   docs=r[0].data||[];pbs=r[1].data||[];tasks=r[2].data||[];doneTasks=r[3].data||[];return true}
+/* who came in through the public office at /office. The database only answers the owner */
+function readVisits(){return sb.from('office_visits').select('id,name,room,visited_at').order('visited_at',{ascending:false}).limit(500).then(function(r){if(!r.error)visits=r.data||[];return r})}
+function visitsSince(days){var t=Date.now()-days*864e5;return visits.filter(function(v){return new Date(v.visited_at)>t}).length}
 function inRoom(r,l){var set=r.lists.map(function(x){return x.toLowerCase()});return l.filter(function(t){return set.indexOf(String(t.list_name).toLowerCase())>-1})}
 function byDue(a,b){return String(a.due_date||'9999').localeCompare(String(b.due_date||'9999'))||MM.az(a.title,b.title)}
 function roomTasks(r){return inRoom(r,tasks).sort(byDue)}
@@ -53,11 +58,12 @@ function shell(){
   document.body.classList.add('brain');
   var d=new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'});
   root.innerHTML='<div class="office"><header class="bn"><a class="brand" href="'+(DEMO?DEMO.home:'/FMMM')+'"><span class="dot"></span>Murtaza AI Automation</a>'+(DEMO?'':'<span class="sub">'+esc(d)+'</span>')+
-    '<details class="menu"><summary>Menu</summary><div><button id="pr">'+(DEMO?'Take the tour':'Playbook prompt')+'</button><button id="th">'+(isNight()?'Switch to day':'Switch to night')+'</button><button id="so">Sign out</button></div></details></header>'+
+    '<details class="menu"><summary>Menu</summary><div><button id="pr">'+(DEMO?'Take the tour':'Playbook prompt')+'</button><button id="vb">Visitors</button><button id="th">'+(isNight()?'Switch to day':'Switch to night')+'</button><button id="so">Sign out</button></div></details></header>'+
     '<div class="stage"><canvas id="sc" aria-hidden="true"></canvas><button class="btn skip" id="sk">Skip</button><section class="day" id="day" aria-label="Your day"></section><section class="rcard" id="rc" aria-label="This room" hidden></section></div>'+
     '<nav class="rbar" aria-label="Rooms">'+ROOMS.map(function(r){return '<button class="rb'+(r.ceo?' ceo':'')+'" data-r="'+r.id+'" style="--c:'+r.color+'"><i></i>'+esc(r.name)+'<b hidden></b></button>'}).join('')+'</nav></div>';
   document.getElementById('so').onclick=async function(){await sb.auth.signOut();MM.loginView()};
   document.getElementById('th').onclick=function(){phase=isNight()?'day':'night';var t=isNight()?'dark':'light';document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('theme',t)}catch(e){}this.textContent=isNight()?'Switch to day':'Switch to night';if(scene)scene.setPhase(phase)};
+  document.getElementById('vb').onclick=visitorsWin;
   document.getElementById('pr').onclick=DEMO?tour:promptDialog;
   var mn=root.querySelector('.menu');document.addEventListener('click',function(e){if(mn.open&&!mn.querySelector('summary').contains(e.target))mn.open=false});
   root.querySelectorAll('.rb').forEach(function(c){c.onclick=function(){go(c.dataset.r,true)}});
@@ -91,7 +97,7 @@ function paintDay(open){
   el.classList.toggle('open',!!open);
   el.innerHTML='<button class="dayh" aria-expanded="'+!!open+'"><b>'+(due.length?due.length+' to do today':'Nothing due today')+'</b>'+(lt?'<em>'+lt+' late</em>':'')+'<i aria-hidden="true"></i></button><div class="dayb">'+(DEMO?'<p>'+esc(DEMO.intro)+'</p><button class="btn full" id="to">Take the tour of '+ROOMS.length+' rooms</button>':'')+
     (n.length?'<ul>'+n.slice(0,4).map(function(x){return '<li><button data-r="'+x.r.id+'" style="--c:'+x.r.color+'"><i></i>'+esc(x.r.name)+'<span>'+(x.late?x.late+' late':x.due+' due')+'</span></button></li>'}).join('')+'</ul>'+(DEMO?'':'<button class="btn full" id="rd">'+(n.length>1?'Walk through these '+n.length+' rooms':'Go to that room')+'</button>'):'')+
-    '<dl><div><dt>Done in 7 days</dt><dd>'+doneSince(7).length+'</dd></div><div><dt>2027 goals</dt><dd>'+(goals.length?gd+' of '+goals.length:'none yet')+'</dd></div></dl>'+
+    '<dl><div><dt>Done in 7 days</dt><dd>'+doneSince(7).length+'</dd></div><div><dt>Visitors in 7 days</dt><dd>'+visitsSince(7)+'</dd></div><div><dt>2027 goals</dt><dd>'+(goals.length?gd+' of '+goals.length:'none yet')+'</dd></div></dl>'+
     (days===null||days>=7?'<button class="lk" id="rv">'+(days===null?'Write your first review':'Last review was '+days+' days ago. Write one')+'</button>':'<p>Last review '+(days?plural(days,'day')+' ago':'today')+'</p>')+'</div>';
   scene.setShift(open&&wide()?96:0);
   el.querySelector('.dayh').onclick=function(){paintDay(!open)};
@@ -155,7 +161,7 @@ function file(ic,label,n,fn,cls,sub){var b=document.createElement('button');b.cl
 function renderDesk(){
   var r=room(cur),desk=document.getElementById('desk');if(!desk)return;desk.innerHTML='';
   var pb=curPb(cur),all=ALLROOMS[cur]||[];
-  if(r.ceo)desk.appendChild(file('sun','Today',dueTasks().length,function(){tasksWin(true)}));
+  if(r.ceo){desk.appendChild(file('sun','Today',dueTasks().length,function(){tasksWin(true)}));desk.appendChild(file('book','Visitors',visits.length,visitorsWin))}
   desk.appendChild(pb?file('doc',pb.title||'Playbook',0,function(){playbookWin()},'','v'+pb.version):file('plus','Add playbook',0,function(){playbookDialog()},'new'));
   desk.appendChild(file('check','Tasks',roomTasks(r).length,function(){tasksWin(false)}));
   ['priority','goal','review','note'].forEach(function(k){
@@ -186,6 +192,11 @@ function tasksWin(today){
     '<p class="empty">'+(today?'Nothing due today.':'No open tasks here. This room shows the task categories named '+esc(r.lists.join(', '))+'. Add tasks to one of them on the task page.')+'</p>'),
     DEMO?'':'<div class="wtools"><a class="btn" href="/FMMM/tasks">Open the task board</a></div>');
   w.querySelectorAll('[data-t]').forEach(function(b){b.onclick=function(){finish(b.dataset.t,b)}})}
+/* the visitor book, newest first */
+async function visitorsWin(){
+  reopen=visitorsWin;await readVisits().then(function(r){if(r.error)toast('Could not load the visitors. Try again.')});if(reopen!==visitorsWin)return;
+  win('Visitors'+(visits.length?': '+(visits.length>499?'last 500':visits.length):''),visits.length?'<ul class="items">'+visits.map(function(v){var r=v.room&&room(v.room);return '<li><div class="it"><b>'+esc(v.name)+'</b><small>'+esc(new Date(v.visited_at).toLocaleString(undefined,{weekday:'short',day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'}))+(r?' · came straight to '+esc(r.name):'')+'</small></div></li>'}).join('')+'</ul>':
+    '<p class="empty">No visitors yet. Everyone who enters their name at murtazamustafa.vercel.app/office appears here.</p>')}
 function playbookWin(ver){
   reopen=function(){playbookWin(ver)};
   var all=pbs.filter(function(p){return p.room===cur}).sort(function(a,b){return b.version-a.version});
@@ -257,8 +268,8 @@ document.addEventListener('keydown',function(e){
 /* ---------- start ---------- */
 MM.init({
   login:DEMO?DEMO.login:{label:'Murtaza\'s office',title:'Murtaza AI Automation',text:'Every project in one 3D office. Sign in to walk in.',note:'<p class="lnote">Visiting? <a href="/office">Take the demo tour</a>.</p>'},
-  /* the visitor login works here too, and opens the demo, which has no database behind it */
-  guest:function(u,p){if(DEMO||u!=='demo'||p!=='126')return false;try{sessionStorage.setItem('office-demo','1')}catch(e){}location.href='/office';return true},
+  /* the old visitor login, handed out before visitors only had to give a name, still leads to the demo */
+  guest:function(u,p){if(DEMO||u!=='demo'||p!=='126')return false;location.href='/office';return true},
   leave:function(){document.body.classList.remove('brain');closeRoom(true);cur=null;round=null;if(scene)scene.destroy();scene=null},
   ready:async function(){
     sb=MM.sb;

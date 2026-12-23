@@ -7,7 +7,7 @@ This repository is public, so this folder holds code only. Playbooks, goals, pri
 | File | What it is |
 |---|---|
 | `rooms.js` | One line per project: room name, place, colour, and which FMMM task categories show inside it |
-| `demo/` | The public visit at `/office` (visitor login, no database). `work.js` is what each room shows, `visit.js` the front door, receptionist, tour, project pages and contact box, `visit.css` the look. Only work that is already public on the main site goes in `work.js`: no new claims, results or quotes, no proposal pages, nothing from the private office |
+| `demo/` | The public visit at `/office` (visitors only give their name, which `sign` saves in the visitor book; it can read nothing). `work.js` is what each room shows, `visit.js` the front door, receptionist, tour, project pages and contact box, `visit.css` the look. Only work that is already public on the main site goes in `work.js`: no new claims, results or quotes, no proposal pages, nothing from the private office |
 | `scene.js` | The 3D world and camera: gate, garden, lobby, rooms (`buildRoom`, `PROP`), the live boards (`DRAW`), walking, light by time of day (`SKY`), who works where (`CAST`) |
 | `kit.js` | Materials drawn in code, furniture, and the batcher that joins still things into a few draw calls |
 | `people.js` | Loads the realistic people and moves them: motion clips, typing, waving, looking at you. In `/brain` you walk as the CEO. In the demo a visitor walks, and the CEO sits in his own office |
@@ -22,6 +22,7 @@ This repository is public, so this folder holds code only. Playbooks, goals, pri
 ## Data (Supabase)
 - `brain_playbooks`: every version of every room's playbook. Save only with `brain_save_playbook(room, title, body, source)`, which keeps older versions.
 - `brain_docs`: goals, priorities, notes, reviews.
+- `office_visits`: the visitor book of `/office`: name, time, and the room if the link had one. Visitors can only add a line, through `office_visit(name, room)`, which cleans the name and stops at 60 visits an hour and 300 a day. Only the owner's login can read it (Menu > Visitors, or the computer in the CEO Office).
 - `todo_tasks`: the FMMM tasks. Here they can only be marked done (with undo). Add and edit them on `/FMMM/tasks`.
 
 ## Add a project
