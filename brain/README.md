@@ -13,7 +13,7 @@ This repository is public, so this folder holds code only. Playbooks, goals, pri
 | `people.js` | Loads the realistic people and moves them: motion clips, typing, waving, holding the broom, looking at you |
 | `photo.js` | The owner's photo for the CEO office, from private storage. Not loaded by the demo |
 | `office.css` | The receptionist's question, the loading line, the badge |
-| `assets/` | People, moves and furniture models. Sources and licences: `assets/CREDITS.md` |
+| `assets/` | People, moves and furniture models. Sources and licences: `assets/CREDITS.md`. After changing a file here, raise `VER` in `people.js`: browsers keep these files for a year (`vercel.json`). The same goes for `vendor/` and its `?v=` in both `index.html` files |
 | `brain.js` | Login check, the day card, the round, the card inside a room, files, playbook versions, review drafts |
 | `enhance-prompt.md` | A prompt to paste into Claude to improve this page further |
 | `markdown.js`, `markdown.css` | Turns saved Markdown into safe, tidy HTML: tables, nested lists, checklists, links |
