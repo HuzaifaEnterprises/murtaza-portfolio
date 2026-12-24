@@ -1,0 +1,29 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=robots content="noindex,nofollow"><title>Me against Claude: 100 deliveries</title>
+<style>
+@font-face{font-family:SG;src:url(/assets/fonts/schibsted-grotesk.woff2);font-weight:400 900}@font-face{font-family:PM;src:url(/assets/fonts/ibm-plex-mono-500.woff2)}
+*{box-sizing:border-box;margin:0}body{background:#F2F0E9;color:#0B3048;font:600 22px SG}
+header{position:sticky;top:0;background:#0B3048;color:#F2F0E9;display:flex;align-items:center;gap:22px;padding:12px 26px;z-index:2;flex-wrap:wrap;font-size:20px}
+header b{font:800 44px/1 PM;color:#B9F12F;min-width:150px}.tag{background:#B9F12F;color:#0B3048;border-radius:20px;padding:4px 14px;font:800 18px SG;margin-left:auto}
+button{font:800 22px SG;border:0;border-radius:40px;padding:12px 26px;background:#B9F12F;color:#0B3048;cursor:pointer}button:focus-visible{outline:3px solid #fff}
+main{max-width:1200px;margin:0 auto;padding:22px}p{margin-bottom:14px}table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden}
+td:first-child{white-space:nowrap}th,td{padding:10px 16px;text-align:left;border-bottom:2px solid #0b304812;font:500 21px PM}th{font:800 20px SG}tbody tr{cursor:pointer}tr.on td{background:#B9F12F}tr.miss td{background:#FFC9BD}tr.wrong td{background:#D8D5C9;text-decoration:line-through}
+#end{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:20px}.c{background:#fff;border-radius:18px;padding:22px 26px}.c h2{font:800 30px SG}.c .n{font:800 70px/1.1 SG}[hidden]{display:none!important}@media(max-width:700px){main{padding:12px}th,td{padding:7px 5px;font-size:12px!important}#end{grid-template-columns:1fr}header{gap:10px;padding:10px 12px;font-size:16px}}
+</style>
+<header><b id=clock>0:00</b><span id=msg>Find the late ones. Click a row to mark it late.</span><button id=go>Start my run</button><span class=tag>DEMO DATA</span></header>
+<main><p id=rule>Today is 30 Nov 2026. Late means it arrived after the promised date, or it has not arrived yet. If the customer moved the date, the new date counts. Cancelled is not late.</p>
+<div id=end hidden><div class=c><h2>Me</h2><div class=n id=mt></div><div id=mm></div></div><div class=c><h2>Claude</h2><div class=n id=ct></div><div id=cm></div></div></div>
+<table hidden id=tb><thead><tr><th>Order<th>Customer<th>Promised<th>Delivered<th>Note</thead><tbody></tbody></table></main>
+<script src=/clients/reels-automation/screens/deliveries.js></script><script>
+/* Your own run is timed and scored here. Claude's side shows a real run measured on 25 Dec 2026 on this same sheet. */
+const CLAUDE={secs:5.4,found:14,missed:0,wrong:0};
+const $=i=>document.getElementById(i),f=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');let t0=0,iv,state=0;
+const score=(m,w)=>`missed ${m} of ${Object.keys(KEY).length} late, ${w} marked by mistake`;
+$('tb').tBodies[0].innerHTML=ROWS.map(r=>`<tr data-o="${r[0]}">${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+$('tb').tBodies[0].onclick=e=>{const r=e.target.closest('tr');if(r&&state==1)r.classList.toggle('on')};
+$('go').onclick=()=>{
+ if(state==0){state=1;t0=performance.now();$('tb').hidden=false;$('go').textContent='Finish';iv=setInterval(()=>$('clock').textContent=f((performance.now()-t0)/1000),200)}
+ else if(state==1){state=2;clearInterval(iv);const s=(performance.now()-t0)/1000;let m=0,w=0;document.querySelectorAll('tbody tr').forEach(r=>{const L=r.dataset.o in KEY,on=r.classList.contains('on');if(L&&!on){m++;r.className='miss'}if(!L&&on){w++;r.className='wrong'}});
+  $('end').hidden=false;$('mt').textContent=f(s);$('mm').textContent=score(m,w);$('ct').textContent='?';$('cm').textContent='';$('msg').textContent='My score is in. Now Claude, same sheet.';$('go').textContent='Show Claude';scrollTo(0,0)}
+ else if(state==2){state=3;const s=performance.now();const a=()=>{const p=Math.min(1,(performance.now()-s)/2500);$('ct').textContent=f(p*CLAUDE.secs);if(p<1)requestAnimationFrame(a);else{$('cm').textContent=score(CLAUDE.missed,CLAUDE.wrong);$('msg').textContent='Claude did this on 25 Dec 2026. Sped up.'}};a();$('go').textContent='Start again'}
+ else location.reload()};
+</script></html>
