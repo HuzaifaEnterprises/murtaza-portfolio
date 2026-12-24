@@ -56,31 +56,7 @@ body.brain{overflow:hidden;height:100dvh}
 /* no 3D on this device: the room buttons become the page */
 .flat .stage{display:none}.flat .rbar{flex:1;flex-wrap:wrap;align-content:center;justify-content:center;border:0;gap:12px;overflow:auto}.flat .rb{min-height:64px;padding:0 22px;font-size:17px;margin:0}
 
-/* room screen: an old CRT monitor */
-.room{position:fixed;inset:52px 0 0 0;z-index:20;background:#06202F;padding:12px 12px 0;display:flex;flex-direction:column;animation:crt .35s var(--ease) both}
 @keyframes crt{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
-.crt{flex:1;min-width:0;display:flex;flex-direction:column;border:10px solid #CFC8B2;border-radius:22px;background:#0A2A24;position:relative;overflow:hidden;box-shadow:0 0 0 3px #8F8A78,inset 0 0 60px rgba(0,0,0,.6);font-family:var(--mono);color:#C9F76B}
-.crt::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
-.crt .top{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px dashed #2E6B50;flex-wrap:wrap}
-.crt .top h2{margin:0;font:500 20px/1.2 var(--mono);color:#E4FF9A;letter-spacing:.02em;margin-right:auto}
-.crt .top .back,.crt .top .sm{min-height:36px;padding:0 12px;border:1px solid #6FA84A;background:transparent;color:#C9F76B;border-radius:4px;font:500 13px/1 var(--mono)}
-.crt .top .back:hover,.crt .top .sm:hover{background:#B9F12F;color:#0B3048}
-.crt .body{flex:1;min-height:0;display:flex}
-.crt .desk{flex:1;overflow:auto;padding:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:14px;align-content:start}
-.glance{width:300px;flex:none;overflow:auto;padding:14px 18px;border-left:1px dashed #2E6B50;font-size:13px;line-height:1.45}
-.glance h3{font:500 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#7FB068;margin:0 0 8px}
-.glance ul{list-style:none;margin:0 0 18px;padding:0}.glance li{padding:4px 0 4px 16px;position:relative;overflow-wrap:anywhere}.glance li::before{content:">";position:absolute;left:0;color:#7FB068}
-.glance p{margin:0 0 18px;color:#7FB068}
-.table3{flex:none;height:46px;display:flex;justify-content:center;align-items:center;gap:26px;background:#7A5230;border-top:4px solid #94683F;margin:10px -12px 0}
-.table3 .kb{width:min(420px,60%);height:24px;border-radius:5px;background:repeating-linear-gradient(90deg,#F0EBDA 0 18px,#B9B29B 18px 21px);border:4px solid #C9C1A8;box-shadow:0 3px 0 #5a3a20}
-.table3 .ms{width:22px;height:30px;border-radius:10px;background:#D3CBB4;box-shadow:0 3px 0 #5a3a20}
-.fi{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 6px;background:transparent;border:1px solid transparent;border-radius:6px;color:#C9F76B;text-align:center;font:500 12.5px/1.25 var(--mono);position:relative}
-.fi:hover,.fi:focus-visible{border-color:#B9F12F;background:rgba(185,241,47,.1)}
-.fi svg{width:46px;height:46px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
-.fi .n{position:absolute;top:2px;right:18px;background:#B9F12F;color:#0B3048;border-radius:9px;padding:2px 6px;font-size:11px}
-.fi.new{opacity:.8}.fi small{opacity:.7;font-size:11px}
-.crt .status{padding:6px 16px;border-top:1px dashed #2E6B50;font-size:12px;color:#7FB068;display:flex;gap:16px;flex-wrap:wrap}
-.hint2{padding:0 16px 16px;color:#7FB068;font-size:13px;grid-column:1/-1}
 
 /* retro window */
 .win{--fg:#0B3048;--muted:#3E5A6B;--line:#D8D5C9;--accent:#0B3048;--accent-hover:#1A4A66;--accent-soft:#E2E3DE;--on-accent:#F2F0E9;color-scheme:light;position:absolute;z-index:5;inset:56px 24px 40px;max-width:900px;margin:0 auto;background:#F2F0E9;color:#0B3048;border:2px solid #0B3048;border-radius:6px;display:flex;flex-direction:column;box-shadow:8px 8px 0 rgba(0,0,0,.45);font-family:var(--body);animation:crt .2s var(--ease) both}
@@ -111,14 +87,11 @@ body.brain{overflow:hidden;height:100dvh}
 .promptbox{width:100%;height:46vh;min-height:200px;font:500 13px/1.45 var(--mono);border:1px solid var(--line);border-radius:6px;padding:10px;background:var(--bg);color:var(--fg)}
 @media (max-width:700px){
   .bn .sub{display:none}.tag3{font-size:11px;padding:4px 7px}
-  .crt .body{flex-direction:column;overflow:auto}.crt .desk{flex:none;overflow:visible}.glance{width:auto;overflow:visible;border-left:0;border-top:1px dashed #2E6B50}
-  .room{padding:6px 6px 0}.table3{margin:6px -6px 0}.crt{border-width:6px;border-radius:14px}
   .win{inset:44px 6px 6px}.sheet .win{inset:8px}
   .rcard{left:8px;right:8px;bottom:8px;width:auto}.day{left:8px;top:8px;width:auto;min-width:210px}.day.open{right:8px}.hot{font-size:12px;padding:0 8px;min-height:26px}.win .wb{padding:14px 14px 24px}
-  .crt .desk{grid-template-columns:repeat(3,1fr);gap:8px;padding:10px}
 }
-@media (max-height:620px){.crt .top{padding:8px 14px}.crt .top h2{font-size:17px}.crt .desk{padding:10px 14px}.fi svg{width:38px;height:38px}.win{inset:46px 24px 12px}}
-@media (prefers-reduced-motion:reduce){.room,.win,.sheet .win,.stage.cut canvas{animation:none}}
+@media (max-height:620px){.win{inset:46px 24px 12px}}
+@media (prefers-reduced-motion:reduce){.win,.sheet .win,.stage.cut canvas{animation:none}}
 /* visitor demo */
 .rcard .ab{margin:-2px 0 8px;color:#F2F0E9;font-size:14px}.lcard .lnote{margin:18px 0 0;font-size:15px}.lnote b{font:600 14px/1 var(--mono);color:var(--fg)}
 .bn .btn{white-space:nowrap}.lcard p b{font:600 15px/1 var(--mono);color:var(--fg)}
@@ -126,7 +99,7 @@ body.brain{overflow:hidden;height:100dvh}
 @media (max-width:700px){.bn{gap:7px;padding:0 10px}.bn .btn{padding:0 10px;font-size:13px}.bn .brand{font-size:16px;gap:7px}.tag3 span{max-width:92px}}
 .bn .brand{line-height:1.1}.lcard h1{overflow-wrap:break-word}
 .smp{flex:none;margin:0;background:#B9F12F;color:#0B3048;font:600 13px/1.3 var(--body);text-align:center;padding:5px 12px}
-.smp{position:relative;z-index:21}body:has(.smp) .room{inset:80px 0 0 0}
+.smp{position:relative;z-index:21}
 @media (max-width:700px){.bn .brand{font-size:14px}.smp{font-size:12px;padding:4px 8px}}
 .bn .icon-btn{flex:none}@media (max-width:700px){.bn .brand{margin-right:auto;min-width:0}}
 @media (max-width:700px){.bn .brand{white-space:normal}.bn .brand .dot{flex:none}}
