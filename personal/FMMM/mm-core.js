@@ -85,11 +85,16 @@ function loginView(msg){
   };
 }
 
+/* a bad connection is not a wrong login: stay signed in and offer to try again */
+function retryView(again){
+  root.innerHTML='<div class="login"><div class="lcard"><h1>No connection</h1><p>This page could not load. You are still signed in and nothing is lost.</p><button class="btn full" id="ra">Try again</button></div></div>';
+  document.getElementById('ra').onclick=function(){this.disabled=true;this.textContent='Loading…';again()}}
 async function boot(fresh){
   var s=await sb.auth.getSession();var uid=s.data.session&&s.data.session.user.id;
+  if(!uid&&s.error&&s.error.name==='AuthRetryableFetchError'){retryView(function(){boot(fresh)});return}
   if(!uid){loginView();return}
   var p=await sb.from('couple_profiles').select('*');
-  if(p.error){loginView('Could not load. Please sign in again.');return}
+  if(p.error){retryView(function(){boot(fresh)});return}
   me=p.data.find(function(x){return x.user_id===uid});
   partner=p.data.find(function(x){return x.user_id!==uid})||null;
   if(!me){if(hooks.other&&await hooks.other(uid,sb))return;await sb.auth.signOut();loginView(hooks.other?'This login does not open a room here.':'This board is only for Murtaza and Fatema.');return}
@@ -146,13 +151,18 @@ function dialog(title,inner,opt){
     '<div class="derr" role="alert"></div>'+(opt.save===false?'':'<div class="df"><button class="btn" type="submit">'+(opt.save||'Save')+'</button>'+(opt.remove?'<button type="button" class="btn ghost" data-rm>'+opt.remove+'</button>':'')+'</div>')+'</form>';
   document.body.appendChild(d);
   function close(){d.close()}
+  /* a tap beside the window, or the back button of a phone, must not throw away what was typed: the first one only warns */
+  var typed=false;function touched(){typed=true}
+  d.addEventListener('input',touched);d.addEventListener('change',touched);
+  function warn(){if(!typed||!opt.onsave)return false;typed=false;d.querySelector('.derr').textContent='Not saved yet. Press '+(opt.save||'Save')+' to keep it, or do that again to close without saving.';return true}
+  d.addEventListener('cancel',function(e){if(e.target===d&&warn())e.preventDefault()});
   d.addEventListener('close',function(){d.remove()});
   d.querySelector('[data-x]').onclick=close;
-  d.addEventListener('pointerdown',function(e){if(e.target===d&&!opt.sticky)close()});
+  d.addEventListener('pointerdown',function(e){if(e.target===d&&!opt.sticky&&!warn())close()});
   var f=d.querySelector('form');
   f.onsubmit=async function(e){e.preventDefault();if(!opt.onsave)return close();
     var v={};f.querySelectorAll('[name]').forEach(function(i){if(i.type==='radio'){if(i.checked)v[i.name]=i.value}else v[i.name]=i.type==='checkbox'?i.checked:i.value.trim()});
-    var b=f.querySelector('[type=submit]');if(b)b.disabled=true;var err=await opt.onsave(v,d);if(b)b.disabled=false;
+    var b=f.querySelector('[type=submit]');if(b)b.disabled=true;var err;try{err=await opt.onsave(v,d)}catch(x){console.error(x);err='Could not save. Try again.'}if(b)b.disabled=false;
     if(err)d.querySelector('.derr').textContent=err;else close()};
   var rm=d.querySelector('[data-rm]');if(rm)rm.onclick=async function(){if(!rm.dataset.sure){rm.dataset.sure=1;rm.textContent='Tap again to delete';return}var err=await opt.onremove();if(err)d.querySelector('.derr').textContent=err;else close()};
   d.showModal();var first=f.querySelector('.db input:not([type=radio]):not([type=checkbox]),.db textarea');if(first&&matchMedia('(hover:hover)').matches)first.focus();
@@ -161,6 +171,6 @@ function dialog(title,inner,opt){
 function field(label,html,hint){return '<label class="fl"><span>'+label+'</span>'+html+(hint?'<small>'+hint+'</small>':'')+'</label>'}
 
 var api={root:root,TZ:TZ,REDUCED:REDUCED,ICON:ICON,BEAT:BEAT,SUN:SUN,MOON:MOON,esc:esc,iso:iso,today:today,addDays:addDays,diff:diff,fmt:fmt,ago:ago,dayQuote:dayQuote,greet:greet,toast:toast,burst:burst,bigLove:bigLove,countUp:countUp,shown:shown,
-  loginView:loginView,init:init,nav:nav,bindNav:bindNav,clock:clock,dur:dur,spent:spent,stopPatch:stopPatch,toggleTimer:toggleTimer,nextState:nextState,tick:tick,timerBtn:timerBtn,timeTag:timeTag,stateTag:stateTag,dialog:dialog,field:field,az:az,byTitle:byTitle};
+  loginView:loginView,retryView:retryView,init:init,nav:nav,bindNav:bindNav,clock:clock,dur:dur,spent:spent,stopPatch:stopPatch,toggleTimer:toggleTimer,nextState:nextState,tick:tick,timerBtn:timerBtn,timeTag:timeTag,stateTag:stateTag,dialog:dialog,field:field,az:az,byTitle:byTitle};
 return api;
 })();
