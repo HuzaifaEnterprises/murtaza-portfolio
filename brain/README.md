@@ -31,6 +31,20 @@ This repository is public, so this folder holds code only. Playbooks, goals, pri
 - `office_visits`: the visitor book of `/office`: name, time, and the room if the link had one. Visitors can only add a line, through `office_visit(name, room)`, which cleans the name and stops at 300 visits an hour and 1,000 a day. Only the owner's login can read it (Menu > Visitors, or the computer in the CEO Office).
 - `todo_tasks`: the FMMM tasks. Here they can be added and marked done (with undo). Edit them on `/FMMM/tasks`. A project without its own category gets one (`todo_lists`) with its first task.
 
+## Who sees what
+`brain.js` asks who signed in and starts the right office. The pages only hide things; the database rules decide, so every new private table needs its own rule.
+
+| Person | Page | Can read |
+|---|---|---|
+| Owner | `brain.js` | Everything in the office |
+| Fatema | `MEMBER.partner` in `member.js` | Their own tasks, planner and goals (`brain_docs`, room `fatema`), the shared Dua e Kaamil and exercise tables, and how many tasks the owner finished today (`office_partner_done`, a number only). Other rooms open without their boards |
+| A hired person | `MEMBER.hire` in `member.js` | Their own line in `office_members` and their own rows in `office_team_tasks`. They answer through `office_task_answer`, which can only change the state and the note |
+| Any other login, or none | sign in page | Nothing |
+
+- `team.js` (Menu > Team) is where the owner adds a person, gives tasks and closes a login.
+- The edge function `office-team` makes logins and passwords. It checks that the caller is the owner. Nothing else can write to `office_members`.
+- Closing a login takes effect at once, because the rules check `active` on every read.
+
 ## Add a project
 1. Add a line to `rooms.js` with the next free `spot`.
 2. Add its id to the `room` checks on tables `brain_playbooks` and `brain_docs`, and to the room list inside the function `brain_save_playbook`.
