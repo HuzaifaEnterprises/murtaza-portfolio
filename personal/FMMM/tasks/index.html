@@ -98,9 +98,10 @@ function usCard(s,mine){
   return '<div class="pc '+(mine?'me':'them')+'" id="pc-'+(mine?'me':'them')+'">'+
     '<div class="who"><span class="nm">'+esc(name)+'</span><span class="av">'+esc((s.name||'?')[0])+'</span></div>'+
     '<div class="big"><b data-k="dt">'+(shown[mine?'me':'them']||0)+'</b><span>done today</span></div>'+
-    '<div class="chips"><span class="chip"><span><span data-k="st">'+s.streak+'</span>-day streak</span></span><span class="chip"><span><span data-k="dw">'+s.done_week+'</span> this week</span></span>'+(s.doing?'<span class="chip">'+s.doing+' in progress</span>':'')+'</div>'+
+    /* a partner who only shares the daily number has no streak, week or open count */
+    (s.streak==null?'':'<div class="chips"><span class="chip"><span><span data-k="st">'+s.streak+'</span>-day streak</span></span><span class="chip"><span><span data-k="dw">'+s.done_week+'</span> this week</span></span>'+(s.doing?'<span class="chip">'+s.doing+' in progress</span>':'')+'</div>')+
     '<div class="msg" data-k="msg">'+esc(mine?myLine(s):theirLine(s))+'</div>'+
-    '<div class="spine" data-k="sp" aria-hidden="true">'+spine(s.done_today,s.open)+'</div><div class="spine-l mono"><span>Today’s spine</span><span>'+(mine?s.open+' open':'private list')+'</span></div>'+
+    '<div class="spine" data-k="sp" aria-hidden="true">'+spine(s.done_today,s.open||0)+'</div><div class="spine-l mono"><span>Today’s spine</span><span>'+(mine?s.open+' open':'private list')+'</span></div>'+
     (mine?'':'<div class="cheers">'+Object.keys(CHEERS).map(function(k){return '<button class="cheer" data-ch="'+k+'" title="Send to '+partner.display_name+'">'+CHEERS[k][1]+'</button>'}).join('')+'</div><div class="lastcheer" id="lc"></div>')+
   '</div>';
 }
@@ -109,9 +110,9 @@ function paintUs(){
   [['me',stats.me],['them',stats.them]].forEach(function(p){
     var el=document.getElementById('pc-'+p[0]),s=p[1];if(!el||!s)return;
     countUp(el.querySelector('[data-k=dt]'),s.done_today,p[0]);
-    el.querySelector('[data-k=st]').textContent=s.streak;el.querySelector('[data-k=dw]').textContent=s.done_week;
+    if(s.streak!=null&&el.querySelector('[data-k=st]')){el.querySelector('[data-k=st]').textContent=s.streak;el.querySelector('[data-k=dw]').textContent=s.done_week}
     el.querySelector('[data-k=msg]').textContent=p[0]==='me'?myLine(s):theirLine(s);
-    el.querySelector('[data-k=sp]').innerHTML=spine(s.done_today,s.open);
+    el.querySelector('[data-k=sp]').innerHTML=spine(s.done_today,s.open||0);
   });
 }
 function paintLastCheer(){var el=document.getElementById('lc');if(!el||!partner)return;
