@@ -1,0 +1,7 @@
+{
+ "title": "50 invoices, 5 harder mistakes",
+ "lines": ["I hid 5 harder mistakes in 50 invoices.", "It's demo data, and last time he found all 5.", "So now, one supplier charges 8% more, and the PO still agrees.", "One bill has another supplier's bank account.", "And one has a date that doesn't exist, 31 November.", "He found 5 out of 5 again, in 15 seconds.", "So now you tell me what to hide, because"],
+ "screen": "screens/invoices-harder.mp4",
+ "tag": "Animation of a real test, demo data",
+ "end_line": "5 of 5 harder mistakes found, demo test"
+}
