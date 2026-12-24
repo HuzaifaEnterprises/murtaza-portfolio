@@ -109,7 +109,7 @@ var STEP={todo:'Send the first message',contacted:'Follow up',talking:'Offer a 2
 var TPL={first:['First message','Hi [name], I saw your post about [topic]. The part about [detail] stayed with me. Which part of that work still gets done by hand on your side?'],
   follow:['Follow-up','Hi [name], one thought on [topic]. I would start with one person, write down every step they repeat, and automate only that. If you tell me one process, I\'ll map it on one page for you, free. Worth 20 minutes?'],
   visit:['After an office visit','Hi [name], I saw you walked into my office, thank you for visiting. Which room did you like? If one process in your company eats your team\'s hours, bring it to me and we\'ll map it together in 20 minutes, free.']};
-var OUT=[['held','Calls held',1],['msg','First messages',25],['email','Emails',5],['post','Posts',2],['intro','Intros asked',1]];
+var OUT=[['held','Calls held',1],['msg','First messages',12],['email','Emails',3],['post','Posts',1],['intro','Intros asked',1]];
 function stageName(k){return STAGE.filter(function(s){return s[0]===k})[0][1]}
 function open(l){return l.stage!=='won'}
 function dueLeads(){var t=MM.today();return leads.filter(function(l){return l.next_date&&l.next_date<=t}).sort(function(a,b){return a.next_date.localeCompare(b.next_date)||MM.az(a.name,b.name)})}

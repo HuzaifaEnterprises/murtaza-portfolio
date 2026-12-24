@@ -41,6 +41,9 @@ function lastReviewDays(id){var rv=docs.filter(function(d){return d.kind==='revi
 function data(){return {rooms:ROOMS,ceo:CEO,docs:docs,tasks:tasks,room:room,isLate:isLate,due:dueTasks,tasksOf:roomTasks,playbook:curPb,visitors:visitsSince,reviewDays:lastReviewDays,
   roomOf:function(t){return ROOMS.filter(function(r){return has(r,t.list_name)})[0]},done:function(n){return doneSince(n)},doneOf:function(r){return inRoom(r,doneTasks)},plural:plural,late:function(){return tasks.filter(isLate).sort(byDue)},visits:function(){return visits},tick:HUB.tick,dot:HUB.dot}}
 
+/* the framed quote in the CEO Office, a new one every day */
+var QUOTES=[['You do not rise to the level of your goals. You fall to the level of your systems.','James Clear'],['The best way out is always through.','Robert Frost'],['Chance favors only the prepared mind.','Louis Pasteur'],['It is not that we have a short time to live, but that we waste a lot of it.','Seneca'],['What we fear doing most is usually what we most need to do.','Tim Ferriss'],['He who has a why to live for can bear almost any how.','Friedrich Nietzsche']];
+
 /* ---------- the office ---------- */
 function shell(){
   document.body.classList.add('brain');
@@ -56,7 +59,7 @@ function shell(){
   document.getElementById('pr').onclick=promptDialog;
   var mn=root.querySelector('.menu');mn.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){show(b.dataset.go)}});
   root.querySelectorAll('.rb').forEach(function(c){c.onclick=function(){go(c.dataset.r)}});
-  scene=window.BrainScene&&BrainScene(root.querySelector('.stage'),ROOMS,{lite:true,reduced:MM.REDUCED,phase:phase,onPick:go,onHot:openScreen,screens:screens,draw:HUB.draw,data:data});
+  scene=window.BrainScene&&BrainScene(root.querySelector('.stage'),ROOMS,{lite:true,quote:QUOTES[Math.floor(Date.now()/864e5)%QUOTES.length],reduced:MM.REDUCED,phase:phase,onPick:go,onHot:openScreen,screens:screens,draw:HUB.draw,data:data});
   window.brainScene=scene;
   paintBadges();
   if(!scene)root.querySelector('.office').classList.add('flat');
