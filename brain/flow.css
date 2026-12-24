@@ -31,3 +31,5 @@
 .fev{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:#E1F0B1;border-radius:14px;padding:16px 20px}.fev p{margin-top:3px}
 .hubs .fch{border:0;background:none;padding:6px 2px;color:#3E5A6B;text-decoration:underline;font-size:inherit}
 .fpk{display:grid;gap:6px;margin-top:8px}.fpk label{display:flex;align-items:center;gap:11px;min-height:50px;padding:6px 12px;border-radius:9px;background:#F2F0E9;color:#0B3048;cursor:pointer}.fpk label:has(:checked){background:#E1F0B1}.fpk input{flex:none;width:20px;height:20px;min-height:0;margin:0;accent-color:#0B3048;color-scheme:light}.fpk i{flex:none;width:9px;height:9px;border-radius:50%}.fpk b{display:block;font-weight:600;line-height:1.25}.fpk small{color:#3E5A6B}
+/* on a phone the short messages come from the top, so they never cover the buttons of a room */
+@media (max-width:760px){body.brain #toast{bottom:auto;top:calc(66px + env(safe-area-inset-top));transform:translate(-50%,-220px)}body.brain #toast.show{transform:translate(-50%,0)}}

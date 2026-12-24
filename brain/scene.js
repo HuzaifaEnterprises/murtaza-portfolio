@@ -411,7 +411,8 @@ function paintBoards(){
   hots.forEach(function(q){var c=q.m.userData.c;if(c){var x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);(opt.draw&&opt.draw[q.k]||DRAW[q.k])(x,c.width,c.height,d,byId(inRoom));q.m.material.map.needsUpdate=true}dirty++;q.el.innerHTML='<span></span>';q.el.firstChild.textContent=q.m.userData.name||(d.labels?d.labels[q.k]:'Projects');q.w=q.el.offsetWidth/2+6})}
 function roomCam(r){ /* eye height, just inside the door */
   var a=W/H,w=r.ceo?CW:RW,z=RD-.12,half=r.ceo?2.95:2.42,f=2*Math.atan(Math.max(Math.tan(.41),half/(z-.1)/a))*57.2958;
-  return {p:V(r.cx+(r.ceo?.1:.05),1.66,r.z0+z),l:V(r.cx+(r.ceo?.1:-.02),a<1.15?1.36:1.36,r.z0),f:Math.min(86,f)}}
+  var t=LITE&&a<1.15,x=r.ceo?t?-.12:.1:.05; /* tall phones look a bit lower, so the screens and the desk fill the picture and not the ceiling */
+  return {p:V(r.cx+x,1.66,r.z0+z),l:V(r.cx+(r.ceo?x:-.02),t?.8:1.36,r.z0),f:Math.min(t&&r.ceo?93:86,f)}}
 function toRoom(id,cb,from){
   fetchFor(id);  var r=byId(id),c;inRoom=id;setHover(null);buildShell(r);pose(id);focus.set(r.cx,0,r.z0+RD/2);setEye(true);staff.forEach(function(p){if(p.room===id){p.hello=time+4.2;p.talkT=0}});c=roomCam(r);
   if(from){cp.copy(c.p).add(V(0,.02,1.15));cl.copy(c.l);cf=c.f}

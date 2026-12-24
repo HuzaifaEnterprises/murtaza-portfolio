@@ -28,6 +28,7 @@ This repository is public, so this folder holds code only. Playbooks, goals, pri
 - `brain_docs`: goals, priorities, notes, reviews.
 - `planner_items`: the planner, private per user. Keys: `setup`, `day:<date>`, `plan:<id>`. Save with `planner_set(key, day, patch)`, which merges the patch into the row. Main goals are goals of the CEO Office in `brain_docs`; a checklist in a goal's text becomes its ideas on the map.
 - `planner_items` also holds the daily flow: `work:<room>` (where you stopped, the link to the Claude project), `work:now` (running timer), `log:<date>` (seconds per room), `out:<monday>` (outreach counted by hand). Claude saves a stopping note through the connector with `brain_park(room, note)`.
+- Personal numbers (income goal, weekly targets) are only in `planner_items`, key `setup`. This repository is public.
 - `office_leads`: the people of the client pipeline, owner only. `history` keeps every stage change; the weekly counts come from it. Real names: never show it on `/office`.
 - `office_visits`: the visitor book of `/office`: name, time, and the room if the link had one. Visitors can only add a line, through `office_visit(name, room)`, which cleans the name and stops at 300 visits an hour and 1,000 a day. Only the owner's login can read it (Menu > Visitors, or the computer in the CEO Office).
 - `todo_tasks`: the FMMM tasks. Here they can be added and marked done (with undo). Edit them on `/FMMM/tasks`. A project without its own category gets one (`todo_lists`) with its first task.
