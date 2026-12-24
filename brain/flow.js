@@ -4,6 +4,7 @@ window.FLOW=(function(){
 var esc=MM.esc,ctx=null,leads=[],leadsFailed=false,timer=0,CAP=3*3600;
 var GOAL=10000;
 function init(c){ctx=c;document.addEventListener('keydown',function(e){
+  if(!document.getElementById('pbt'))return; /* only in the owner's office */
   if((e.ctrlKey||e.metaKey)&&!e.altKey&&!e.shiftKey&&e.key.toLowerCase()==='k'||e.key==='/'&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)&&!document.querySelector('dialog[open]')){e.preventDefault();palette()}})}
 async function load(sb){var r=await sb.from('office_leads').select('*').order('next_date').limit(2000);leadsFailed=!!r.error;if(!r.error)leads=r.data||[]}
 function get(k){return PLAN.get(k)}

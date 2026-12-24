@@ -92,7 +92,7 @@ async function boot(fresh){
   if(p.error){loginView('Could not load. Please sign in again.');return}
   me=p.data.find(function(x){return x.user_id===uid});
   partner=p.data.find(function(x){return x.user_id!==uid})||null;
-  if(!me){await sb.auth.signOut();loginView('This board is only for Murtaza and Fatema.');return}
+  if(!me){if(hooks.other&&await hooks.other(uid,sb))return;await sb.auth.signOut();loginView(hooks.other?'This login does not open a room here.':'This board is only for Murtaza and Fatema.');return}
   api.sb=sb;api.me=me;api.partner=partner;
   if(fresh)setTimeout(function(){bigLove('Hi, '+me.display_name)},250);
   hooks.ready();
@@ -108,7 +108,7 @@ function init(h){
 function nav(here){
   function a(k,href,t){return '<a class="nl'+(here===k?' on':'')+'" href="'+href+'"'+(here===k?' aria-current="page"':'')+'>'+t+'</a>'}
   return '<header class="nav '+here+'"><div class="in"><a class="brand" href="/FMMM"><span class="dot"></span>FMMM</a>'+
-    '<nav class="nls" aria-label="Pages">'+a('home','/FMMM','Home')+a('board','/FMMM/tasks','Tasks')+(me&&me.user_id==='ac4a171c-c653-4a58-841b-c81679b52209'?a('brain','/brain','<span class="nl-l">Murtaza AI Automation</span><span class="nl-s">Office</span>'):'')+'</nav>'+
+    '<nav class="nls" aria-label="Pages">'+a('home','/FMMM','Home')+a('board','/FMMM/tasks','Tasks')+(me&&me.user_id==='ac4a171c-c653-4a58-841b-c81679b52209'?a('brain','/brain','<span class="nl-l">Murtaza AI Automation</span><span class="nl-s">Office</span>'):a('brain','/brain','My room'))+'</nav>'+
     '<button class="icon-btn" id="th" aria-label="Switch theme">'+(isDark()?SUN:MOON)+'</button><button class="btn so" id="so">Sign out</button></div></header>';
 }
 function bindNav(){
