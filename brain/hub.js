@@ -16,8 +16,8 @@ function links(H,id){id=id||H.ceo.id;var l=H.docs.filter(function(d){return d.ki
   return '<div class="hq"><h2>'+(id===H.ceo.id?'My links':'Links')+'</h2>'+l.map(function(d){return '<a class="hb" href="'+esc(d.body.trim())+'" target="_blank" rel="noopener noreferrer">'+esc(d.title||'Link')+' ↗</a>'}).join('')+(l.length?'<button data-list="note:'+id+'">Change</button>':'')+'<button data-new="link:'+id+'">+ Add a link</button></div>'}
 function today(H){
   var days=H.reviewDays();
-  return '<header><h1>'+esc(new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'}))+'</h1></header>'+adder(H)+links(H)+
-    '<div class="hg">'+FLOW.here(H)+FLOW.clientsCard(H)+'</div>'+
+  return '<header><h1>'+esc(new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'}))+'</h1></header>'+adder(H)+FLOW.evening(H)+
+    '<div class="hg">'+FLOW.here(H)+FLOW.clientsCard(H)+'</div>'+links(H)+
     '<div class="hs"><a href="/FMMM/tasks"><b>'+H.done(7).length+'</b>done in 7 days</a><button data-visitors><b>'+H.visitors(7)+'</b>visitors in 7 days</button><button data-new="review:*"><b>'+(days===null?'None':days)+'</b>'+(days===null?'reviews yet. Write one':days===1?'day since your review':'days since your review')+'</button></div>'+
     '<div class="hg">'+dueCard(H)+FLOW.late(H)+FLOW.week(H)+'</div>'}
 function dueCard(H){var l=H.due().filter(function(x){return !H.isLate(x)&&FLOW.three(H).indexOf(x)<0});return l.length?card('Also due today',String(l.length),rows(H,l,'')):''}
