@@ -4,7 +4,7 @@
 var OWNER='ac4a171c-c653-4a58-841b-c81679b52209';
 var ROOMS=window.BRAIN_ROOMS,HUB=window.HUB,esc=MM.esc,root=MM.root,toast=MM.toast,md=window.brainMd;
 var CEO=ROOMS.filter(function(r){return r.ceo})[0];
-var sb,scene,docs=[],pbs=[],tasks=[],doneTasks=[],visits=[],cur=null,view=null,reopen=null;
+var sb,scene,docs=[],pbs=[],tasks=[],doneTasks=[],visits=[],contacts=[],cur=null,view=null,reopen=null;
 function room(id){return ROOMS.filter(function(r){return r.id===id})[0]}
 var KIND={
   goal:{label:'Goals 2027',one:'goal',due:true,check:true,ph:'A goal for 2027, in one line',empty:'No goals yet. Add the 2027 goals for this room.'},
@@ -30,12 +30,13 @@ async function load(){
     readPlaybooks(),
     sb.from('todo_tasks').select('id,title,list_name,due_date,status,priority,progress,tracked_seconds,timer_started_at').neq('status','done'),
     sb.from('todo_tasks').select('id,title,list_name,status,completed_at').eq('status','done').gte('completed_at',new Date(Date.now()-60*864e5).toISOString()).order('completed_at',{ascending:false}),
-    readVisits(),PLAN.load(sb),FLOW.load(sb),STUDIO.load(sb)]);
+    readVisits(),PLAN.load(sb),FLOW.load(sb),STUDIO.load(sb),readContacts()]);
   if(r[0].error||r[1].error||r[2].error||r[3].error){toast('No connection. You see what was loaded before.');return false}
   docs=r[0].data||[];pbs=r[1].data||[];tasks=r[2].data||[];doneTasks=r[3].data||[];return true}
 /* who came in through the public office at /office. The database only answers the owner */
 function readVisits(){return sb.from('office_visits').select('id,name,room,visited_at').order('visited_at',{ascending:false}).limit(500).then(function(r){if(!r.error)visits=r.data||[];return r})}
-function visitsSince(days){var t=Date.now()-days*864e5;return visits.filter(function(v){return new Date(v.visited_at)>t}).length}
+/* visitors who left an email or LinkedIn link, newest first */
+function readContacts(){return sb.from('office_contacts').select('id,name,contact,process,created_at').order('created_at',{ascending:false}).limit(200).then(function(r){if(!r.error)contacts=r.data||[];return r})}
 function visitsSince(days){var t=Date.now()-days*864e5;return visits.filter(function(v){return new Date(v.visited_at)>t}).length}
 function has(r,name){return r.lists.some(function(x){return x.toLowerCase()===String(name).toLowerCase()})}
 function inRoom(r,l){return l.filter(function(t){return has(r,t.list_name)})}
@@ -49,7 +50,7 @@ function curPb(id){return pbs.filter(function(p){return p.room===id&&p.is_curren
 function lastReviewDays(id){var rv=docs.filter(function(d){return d.kind==='review'&&(!id||id==='ceo'||d.room===id)});if(!rv.length)return null;var m=rv.reduce(function(a,d){return d.created_at>a?d.created_at:a},'');return Math.floor((Date.now()-new Date(m))/864e5)}
 /* what hub.js may ask for */
 function data(){return {rooms:ROOMS,ceo:CEO,docs:docs,tasks:tasks,room:room,isLate:isLate,due:dueTasks,tasksOf:roomTasks,playbook:curPb,visitors:visitsSince,reviewDays:lastReviewDays,
-  roomOf:function(t){return ROOMS.filter(function(r){return has(r,t.list_name)})[0]},done:function(n){return doneSince(n)},doneOf:function(r){return inRoom(r,doneTasks)},plural:plural,late:function(){return tasks.filter(isLate).sort(byDue)},visits:function(){return visits},tick:HUB.tick,dot:HUB.dot}}
+  roomOf:function(t){return ROOMS.filter(function(r){return has(r,t.list_name)})[0]},done:function(n){return doneSince(n)},doneOf:function(r){return inRoom(r,doneTasks)},plural:plural,late:function(){return tasks.filter(isLate).sort(byDue)},visits:function(){return visits},contacts:function(){return contacts},tick:HUB.tick,dot:HUB.dot}}
 
 /* the framed quote in the CEO Office, a new one every day */
 var QUOTES=[['You do not rise to the level of your goals. You fall to the level of your systems.','James Clear'],['The best way out is always through.','Robert Frost'],['Chance favors only the prepared mind.','Louis Pasteur'],['It is not that we have a short time to live, but that we waste a lot of it.','Seneca'],['What we fear doing most is usually what we most need to do.','Tim Ferriss'],['He who has a why to live for can bear almost any how.','Friedrich Nietzsche']];
@@ -175,9 +176,9 @@ function win(title,html,tools){
 function closeSheet(keep){var e=document.getElementById('sheet');if(e)e.remove();if(!keep)reopen=null}
 /* the visitor book, newest first */
 async function visitorsWin(){
-  reopen=visitorsWin;await readVisits().then(function(r){if(r.error)toast('Could not load the visitors. Try again.')});if(reopen!==visitorsWin)return;
-  win('Visitors'+(visits.length?': '+(visits.length>499?'last 500':visits.length):''),visits.length?'<ul class="items">'+visits.map(function(v){var r=v.room&&room(v.room);return '<li><div class="it"><b>'+esc(v.name)+'</b><small>'+esc(new Date(v.visited_at).toLocaleString(undefined,{weekday:'short',day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'}))+(r?' · came straight to '+esc(r.name):'')+'</small></div></li>'}).join('')+'</ul>':
-    '<p class="empty">No visitors yet. Everyone who enters their name at murtazamustafa.vercel.app/office appears here.</p>')}
+  reopen=visitorsWin;await Promise.all([readVisits(),readContacts()]).then(function(r){if(r[0].error||r[1].error)toast('Could not load the visitors. Try again.')});if(reopen!==visitorsWin)return;
+  win('Visitors'+(visits.length?': '+(visits.length>499?'last 500':visits.length):''),(contacts.length?'<h3>Asked you to write</h3><ul class="items">'+contacts.map(function(q){var u=FLOW.reach(q.contact);return '<li><div class="it"><b>'+esc(q.name)+'</b><small>'+(u?'<a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+esc(q.contact)+'</a>':esc(q.contact))+(q.process?' · '+esc(q.process):'')+' · '+esc(MM.ago(q.created_at))+'</small></div></li>'}).join('')+'</ul><h3>Everyone who visited</h3>':'')+(visits.length?'<ul class="items">'+visits.map(function(v){var r=v.room&&room(v.room);return '<li><div class="it"><b>'+esc(v.name)+'</b><small>'+esc(new Date(v.visited_at).toLocaleString(undefined,{weekday:'short',day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'}))+(r?' · came straight to '+esc(r.name):'')+'</small></div></li>'}).join('')+'</ul>':
+    '<p class="empty">No visitors yet. Everyone who enters their name at murtazamustafa.vercel.app/office appears here.</p>'))}
 async function playbookWin(id,ver){
   var me=reopen=function(){playbookWin(id,ver)};
   var all=pbs.filter(function(p){return p.room===id}).sort(function(a,b){return b.version-a.version});

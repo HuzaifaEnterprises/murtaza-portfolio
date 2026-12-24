@@ -52,6 +52,9 @@
 .entry .looks label{position:relative;margin:0;cursor:pointer}.entry .looks input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;opacity:0;cursor:pointer}
 .entry .looks img{display:block;width:72px;height:72px;border-radius:12px;background:#C9DDE4;box-shadow:0 0 0 1px #5B7482}.entry .looks label:hover img{box-shadow:0 0 0 2px #0B3048}.entry .looks input:checked+img{box-shadow:0 0 0 3px #F2F0E9,0 0 0 6px #0B3048}.entry .looks input:focus-visible+img{outline:3px solid #B9F12F;outline-offset:6px}
 .entry .sm{margin:-8px 0 16px;font-size:15px}.entry a{color:inherit;text-underline-offset:3px}
+.lv{margin:0 0 12px;padding:18px 0 0;border-top:1px solid #C9D3D6}.lv h3{margin:0 0 12px;font:600 19px/1.2 var(--display)}.lv label{display:block;margin:0 0 6px;font:600 15px/1.2 var(--body)}.lv label small{font-weight:400;color:var(--muted)}
+.lv input{width:100%;min-height:48px;margin:0 0 14px;padding:0 14px;border:1px solid #5B7482;border-radius:8px;background:#fff;color:#0B3048;font:500 17px/1 var(--body)}.lv input:focus{outline:3px solid #B9F12F;outline-offset:0;border-color:#0B3048}
+.lv .er{margin:0 0 12px;color:#A3202F;font-weight:600;font-size:15px}.lv .er:empty{display:none}.box .lv .sm{margin:10px 0 0}.box .ok4{margin:0 0 12px;padding:14px 16px;border-radius:8px;background:#B9F12F;color:#0B3048;font-weight:600}
 @media (max-width:860px){.door{grid-template-columns:1fr;grid-template-rows:minmax(130px,26dvh) auto}.door .view{padding:14px}.entry{align-self:start;width:min(520px,100%);margin:0 auto;padding:24px 20px 32px}.entry h1{font-size:30px}.entry p{margin-bottom:14px}.entry .looks{margin-bottom:16px}}
 
 /* the arrival: a photo of the gate and a bar with the real progress. The second bar is for a room */

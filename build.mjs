@@ -227,15 +227,15 @@ const pages = [];
 pages.push({
   path: '/',
   scripts: `<script src="/assets/particles.js?v=${V}" defer></script>`,
-  title: 'Murtaza Mustafa | AI Automation Consultant for Importers',
+  title: 'Murtaza Mustafa | AI that works inside your company',
   description: 'Murtaza Mustafa fixes operations with AI for importers, distributors and service businesses. 20+ hours a week saved, over $10K in unpaid balances found.',
   body: `
 <canvas class="particles" aria-hidden="true"></canvas>
 <section class="hero band"><div class="wrap hero-grid">
   <div class="hero-copy">
     <p class="byline"><strong>Murtaza Mustafa</strong><span class="muted">Karachi. Working with the US, Canada and Europe.</span></p>
-    <h1>Business grad who fixes operations with <em class="accent-word">AI</em>.</h1>
-    <p class="lead">I'm an AI automation consultant for importers, distributors and service businesses with 5 to 50 staff. I find where the money and hours leak and build the system that stops it.</p>
+    <h1>I put <em class="accent-word">AI</em> to work inside your company.</h1>
+    <p class="lead">I find where hours and money leak, and build the system that stops it. For owner-run companies with 5 to 50 staff.</p>
     <ul class="hero-proof">
       <li><strong>20+ hours</strong> a week saved</li>
       <li><strong>Over $10K</strong> in unpaid balances found</li>
