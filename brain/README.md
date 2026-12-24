@@ -7,7 +7,7 @@ This repository is public, so this folder holds code only. Playbooks, goals, pri
 | File | What it is |
 |---|---|
 | `rooms.js` | One line per project: room name, place, colour, and which FMMM task categories show inside it |
-| `demo/` | The public visit at `/office` (visitors only give their name, which `sign` saves in the visitor book; it can read nothing). `work.js` is what each room shows, `visit.js` the front door, receptionist, tour, project pages and contact box, `visit.css` the look. Only work that is already public on the main site goes in `work.js`: no new claims, results or quotes, no proposal pages, nothing from the private office |
+| `demo/` | The public visit at `/office` (visitors give their name, which `sign` saves in the visitor book, and may leave an email or LinkedIn link, which `contactSend` saves; it can read nothing). `work.js` is what each room shows, `visit.js` the front door, receptionist, tour, project pages and contact box, `visit.css` the look. Only work that is already public on the main site goes in `work.js`: no new claims, results or quotes, no proposal pages, nothing from the private office |
 | `scene.js` | The 3D world and camera: gate, garden, lobby, rooms (`buildRoom`, `PROP`), the live boards (`DRAW`), walking, light by time of day (`SKY`), who works where (`CAST`) |
 | `kit.js` | Materials drawn in code, furniture, and the batcher that joins still things into a few draw calls |
 | `people.js` | Loads the realistic people and moves them: motion clips, typing, waving, looking at you. In `/brain` you are the CEO at the desk of the CEO Office. In the demo the visitor walks as the character they picked at the door (`LOOKS` in `demo/visit.js`), and the CEO sits in his own office |
@@ -32,6 +32,7 @@ This repository is public, so this folder holds code only. Playbooks, goals, pri
 - Personal numbers (income goal, weekly targets) are only in `planner_items`, key `setup`. This repository is public.
 - `office_leads`: the people of the client pipeline, owner only. `history` keeps every stage change; the weekly counts come from it. Real names: never show it on `/office`.
 - `office_visits`: the visitor book of `/office`: name, time, and the room if the link had one. Visitors can only add a line, through `office_visit(name, room)`, which cleans the name and stops at 300 visits an hour and 1,000 a day. Only the owner's login can read it (Menu > Visitors, or the computer in the CEO Office).
+- `office_contacts`: visitors of `/office` who left an email or LinkedIn link in the Get in touch box, with the process they named. Written only through `office_contact(name, contact, process)` (30 an hour, 150 a day), read only by the owner: Clients page, Today and Menu > Visitors.
 - `todo_tasks`: the FMMM tasks. Here they can be added and marked done (with undo). Edit them on `/FMMM/tasks`. A project without its own category gets one (`todo_lists`) with its first task.
 
 ## Who sees what

@@ -1,4 +1,4 @@
-/* The public office at /office: a visit to Murtaza AI Automation. It reads no database. The only thing it saves is the visitor's name (sign).
+/* The public office at /office: a visit to Murtaza AI Automation. It reads no database. It saves the visitor's name (sign) and, if they choose, how to reach them (contactSend).
    Visitors only enter their name at the front door. Everything inside is public work, so there is nothing to protect.
    The receptionist greets you by name, asks what brings you in, walks you to a room, and the room shows real, public work (work.js).
    Uses the same 3D world as the private office (../scene.js). */
@@ -154,7 +154,19 @@ function project(n){
 function contact(end){
   end=end===true;var c=O.contact,b=c[0],on=document.getElementById('pane'),back=on&&on.done;
   layer('touch','Get in touch','<div class="box"><h2>'+(end?'Thanks for visiting. Which process should we fix first?':'Pick one process. Murtaza will map it for free.')+'</h2><p>'+esc(b[2])+' It is yours to keep, whether you work together or not.</p><a class="btn spark full"'+out(b[1])+'>'+esc(b[0])+'</a><div class="two">'+
-    c.slice(1).map(function(x){return '<a class="btn ghost"'+out(x[1])+'>'+esc(x[0])+'</a>'}).join('')+'</div><p class="sm">Calls are 7am to 2pm US Central Time, Monday to Friday. Replies within 24 hours.</p><button class="lk2" data-x>Keep looking around</button></div>',back)}
+    c.slice(1).map(function(x){return '<a class="btn ghost"'+out(x[1])+'>'+esc(x[0])+'</a>'}).join('')+'</div><p class="sm">Calls are 7am to 2pm US Central Time, Monday to Friday. Replies within 24 hours.</p>'+contactBox()+'<button class="lk2" data-x>Keep looking around</button></div>',back);contactSend()}
+/* the optional contact box: for a visitor who would rather be written to. Saved through office_contact, which can add a line but never read one */
+var left=false;
+function contactBox(){return left?'<p class="ok4">Thank you, '+esc(who)+'. Murtaza has your details and will write to you.</p>':
+  '<form class="lv" id="lv" novalidate><h3>Rather have Murtaza write to you?</h3><label for="lc">Your email or LinkedIn link</label><input id="lc" name="contact" maxlength="200" autocapitalize="none" spellcheck="false" enterkeyhint="next" aria-describedby="le ln"><label for="lp">Which process should Murtaza map? <small>Optional</small></label><input id="lp" name="process" maxlength="300" enterkeyhint="send"><p class="er" id="le" role="alert"></p><button class="btn ghost full">Send to Murtaza</button><p class="sm" id="ln">Only Murtaza sees this, and only to reply to you.</p></form>'}
+function contactSend(){
+  var f=document.getElementById('lv');if(!f)return;var c=f.elements.contact,b=f.querySelector('button'),er=document.getElementById('le');
+  f.onsubmit=function(e){e.preventDefault();var v=c.value.trim();
+    if(!/[^ @]+@[^ @]+\.[^ @]+/.test(v)&&!/linkedin\.com\/.+/i.test(v)){er.textContent='Write an email address, or a link to your LinkedIn profile.';c.focus();return}
+    er.textContent='';b.disabled=true;b.textContent='Sending';
+    call('office_contact',{p_name:who,p_contact:v,p_process:f.elements.process.value.trim()||null}).then(function(r){return r.ok?r.json():false}).catch(function(){return false}).then(function(ok){
+      if(!ok){b.disabled=false;b.textContent='Send to Murtaza';er.textContent='That did not go through. Try again, or use WhatsApp above.';return}
+      left=true;f.outerHTML=contactBox()})}}
 
 document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;if(document.getElementById('pane'))close();else if(cur&&scene&&!scene.isBusy())overview()});
 addEventListener('hashchange',function(){var id=location.hash.slice(1);if(room(id)&&id!==cur&&!$('.arriving')){tour=-1;go(id,true)}});
@@ -168,6 +180,7 @@ function door(){
   $('#lf').onsubmit=function(e){e.preventDefault();var t=tidy(n.value);if(!t){$('#er').textContent='Please enter your name, so the receptionist can greet you.';n.focus();return}
     who=t;look=+$('.looks input:checked').value;try{sessionStorage.setItem(KEY,t);sessionStorage.setItem(KEY+'-look',look)}catch(x){}sign(t);shell()}}
 /* one line in the visitor book: the name, the time and the room of the link, nothing else. This key can only add a line, never read one. If it fails, the door opens all the same */
-function sign(n){try{var r=location.hash.slice(1);fetch('https://qypzizczwdtrzwgirjns.supabase.co/rest/v1/rpc/office_visit',{method:'POST',keepalive:true,headers:{apikey:'sb_publishable_CvdCOw8OMt3FP9TPMSxAGA_eovSaV2q','Content-Type':'application/json'},body:JSON.stringify({p_name:n,p_room:room(r)?r:null})}).catch(function(){})}catch(e){}}
+function sign(n){try{var r=location.hash.slice(1);call('office_visit',{p_name:n,p_room:room(r)?r:null}).catch(function(){})}catch(e){}}
+function call(f,b){return fetch('https://qypzizczwdtrzwgirjns.supabase.co/rest/v1/rpc/'+f,{method:'POST',keepalive:true,headers:{apikey:'sb_publishable_CvdCOw8OMt3FP9TPMSxAGA_eovSaV2q','Content-Type':'application/json'},body:JSON.stringify(b)})}
 who?shell():door();
 })();
