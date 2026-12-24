@@ -62,7 +62,7 @@ def build_voice(plan, out):
 
 
 def reader(path, w, h, vf, start=0.0):
-    p = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", str(start), "-i", path, "-an", "-vf", vf + f",fps={FPS},scale={w}:{h}:flags=bicubic,format=rgb24", "-f", "rawvideo", "-"], stdout=subprocess.PIPE)
+    p = subprocess.Popen(["ffmpeg", "-v", "fatal", "-ss", str(start), "-i", path, "-an", "-vf", vf + f",fps={FPS},scale={w}:{h}:flags=bicubic,format=rgb24", "-f", "rawvideo", "-"], stdout=subprocess.PIPE)
     last = None
     while True:
         b = p.stdout.read(w * h * 3)

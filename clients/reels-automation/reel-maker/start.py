@@ -35,6 +35,17 @@ def find_line(line, words, start_after):
     return best
 
 
+def spell(script_words, heard):
+    """Captions show what was really said. The script only fixes punctuation, capitals and small mishearings."""
+    if len(script_words) != len(heard):
+        return heard
+    out = []
+    for s, h in zip(script_words, heard):
+        same_sense = ("n't" in s.replace("\u2019", "'")) == ("n't" in h.replace("\u2019", "'"))
+        out.append(s if same_sense and SequenceMatcher(None, norm(s), norm(h)).ratio() >= .8 else h)
+    return out
+
+
 def size_and_length(path):
     out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height:stream_side_data=rotation:format=duration", "-of", "json", path], capture_output=True, text=True).stdout
     d = json.loads(out)
@@ -53,7 +64,10 @@ def main():
         video = args[i + 1]
         del args[i:i + 2]
     name = args[0] if args else "invoices-25"
-    script = json.load(open(os.path.join(HERE, "scripts", name + ".json"), encoding="utf-8"))
+    script_file = os.path.join(HERE, "scripts", name + ".json")
+    if not os.path.exists(script_file):
+        sys.exit(f"There is no script called '{name}'. Scripts available: " + ", ".join(sorted(os.path.splitext(f)[0] for f in os.listdir(os.path.join(HERE, "scripts")))))
+    script = json.load(open(script_file, encoding="utf-8"))
     for d in ("input", "output", "work"):
         os.makedirs(os.path.join(HERE, d), exist_ok=True)
     if not video:
@@ -79,8 +93,7 @@ def main():
         segments.append([round(max(before, words[a][0] - .08), 3), round(min(nxt, words[b - 1][1] + .14), 3)])
         after = words[b - 1][1]
         heard = [w[2] for w in words[a:b]]
-        # captions show the script's own spelling when the word count matches
-        nice = line.split() if len(line.split()) == b - a else heard
+        nice = spell(line.split(), heard)
         shown += [[w[0], w[1], t] for w, t in zip(words[a:b], nice)]
         print(f"  {score:.2f}  {segments[-1][0]:7.1f}s  {' '.join(heard)}")
     if missing:
@@ -94,7 +107,7 @@ def main():
     speed = script.get("speed", 1.1)
     total = sum(b - a for a, b in segments) / speed + .3
     screen = os.path.join(HERE, script["screen"])
-    plan = dict(face=dict(file=video, segments=segments, crop=[(w - cw) // 2, 0, cw, h], split_top=script.get("split_top", .12)), words=shown, speed=speed, tail=.3,
+    plan = dict(face=dict(file=video, segments=segments, crop=[(w - cw) // 2, 0, cw, h], split_top=script.get("split_top", .07)), words=shown, speed=speed, tail=.3,
                 screen=dict(file=screen, speed=round(size_and_length(screen)[2] / total, 3)), tag=script.get("tag", ""), hook_end=0,
                 scenes=[[0, round(total - 2.6, 2), "split"], [round(total - 2.6, 2), 999, "face"]], end=[round(total - 2.2, 2), script.get("end_line", ""), script.get("button", "Follow for the next one")])
     if missing:
