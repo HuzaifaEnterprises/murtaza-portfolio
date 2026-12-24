@@ -135,7 +135,7 @@ function buildRoom(r,n){
     else{B.at(x-1.55,0,z+.38,0,function(){K.crt(B)});r.scr=V(x-1.55,1.098,z+.38+.136);put(new T.Mesh(sgeo,smat),r.scr.x,r.scr.y,r.scr.z)}K.paper(B,x-2.35,.74,z+.45,.1,5);
     var dx=x+.75,dz=z+2.15;B.box('walnut',dx,.7,dz,2.2,.055,.95,'#ffffff',{r:.012});[-1,1].forEach(function(s){B.box('walnut',dx+s*.85,.02,dz-.02,.42,.68,.8);[.06,.28,.5].forEach(function(y){B.box('walnut',dx+s*.85,y,dz-.43,.37,.18,.02,'#E8D9CB');B.box('metal',dx+s*.85,y+.08,dz-.445,.12,.014,.014,'#C9A35A')})});B.box('walnut',dx,.12,dz+.36,1.4,.56,.03,'#E8D9CB');shade(dx,dz,2.3,1.1);
     K.paper(B,dx-.45,.756,dz+.02,Math.PI+.12,5);K.lamp(B,dx+.88,.756,dz-.12);K.mug(B,dx+.5,.756,dz-.2,'#0B3048');B.box('leather',dx+.02,.756,dz-.22,.62,.006,.42,'#2A2320');B.cyl('metal',dx-.85,.756,dz+.2,.035,.035,.11,'#2A2E31');[0,1,2].forEach(function(k){B.put('plastic',new T.CylinderGeometry(.004,.004,.16,6),dx-.85+(k-1)*.013,.87,dz+.2,['#C23B34','#2C4C6B','#D9B45C'][k],k*.2-.2,0,(k-1)*.16)});
-    var np=put(plane(.36,.075,function(c,a,b){c.fillStyle='#14110D';c.fillRect(0,0,a,b);c.strokeStyle='#C9A35A';c.lineWidth=5;c.strokeRect(5,5,a-10,b-10);c.fillStyle='#E6C98C';c.font='600 '+b*.5+'px "Schibsted Grotesk",sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('C E O',a/2,b*.54)}),dx,.805,dz+.43);np.rotation.x=-.25;B.box('dark',dx,.756,dz+.41,.38,.03,.05,'#14110D');
+    var np=put(plane(.36,.075,function(c,a,b){c.fillStyle='#14110D';c.fillRect(0,0,a,b);c.strokeStyle='#C9A35A';c.lineWidth=5;c.strokeRect(5,5,a-10,b-10);c.fillStyle='#E6C98C';c.font='600 '+b*.5+'px "Schibsted Grotesk",sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(opt.plate||'C E O',a/2,b*.54)}),dx,.805,dz+.43);np.rotation.x=-.25;B.box('dark',dx,.756,dz+.41,.38,.03,.05,'#14110D');
     r.desk=V(dx,0,z+1.38);chairsAt.push([x+.2,z+3.55,Math.PI-.25],[x+1.35,z+3.6,Math.PI+.25]);shade(x+.2,z+3.55,.6,.5);shade(x+1.35,z+3.6,.6,.5);
     B.at(x+hw-.27,0,z+1.15,-Math.PI/2,function(){K.shelf(B,1.5,1.4,4)});shade(x+hw-.3,z+1.15,.4,1.5);plants.push([x-hw+.55,z+2.7,1.7],[x+hw-.5,z+2.45,1.35]);
     /* a framed print between the boards and the calendar */
@@ -319,7 +319,7 @@ function props(){if(LITE)return Promise.resolve();var all=Promise.all([['chair',
 /* ---- who works here ---- */
 var CAST={crochet:'crochet:f',bbb:'bbb:f',tiktok:'tiktok:m',huzaifa:'huzaifa:m',tarot:'tarot:f',chiro:'chiro:f',linkedin:'linkedin:f',library:'library:m',tarletta:'extra1:f',trent:'library:m',gta:'tiktok:m',lounge:'extra2:m'},
   /* in the private office you are the CEO. In the public visit you are a client, and the CEO sits in his own office */
-  me=opt.demo?P.add(folk,opt.visitor[0],opt.visitor[1],{role:'client'}):P.add(folk,'ceo','m',{role:'ceo'}),boss=opt.demo?P.add(folk,'ceo','m',{room:ceo.id,want:'sit',sit:true,wait:true,onready:function(p){dirty++;blob(p,.8)}}):null,host=P.add(folk,'reception','f',{role:'host',smile:1,wait:LITE}),staff=[],bossChair=K.chair(true);
+  me=opt.demo?P.add(folk,opt.visitor[0],opt.visitor[1],{role:'client'}):P.add(folk,(opt.me||'ceo:m').split(':')[0],(opt.me||'ceo:m').split(':')[1],{role:'ceo'}),boss=opt.demo?P.add(folk,'ceo','m',{room:ceo.id,want:'sit',sit:true,wait:true,onready:function(p){dirty++;blob(p,.8)}}):null,host=P.add(folk,'reception','f',{role:'host',smile:1,wait:LITE}),staff=[],bossChair=K.chair(true);
 folk.add(bossChair);
 var tier=SMALL;
 function hire(){ /* everyone has a desk. A person is only downloaded when you go to that room, or on a laptop when you look at the whole office */

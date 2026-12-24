@@ -1,0 +1,8 @@
+/* Fatema's room, a hired person's room and the Team window. Everything else comes from hub.css, planner.css and brain.css */
+.bn .brand .dot{flex:none}
+.hubs .hb.lit{background:#B9F12F;border-color:#B9F12F}.hubs .hb.lit:hover{background:#D2FF62;color:#0B3048}
+.mbig{display:flex;align-items:baseline;gap:10px}.mbig b{font:700 48px/1 var(--display)}.mbig span{color:#3E5A6B}
+.mbar{height:10px;border-radius:5px;background:#E3DFD2;overflow:hidden}.mbar i{display:block;height:100%;background:#0B3048;border-radius:5px}
+.mtk h2{overflow-wrap:anywhere}.hubs .mlate{color:#B3203C;font-weight:600}.mnote{display:grid;gap:5px;font-weight:600}.mnote textarea{font:400 17px/1.4 var(--body);border:1px solid #6B7F8A;border-radius:8px;padding:10px 12px;background:#fff;color:#0B3048;resize:vertical;box-sizing:border-box;width:100%}.mgo{display:flex;gap:9px;flex-wrap:wrap}
+.hl .hb{align-self:center;flex:none}
+.tmp{border-top:1px solid var(--line);padding:16px 0 4px}.tmp h2{font:600 21px/1.2 var(--display);margin:0}.tmp h2 small{font:500 13px/1 var(--mono);background:#FFD3DB;color:#3A0A14;border-radius:8px;padding:4px 8px;vertical-align:middle}.tmp>p{margin:4px 0 12px;color:var(--muted)}.tmp .items{margin-bottom:12px}.tmp .items li{flex-wrap:wrap}.tmr{order:3;flex:1 1 100%;margin:0;padding:8px 11px;border-radius:7px;background:#E1F0B1;white-space:pre-wrap;overflow-wrap:anywhere}.tmh{border-top:1px solid var(--line);padding-top:14px;color:var(--muted)}

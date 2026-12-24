@@ -186,7 +186,7 @@ ${body}
   </div>
   <p class="footer-base">© 2026 Murtaza Mustafa</p>
 </div></footer>
-<script src="/assets/site.js?v=${V}" defer></script>${scripts}${body.includes('calendly-inline-widget') || noindex ? '' : calendlyBadge}
+<script src="/assets/site.js?v=${V}" defer></script><script src="/assets/track.js?v=1" defer></script>${scripts}${body.includes('calendly-inline-widget') || noindex ? '' : calendlyBadge}
 </body>
 </html>
 `;

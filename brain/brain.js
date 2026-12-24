@@ -49,13 +49,14 @@ function shell(){
   document.body.classList.add('brain');
   var d=new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'});
   root.innerHTML='<div class="office"><header class="bn"><a class="brand" href="/FMMM"><span class="dot"></span><em>Murtaza AI Automation</em></a><span class="ses" id="ses" hidden></span><span class="sub">'+esc(d)+'</span><button class="pbt" id="pbt"><span>Go or add</span><kbd>Ctrl K</kbd></button>'+
-    '<details class="menu"><summary>Menu</summary><div><button data-go="today">Today</button><button data-go="clients">Clients</button><button data-go="planner">Planner 2027</button><button data-go="projects">Projects</button><button id="vb">Visitors</button><button id="pr">Playbook prompt</button><button id="th">'+(isNight()?'Switch to day':'Switch to night')+'</button><button id="so">Sign out</button></div></details></header>'+
+    '<details class="menu"><summary>Menu</summary><div><button data-go="today">Today</button><button data-go="clients">Clients</button><button data-go="planner">Planner 2027</button><button data-go="projects">Projects</button><button id="vb">Visitors</button><button id="tm">Team</button><button id="pr">Playbook prompt</button><button id="th">'+(isNight()?'Switch to day':'Switch to night')+'</button><button id="so">Sign out</button></div></details></header>'+
     '<div class="stage"><canvas id="sc" aria-hidden="true"></canvas><section class="rcard" id="rc" aria-label="This room" hidden></section></div>'+
     '<nav class="rbar" aria-label="Rooms">'+ROOMS.map(function(r){return '<button class="rb'+(r.ceo?' ceo':'')+'" data-r="'+r.id+'" style="--c:'+r.color+'"><i></i>'+esc(r.name)+'<b hidden></b></button>'}).join('')+'</nav></div>';
   document.getElementById('so').onclick=async function(){await sb.auth.signOut();MM.loginView()};
   document.getElementById('th').onclick=function(){phase=isNight()?'day':'night';var t=isNight()?'dark':'light';document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('theme',t)}catch(e){}this.textContent=isNight()?'Switch to day':'Switch to night';if(scene)scene.setPhase(phase)};
   document.getElementById('pbt').onclick=FLOW.palette;FLOW.bar();
   document.getElementById('vb').onclick=visitorsWin;
+  document.getElementById('tm').onclick=function(){TEAM.open({sb:sb,win:win,rooms:ROOMS})};
   document.getElementById('pr').onclick=promptDialog;
   var mn=root.querySelector('.menu');mn.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){show(b.dataset.go)}});
   root.querySelectorAll('.rb').forEach(function(c){c.onclick=function(){go(c.dataset.r)}});
@@ -97,7 +98,7 @@ function paintCard(){
    The open page is in the address (#today, #planner, #projects, #p-bbb), so the back button closes it and it can be bookmarked */
 function show(v){if(view===v)return;if(view)history.replaceState(history.state,'','#'+v);else history.pushState({hub:true},'','#'+v);sync()}
 function sync(){
-  var v=location.hash.slice(1),H=data();if(!root.querySelector('.office'))return;
+  var v=location.hash.slice(1),H=data();if(!root.querySelector('.office:not(.member)'))return;
   if(HUB.valid(H,v)){if(v!==view)closeSheet();var was=view;view=v;paintHub(v!==was);if(scene)scene.pause();return}
   if(view)shut()}
 function closeHub(){if(history.state&&history.state.hub)history.back();else{history.replaceState(null,'',location.pathname+location.search);sync()}}
@@ -232,10 +233,13 @@ MM.init({
   login:{label:'Murtaza\'s office',title:'Murtaza AI Automation',text:'Every project in one 3D office. Sign in to walk in.',note:'<p class="lnote">Visiting? <a href="/office">Take the demo tour</a>.</p>'},
   /* the old visitor login, handed out before visitors only had to give a name, still leads to the demo */
   guest:function(u,p){if(u!=='demo'||p!=='126')return false;location.href='/office';return true},
-  leave:function(){document.body.classList.remove('brain');cur=view=reopen=null;if(scene)scene.destroy();scene=null},
+  /* signed in, but not one of the couple: a hired person with an open login, or nobody */
+  other:async function(uid,c){var r=await c.from('office_members').select('name,room').eq('user_id',uid).maybeSingle();if(r.error||!r.data)return false;await MEMBER.hire(c,r.data);return true},
+  leave:function(){MEMBER.leave();document.body.classList.remove('brain');cur=view=reopen=null;if(scene)scene.destroy();scene=null},
   ready:async function(){
     sb=MM.sb;
-    if(MM.me.user_id!==OWNER){root.innerHTML='<div class="login"><div class="lcard"><h1>Private</h1><p>This office is only for Murtaza.</p><a class="btn full" href="/FMMM">Back to FMMM</a></div></div>';return}
+    /* everyone else gets their own office. Nothing of the owner is asked for */
+    if(MM.me.user_id!==OWNER)return MEMBER.partner(sb);
     if(scene)scene.destroy();scene=null;view=null;
     await load();shell()}
 });
