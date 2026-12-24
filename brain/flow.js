@@ -88,8 +88,8 @@ function spread(){
   var H=ctx.data(),l=H.late();MM.dialog('Plan the late tasks','<p>This gives your '+H.plural(l.length,'late task')+' new dates, two a day from today, oldest first. You can still move each one.</p><ul class="fsm">'+l.map(function(t,i){return '<li>'+esc(first(t.title,60))+': <b>'+esc(MM.fmt(day(Math.floor(i/2))))+'</b></li>'}).join('')+'</ul>',{save:'Give them these dates',onsave:async function(){
     var r=await Promise.all(l.map(function(t,i){return ctx.sb().from('todo_tasks').update(when(day(Math.floor(i/2)))).eq('id',t.id)}));await ctx.refresh();if(r.some(function(x){return x.error}))return 'Some tasks were not saved. Try again.';MM.toast('Every late task has a new date')}})}
 function lateCard(H){
-  var l=H.late();if(!l.length)return '';
-  return '<section class="hc"><div class="ht"><h2>Late</h2><span>'+H.plural(l.length,'task')+'</span></div><ul class="hl">'+l.slice(0,6).map(function(t){var r=H.roomOf(t);return '<li>'+H.tick(t)+H.dot(r)+'<div><b>'+esc(t.title)+'</b><small>'+esc((r?r.name:t.list_name)+', '+MM.fmt(t.due_date))+'</small><p class="fmv"><button data-fl="due:'+t.id+':0">Today</button><button data-fl="due:'+t.id+':7">Next week</button><button data-fl="due:'+t.id+':">No date</button></p></div></li>'}).join('')+'</ul>'+
+  var l=H.late(),up=three(H),v=l.filter(function(t){return up.indexOf(t)<0});if(!v.length)return '';
+  return '<section class="hc"><div class="ht"><h2>Late</h2><span>'+H.plural(v.length,'more task')+'</span></div><ul class="hl">'+v.slice(0,4).map(function(t){var r=H.roomOf(t);return '<li>'+H.tick(t)+H.dot(r)+'<div><b>'+esc(t.title)+'</b><small>'+esc((r?r.name:t.list_name)+', '+MM.fmt(t.due_date))+'</small><p class="fmv"><button data-fl="due:'+t.id+':0">Today</button><button data-fl="due:'+t.id+':7">Next week</button><button data-fl="due:'+t.id+':">No date</button></p></div></li>'}).join('')+'</ul>'+
     (l.length>1?'<button class="hb" data-fl="spread">Plan all '+l.length+' for me</button>':'')+'</section>'}
 
 /* ---------- start here: three tasks, at most two rooms, one of them your own work ---------- */
