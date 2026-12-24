@@ -20,7 +20,7 @@ async function load(){
     sb.from('brain_playbooks').select('id,room,version,title,body,is_current,source,created_at').order('version'),
     sb.from('todo_tasks').select('id,title,list_name,due_date,status,priority,progress,tracked_seconds,timer_started_at').neq('status','done'),
     sb.from('todo_tasks').select('id,title,list_name,status,completed_at').eq('status','done').gte('completed_at',new Date(Date.now()-60*864e5).toISOString()).order('completed_at',{ascending:false}),
-    readVisits(),PLAN.load(sb),FLOW.load(sb)]);
+    readVisits(),PLAN.load(sb),FLOW.load(sb),STUDIO.load(sb)]);
   if(r[0].error||r[1].error||r[2].error||r[3].error){toast('Could not load the office data. Reload the page.');return false}
   docs=r[0].data||[];pbs=r[1].data||[];tasks=r[2].data||[];doneTasks=r[3].data||[];return true}
 /* who came in through the public office at /office. The database only answers the owner */
@@ -120,7 +120,7 @@ function hubClick(e){
   else if(d.list)listWin.apply(null,d.list.split(':'));else if(/^link:/.test(d.new||''))linkDialog(d.new.slice(5));else if(d.new)docDialog(d.new.split(':')[0],null,d.new.split(':')[1]);
   else if(d.edit){var x=docs.filter(function(q){return q.id===d.edit})[0];docDialog(x.kind,x,x.room)}
   else if(d.pb)playbookWin(d.pb);else if(d.pbnew)playbookDialog(d.pbnew);
-  else if(d.fl)FLOW.click(d.fl);else if(d.pl)PLAN.click(d.pl)}
+  else if(d.fl)FLOW.click(d.fl);else if(d.sd)STUDIO.click(d.sd);else if(d.pl)PLAN.click(d.pl)}
 async function addTask(e){
   var f=e.target,s=f.elements.title.value.trim(),b=f.querySelector('button');
   if(!s){f.elements.title.focus();return toast('Write what needs doing first.')}
@@ -134,7 +134,7 @@ async function putTask(r,title,due){
   if(!x.error)x=await sb.from('todo_tasks').insert({title:title,list_name:name,bucket:!due?'later':due>MM.addDays(1)?'week':'sprint',due_date:due,priority:2});
   return !x.error}
 var ctx={home:home,put:putTask,sb:function(){return sb},data:data,show:show,refresh:refresh,paint:function(){if(view)paintHub();if(scene)scene.repaint()},
-  task:async function(title,due,quiet){var ok=await putTask(CEO,title,due);if(!quiet){if(ok)await refresh();else toast('Could not save the task. Try again.')}return ok}};PLAN.init(ctx);FLOW.init(ctx);
+  task:async function(title,due,quiet){var ok=await putTask(CEO,title,due);if(!quiet){if(ok)await refresh();else toast('Could not save the task. Try again.')}return ok}};PLAN.init(ctx);FLOW.init(ctx);STUDIO.init(ctx);
 async function finish(id,b){
   var t=tasks.filter(function(x){return x.id===id})[0];if(!t)return;b.disabled=true;
   var q=b.getBoundingClientRect(),was={status:t.status,completed_at:null,progress:t.progress||0,tracked_seconds:t.tracked_seconds||0,timer_started_at:t.timer_started_at};
