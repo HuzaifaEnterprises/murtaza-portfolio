@@ -14,7 +14,7 @@ This repository is public, so this folder holds code only. Playbooks, goals, pri
 | `office.css` | The receptionist's question, the loading picture, the menu, the list of rooms on phones |
 | `assets/` | People, moves and furniture models. Sources and licences: `assets/CREDITS.md`. After changing a file here, raise `VER` in `people.js`: browsers keep these files for a year (`vercel.json`). The same goes for `vendor/` and its `?v=` in both `index.html` files |
 | `brain.js` | `/brain` only: login check, data, the card inside a room, adding and ticking tasks, playbook versions, review drafts, opening and closing the big screens |
-| `hub.js`, `hub.css` | `/brain` only: the big screens (Today, Planner 2027, Projects, one per project) and the small pictures of them on the walls (`draw`). Parts that have no data yet (Claude at work, Gmail, Drive) say so: never fill them with samples |
+| `hub.js`, `hub.css` | `/brain` only: the big screens (Today, Planner 2027, Projects, one per project) and the small pictures of them on the walls (`draw`). "My links" on Today are CEO Office notes whose text is only an https address; the addresses are private data and stay in `brain_docs`. Parts that have no data yet (Claude at work, Gmail, Drive) say so: never fill them with samples |
 | `planner.js`, `planner.css` | `/brain` only: Planner 2027 with Day, Week, 2027 and Map (`#planner`, `#planner-week`, `#planner-year`, `#planner-map`). "Clear your head" sorts lines by the day and time in them (`parse`) |
 | `enhance-prompt.md` | A prompt to paste into Claude to improve this page further |
 | `markdown.js`, `markdown.css` | Turns saved Markdown into safe, tidy HTML: tables, nested lists, checklists, links |
