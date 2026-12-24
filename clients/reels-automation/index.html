@@ -119,7 +119,7 @@ var TS={planned:'Planned',building:'Building',active:'Active',paused:'Paused'};
 function teamView(){
  return '<h1 style="font:500 clamp(32px,5vw,48px)/1.08 var(--display);letter-spacing:-.03em;margin:0 0 8px">The team</h1><p style="color:var(--muted);max-width:70ch">Five AI team members, one line. Shaheen finds the idea, the Copywriter writes it, you record, the Editor makes the reel, the Publisher logs the results, and the Manager brings you one report.</p>'+(pages['team-flow']?'<div class="bar"><a class="btn ghost" href="#/team-flow">How they work together</a></div>':'')+
  team.map(function(m){var live=m.slug==='researcher';
-  return '<article class="card"><div class="meta"><span class="chip">'+esc(TS[m.status]||m.status)+'</span><span class="chip">Reports to '+esc(m.reports_to)+'</span></div><h3>'+esc(m.name||'Not hired yet')+' <span style="color:var(--muted);font-weight:400">· '+esc(m.role)+'</span></h3><p style="margin:4px 0 0;max-width:70ch">'+esc(m.mission)+'</p>'+'<div class="row"><span>'+(pages['team-'+m.slug]?'<a class="btn'+(live?' ghost':'')+'" href="#/team-'+m.slug+'">Guide and test score</a> ':'')+(live?'<a class="btn" href="#/shaheen">Open Shaheen’s page</a>':'')+'</span></div>'+'</article>'}).join('')}
+  return '<article class="card"><div class="meta"><span class="chip">'+esc(TS[m.status]||m.status)+'</span><span class="chip">Reports to '+esc(m.reports_to)+'</span></div><h3>'+esc(m.name||(m.status==='active'?'No name yet':'Not hired yet'))+' <span style="color:var(--muted);font-weight:400">· '+esc(m.role)+'</span></h3><p style="margin:4px 0 0;max-width:70ch">'+esc(m.mission)+'</p>'+'<div class="row"><span>'+(pages['team-'+m.slug]?'<a class="btn'+(live?' ghost':'')+'" href="#/team-'+m.slug+'">Guide and test score</a> ':'')+(live?'<a class="btn" href="#/shaheen">Open Shaheen’s page</a>':'')+'</span></div>'+'</article>'}).join('')}
 function shaheenView(){
  var yes=finds.filter(function(f){return f.decision==='yes'}).length,no=finds.filter(function(f){return f.decision==='no'}).length;
  var sb0=pages.shaheen?pages.shaheen.body:'',cut=sb0.indexOf('\n## '),intro=cut<0?sb0:sb0.slice(0,cut),rest=cut<0?'':sb0.slice(cut+1);
@@ -176,13 +176,14 @@ function wireScripts(){
   navigator.clipboard&&navigator.clipboard.writeText(t);b.textContent='Copied';setTimeout(function(){b.textContent='Copy script'},1200)}})}
 /* Today: one reel to record, with a teleprompter, the second screen and the results log. The words come from reels_scripts.beats. */
 var pick=null;
-function nextScript(){return scripts.find(function(s){return s.id===pick})||scripts.find(function(s){return s.status==='approved'})||null}
+function nextScript(){return scripts.find(function(s){return s.id===pick})||scripts.find(function(s){return s.status==='approved'})||scripts.find(teamReady)||null}
+function teamReady(s){return s.status==='idea'&&/^team:ready$/m.test(s.notes||'')}
 function screenUrl(s){var m=/screen:(\S+)/.exec(s.notes||'');return m?m[1]:''}
 function todayView(){
  var s=nextScript(),h1='<h1 style="font:500 clamp(32px,5vw,48px)/1.08 var(--display);letter-spacing:-.03em;margin:0 0 8px">Today’s reel</h1>';
  if(!s)return h1+'<div class="card"><p style="margin:0">Nothing is approved yet. Open Scripts and set one to approved, and it shows up here.</p></div>'+logView();
- var others=scripts.filter(function(x){return x.status==='approved'&&x.id!==s.id}),notes=(s.notes||'').split('\n').filter(function(l){return l&&l.indexOf('screen:')!==0});
- return h1+'<article class="card"><div class="meta"><span class="chip">#'+s.n+'</span><span class="chip">'+s.secs+'s</span><span class="chip">'+esc(s.pillar)+'</span></div><h3>'+esc(s.title)+'</h3><p class="hook">“'+esc(s.hook)+'”</p>'+
+ var others=scripts.filter(function(x){return (x.status==='approved'||teamReady(x))&&x.id!==s.id}),notes=(s.notes||'').split('\n').filter(function(l){return l&&l.indexOf('screen:')!==0&&l!=='team:ready'});
+ return h1+'<article class="card"><div class="meta"><span class="chip">#'+s.n+'</span><span class="chip">'+s.secs+'s</span><span class="chip">'+esc(s.pillar)+'</span>'+(teamReady(s)?'<span class="chip">Team’s pick</span>':'')+'</div><h3>'+esc(s.title)+'</h3><p class="hook">“'+esc(s.hook)+'”</p>'+
  '<div class="bar" style="margin:14px 0 0"><button class="btn" id="tp">Start teleprompter</button>'+(screenUrl(s)?'<a class="btn ghost" href="'+esc(screenUrl(s))+'" target="_blank" rel="noopener">Play second screen</a>':'')+'<button class="btn ghost" id="cap">Copy caption</button><button class="btn ghost" id="rec">I recorded it</button></div>'+
  '<ol>'+s.beats.map(function(b){return'<li>'+esc(b)+'</li>'}).join('')+'</ol>'+
  '<details><summary>Why this one, what to prepare, and the second screen</summary>'+notes.map(function(l){return'<p>'+inline(l)+'</p>'}).join('')+'<p><strong>Second screen:</strong> '+esc(s.screen2)+'</p><p><strong>Closing question:</strong> '+esc(s.cta)+'</p></details></article>'+
