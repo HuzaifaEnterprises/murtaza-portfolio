@@ -18,5 +18,6 @@ window.BRAIN_ROOMS=[
   {id:'lounge',  name:'Personal Room',       side:1,spot:4,color:'#4FC9B0',lists:['Fun','Fun Lounge','Break','Personal','Personal Room']},
   {id:'trent',   name:'Trent Rhodes',        side:-1,spot:5,color:'#7FA7B8',lists:['Trent','Trentt','Trent Rhodes','Trentt Rhodes']},
   {id:'gta',     name:'GTA VI',              side:1,spot:5,color:'#D86FB0',lists:['GTA','GTA VI','GTA 6','Gaming']},
-  {id:'content', name:'Content Creation Murtaza',side:-1,spot:6,color:'#E3A857',lists:['Content','Content Creation','Content Creation Murtaza','Reels']}
+  {id:'content', name:'Content Creation Murtaza',side:-1,spot:6,color:'#E3A857',lists:['Content','Content Creation','Content Creation Murtaza','Reels']},
+  {id:'gwadar',  name:'Gwadar Plan',         side:1,spot:6,color:'#3FA7A0',lists:['Gwadar','Gwadar Plan']}
 ];

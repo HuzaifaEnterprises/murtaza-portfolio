@@ -15,6 +15,7 @@ lounge = Personal Room (relaxing, breaks, ideas)
 trent = Trent Rhodes
 gta = GTA VI
 content = Content Creation Murtaza (LinkedIn reels and the AI content team)
+gwadar = Gwadar Plan (laptop and AI course for students in Gwadar)
 
 STEP 2. Write the playbook in Markdown, using exactly these headings in this order:
 
