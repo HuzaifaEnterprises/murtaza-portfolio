@@ -15,6 +15,7 @@ This repository is public, so this folder holds code only. Playbooks, goals, pri
 | `assets/` | People, moves and furniture models. Sources and licences: `assets/CREDITS.md`. After changing a file here, raise `VER` in `people.js`: browsers keep these files for a year (`vercel.json`). The same goes for `vendor/` and its `?v=` in both `index.html` files |
 | `brain.js` | `/brain` only: login check, data, the card inside a room, adding and ticking tasks, playbook versions, review drafts, opening and closing the big screens |
 | `hub.js`, `hub.css` | `/brain` only: the big screens (Today, Planner 2027, Projects, one per project) and the small pictures of them on the walls (`draw`). "My links" on Today are CEO Office notes whose text is only an https address; the addresses are private data and stay in `brain_docs`. Parts that have no data yet (Claude at work, Gmail, Drive) say so: never fill them with samples |
+| `flow.js`, `flow.css` | `/brain` only, the daily flow: "Pick up here" and the work timer of a project, the box behind Ctrl K (`route` finds the project and the day in a line), "Start here", late tasks, and Clients (`#clients`). It never sends a message to anyone: it only copies drafts |
 | `planner.js`, `planner.css` | `/brain` only: Planner 2027 with Day, Week, 2027 and Map (`#planner`, `#planner-week`, `#planner-year`, `#planner-map`). "Clear your head" sorts lines by the day and time in them (`parse`) |
 | `enhance-prompt.md` | A prompt to paste into Claude to improve this page further |
 | `markdown.js`, `markdown.css` | Turns saved Markdown into safe, tidy HTML: tables, nested lists, checklists, links |
@@ -25,6 +26,8 @@ This repository is public, so this folder holds code only. Playbooks, goals, pri
 - `brain_playbooks`: every version of every room's playbook. Save only with `brain_save_playbook(room, title, body, source)`, which keeps older versions.
 - `brain_docs`: goals, priorities, notes, reviews.
 - `planner_items`: the planner, private per user. Keys: `setup`, `day:<date>`, `plan:<id>`. Save with `planner_set(key, day, patch)`, which merges the patch into the row. Main goals are goals of the CEO Office in `brain_docs`; a checklist in a goal's text becomes its ideas on the map.
+- `planner_items` also holds the daily flow: `work:<room>` (where you stopped, the link to the Claude project), `work:now` (running timer), `log:<date>` (seconds per room), `out:<monday>` (outreach counted by hand). Claude saves a stopping note through the connector with `brain_park(room, note)`.
+- `office_leads`: the people of the client pipeline, owner only. `history` keeps every stage change; the weekly counts come from it. Real names: never show it on `/office`.
 - `office_visits`: the visitor book of `/office`: name, time, and the room if the link had one. Visitors can only add a line, through `office_visit(name, room)`, which cleans the name and stops at 300 visits an hour and 1,000 a day. Only the owner's login can read it (Menu > Visitors, or the computer in the CEO Office).
 - `todo_tasks`: the FMMM tasks. Here they can be added and marked done (with undo). Edit them on `/FMMM/tasks`. A project without its own category gets one (`todo_lists`) with its first task.
 
@@ -45,5 +48,5 @@ This repository is public, so this folder holds code only. Playbooks, goals, pri
 - Keep it to three buttons at most inside a room.
 
 ## Views
-In `/brain`: all rooms → inside a room (`cur`) → a big screen (`view` in `brain.js`, `#today`, `#planner`, `#projects` or `#p-<room>` in the address, so the back button closes it) → a window on top (playbook, list). Escape goes one step back.
+In `/brain`: all rooms → inside a room (`cur`) → a big screen (`view` in `brain.js`, `#today`, `#clients`, `#planner`, `#projects` or `#p-<room>` in the address, so the back button closes it) → a window on top (playbook, list). Escape goes one step back.
 After changing a file, raise its `?v=` number in `index.html` and `demo/index.html`.

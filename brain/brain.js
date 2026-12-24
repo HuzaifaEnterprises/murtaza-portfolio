@@ -20,7 +20,7 @@ async function load(){
     sb.from('brain_playbooks').select('id,room,version,title,body,is_current,source,created_at').order('version'),
     sb.from('todo_tasks').select('id,title,list_name,due_date,status,priority,progress,tracked_seconds,timer_started_at').neq('status','done'),
     sb.from('todo_tasks').select('id,title,list_name,status,completed_at').eq('status','done').gte('completed_at',new Date(Date.now()-60*864e5).toISOString()).order('completed_at',{ascending:false}),
-    readVisits(),PLAN.load(sb)]);
+    readVisits(),PLAN.load(sb),FLOW.load(sb)]);
   if(r[0].error||r[1].error||r[2].error||r[3].error){toast('Could not load the office data. Reload the page.');return false}
   docs=r[0].data||[];pbs=r[1].data||[];tasks=r[2].data||[];doneTasks=r[3].data||[];return true}
 /* who came in through the public office at /office. The database only answers the owner */
@@ -39,18 +39,19 @@ function curPb(id){return pbs.filter(function(p){return p.room===id&&p.is_curren
 function lastReviewDays(id){var rv=docs.filter(function(d){return d.kind==='review'&&(!id||id==='ceo'||d.room===id)});if(!rv.length)return null;var m=rv.reduce(function(a,d){return d.created_at>a?d.created_at:a},'');return Math.floor((Date.now()-new Date(m))/864e5)}
 /* what hub.js may ask for */
 function data(){return {rooms:ROOMS,ceo:CEO,docs:docs,tasks:tasks,room:room,isLate:isLate,due:dueTasks,tasksOf:roomTasks,playbook:curPb,visitors:visitsSince,reviewDays:lastReviewDays,
-  roomOf:function(t){return ROOMS.filter(function(r){return has(r,t.list_name)})[0]},done:function(n){return doneSince(n)},doneOf:function(r){return inRoom(r,doneTasks)},plural:plural}}
+  roomOf:function(t){return ROOMS.filter(function(r){return has(r,t.list_name)})[0]},done:function(n){return doneSince(n)},doneOf:function(r){return inRoom(r,doneTasks)},plural:plural,late:function(){return tasks.filter(isLate).sort(byDue)},visits:function(){return visits},tick:HUB.tick,dot:HUB.dot}}
 
 /* ---------- the office ---------- */
 function shell(){
   document.body.classList.add('brain');
   var d=new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'});
-  root.innerHTML='<div class="office"><header class="bn"><a class="brand" href="/FMMM"><span class="dot"></span>Murtaza AI Automation</a><span class="sub">'+esc(d)+'</span>'+
-    '<details class="menu"><summary>Menu</summary><div><button data-go="today">Today</button><button data-go="planner">Planner 2027</button><button data-go="projects">Projects</button><button id="vb">Visitors</button><button id="pr">Playbook prompt</button><button id="th">'+(isNight()?'Switch to day':'Switch to night')+'</button><button id="so">Sign out</button></div></details></header>'+
+  root.innerHTML='<div class="office"><header class="bn"><a class="brand" href="/FMMM"><span class="dot"></span><em>Murtaza AI Automation</em></a><span class="ses" id="ses" hidden></span><span class="sub">'+esc(d)+'</span><button class="pbt" id="pbt"><span>Go or add</span><kbd>Ctrl K</kbd></button>'+
+    '<details class="menu"><summary>Menu</summary><div><button data-go="today">Today</button><button data-go="clients">Clients</button><button data-go="planner">Planner 2027</button><button data-go="projects">Projects</button><button id="vb">Visitors</button><button id="pr">Playbook prompt</button><button id="th">'+(isNight()?'Switch to day':'Switch to night')+'</button><button id="so">Sign out</button></div></details></header>'+
     '<div class="stage"><canvas id="sc" aria-hidden="true"></canvas><section class="rcard" id="rc" aria-label="This room" hidden></section></div>'+
     '<nav class="rbar" aria-label="Rooms">'+ROOMS.map(function(r){return '<button class="rb'+(r.ceo?' ceo':'')+'" data-r="'+r.id+'" style="--c:'+r.color+'"><i></i>'+esc(r.name)+'<b hidden></b></button>'}).join('')+'</nav></div>';
   document.getElementById('so').onclick=async function(){await sb.auth.signOut();MM.loginView()};
   document.getElementById('th').onclick=function(){phase=isNight()?'day':'night';var t=isNight()?'dark':'light';document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('theme',t)}catch(e){}this.textContent=isNight()?'Switch to day':'Switch to night';if(scene)scene.setPhase(phase)};
+  document.getElementById('pbt').onclick=FLOW.palette;FLOW.bar();
   document.getElementById('vb').onclick=visitorsWin;
   document.getElementById('pr').onclick=promptDialog;
   var mn=root.querySelector('.menu');mn.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){show(b.dataset.go)}});
@@ -74,7 +75,7 @@ function toOffice(){closeSheet();cur=null;paintCard();scene.leave()}
 
 /* ---------- inside a room ---------- */
 /* the screens on the wall: key, middle, height of the middle, width, height, and how sharp */
-function screens(id,tall){var w=tall?1.28:1.76,x=tall?1.35:1.86;return id===CEO.id?[{k:'today',x:-x,label:'Today'},{k:'planner',x:0,label:'Planner 2027'},{k:'projects',x:x,label:'Projects'}].map(function(s){return Object.assign(s,{y:2.1,w:w,h:1.1,px:Math.round(w*500)})}):
+function screens(id,tall){var w=tall?1.28:1.76,x=tall?1.35:1.86;return id===CEO.id?[{k:'today',x:-x,label:'Today'},{k:'planner',x:0,label:'Planner 2027'},{k:'clients',x:x,label:'Clients'}].map(function(s){return Object.assign(s,{y:2.1,w:w,h:1.1,px:Math.round(w*500)})}):
   [{k:'board',x:tall?-.86:-.72,y:2.02,w:tall?2.24:2.56,h:1.16,px:tall?1090:1240,label:'Open this project'},{k:'playbook',x:tall?.96:1.42,y:2.02,w:tall?1.28:1.5,h:1.16,px:tall?650:760,label:'Playbook'}]}
 function openScreen(k){
   if(!cur||view)return;var id=cur,to=id===CEO.id?(k==='computer'?'projects':k):'p-'+id;
@@ -85,9 +86,9 @@ function paintCard(){
   var r=room(cur),l=r.ceo?dueTasks():roomTasks(r),n=l.filter(isLate).length;
   el.style.setProperty('--c',r.color);
   el.innerHTML='<h2>'+esc(r.name)+'</h2><p>'+(l.length?plural(l.length,r.ceo?'task':'open task')+(r.ceo?' for today':'')+(n?', '+n+' late':'')+'. Next: '+esc(l[0].title):r.ceo?'Nothing due today.':'No open tasks here.')+'</p>'+
-    '<button class="btn full" data-k="'+(r.ceo?'today':'board')+'">'+(r.ceo?'Open Today':'Open this project')+'</button><div class="go">'+(r.ceo?'<button class="btn ghost" data-k="planner">Planner 2027</button>':'<button class="btn ghost" id="ce">CEO Office</button>')+'<button class="btn ghost" id="of">All rooms</button></div>';
+    '<button class="btn full" data-k="'+(r.ceo?'today':'board')+'">'+(r.ceo?'Open Today':'Open this project')+'</button><div class="go">'+(r.ceo?'<button class="btn ghost" data-k="planner">Planner 2027</button>':'<button class="btn ghost" id="sw">Start working</button>')+'<button class="btn ghost" id="of">All rooms</button></div>';
   el.querySelectorAll('[data-k]').forEach(function(b){b.onclick=function(){openScreen(b.dataset.k)}});
-  el.querySelector('#of').onclick=toOffice;var c=el.querySelector('#ce');if(c)c.onclick=function(){go(CEO.id)}}
+  el.querySelector('#of').onclick=toOffice;var c=el.querySelector('#sw');if(c)c.onclick=function(){FLOW.start(r.id)}}
 
 /* ---------- the big screens ----------
    The open page is in the address (#today, #planner, #projects, #p-bbb), so the back button closes it and it can be bookmarked */
@@ -101,7 +102,7 @@ function shut(){ /* back to the room of the project you were looking at */
   var id=view.slice(0,2)==='p-'?view.slice(2):null,e=document.getElementById('hub');view=null;closeSheet();if(e)e.remove();PLAN.reset();
   if(!scene)return;scene.resume();if(id&&id!==cur||!scene.inside())go(id||CEO.id);else{scene.back();paintCard()}}
 function paintHub(fresh){
-  var e=document.getElementById('hub');if(!e){e=document.createElement('div');e.className='hubs';e.id='hub';e.onclick=hubClick;e.onsubmit=function(x){x.preventDefault();x.target.dataset.plf?PLAN.submit(x.target):addTask(x)};e.onchange=function(x){if(x.target.dataset.pli)PLAN.change(x.target)};e.onpointerdown=PLAN.down;root.querySelector('.office').appendChild(e)}
+  var e=document.getElementById('hub');if(!e){e=document.createElement('div');e.className='hubs';e.id='hub';e.onclick=hubClick;e.onsubmit=function(x){x.preventDefault();x.target.dataset.plf?PLAN.submit(x.target):addTask(x)};e.onchange=function(x){if(x.target.dataset.pli)PLAN.change(x.target)};e.onpointerdown=PLAN.down;e.oninput=function(x){if(x.target.id==='hq')document.getElementById('hh').innerHTML=FLOW.hint(data(),x.target.form.dataset.add,x.target.value)};root.querySelector('.office').appendChild(e)}
   var m=e.querySelector('main'),n=e.querySelector('nav'),y=m&&!fresh?m.scrollTop:0,ny=n?n.scrollTop:0,typed={},f=fresh?null:document.activeElement&&document.activeElement.id,g=e.querySelector('.pgrid'),gy=g?[g.scrollLeft,g.scrollTop]:[0,44];
   if(!fresh)e.querySelectorAll('input[id],textarea[id]').forEach(function(q){if(q.value!==q.defaultValue)typed[q.id]=[q.defaultValue,q.value]});
   e.innerHTML=HUB.page(view,data());e.querySelector('main').scrollTop=y;e.querySelector('nav').scrollTop=ny;
@@ -112,24 +113,23 @@ function paintHub(fresh){
 function hubClick(e){
   if(PLAN.spot(e))return;var b=e.target.closest('button');if(!b)return;var d=b.dataset;
   if('close' in d)closeHub();else if(d.go)show(d.go);else if(d.done)finish(d.done,b);else if('visitors' in d)visitorsWin();
-  else if(d.list)listWin.apply(null,d.list.split(':'));else if(d.new==='link:ceo')linkDialog();else if(d.new)docDialog(d.new.split(':')[0],null,d.new.split(':')[1]);
+  else if(d.list)listWin.apply(null,d.list.split(':'));else if(/^link:/.test(d.new||''))linkDialog(d.new.slice(5));else if(d.new)docDialog(d.new.split(':')[0],null,d.new.split(':')[1]);
   else if(d.edit){var x=docs.filter(function(q){return q.id===d.edit})[0];docDialog(x.kind,x,x.room)}
   else if(d.pb)playbookWin(d.pb);else if(d.pbnew)playbookDialog(d.pbnew);
-  else if(d.pl)PLAN.click(d.pl)}
+  else if(d.fl)FLOW.click(d.fl);else if(d.pl)PLAN.click(d.pl)}
 async function addTask(e){
-  var f=e.target,r=room(f.dataset.add||f.elements.room.value),title=f.elements.title.value.trim(),when=f.elements.when.value,b=f.querySelector('button');
-  if(!title){f.elements.title.focus();return toast('Write what needs doing first.')}
-  b.disabled=true;
-  if(!await putTask(r,title,when===''?null:MM.addDays(+when))){b.disabled=false;return toast('Could not save the task. Try again.')}
-  f.elements.title.value='';await refresh();toast('Added to '+esc(r.ceo?'your tasks':r.name))}
+  var f=e.target,s=f.elements.title.value.trim(),b=f.querySelector('button');
+  if(!s){f.elements.title.focus();return toast('Write what needs doing first.')}
+  var o=FLOW.route(data(),s);if(f.dataset.add){o.room=room(f.dataset.add)}if(!o.day)o.day=MM.today();
+  b.disabled=true;await FLOW.quick(o);b.disabled=false}
 /* the task goes in this project's own category. If it has none yet, make one */
 async function putTask(r,title,due){
   var q=await sb.from('todo_lists').select('name'),have=(q.data||[]).filter(function(l){return has(r,l.name)})[0],name=have?have.name:r.name;
   var x=q.error?q:have?{}:await sb.from('todo_lists').insert({name:name,sort_order:1000+q.data.length});
   if(!x.error)x=await sb.from('todo_tasks').insert({title:title,list_name:name,bucket:!due?'later':due>MM.addDays(1)?'week':'sprint',due_date:due,priority:2});
   return !x.error}
-PLAN.init({sb:function(){return sb},data:data,show:show,refresh:refresh,paint:function(){if(view)paintHub();if(scene)scene.repaint()},
-  task:async function(title,due,quiet){var ok=await putTask(CEO,title,due);if(!quiet){if(ok)await refresh();else toast('Could not save the task. Try again.')}return ok}});
+var ctx={home:home,put:putTask,sb:function(){return sb},data:data,show:show,refresh:refresh,paint:function(){if(view)paintHub();if(scene)scene.repaint()},
+  task:async function(title,due,quiet){var ok=await putTask(CEO,title,due);if(!quiet){if(ok)await refresh();else toast('Could not save the task. Try again.')}return ok}};PLAN.init(ctx);FLOW.init(ctx);
 async function finish(id,b){
   var t=tasks.filter(function(x){return x.id===id})[0];if(!t)return;b.disabled=true;
   var q=b.getBoundingClientRect(),was={status:t.status,completed_at:null,progress:t.progress||0,tracked_seconds:t.tracked_seconds||0,timer_started_at:t.timer_started_at};
@@ -196,11 +196,11 @@ function docDialog(kind,d,scope){
       var r=d?await sb.from('brain_docs').update(p).eq('id',d.id):await sb.from('brain_docs').insert(Object.assign(p,{room:v.room||rid,kind:kind}));
       if(r.error)return 'Could not save. Try again.';await refresh();toast('Saved')},
     remove:d?'Delete':null,onremove:async function(){var r=await sb.from('brain_docs').delete().eq('id',d.id);if(r.error)return 'Could not delete.';await refresh();toast('Deleted')}})}
-/* a link on the Today page is a CEO Office note with only the address in it (hub.js, links) */
-function linkDialog(){
+/* a link is a note of that room with only the address in it (hub.js, links) */
+function linkDialog(id){
   MM.dialog('Add a link',MM.field('Name','<input name="title" maxlength="80" placeholder="For example: Supplier list">')+MM.field('Address','<input name="url" type="url" inputmode="url" maxlength="2000" placeholder="https://">'),{onsave:async function(v){
     var u=(v.url||'').trim();if(!v.title)return 'Give it a name.';if(!/^https:\/\/\S+$/.test(u))return 'Paste the whole address. It starts with https://';
-    var r=await sb.from('brain_docs').insert({room:'ceo',kind:'note',title:v.title,body:u,due_date:null});if(r.error)return 'Could not save. Try again.';await refresh();toast('Saved')}})}
+    var r=await sb.from('brain_docs').insert({room:id,kind:'note',title:v.title,body:u,due_date:null});if(r.error)return 'Could not save. Try again.';await refresh();toast('Saved')}})}
 function playbookDialog(id,p){
   var r=room(id);
   var inner=MM.field('Title','<input name="title" maxlength="200" value="'+esc(p?p.title:r.name+' playbook')+'">')+
