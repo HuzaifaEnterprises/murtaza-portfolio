@@ -125,7 +125,7 @@ function editPlan(id,at){
     {onsave:async function(v){if(!v.title||!v.day||!v.time)return 'Fill in what, the day and the time.';var o={title:v.title,time:v.time.slice(0,5),len:+v.len};if(!id)o.done=false;if(!await save(id||'plan:'+uid(),v.day,o))return 'Could not save. Try again.'},
      remove:id?'Delete':null,onremove:async function(){drop(id)}})}
 /* a goal keeps its ideas as a checklist in its own text */
-async function goalText(id,f){var d=ctx.data().docs.filter(function(x){return x.id===id})[0],b=f(d.body||'');var x=await ctx.sb().from('brain_docs').update({body:b}).eq('id',id);if(x.error)return MM.toast('Could not save. Try again.');await ctx.refresh()}
+async function goalText(id,f){var d=ctx.data().docs.filter(function(x){return x.id===id})[0],b=f(d.body||'');var x=await ctx.sb().from('brain_docs').update({body:b}).eq('id',id);if(x.error){MM.toast('Could not save. Try again.');return false}await ctx.refresh();return true}
 function click(a){
   var i=a.indexOf(':'),k=i<0?a:a.slice(0,i),v=i<0?'':a.slice(i+1),t=dd(cur()),s=setup(),o={};
   if(k==='day'){day=v==='0'?null:add(cur(),+v);ctx.paint()}
@@ -143,7 +143,7 @@ function click(a){
   else if(k==='edit')editPlan(v);
   else if(k==='book')MM.dialog('Your book',MM.field('Title','<input name="t" maxlength="120" value="'+esc((s.book||{}).t||'')+'">')+MM.field('Pages a day','<input type="number" name="goal" min="1" max="500" value="'+((s.book||{}).goal||20)+'">'),{onsave:async function(q){if(!await save('setup',null,{book:{t:q.t,goal:Math.max(1,Math.min(500,+q.goal||20))}}))return 'Could not save. Try again.'}});
   else if(k==='gc'){var p=v.split(':'),n=-1;goalText(p[0],function(b){return b.split('\n').map(function(l){if(!/^\s*[-*]\s+\[[ xX]\]\s+.+$/.test(l)||++n!== +p[1])return l;return /\[[xX]\]/.test(l)?l.replace(/\[[xX]\]/,'[ ]'):l.replace('[ ]','[x]')}).join('\n')})}
-  else if(k==='idea')MM.dialog('Add an idea',MM.field('Idea or step','<input name="t" maxlength="120">'),{onsave:async function(q){if(!q.t)return 'Write something first.';await goalText(v,function(b){return (b?b.replace(/\s+$/,'')+'\n':'')+'- [ ] '+q.t})}})}
+  else if(k==='idea')MM.dialog('Add an idea',MM.field('Idea or step','<input name="t" maxlength="120">'),{onsave:async function(q){if(!q.t)return 'Write something first.';if(!await goalText(v,function(b){return (b?b.replace(/\s+$/,'')+'\n':'')+'- [ ] '+q.t}))return 'Could not save. Try again.'}})}
 async function submit(f){
   var k=f.dataset.plf,q=f.elements.v,v=q.value.trim(),s=setup();if(!v){q.focus();return}
   if(k==='habit'||k==='streak'){var l=(s[k+'s']||[]).concat([Object.assign({id:uid(),t:v},k==='streak'?{from:MM.today(),best:0}:{})]),o={};o[k+'s']=l;q.value='';if(!await save('setup',null,o))back(q.id,v)}

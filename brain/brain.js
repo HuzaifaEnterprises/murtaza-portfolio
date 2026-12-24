@@ -14,16 +14,24 @@ var KIND={
 };
 
 /* ---------- data ---------- */
-var loadedAt=0;
+var loadedAt=0,bodies={};
+/* playbooks are long and every old version is kept, so only the text of the current ones is loaded, and only once */
+async function readPlaybooks(){
+  var none=!Object.keys(bodies).length,r=await Promise.all([sb.from('brain_playbooks').select('id,room,version,title,is_current,source,created_at').order('version'),none?sb.from('brain_playbooks').select('id,body').eq('is_current',true):{data:[]}]);
+  if(r[0].error||r[1].error)return {error:r[0].error||r[1].error};keepBodies(r[1].data);
+  var miss=r[0].data.filter(function(p){return p.is_current&&bodies[p.id]===undefined}).map(function(p){return p.id});
+  if(miss.length){var x=await sb.from('brain_playbooks').select('id,body').in('id',miss);if(x.error)return x;keepBodies(x.data)}
+  return {data:r[0].data.map(function(p){return Object.assign({},p,{body:bodies[p.id]})})}}
+function keepBodies(l){(l||[]).forEach(function(p){bodies[p.id]=p.body||''})}
 async function load(){
   loadedAt=Date.now();
   var r=await Promise.all([
     sb.from('brain_docs').select('*').order('created_at'),
-    sb.from('brain_playbooks').select('id,room,version,title,body,is_current,source,created_at').order('version'),
+    readPlaybooks(),
     sb.from('todo_tasks').select('id,title,list_name,due_date,status,priority,progress,tracked_seconds,timer_started_at').neq('status','done'),
     sb.from('todo_tasks').select('id,title,list_name,status,completed_at').eq('status','done').gte('completed_at',new Date(Date.now()-60*864e5).toISOString()).order('completed_at',{ascending:false}),
     readVisits(),PLAN.load(sb),FLOW.load(sb),STUDIO.load(sb)]);
-  if(r[0].error||r[1].error||r[2].error||r[3].error){toast('Could not load the office data. Reload the page.');return false}
+  if(r[0].error||r[1].error||r[2].error||r[3].error){toast('No connection. You see what was loaded before.');return false}
   docs=r[0].data||[];pbs=r[1].data||[];tasks=r[2].data||[];doneTasks=r[3].data||[];return true}
 /* who came in through the public office at /office. The database only answers the owner */
 function readVisits(){return sb.from('office_visits').select('id,name,room,visited_at').order('visited_at',{ascending:false}).limit(500).then(function(r){if(!r.error)visits=r.data||[];return r})}
@@ -100,20 +108,28 @@ function paintCard(){
    The open page is in the address (#today, #planner, #projects, #p-bbb), so the back button closes it and it can be bookmarked */
 function show(v){if(view===v)return;if(view)history.replaceState(history.state,'','#'+v);else history.pushState({hub:true},'','#'+v);sync()}
 function sync(){
-  var v=location.hash.slice(1),H=data();if(!root.querySelector('.office:not(.member)'))return;
+  var v=location.hash.slice(1),H=data();if(!root.querySelector('.office:not(.member)'))return;flush();
   if(HUB.valid(H,v)){if(v!==view)closeSheet();var was=view;view=v;paintHub(v!==was);if(scene)scene.pause();return}
   if(view)shut()}
 function closeHub(){if(history.state&&history.state.hub)history.back();else{history.replaceState(null,'',location.pathname+location.search);sync()}}
 function shut(){ /* back to the room of the project you were looking at */
   var id=view.slice(0,2)==='p-'?view.slice(2):null,e=document.getElementById('hub');view=null;closeSheet();if(e)e.remove();PLAN.reset();
   if(!scene)return;scene.resume();if(id&&id!==cur||!scene.inside())go(id||CEO.id);else{scene.back();paintCard()}}
+/* the planner lines save when you leave them. The back button and switching apps do not count as leaving, so save them here */
+function flush(){var a=document.activeElement;if(a&&a.dataset&&a.dataset.pli&&a.type!=='range'&&a.value!==a.defaultValue){PLAN.change(a);a.defaultValue=a.value}}
+/* half-typed text in the add box and the brain dump survives another page, and Android closing the tab */
+var DRAFT=['hq','pl-dump'];
+function draftKey(q){return 'brain-draft:'+q.id+':'+(q.form&&q.form.dataset.add||'')}
+function draft(q){try{if(q.value.trim())sessionStorage.setItem(draftKey(q),q.value);else sessionStorage.removeItem(draftKey(q))}catch(x){}}
+function hintNow(q){document.getElementById('hh').innerHTML=FLOW.hint(data(),q.form.dataset.add,q.value)}
+function drafts(e,put){DRAFT.forEach(function(k){var q=e.querySelector('#'+k);if(!q)return;if(!put)return draft(q);try{if(!q.value)q.value=sessionStorage.getItem(draftKey(q))||''}catch(x){}if(k==='hq'&&q.value)hintNow(q)})}
 function paintHub(fresh){
-  var e=document.getElementById('hub');if(!e){e=document.createElement('div');e.className='hubs';e.id='hub';e.onclick=hubClick;e.onsubmit=function(x){x.preventDefault();x.target.dataset.plf?PLAN.submit(x.target):addTask(x)};e.onchange=function(x){if(x.target.dataset.pli)PLAN.change(x.target)};e.onpointerdown=PLAN.down;e.oninput=function(x){if(x.target.id==='hq')document.getElementById('hh').innerHTML=FLOW.hint(data(),x.target.form.dataset.add,x.target.value)};root.querySelector('.office').appendChild(e)}
+  var e=document.getElementById('hub');if(!e){e=document.createElement('div');e.className='hubs';e.id='hub';e.onclick=hubClick;e.onsubmit=function(x){x.preventDefault();x.target.dataset.plf?PLAN.submit(x.target):addTask(x)};e.onchange=function(x){if(x.target.dataset.pli)PLAN.change(x.target)};e.onpointerdown=PLAN.down;e.oninput=function(x){if(DRAFT.indexOf(x.target.id)>-1)draft(x.target);if(x.target.id==='hq')hintNow(x.target)};root.querySelector('.office').appendChild(e)}
   var m=e.querySelector('main'),n=e.querySelector('nav'),y=m&&!fresh?m.scrollTop:0,ny=n?n.scrollTop:0,typed={},f=fresh?null:document.activeElement&&document.activeElement.id,g=e.querySelector('.pgrid'),gy=g?[g.scrollLeft,g.scrollTop]:[0,44];
   if(!fresh)e.querySelectorAll('input[id],textarea[id]').forEach(function(q){if(q.value!==q.defaultValue)typed[q.id]=[q.defaultValue,q.value]});
-  e.innerHTML=HUB.page(view,data());e.querySelector('main').scrollTop=y;e.querySelector('nav').scrollTop=ny;
+  drafts(e);e.innerHTML=HUB.page(view,data());e.querySelector('main').scrollTop=y;e.querySelector('nav').scrollTop=ny;
   /* keep what you were still typing, unless the saved text changed meanwhile */
-  Object.keys(typed).forEach(function(k){var q=document.getElementById(k);if(q&&q.type!=='range'&&q.defaultValue===typed[k][0])q.value=typed[k][1]});if(f){f=document.getElementById(f);if(f)f.focus({preventScroll:true})}
+  Object.keys(typed).forEach(function(k){var q=document.getElementById(k);if(q&&q.type!=='range'&&q.defaultValue===typed[k][0])q.value=typed[k][1]});drafts(e,true);if(f){f=document.getElementById(f);if(f)f.focus({preventScroll:true})}
   g=e.querySelector('.pgrid');if(g){var td=g.querySelector('.pcol.on');g.scrollLeft=fresh&&td?td.offsetLeft-60:gy[0];g.scrollTop=gy[1]}
   if(fresh){var on=e.querySelector('nav .on');if(on){on.focus({preventScroll:true});on.scrollIntoView({block:'nearest',inline:'nearest'})}}}
 function hubClick(e){
@@ -157,10 +173,11 @@ async function visitorsWin(){
   reopen=visitorsWin;await readVisits().then(function(r){if(r.error)toast('Could not load the visitors. Try again.')});if(reopen!==visitorsWin)return;
   win('Visitors'+(visits.length?': '+(visits.length>499?'last 500':visits.length):''),visits.length?'<ul class="items">'+visits.map(function(v){var r=v.room&&room(v.room);return '<li><div class="it"><b>'+esc(v.name)+'</b><small>'+esc(new Date(v.visited_at).toLocaleString(undefined,{weekday:'short',day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'}))+(r?' · came straight to '+esc(r.name):'')+'</small></div></li>'}).join('')+'</ul>':
     '<p class="empty">No visitors yet. Everyone who enters their name at murtazamustafa.vercel.app/office appears here.</p>')}
-function playbookWin(id,ver){
-  reopen=function(){playbookWin(id,ver)};
+async function playbookWin(id,ver){
+  var me=reopen=function(){playbookWin(id,ver)};
   var all=pbs.filter(function(p){return p.room===id}).sort(function(a,b){return b.version-a.version});
   var p=ver?all.filter(function(x){return x.version===ver})[0]:all[0];if(!p){return playbookDialog(id)}
+  if(p.body===undefined){var o=await sb.from('brain_playbooks').select('id,body').eq('id',p.id);if(reopen!==me)return;if(o.error||!o.data.length){toast('Could not load that version. Try again.');return playbookWin(id)}keepBodies(o.data);p.body=bodies[p.id]}
   var w=win((p.title||'Playbook')+' · v'+p.version+(p.is_current?' (current)':' (older)'),md(p.body),
     '<div class="wtools"><button class="btn" id="pn">Replace with new text</button><button class="btn ghost" id="pe">Edit this text</button>'+
     (all.length>1?'<select class="btn ghost" id="pv" aria-label="Version">'+all.map(function(x){return '<option value="'+x.version+'"'+(x.version===p.version?' selected':'')+'>v'+x.version+' · '+esc(MM.ago(x.created_at))+(x.is_current?' · current':'')+'</option>'}).join('')+'</select>':'')+'</div>');
@@ -182,7 +199,7 @@ function listWin(kind,scope){
     var r=await sb.from('brain_docs').update({status:ns}).eq('id',d.id);if(r.error)return toast('Could not save. Try again.');d.status=ns;if(ns==='done'&&!MM.REDUCED){var q=b.getBoundingClientRect();MM.burst(q.left+13,q.top+13)}refresh()}})}
 
 /* ---------- dialogs ---------- */
-async function refresh(){if(!await load())return;paintBadges();if(scene)scene.repaint();if(cur)paintCard();if(view)paintHub();if(reopen)reopen()}
+async function refresh(){if(!await load())return;var w=root.querySelector('#sheet .wb'),y=w?w.scrollTop:0;paintBadges();if(scene)scene.repaint();if(cur)paintCard();if(view)paintHub();if(reopen){reopen();w=root.querySelector('#sheet .wb');if(w)w.scrollTop=y}}
 /* a review starts from the facts: what was finished since the last one */
 function reviewDraft(id){
   var r=room(id),last=lastReviewDays(id),days=last===null?10:Math.max(1,last+1),l=doneSince(days,r),g=docs.filter(function(d){return d.kind==='goal'&&(r.ceo||d.room===id)}),gd=g.filter(function(d){return d.status==='done'}).length,lt=(r.ceo?tasks:roomTasks(r)).filter(isLate).length;
@@ -227,6 +244,7 @@ async function promptDialog(){
 
 /* back after a while, or on another day: Claude, the phone or the task page may have changed things */
 document.addEventListener('visibilitychange',async function(){
+  if(document.hidden)flush();
   if(document.hidden||!scene&&!view||Date.now()-loadedAt<12e4||document.querySelector('dialog[open]')||!root.querySelector('.office:not(.member)'))return;
   var d=root.querySelector('.bn .sub');if(d)d.textContent=new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'});await refresh();FLOW.bar();FLOW.runRepeats()});
 window.addEventListener('popstate',sync);
@@ -243,11 +261,12 @@ MM.init({
   /* signed in, but not one of the couple: a hired person with an open login, or nobody */
   other:async function(uid,c){var r=await c.from('office_members').select('name,room').eq('user_id',uid).maybeSingle();if(r.error||!r.data)return false;await MEMBER.hire(c,r.data);return true},
   leave:function(){MEMBER.leave();document.body.classList.remove('brain');cur=view=reopen=null;if(scene)scene.destroy();scene=null},
-  ready:async function(){
+  ready:async function ready(){
     sb=MM.sb;
     /* everyone else gets their own office. Nothing of the owner is asked for */
     if(MM.me.user_id!==OWNER)return MEMBER.partner(sb);
     if(scene)scene.destroy();scene=null;view=null;
-    await load();shell();FLOW.arrive();FLOW.runRepeats()}
+    /* never show an empty office because the connection failed */
+    if(!await load())return MM.retryView(ready);shell();FLOW.arrive();FLOW.runRepeats()}
 });
 })();

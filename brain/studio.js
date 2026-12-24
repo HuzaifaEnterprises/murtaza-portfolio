@@ -53,10 +53,10 @@ function go(id){
     var a=document.createElement('a');a.href=url;a.download=file.name;a.click();file.kept=true}
   async function keep(b){
     if(file&&!file.kept&&!b.dataset.sure){b.dataset.sure=1;b.textContent='Not saved. Tap again to go on';return}
-    b.disabled=true;if(!await status(s.id,'recorded')){b.disabled=false;return}
+    b.disabled=true;if(!await status(s.id,'recorded')){b.disabled=false;b.textContent='Could not save. Try again';return}
     var n=queue().filter(function(x){return x.id!==s.id})[0];d.close();open=null;ctx.paint();if(n)go(n.id);else MM.toast('That was the last script')}
   k.onclick=function(e){var b=e.target.closest('button');if(!b)return;var a=b.dataset.a;if(a==='rec')count(3);else if(a==='stop')stop();else if(a==='save')save();else if(a==='keep')keep(b);else{live();idle()}};
-  d.querySelector('.sdx').onclick=function(){d.close()};
+  var x=d.querySelector('.sdx');x.onclick=function(){if((t0&&rec||file&&!file.kept)&&!x.dataset.sure){x.dataset.sure=1;x.textContent='Video not saved. Tap again to close';clearTimeout(x._t);x._t=setTimeout(function(){delete x.dataset.sure;x.textContent='✕'},5000);return}d.close()};
   /* Escape must not throw away a video by accident */
   d.addEventListener('cancel',function(e){if(t0||file&&!file.kept)e.preventDefault()});
   d.addEventListener('close',function(){gone=true;clearInterval(run);if(rec&&rec.state!=='inactive'){rec.onstop=null;rec.stop()}if(cam)cam.getTracks().forEach(function(t){t.stop()});if(url)URL.revokeObjectURL(url);d.remove();if(open===d)open=null});
