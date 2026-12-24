@@ -1,0 +1,15 @@
+{
+ "title": "50 invoices, 5 hidden mistakes",
+ "lines": [
+  "I gave Claude 50 invoices with 5 hidden mistakes.",
+  "It's demo data, so I know every answer.",
+  "For example, one total is wrong, and one bill is there twice.",
+  "I told him, check every one and tell me why.",
+  "He found 5 out of 5, and it took him 23 seconds.",
+  "I still check his list, because he's new here.",
+  "Next week I hide harder ones, but this time,"
+ ],
+ "screen": "screens/invoices-25.mp4",
+ "tag": "Animation of a real test, demo data",
+ "end_line": "5 of 5 mistakes found, demo test"
+}

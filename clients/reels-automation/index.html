@@ -64,7 +64,7 @@ var SB_URL='https://qypzizczwdtrzwgirjns.supabase.co';
 var SB_KEY='sb_publishable_CvdCOw8OMt3FP9TPMSxAGA_eovSaV2q';
 var DOMAIN='@mm-couple.app',OWNER='ac4a171c-c653-4a58-841b-c81679b52209';
 var DOC='https://claude.ai/artifact/DgaBL6aKcD224iifaRmiGk';
-var root=document.getElementById('root'),sb,pages={},scripts=[],team=[],finds=[],creators=[],cards=[],scanMsg='',filter='All';
+var root=document.getElementById('root'),sb,pages={},scripts=[],team=[],finds=[],creators=[],cards=[],posts=[],scanMsg='',filter='All';
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function inline(s){s=esc(s);return s.replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/\[([^\]]+)\]\((https?:[^)]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>')}
 function md(src){var L=src.split('\n'),o=[],i=0;
@@ -94,15 +94,17 @@ async function boot(){
  var s=await sb.auth.getSession(),u=s.data.session&&s.data.session.user;
  if(!u){loginView();return}
  if(u.id!==OWNER){await sb.auth.signOut();loginView('This area is private to Murtaza.');return}
- var a=await sb.from('reels_pages').select('*').order('sort_order'),b=await sb.from('reels_scripts').select('*').order('n'),c=await sb.from('reels_team').select('*').order('sort_order'),d=await sb.from('reels_discovered').select('*').order('score',{ascending:false}),e=await sb.from('reels_creators').select('*').order('id'),g=await sb.from('reels_scorecards').select('*').order('week',{ascending:false});
- if(a.error||b.error||c.error||d.error||e.error||g.error){loginView('Could not load. Please sign in again.');return}
- a.data.forEach(function(p){pages[p.slug]=p});scripts=b.data;team=c.data;finds=d.data;creators=e.data;cards=g.data;render()}
-function route(){return (location.hash.replace(/^#\/?/,'')||'playbook').split('/')[0]}
+ var a=await sb.from('reels_pages').select('*').order('sort_order'),b=await sb.from('reels_scripts').select('*').order('n'),c=await sb.from('reels_team').select('*').order('sort_order'),d=await sb.from('reels_discovered').select('*').order('score',{ascending:false}),e=await sb.from('reels_creators').select('*').order('id'),g=await sb.from('reels_scorecards').select('*').order('week',{ascending:false}),h=await sb.from('reels_posts').select('*').order('posted_at',{ascending:false});
+ if(h.error||a.error||b.error||c.error||d.error||e.error||g.error){loginView('Could not load. Please sign in again.');return}
+ a.data.forEach(function(p){pages[p.slug]=p});scripts=b.data;team=c.data;finds=d.data;creators=e.data;cards=g.data;posts=h.data;render()}
+function route(){return (location.hash.replace(/^#\/?/,'')||'today').split('/')[0]}
 function render(){
- var r=route(),tabn=(r==='shaheen'?'team':r),tabs=[['playbook','Playbook'],['research','Research'],['backend','Backend'],['scripts','Scripts'],['team','Team']];
+ var r=route(),tabn=(r==='shaheen'||r.indexOf('team-')===0?'team':r),tabs=[['today','Today'],['playbook','Playbook'],['research','Research'],['backend','Backend'],['scripts','Scripts'],['team','Team']];
  var nav='<nav class="nav"><div class="in"><div class="brand"><span class="dot"></span>Reels automation</div>'+tabs.map(function(t){return'<a class="tab'+(tabn===t[0]?' on':'')+'" href="#/'+t[0]+'">'+t[1]+'</a>'}).join('')+'<button class="tab" id="so">Sign out</button></div></nav>';
  var body='';
  if(r==='shaheen'){body=shaheenView()}
+ else if(r==='today'){body=todayView()}
+ else if(r.indexOf('team-')===0&&pages[r]){body='<p><a href="#/team">← Team</a></p><div class="md">'+md(pages[r].body)+'</div>'}
  else if(pages[r]){body='<div class="md">'+md(pages[r].body)+'</div>';
   if(r==='playbook')body+='<div class="bar" style="margin-top:28px"><a class="btn" href="'+DOC+'" target="_blank" rel="noopener">Open the living Playbook doc</a><a class="btn ghost" href="#/scripts">See the scripts</a></div>'+stats();
  }else if(r==='scripts'){body=scriptsView()}
@@ -110,14 +112,14 @@ function render(){
  else body='<p>Page not found.</p>';
  root.innerHTML=nav+'<div class="wrap">'+body+'</div>';
  document.getElementById('so').onclick=async function(){await sb.auth.signOut();loginView()};
- if(r==='scripts')wireScripts();if(r==='shaheen')wireFinds()}
+ if(r==='scripts')wireScripts();if(r==='today')wireToday();if(r==='shaheen')wireFinds()}
 function stats(){var c=function(s){return scripts.filter(function(x){return x.status===s}).length};
  return '<div class="stat"><div><b>'+scripts.length+'</b><span class="label">Scripts</span></div><div><b>'+c('approved')+'</b><span class="label">Approved</span></div><div><b>'+c('recorded')+'</b><span class="label">Recorded</span></div><div><b>'+c('posted')+'</b><span class="label">Posted</span></div></div>'}
 var TS={planned:'Planned',building:'Building',active:'Active',paused:'Paused'};
 function teamView(){
- return '<h1 style="font:500 clamp(32px,5vw,48px)/1.08 var(--display);letter-spacing:-.03em;margin:0 0 8px">The team</h1><p style="color:var(--muted);max-width:70ch">Five AI team members, hired one at a time. Until the Manager is hired, each one reports to Murtaza directly.</p>'+
+ return '<h1 style="font:500 clamp(32px,5vw,48px)/1.08 var(--display);letter-spacing:-.03em;margin:0 0 8px">The team</h1><p style="color:var(--muted);max-width:70ch">Five AI team members, one line. Shaheen finds the idea, the Copywriter writes it, you record, the Editor makes the reel, the Publisher logs the results, and the Manager brings you one report.</p>'+(pages['team-flow']?'<div class="bar"><a class="btn ghost" href="#/team-flow">How they work together</a></div>':'')+
  team.map(function(m){var live=m.slug==='researcher';
-  return '<article class="card"><div class="meta"><span class="chip">'+esc(TS[m.status]||m.status)+'</span><span class="chip">Reports to '+esc(m.reports_to)+'</span></div><h3>'+esc(m.name||'Not hired yet')+' <span style="color:var(--muted);font-weight:400">· '+esc(m.role)+'</span></h3><p style="margin:4px 0 0;max-width:70ch">'+esc(m.mission)+'</p>'+(live?'<div class="row"><a class="btn" href="#/shaheen">Open Shaheen’s page</a></div>':'')+'</article>'}).join('')}
+  return '<article class="card"><div class="meta"><span class="chip">'+esc(TS[m.status]||m.status)+'</span><span class="chip">Reports to '+esc(m.reports_to)+'</span></div><h3>'+esc(m.name||'Not hired yet')+' <span style="color:var(--muted);font-weight:400">· '+esc(m.role)+'</span></h3><p style="margin:4px 0 0;max-width:70ch">'+esc(m.mission)+'</p>'+'<div class="row"><span>'+(pages['team-'+m.slug]?'<a class="btn'+(live?' ghost':'')+'" href="#/team-'+m.slug+'">Guide and test score</a> ':'')+(live?'<a class="btn" href="#/shaheen">Open Shaheen’s page</a>':'')+'</span></div>'+'</article>'}).join('')}
 function shaheenView(){
  var yes=finds.filter(function(f){return f.decision==='yes'}).length,no=finds.filter(function(f){return f.decision==='no'}).length;
  var sb0=pages.shaheen?pages.shaheen.body:'',cut=sb0.indexOf('\n## '),intro=cut<0?sb0:sb0.slice(0,cut),rest=cut<0?'':sb0.slice(cut+1);
@@ -172,6 +174,49 @@ function wireScripts(){
  root.querySelectorAll('[data-copy]').forEach(function(b){b.onclick=function(){var s=scripts.find(function(x){return x.id==b.getAttribute('data-copy')});
   var t='#'+s.n+' '+s.title+'\nHOOK: '+s.hook+'\nSECOND SCREEN: '+s.screen2+'\n'+s.beats.join('\n')+'\nLOOP: '+s.loop_line+'\nQUESTION: '+s.cta;
   navigator.clipboard&&navigator.clipboard.writeText(t);b.textContent='Copied';setTimeout(function(){b.textContent='Copy script'},1200)}})}
+/* Today: one reel to record, with a teleprompter, the second screen and the results log. The words come from reels_scripts.beats. */
+var pick=null;
+function nextScript(){return scripts.find(function(s){return s.id===pick})||scripts.find(function(s){return s.status==='approved'})||null}
+function screenUrl(s){var m=/screen:(\S+)/.exec(s.notes||'');return m?m[1]:''}
+function todayView(){
+ var s=nextScript(),h1='<h1 style="font:500 clamp(32px,5vw,48px)/1.08 var(--display);letter-spacing:-.03em;margin:0 0 8px">Today’s reel</h1>';
+ if(!s)return h1+'<div class="card"><p style="margin:0">Nothing is approved yet. Open Scripts and set one to approved, and it shows up here.</p></div>'+logView();
+ var others=scripts.filter(function(x){return x.status==='approved'&&x.id!==s.id}),notes=(s.notes||'').split('\n').filter(function(l){return l&&l.indexOf('screen:')!==0});
+ return h1+'<article class="card"><div class="meta"><span class="chip">#'+s.n+'</span><span class="chip">'+s.secs+'s</span><span class="chip">'+esc(s.pillar)+'</span></div><h3>'+esc(s.title)+'</h3><p class="hook">“'+esc(s.hook)+'”</p>'+
+ '<div class="bar" style="margin:14px 0 0"><button class="btn" id="tp">Start teleprompter</button>'+(screenUrl(s)?'<a class="btn ghost" href="'+esc(screenUrl(s))+'" target="_blank" rel="noopener">Play second screen</a>':'')+'<button class="btn ghost" id="cap">Copy caption</button><button class="btn ghost" id="rec">I recorded it</button></div>'+
+ '<ol>'+s.beats.map(function(b){return'<li>'+esc(b)+'</li>'}).join('')+'</ol>'+
+ '<details><summary>Why this one, what to prepare, and the second screen</summary>'+notes.map(function(l){return'<p>'+inline(l)+'</p>'}).join('')+'<p><strong>Second screen:</strong> '+esc(s.screen2)+'</p><p><strong>Closing question:</strong> '+esc(s.cta)+'</p></details></article>'+
+ (others.length?'<h2 style="font:500 24px/1.2 var(--display);margin:32px 0 10px">Next in line</h2>'+others.map(function(o){return'<div class="card"><div class="row" style="margin:0"><span><strong>'+esc(o.title)+'</strong> <span class="chip">'+o.secs+'s</span></span><button class="btn ghost" data-pick="'+o.id+'">Show</button></div></div>'}).join(''):'')+logView()}
+function logView(){
+ var opts=scripts.filter(function(s){return s.status==='recorded'||s.status==='posted'}),f=function(k,l){return'<label class="label">'+l+' <input name="'+k+'" inputmode="numeric" style="width:92px;height:40px;border-radius:6px;border:1px solid var(--line);background:var(--bg);padding:0 8px"></label>'};
+ var v=posts.map(function(p){return p.views_48h}).filter(function(x){return x!=null}).sort(function(a,b){return a-b}),med=v.length?(v[(v.length-1)>>1]+v[v.length>>1])/2:null;
+ return '<h2 style="font:500 24px/1.2 var(--display);margin:36px 0 10px">Results</h2><p style="color:var(--muted);max-width:70ch;margin:0 0 12px">Type the numbers from LinkedIn at 12, 24 and 48 hours. No winner is called before 6 posts.</p>'+
+ (opts.length?'<form class="card" id="lg"><div class="bar"><label class="label">Reel <select name="s">'+opts.map(function(s){return'<option value="'+s.id+'">#'+s.n+' '+esc(s.title)+'</option>'}).join('')+'</select></label>'+f('views_12h','12h views')+f('views_24h','24h views')+f('views_48h','48h views')+f('likes_48h','Likes')+f('comments_48h','Comments')+'<label class="label">Calls, messages <input name="notes" style="width:180px;height:40px;border-radius:6px;border:1px solid var(--line);background:var(--bg);padding:0 8px"></label></div><button class="btn">Save numbers</button> <span class="err" id="lge"></span></form>':'<div class="card"><p style="margin:0">Mark a reel as recorded and it can be logged here.</p></div>')+
+ posts.map(function(p){var s=scripts.find(function(x){return x.id===p.script_id})||{title:'Reel'},x=v.length>=6&&p.views_48h!=null?p.views_48h/med:null;
+  return'<div class="card"><strong>'+esc(s.title)+'</strong><div class="meta" style="margin-top:8px"><span class="chip">12h '+(p.views_12h==null?'-':p.views_12h)+'</span><span class="chip">24h '+(p.views_24h==null?'-':p.views_24h)+'</span><span class="chip">48h '+(p.views_48h==null?'-':p.views_48h)+'</span><span class="chip">'+(x==null?'Too early to judge':x>=1.5?'Winner, '+x.toFixed(1)+'x':x<=.7?'Miss, '+x.toFixed(1)+'x':'Normal, '+x.toFixed(1)+'x')+'</span></div>'+(p.notes?'<p style="margin:8px 0 0">'+esc(p.notes)+'</p>':'')+'</div>'}).join('')}
+async function setStatus(s,st){var r=await sb.from('reels_scripts').update({status:st}).eq('id',s.id);if(!r.error)s.status=st;return !r.error}
+function wireToday(){
+ var s=nextScript(),$=function(i){return document.getElementById(i)};
+ root.querySelectorAll('[data-pick]').forEach(function(b){b.onclick=function(){pick=+b.getAttribute('data-pick');render();scrollTo(0,0)}});
+ if(s){$('tp').onclick=function(){prompter(s)};$('rec').onclick=async function(){if(await setStatus(s,'recorded')){pick=null;render()}else this.textContent='Could not save, try again'};
+  $('cap').onclick=function(){var c=(s.notes||'').split('\n').find(function(l){return l.indexOf('**Caption:** ')===0})||'';navigator.clipboard&&navigator.clipboard.writeText(s.hook+'\n\n'+c.slice(13)+'\n\n'+s.cta);this.textContent='Copied'}}
+ var lg=$('lg');if(lg)lg.onsubmit=async function(e){e.preventDefault();var d=new FormData(lg),id=+d.get('s'),o=posts.find(function(p){return p.script_id===id}),row={};
+  ['views_12h','views_24h','views_48h','likes_48h','comments_48h'].forEach(function(k){var t=String(d.get(k)||'').replace(/[^\d]/g,'');if(t)row[k]=+t});if(d.get('notes'))row.notes=d.get('notes');
+  if(!Object.keys(row).length){$('lge').textContent='Type at least one number.';return}
+  if(!o){row.script_id=id;row.posted_at=new Date().toISOString()}
+  var r=o?await sb.from('reels_posts').update(row).eq('id',o.id):await sb.from('reels_posts').insert(row);if(r.error){$('lge').textContent='Could not save. Try again.';return}
+  await setStatus(scripts.find(function(x){return x.id===id}),'posted');
+  var h=await sb.from('reels_posts').select('*').order('posted_at',{ascending:false});if(!h.error)posts=h.data;render()}}
+function prompter(s){
+ var lines=s.beats.map(function(b){return b.replace(/^\d+-\d+s\s*/,'')}),i=-1,d=document.createElement('div'),t=null,left=3;
+ d.style.cssText='position:fixed;inset:0;z-index:99;background:#0B3048;color:#F2F0E9;display:flex;flex-direction:column;align-items:center;padding:4vh 6vw;text-align:center;cursor:pointer';
+ var words=lines.map(function(l){return l.split(/\s+/).length}),sum=words.reduce(function(a,b){return a+b},0);
+ function draw(){d.innerHTML='<div class="label" style="color:#B9F12F">'+(i<0?'Look at the camera':(i+1)+' of '+lines.length)+' · tap for next · Esc to close</div><div style="font:600 clamp(34px,6.4vw,84px)/1.16 var(--display);max-width:18ch;margin-top:3vh">'+(i<0?left:esc(lines[i]))+'</div><div style="font:500 clamp(18px,2.6vw,30px)/1.3 var(--body);opacity:.55;margin-top:4vh;max-width:34ch">'+esc(lines[i+1]||'')+'</div>'}
+ function go(){clearTimeout(t);i++;if(i>=lines.length)return end();draw();t=setTimeout(go,words[i]/sum*s.secs*1000*1.1+250)}
+ function count(){draw();if(left--<=1)t=setTimeout(go,1000);else t=setTimeout(count,1000)}
+ function end(){clearTimeout(t);removeEventListener('keydown',key);d.remove()}
+ function key(e){if(e.key==='Escape')end();else if(e.key===' '||e.key==='ArrowRight'){e.preventDefault();go()}}
+ d.onclick=go;addEventListener('keydown',key);document.body.appendChild(d);count()}
 window.addEventListener('hashchange',function(){if(Object.keys(pages).length)render()});
 if(!window.supabase){root.innerHTML='<div class="login"><div class="lcard"><h1>Could not load</h1><p>Check your connection and reload.</p></div></div>'}
 else{sb=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'mm-couple-board'}});boot()}

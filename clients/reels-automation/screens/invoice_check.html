@@ -1,0 +1,46 @@
+<!doctype html><meta charset=utf-8><meta name=robots content="noindex,nofollow"><title>50 invoices: second screen</title>
+<!-- Second screen for the "50 invoices" reel. Demo data. The timer and the 5 findings animate a real test (23 seconds, 5 of 5).
+     ?plan=fly:3,key:5,mistakes:4,run:4,result:5,open:4   scene:seconds, in order. window.seek(t) draws any moment. -->
+<style>
+@font-face{font-family:SG;src:url(/assets/fonts/schibsted-grotesk.woff2);font-weight:400 900}
+@font-face{font-family:PM;src:url(/assets/fonts/ibm-plex-mono-500.woff2)}
+*{box-sizing:border-box;margin:0}body{width:1000px;height:750px;overflow:hidden;background:#F2F0E9;color:#0B3048;font:600 28px SG}
+#bar{height:62px;background:#0B3048;color:#F2F0E9;display:flex;align-items:center;gap:12px;padding:0 24px;font:24px PM}
+#bar i{width:15px;height:15px;border-radius:50%;background:#F2F0E9;opacity:.35}#bar b{margin-left:auto;background:#B9F12F;color:#0B3048;padding:4px 14px;border-radius:20px;font:800 24px SG}
+#st{position:relative;height:688px;overflow:hidden}.sc{position:absolute;inset:0;display:none}
+.p{position:absolute;width:600px;height:500px;background:#fff;border-radius:16px;box-shadow:0 10px 40px #0b304833;padding:28px 34px}
+.p h3{font:800 34px SG}.p small{font:26px PM;opacity:.85;display:block;margin:4px 0 16px}.r{display:flex;justify-content:space-between;font:26px PM;padding:9px 0;border-bottom:2px solid #0b304814}
+.r.t{font:800 38px SG;border:0;padding-top:14px}.bad{background:#B9F12F;border-radius:8px;box-shadow:0 0 0 8px #B9F12F}
+h1{font:800 54px/1.08 SG}.k{display:flex;align-items:center;gap:20px;background:#fff;border-radius:16px;padding:0 24px;height:92px;margin-top:14px;font:800 34px SG}
+.k span{font:800 32px SG}.n{flex:none;width:52px;height:52px;border-radius:50%;background:#0B3048;color:#F2F0E9;display:grid;place-items:center;font:800 28px SG}.ok .n{background:#B9F12F;color:#0B3048}
+.big{font:800 92px/1 SG}.lab{font:600 30px SG}
+</style><div id=bar><i></i><i></i><i></i><span>invoice check</span><b>DEMO DATA</b></div><div id=st>
+<div class=sc id=hook></div><div class=sc id=fly></div><div class=sc id=key style="padding:36px 44px"></div><div class=sc id=mistakes></div><div class=sc id=bank></div>
+<div class=sc id=run></div><div class=sc id=result style="padding:30px 44px"></div><div class=sc id=open></div></div>
+<script src=/clients/reels-automation/screens/invoices.js></script><script>
+const F=[['INV-3112','Wrong total','90.00 too much'],['INV-3124','Billed twice','822.05 again'],['INV-3131','Bank account changed','not approved'],['INV-3138','Line adds up wrong','65.10 too much'],['INV-3146','Tax is wrong','15% instead of 5%']];
+const $=i=>document.getElementById(i),E=x=>(x=Math.min(1,Math.max(0,x)),1-(1-x)**3),by=n=>INV.find(i=>i.n==n);
+const paper=(v,m='',st='')=>`<div class=p style="${st}"><h3>${v.s}</h3><small>${v.n} · ${v.po}</small>${v.l.slice(0,3).map(l=>`<div class="r"><span>${l[0].replace(/, .*/,'')}</span><span>${l[3]}</span></div>`).join('')}<div class=r><span>Tax 5%</span><span class="${m=='tax'?'bad':''}">${v.tax}</span></div><div class="r t"><span>Total</span><span class="${m=='tot'?'bad':''}">${v.tot}</span></div></div>`;
+const keyrows=(vis,cls)=>F.map((f,i)=>`<div class="k ${cls}" style="opacity:${vis(i)};transform:translateX(${(1-vis(i))*60}px)"><div class=n>${cls?'✓':i+1}</div>${f[1]}<span style="margin-left:auto">${f[2]}</span></div>`).join('');
+const S={
+ hook(t){S.fly(t*.4);const n=Math.floor(t*14);$('hook').innerHTML=`<div style="position:absolute;inset:0;transform:translateY(195px)">${$('fly').innerHTML}</div><div style="position:absolute;left:0;right:0;top:0;padding:26px 40px 30px;background:#F2F0E9;font:800 86px/1.08 SG">50 invoices.<br><span style="background:#B9F12F;border-radius:16px;padding:0 16px;margin-left:-16px">5 hidden mistakes.</span></div>`},
+ fly(t){let h='';const p=t*9+3;for(let k=-1;k<4;k++){const i=Math.floor(p)-k,f=p-Math.floor(p);if(i<0)continue;const d=k+f;
+   h=paper(INV[i%50],'',`left:${200+(i%3-1)*26}px;top:${94-(d<1&&k<0?0:0)+Math.max(0,1-(d+1))*640}px;transform:rotate(${(i*7%9-4)*.8}deg) scale(${1-Math.max(0,d)*.03})`)+'' +h;}
+   // newest page on top
+   $('fly').innerHTML=h.split('<div class=p').filter(Boolean).reverse().map(x=>'<div class=p'+x).reverse().join('')},
+ key(t){$('key').innerHTML=`<h1>I hid 5 mistakes.</h1><div style="filter:blur(${11}px)">${keyrows(i=>E((t-.25-i*.3)/.35),'')}</div><div style="position:absolute;left:0;right:0;top:340px;text-align:center;opacity:${E((t-2)/.4)}"><span style="background:#0B3048;color:#F2F0E9;font:800 46px SG;padding:18px 36px;border-radius:50px">Answer key. No peeking.</span></div>`},
+ bank(t){const v=by('INV-3131');$('bank').innerHTML=`<div class=p style="left:140px;top:90px;width:720px;height:420px"><h3>${v.s}</h3><small>${v.n} · ${v.po}</small><div class=r style="font-size:36px;padding:24px 0"><span>Pay to</span><span class="${t>.6?'bad':''}">${v.acc}</span></div><div class=r style="font-size:36px;padding:24px 0"><span>Approved</span><span>****5789</span></div></div>`+tag('Not the approved account',t-.8)},
+ mistakes(t,d){const two=t>d/2,u=two?t-d/2:t;const a=by('INV-3112'),b=by('INV-3109'),c=by('INV-3124');
+   $('mistakes').innerHTML=two?paper(b,'',`left:40px;top:120px;transform:scale(.86) rotate(-3deg)`)+paper(c,'',`left:${360+(1-E(u/.35))*400}px;top:150px;transform:scale(.86) rotate(2deg)`)+tag('Same bill, sent twice',u):paper(a,u>.45?'tot':'','left:200px;top:110px')+tag('Should be 169.58',u-.3)},
+ run(t,d){const p=Math.min(1,t/(d*.86)),n=Math.round(p*50),sec=Math.round(p*23),hit=F.filter(f=>INV.findIndex(i=>i.n==f[0])<n),last=hit[hit.length-1],since=last?n-INV.findIndex(i=>i.n==last[0]):99,isbad=since<5,v=isbad?by(last[0]):INV[Math.min(49,Math.floor(n/8)*8+2)];
+   $('run').innerHTML=paper(v,'',`left:36px;top:54px;width:560px;height:480px;${isbad?'box-shadow:0 0 0 8px #B9F12F':''}`)+(isbad?`<div style="position:absolute;left:60px;top:470px"><span style="background:#0B3048;color:#B9F12F;font:800 36px SG;padding:10px 24px;border-radius:30px">${last[1]}</span></div>`:'')+
+   `<div style="position:absolute;left:640px;top:50px"><div class=big>${n}<span style="font-size:46px"> / 50</span></div><div class=lab>checked</div><div class=big style="margin-top:28px">${hit.length}<span style="font-size:46px"> / 5</span></div><div class=lab>mistakes found</div><div class=big style="margin-top:28px">${sec}s</div><div class=lab>sped up</div></div>`+
+   `<div style="position:absolute;left:36px;right:36px;bottom:86px;height:18px;background:#0b304820;border-radius:9px"><div style="height:18px;border-radius:9px;background:#0B3048;width:${p*100}%"></div></div><div style="position:absolute;left:36px;bottom:26px;font:800 32px SG">Sped up. The real test took 23 seconds.</div>`},
+ result(t){$('result').innerHTML=`<h1>Found <span style="background:#B9F12F;padding:0 14px;border-radius:12px">5 of 5</span> in 23 seconds</h1>${keyrows(i=>E((t-.2-i*.35)/.3),'ok')}`},
+ open(t){const v=by('INV-3146');$('open').innerHTML=paper(v,t>.7?'tax':'',`left:200px;top:96px;transform:scale(${.8+.2*E(t/.4)})`)+tag('5% is 278.60, not 835.80',t-.9)}};
+function tag(s,u){return `<div style="position:absolute;left:0;right:0;top:610px;text-align:center;opacity:${E(u/.25)}"><span style="background:#0B3048;color:#F2F0E9;font:800 38px SG;padding:12px 30px;border-radius:40px">${s}</span></div>`}
+const PLAN=(new URLSearchParams(location.search).get('plan')||'fly:3,key:5,mistakes:4,run:4,result:5,open:4').split(',').map(x=>x.split(':')).map(([a,b])=>[a,+b]);
+window.DUR=PLAN.reduce((a,b)=>a+b[1],0);
+window.seek=t=>{let a=0;for(let i=0;i<PLAN.length;i++){const[n,d]=PLAN[i];if(t<a+d||i==PLAN.length-1){document.querySelectorAll('.sc').forEach(e=>e.style.display=e.id==n?'block':'none');S[n](t-a,d);return}a+=d}};
+seek(0);if(!location.search.includes('film')){const z=()=>{document.documentElement.style.background='#0B3048';document.body.style.zoom=Math.min(innerWidth/1000,innerHeight/750);document.body.style.margin='0 auto'};z();addEventListener('resize',z);let s=performance.now();addEventListener('click',()=>s=performance.now());(function f(){seek(((performance.now()-s)/1000)%DUR);requestAnimationFrame(f)})()}
+</script>

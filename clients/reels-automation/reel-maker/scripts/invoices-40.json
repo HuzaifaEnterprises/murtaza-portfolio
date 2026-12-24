@@ -1,0 +1,16 @@
+{
+ "title": "50 invoices, 5 hidden mistakes (40 seconds)",
+ "lines": [
+  "I gave Claude 50 invoices with 5 hidden mistakes.",
+  "It's demo data, I made it, so I know every answer.",
+  "One total is wrong. One bill is there twice. And on one, the bank account is changed, that is the dangerous one.",
+  "AI is just like a human. If you hire him for accounts, you test him before he touches the real bills.",
+  "So I told him, check every one and tell me why.",
+  "He found 5 out of 5, and it took him 23 seconds.",
+  "I still open his list, because he's new here.",
+  "Next week I hide harder ones, but this time,"
+ ],
+ "screen": "screens/invoices-40.mp4",
+ "tag": "Animation of a real test, demo data",
+ "end_line": "5 of 5 mistakes found, demo test"
+}
