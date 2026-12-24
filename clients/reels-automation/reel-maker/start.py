@@ -107,7 +107,7 @@ def main():
     speed = script.get("speed", 1.1)
     total = sum(b - a for a, b in segments) / speed + .3
     screen = os.path.join(HERE, script["screen"])
-    plan = dict(face=dict(file=video, segments=segments, crop=[(w - cw) // 2, 0, cw, h], split_top=script.get("split_top", .07)), words=shown, speed=speed, tail=.3,
+    plan = dict(face=dict(file=video, segments=segments, crop=[(w - cw) // 2, 0, cw, h], split_top=script.get("split_top", .17)), words=shown, speed=speed, tail=.3,
                 screen=dict(file=screen, speed=round(size_and_length(screen)[2] / total, 3)), tag=script.get("tag", ""), hook_end=0,
                 scenes=[[0, round(total - 2.6, 2), "split"], [round(total - 2.6, 2), 999, "face"]], end=[round(total - 2.2, 2), script.get("end_line", ""), script.get("button", "Follow for the next one")])
     if missing:
