@@ -289,7 +289,7 @@ function route(H,s){
   if(!best){var len=0;H.rooms.forEach(function(r){words(r).forEach(function(w){if(w.length>len&&low.search(new RegExp('[^a-z0-9]'+w.toLowerCase().replace(/[^a-z0-9 ]/g,'.')+'[^a-z0-9]'))>-1){best=r;len=w.length}})})}
   var e=every(s);if(e&&e.rest)return {room:best||H.ceo,sure:!!best,title:e.rest,day:null,time:null,rule:e.rule};
   var o=PLAN.parse(s);return {room:best||H.ceo,sure:!!best,title:o.title,day:o.day,time:o.time}}
-var PAGES=[['today','Today'],['clients','Clients'],['planner','Planner 2027'],['planner-week','My week'],['planner-map','Goal map'],['projects','Projects']];
+var PAGES=[['today','Today'],['clients','Clients'],['planner','Planner 2027'],['planner-week','My week'],['planner-map','Goal map'],['projects','Projects'],['docs','Documents']];
 function palette(pre,note){
   if(document.getElementById('pal'))return;var H=ctx.data(),d=document.createElement('dialog'),at=0,list=[];d.id='pal';d.className='pal';
   d.innerHTML='<input id="palq" autocomplete="off" aria-label="Go somewhere or add a task" placeholder="Go to a project, or write a task"><ul role="listbox"></ul><p>Try "heidi" or "heidi: fix the blog page tomorrow"</p>';document.body.appendChild(d);

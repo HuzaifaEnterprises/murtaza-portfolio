@@ -1,0 +1,16 @@
+/* Documents in /brain. Same cards, buttons and colours as hub.css. Load after hub.css and markdown.css */
+.hubs .ppi span{white-space:normal;color:#3E5A6B}
+.hubs .pph{flex-direction:column;align-items:flex-start}
+.ppt{display:flex;flex-wrap:wrap;align-items:center;gap:9px}.ppt .hb{align-self:auto}.ppt span{font-size:15px;color:#3E5A6B}
+.hubs main>.ppt,.hubs main>.ppn,.hubs main>.ppb,.hubs main>.pph.tx{max-width:860px}
+.ppn{background:#E3DFD2;border-radius:12px}.ppn summary{cursor:pointer;min-height:46px;padding:0 18px;display:flex;align-items:center;font-weight:600}.ppn summary::after{content:"+";margin-left:auto;font-size:22px}.ppn[open] summary::after{content:"–"}
+.ppn div{display:grid;padding:0 8px 8px}.hubs .ppn button{border:0;border-top:1px solid #CFCBBB;background:none;min-height:44px;padding:6px 10px}.hubs .ppn button:hover{background:#E1F0B1}
+.hubs .ppb{display:block;padding:22px clamp(16px,4vw,38px) 34px;line-height:1.55;overflow-wrap:break-word;--line:#D8D5C9}
+.hubs .ppb .md p{margin:12px 0}.hubs .ppb .md>:first-child{margin-top:0}.ppb .md h2{font-size:23px;margin-top:34px;scroll-margin-top:12px}.ppb .md h3{font-size:18px}.ppb .md li{margin:6px 0}
+.ppb .md blockquote{background:#F2F0E9;border-left:4px solid #0B3048;border-radius:0 8px 8px 0;color:#0B3048;padding:12px 16px;margin:12px 0}.hubs .ppb .md blockquote p:first-of-type{margin-top:0}.hubs .ppb .md blockquote p:last-child{margin-bottom:0}
+.hubs .ppq{float:right;margin:0 0 8px 12px;min-height:44px;padding:0 14px;border:1px solid #0B3048;border-radius:8px;background:#fff;font-weight:600;font-size:15px}.hubs .ppq:hover{background:#0B3048;color:#F2F0E9}
+.ppf{border:0;border-radius:12px;background:#fff;height:calc(100vh - 220px);height:calc(100dvh - 220px);min-height:480px}
+.ppc{margin:18px 0;padding:16px;background:#F2F0E9;border-radius:12px;display:grid;gap:4px}.ppc b{font:600 18px/1.25 var(--display)}.ppc span,.ppc figcaption{font-size:15px;color:#3E5A6B}
+.ppc svg{width:100%;height:auto;margin:8px 0}.ppc text{font:400 13px var(--body);fill:#3E5A6B}.ppc .nm{fill:#0B3048;font-weight:600;paint-order:stroke;stroke:#F2F0E9;stroke-width:4px}
+.ppc .ax{stroke:#A9B2AF}.ppc .go{stroke:#3E5A6B;stroke-dasharray:5 4}.ppc polyline{fill:none;stroke:#93A1A6;stroke-width:2}.ppc circle{fill:#93A1A6}.ppc .pk polyline{stroke:#0B3048;stroke-width:3.5}.ppc .pk circle{fill:#0B3048}
+@media (max-width:760px){.hubs .ppb{padding:18px 16px 28px}.ppb .md th,.ppb .md td{min-width:130px}.ppf{height:calc(100vh - 200px);height:calc(100dvh - 200px)}}

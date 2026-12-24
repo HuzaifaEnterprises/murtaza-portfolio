@@ -1,6 +1,6 @@
 /* The hub: the big screens that open from the walls of the office. Pages only, no data access.
    HUB.page(view, H) gives the HTML of a page. HUB.draw paints the small picture of it on the wall. H is made in brain.js.
-   Views: today, clients (flow.js), planner (planner.js), projects, p-<room id>. Clicks are handled in brain.js through the data- attributes. */
+   Views: today, clients (flow.js), planner (planner.js), projects, docs and doc-<slug> (papers.js), p-<room id>. Clicks are handled in brain.js through the data- attributes. */
 window.HUB=(function(){
 var esc=MM.esc,YEAR=2027;
 function dot(r){return '<i class="hd" style="--c:'+(r?r.color:'#B1BABC')+'"></i>'}
@@ -34,11 +34,11 @@ function project(H,r){
     '<div class="hg">'+card('Playbook',pb?'Version '+pb.version+', saved '+MM.ago(pb.created_at):'',pb?'<div class="pbx">'+window.brainMd(pb.body.slice(0,2500).replace(/\n[^\n]*$/,''))+'</div><button class="hb" data-pb="'+r.id+'">Read the whole playbook</button><p class="hn">This is background, not a rulebook. Claude may suggest a better way.</p>':'<p class="he">No playbook yet.</p><button class="hb" data-pbnew="'+r.id+'">Add a playbook</button>')+
     '<div class="h1c">'+card('Goals and notes','','<ul class="il">'+info('goal','Goals 2027')+info('priority','Priorities')+info('note','Notes')+info('review','Reviews')+'</ul>')+(r.id==='content'?FLOW.posts(H):'')+'</div></div>'}
 
-function nav(H,v){function a(k,t,r,n,late){return '<button data-go="'+k+'"'+(v===k||k==='planner'&&/^planner-/.test(v)?' class="on" aria-current="page"':'')+'>'+(r?dot(r):'')+'<span>'+esc(t)+'</span>'+(n?'<b'+(late?' class="late"':'')+'>'+n+'</b>':'')+'</button>'}
-  return '<nav aria-label="Hub"><button class="hx" data-close>← Back to the office</button>'+a('today','Today')+a('clients','Clients',null,FLOW.due().length)+a('planner','Planner '+YEAR)+a('projects','Projects')+'<div class="np">'+H.rooms.map(function(r){var l=H.tasksOf(r);return a('p-'+r.id,r.name,r,l.length,l.some(H.isLate))}).join('')+'</div></nav>'}
+function nav(H,v){function a(k,t,r,n,late){return '<button data-go="'+k+'"'+(v===k||k==='planner'&&/^planner-/.test(v)||k==='docs'&&/^doc-/.test(v)?' class="on" aria-current="page"':'')+'>'+(r?dot(r):'')+'<span>'+esc(t)+'</span>'+(n?'<b'+(late?' class="late"':'')+'>'+n+'</b>':'')+'</button>'}
+  return '<nav aria-label="Hub"><button class="hx" data-close>← Back to the office</button>'+a('today','Today')+a('clients','Clients',null,FLOW.due().length)+a('planner','Planner '+YEAR)+a('projects','Projects')+a('docs','Documents')+'<div class="np">'+H.rooms.map(function(r){var l=H.tasksOf(r);return a('p-'+r.id,r.name,r,l.length,l.some(H.isLate))}).join('')+'</div></nav>'}
 function roomIn(H,v){return /^p-/.test(v)?H.room(v.slice(2)):null}
-function valid(H,v){return v==='today'||v==='clients'||PLAN.views.indexOf(v)>-1||v==='projects'||!!roomIn(H,v)}
-function page(v,H){var r=roomIn(H,v);return nav(H,v)+'<main>'+(r?project(H,r):PLAN.views.indexOf(v)>-1?PLAN.page(v,H):v==='projects'?projects(H):v==='clients'?FLOW.clients(H):today(H))+'</main>'}
+function valid(H,v){return v==='today'||v==='clients'||PLAN.views.indexOf(v)>-1||v==='projects'||PAPERS.valid(v)||!!roomIn(H,v)}
+function page(v,H){var r=roomIn(H,v);return nav(H,v)+'<main>'+(r?project(H,r):PLAN.views.indexOf(v)>-1?PLAN.page(v,H):v==='projects'?projects(H):PAPERS.valid(v)?PAPERS.page(v):v==='clients'?FLOW.clients(H):today(H))+'</main>'}
 
 /* ---- the same pages, small, on the wall screens ---- */
 var NAVY='#0B3048',LIME='#B9F12F',PEARL='#F2F0E9',GREY='#4A6474',F='"Source Sans 3",system-ui,sans-serif',D='"Schibsted Grotesk",system-ui,sans-serif';
