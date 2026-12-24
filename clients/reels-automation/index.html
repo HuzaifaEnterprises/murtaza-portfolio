@@ -94,16 +94,18 @@ async function boot(){
  var s=await sb.auth.getSession(),u=s.data.session&&s.data.session.user;
  if(!u){loginView();return}
  if(u.id!==OWNER){await sb.auth.signOut();loginView('This area is private to Murtaza.');return}
- var a=await sb.from('reels_pages').select('*').order('sort_order'),b=await sb.from('reels_scripts').select('*').order('n'),c=await sb.from('reels_team').select('*').order('sort_order'),d=await sb.from('reels_discovered').select('*').order('score',{ascending:false}),e=await sb.from('reels_creators').select('*').order('id'),g=await sb.from('reels_scorecards').select('*').order('week',{ascending:false}),h=await sb.from('reels_posts').select('*').order('posted_at',{ascending:false});
+ var a=await sb.from('reels_pages').select('*').order('sort_order'),b=await sb.from('reels_scripts').select('*').order('n'),c=await sb.from('reels_team').select('*').order('sort_order'),d=await sb.from('reels_discovered').select('*').order('score',{ascending:false}),e=await sb.from('reels_creators').select('*').order('id'),g=await sb.from('reels_scorecards').select('*').order('week',{ascending:false}),h=await sb.from('reels_posts').select('*').order('posted_at',{ascending:false}),k=await sb.from('reels_ideas').select('*').order('id',{ascending:false});
  if(h.error||a.error||b.error||c.error||d.error||e.error||g.error){loginView('Could not load. Please sign in again.');return}
- a.data.forEach(function(p){pages[p.slug]=p});scripts=b.data;team=c.data;finds=d.data;creators=e.data;cards=g.data;posts=h.data;render()}
+ a.data.forEach(function(p){pages[p.slug]=p});scripts=b.data;team=c.data;finds=d.data;creators=e.data;cards=g.data;posts=h.data;ideas=k.error?[]:k.data;render()}
 function route(){return (location.hash.replace(/^#\/?/,'')||'today').split('/')[0]}
 function render(){
- var r=route(),tabn=(r==='shaheen'||r.indexOf('team-')===0?'team':r),tabs=[['today','Today'],['playbook','Playbook'],['research','Research'],['backend','Backend'],['scripts','Scripts'],['team','Team']];
+ var r=route(),tabn=(r==='shaheen'||r.indexOf('team-')===0?'team':r),tabs=[['today','Today'],['ideas','My ideas'],['audit','Audit'],['playbook','Playbook'],['research','Research'],['backend','Backend'],['scripts','Scripts'],['team','Team']];
  var nav='<nav class="nav"><div class="in"><div class="brand"><span class="dot"></span>Reels automation</div>'+tabs.map(function(t){return'<a class="tab'+(tabn===t[0]?' on':'')+'" href="#/'+t[0]+'">'+t[1]+'</a>'}).join('')+'<button class="tab" id="so">Sign out</button></div></nav>';
  var body='';
  if(r==='shaheen'){body=shaheenView()}
  else if(r==='today'){body=todayView()}
+ else if(r==='ideas'){body=ideasView()}
+ else if(r==='audit'){body=auditView()}
  else if(r.indexOf('team-')===0&&pages[r]){body='<p><a href="#/team">← Team</a></p><div class="md">'+md(pages[r].body)+'</div>'}
  else if(pages[r]){body='<div class="md">'+md(pages[r].body)+'</div>';
   if(r==='playbook')body+='<div class="bar" style="margin-top:28px"><a class="btn" href="'+DOC+'" target="_blank" rel="noopener">Open the living Playbook doc</a><a class="btn ghost" href="#/scripts">See the scripts</a></div>'+stats();
@@ -112,7 +114,7 @@ function render(){
  else body='<p>Page not found.</p>';
  root.innerHTML=nav+'<div class="wrap">'+body+'</div>';
  document.getElementById('so').onclick=async function(){await sb.auth.signOut();loginView()};
- if(r==='scripts')wireScripts();if(r==='today')wireToday();if(r==='shaheen')wireFinds()}
+ if(r==='scripts')wireScripts();if(r==='today')wireToday();if(r==='ideas')wireIdeas();if(r==='shaheen')wireFinds()}
 function stats(){var c=function(s){return scripts.filter(function(x){return x.status===s}).length};
  return '<div class="stat"><div><b>'+scripts.length+'</b><span class="label">Scripts</span></div><div><b>'+c('approved')+'</b><span class="label">Approved</span></div><div><b>'+c('recorded')+'</b><span class="label">Recorded</span></div><div><b>'+c('posted')+'</b><span class="label">Posted</span></div></div>'}
 var TS={planned:'Planned',building:'Building',active:'Active',paused:'Paused'};
@@ -175,7 +177,7 @@ function wireScripts(){
   var t='#'+s.n+' '+s.title+'\nHOOK: '+s.hook+'\nSECOND SCREEN: '+s.screen2+'\n'+s.beats.join('\n')+'\nLOOP: '+s.loop_line+'\nQUESTION: '+s.cta;
   navigator.clipboard&&navigator.clipboard.writeText(t);b.textContent='Copied';setTimeout(function(){b.textContent='Copy script'},1200)}})}
 /* Today: one reel to record, with a teleprompter, the second screen and the results log. The words come from reels_scripts.beats. */
-var pick=null;
+var pick=null,ideas=[];
 function nextScript(){return scripts.find(function(s){return s.id===pick})||scripts.find(function(s){return s.status==='approved'})||scripts.find(teamReady)||null}
 function teamReady(s){return s.status==='idea'&&/^team:ready$/m.test(s.notes||'')}
 function screenUrl(s){var m=/screen:(\S+)/.exec(s.notes||'');return m?m[1]:''}
@@ -192,9 +194,35 @@ function logView(){
  var opts=scripts.filter(function(s){return s.status==='recorded'||s.status==='posted'}),f=function(k,l){return'<label class="label">'+l+' <input name="'+k+'" inputmode="numeric" style="width:92px;height:40px;border-radius:6px;border:1px solid var(--line);background:var(--bg);padding:0 8px"></label>'};
  var v=posts.map(function(p){return p.views_48h}).filter(function(x){return x!=null}).sort(function(a,b){return a-b}),med=v.length?(v[(v.length-1)>>1]+v[v.length>>1])/2:null;
  return '<h2 style="font:500 24px/1.2 var(--display);margin:36px 0 10px">Results</h2><p style="color:var(--muted);max-width:70ch;margin:0 0 12px">Type the numbers from LinkedIn at 12, 24 and 48 hours. No winner is called before 6 posts.</p>'+
- (opts.length?'<form class="card" id="lg"><div class="bar"><label class="label">Reel <select name="s">'+opts.map(function(s){return'<option value="'+s.id+'">#'+s.n+' '+esc(s.title)+'</option>'}).join('')+'</select></label>'+f('views_12h','12h views')+f('views_24h','24h views')+f('views_48h','48h views')+f('likes_48h','Likes')+f('comments_48h','Comments')+'<label class="label">Calls, messages <input name="notes" style="width:180px;height:40px;border-radius:6px;border:1px solid var(--line);background:var(--bg);padding:0 8px"></label></div><button class="btn">Save numbers</button> <span class="err" id="lge"></span></form>':'<div class="card"><p style="margin:0">Mark a reel as recorded and it can be logged here.</p></div>')+
+ (opts.length?'<form class="card" id="lg"><div class="bar"><label class="label">Reel <select name="s">'+opts.map(function(s){return'<option value="'+s.id+'">#'+s.n+' '+esc(s.title)+'</option>'}).join('')+'</select></label>'+f('views_12h','12h views')+f('views_24h','24h views')+f('views_48h','48h views')+f('impressions_48h','48h impressions')+f('watch_secs_48h','Average watch, seconds')+f('likes_48h','Likes')+f('comments_48h','Comments')+f('saves_48h','Saves')+f('new_followers_48h','New followers')+'<label class="label">Calls, messages <input name="notes" style="width:180px;height:40px;border-radius:6px;border:1px solid var(--line);background:var(--bg);padding:0 8px"></label></div><button class="btn">Save numbers</button> <span class="err" id="lge"></span></form>':'<div class="card"><p style="margin:0">Mark a reel as recorded and it can be logged here.</p></div>')+
  posts.map(function(p){var s=scripts.find(function(x){return x.id===p.script_id})||{title:'Reel'},x=v.length>=6&&p.views_48h!=null?p.views_48h/med:null;
   return'<div class="card"><strong>'+esc(s.title)+'</strong><div class="meta" style="margin-top:8px"><span class="chip">12h '+(p.views_12h==null?'-':p.views_12h)+'</span><span class="chip">24h '+(p.views_24h==null?'-':p.views_24h)+'</span><span class="chip">48h '+(p.views_48h==null?'-':p.views_48h)+'</span><span class="chip">'+(x==null?'Too early to judge':x>=1.5?'Winner, '+x.toFixed(1)+'x':x<=.7?'Miss, '+x.toFixed(1)+'x':'Normal, '+x.toFixed(1)+'x')+'</span></div>'+(p.notes?'<p style="margin:8px 0 0">'+esc(p.notes)+'</p>':'')+'</div>'}).join('')}
+var H1='<h1 style="font:500 clamp(32px,5vw,48px)/1.08 var(--display);letter-spacing:-.03em;margin:0 0 8px">',H2='<h2 style="font:500 24px/1.2 var(--display);margin:32px 0 10px">';
+/* My ideas: Murtaza drops a rough idea, the team fills in the videos, the findings and the script number. */
+function ideasView(){
+ return H1+'My ideas</h1><p style="color:var(--muted);max-width:70ch">Write the idea the way you would say it. It is saved for the team. To start it right away, also send it in the project chat.</p><form class="card" id="idf"><textarea id="idt" rows="3" maxlength="2000" aria-label="My idea" placeholder="For example: show how a brain saves me from giving context again and again" style="width:100%;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:inherit;font:inherit;padding:12px"></textarea><div class="bar" style="margin:12px 0 0"><button class="btn">Save idea</button><span class="err" id="ide"></span></div></form>'+
+ ideas.map(function(i){var s=scripts.find(function(x){return x.n===i.script_n});
+  return'<article class="card"><div class="meta"><span class="chip">'+({new:'Waiting for the team',working:'Team is on it',ready:'Ready'}[i.status])+'</span></div><h3>'+esc(i.idea)+'</h3>'+(s?'<div class="bar" style="margin:12px 0"><button class="btn" data-open="'+s.id+'">Open the script</button></div>':'')+
+  (i.videos.length?H2+'Watch these</h2>'+i.videos.map(function(v){return'<div style="padding:12px 0;border-top:1px solid var(--line)"><a href="'+esc(/^https:/.test(v.url)?v.url:'#')+'" target="_blank" rel="noopener"><strong>'+esc(v.creator)+': '+esc(v.title)+'</strong></a><div class="meta" style="margin:6px 0"><span class="chip">'+esc(v.views)+' views</span><span class="chip">'+esc(v.length)+'</span></div><p style="margin:0;max-width:72ch">'+esc(v.how)+'</p></div>'}).join(''):'')+(i.findings?'<div class="md">'+md(i.findings)+'</div>':'')+'</article>'}).join('')}
+function wireIdeas(){var $=function(i){return document.getElementById(i)};
+ root.querySelectorAll('[data-open]').forEach(function(b){b.onclick=function(){pick=+b.getAttribute('data-open');location.hash='#/today';scrollTo(0,0)}});
+ $('idf').onsubmit=async function(e){e.preventDefault();var t=$('idt').value.trim();if(!t){$('ide').textContent='Write the idea first.';return}
+  var r=await sb.from('reels_ideas').insert({idea:t}).select();if(r.error){$('ide').textContent='Could not save. Try again.';return}ideas.unshift(r.data[0]);render()}}
+/* Audit: each member is scored on the one number that is their job, against the account's own earlier posts. */
+function med(a){a=a.filter(function(x){return x!=null&&isFinite(x)}).sort(function(x,y){return x-y});return a.length?(a[(a.length-1)>>1]+a[a.length>>1])/2:null}
+function pm(p){var s=scripts.find(function(x){return x.id===p.script_id})||{},i=p.impressions_48h;return{topic:i==null?null:i,hook:i&&p.views_48h!=null?p.views_48h/i:null,watch:p.watch_secs_48h!=null&&s.secs?p.watch_secs_48h/s.secs:null,talk:i&&(p.comments_48h!=null||p.saves_48h!=null)?((p.comments_48h||0)+(p.saves_48h||0))/i*1000:null}}
+var JOBS=[['Shaheen','topic','Topics that travel: impressions per reel',400,function(x){return Math.round(x).toLocaleString('en')}],['Copywriter','hook','Hooks that stop people: 3 second views out of impressions',.3,function(x){return Math.round(x*100)+'%'}],['Editor','watch','Edits that hold people: average watch time out of the reel length',.4,function(x){return Math.round(x*100)+'%'}],['Publisher','talk','Conversation: comments and saves per 1,000 impressions',5,function(x){return x.toFixed(1)}]],MINP=4,DAY=864e5;
+function roundScore(ps,before){return JOBS.map(function(j){var v=ps.map(function(p){return pm(p)[j[1]]}).filter(function(x){return x!=null}),b=before.length>=MINP?med(before.map(function(p){return pm(p)[j[1]]})):null,own=b!=null&&b>0;if(!own)b=j[3];var m=med(v);return{who:j[0],what:j[2],n:v.length,val:m==null?'-':j[4](m),base:j[4](b),own:own,x:m==null?null:m/b}})}
+function winnerOf(rows){var ok=rows.filter(function(r){return r.n>=MINP}).sort(function(a,b){return b.x-a.x});return ok[0]&&ok[0].x>=1?ok[0]:null}
+function auditView(){
+ var head=H1+'Team audit</h1><p style="color:var(--muted);max-width:70ch">Who does the best job, and what works on your account. Each one is judged on their own part. The Manager writes this report, so the Manager cannot win.</p>',P=posts.slice().sort(function(a,b){return new Date(a.posted_at)-new Date(b.posted_at)});
+ if(!P.length)return head+'<div class="card"><h3>The first round has not started</h3><p style="margin:0;max-width:70ch">It starts with your first posted reel and lasts 14 days. The best employee is named when at least '+MINP+' reels have their 48 hour numbers. The winner’s style leads the next scripts. Two rounds make the employee of the month.</p></div>'+H2+'What each one is judged on</h2>'+JOBS.map(function(j){return'<div class="card"><strong>'+j[0]+'</strong><p style="margin:4px 0 0">'+j[2]+'. First target: '+j[4](j[3])+'.</p></div>'}).join('')+'<p style="color:var(--muted);max-width:70ch">The first targets are the team’s own guesses. After '+MINP+' reels your own numbers replace them.</p>';
+ var t0=+new Date(P[0].posted_at),last=Math.floor((Date.now()-t0)/(14*DAY)),out='';
+ function block(title,a,b,done){var ps=P.filter(function(p){var t=+new Date(p.posted_at);return t>=a&&t<b}),be=P.filter(function(p){return+new Date(p.posted_at)<a}),rows=roundScore(ps,be),w=winnerOf(rows);
+  return'<article class="card"><div class="meta"><span class="chip">'+ps.length+' reels</span><span class="chip">'+(done?'Finished':'Running, ends '+new Date(b).toLocaleDateString('en-GB',{day:'numeric',month:'short'}))+'</span></div><h3>'+title+'</h3><p class="hook">'+(w?(done?'Best employee: ':'Leading now: ')+w.who:done?'No award. Nobody beat the target with '+MINP+' reels or more.':'Too early to say')+'</p>'+rows.map(function(r){return'<p style="margin:8px 0"><strong>'+r.who+'</strong>: '+r.val+' against '+r.base+(r.own?' before':' as first target')+(r.x==null?'':', '+r.x.toFixed(2)+'x')+'<br><span style="color:var(--muted)">'+r.what+', '+r.n+' reels measured</span></p>'}).join('')+'</article>'}
+ for(var i=last;i>=0&&i>last-6;i--){if(i%2===1)out+=block('Employee of the month, rounds '+i+' and '+(i+1),t0+(i-1)*14*DAY,t0+(i+1)*14*DAY,i<last);out+=block('Round '+(i+1),t0+i*14*DAY,t0+(i+1)*14*DAY,i<last)}
+ var ranked=P.filter(function(p){return p.impressions_48h!=null||p.views_48h!=null}).sort(function(a,b){return(b.impressions_48h||b.views_48h)-(a.impressions_48h||a.views_48h)}),gain=P.reduce(function(n,p){return n+(p.new_followers_48h||0)},0);
+ return head+out+H2+'Which script works</h2>'+ranked.map(function(p){var s=scripts.find(function(x){return x.id===p.script_id})||{title:'Reel'},m=pm(p),c=function(l,v){return'<span class="chip">'+l+' '+v+'</span>'};return'<div class="card"><strong>'+esc(s.title)+'</strong><div class="meta" style="margin-top:8px">'+c('Impressions',p.impressions_48h==null?'-':p.impressions_48h)+c('Hook',m.hook==null?'-':Math.round(m.hook*100)+'%')+c('Watched',m.watch==null?'-':Math.round(m.watch*100)+'%')+c('New followers',p.new_followers_48h==null?'-':p.new_followers_48h)+'</div></div>'}).join('')+'<p style="color:var(--muted)">New followers from logged reels: '+gain+'.</p>'}
 async function setStatus(s,st){var r=await sb.from('reels_scripts').update({status:st}).eq('id',s.id);if(!r.error)s.status=st;return !r.error}
 function wireToday(){
  var s=nextScript(),$=function(i){return document.getElementById(i)};
@@ -202,7 +230,7 @@ function wireToday(){
  if(s){$('tp').onclick=function(){prompter(s)};$('rec').onclick=async function(){if(await setStatus(s,'recorded')){pick=null;render()}else this.textContent='Could not save, try again'};
   $('cap').onclick=function(){var c=(s.notes||'').split('\n').find(function(l){return l.indexOf('**Caption:** ')===0})||'';navigator.clipboard&&navigator.clipboard.writeText(s.hook+'\n\n'+c.slice(13)+'\n\n'+s.cta);this.textContent='Copied'}}
  var lg=$('lg');if(lg)lg.onsubmit=async function(e){e.preventDefault();var d=new FormData(lg),id=+d.get('s'),o=posts.find(function(p){return p.script_id===id}),row={};
-  ['views_12h','views_24h','views_48h','likes_48h','comments_48h'].forEach(function(k){var t=String(d.get(k)||'').replace(/[^\d]/g,'');if(t)row[k]=+t});if(d.get('notes'))row.notes=d.get('notes');
+  ['views_12h','views_24h','views_48h','impressions_48h','watch_secs_48h','likes_48h','comments_48h','saves_48h','new_followers_48h'].forEach(function(k){var t=String(d.get(k)||'').replace(k==='watch_secs_48h'?/[^\d.]/g:/[^\d]/g,'');if(t)row[k]=+t});if(d.get('notes'))row.notes=d.get('notes');
   if(!Object.keys(row).length){$('lge').textContent='Type at least one number.';return}
   if(!o){row.script_id=id;row.posted_at=new Date().toISOString()}
   var r=o?await sb.from('reels_posts').update(row).eq('id',o.id):await sb.from('reels_posts').insert(row);if(r.error){$('lge').textContent='Could not save. Try again.';return}
