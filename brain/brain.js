@@ -20,7 +20,7 @@ async function load(){
     sb.from('brain_playbooks').select('id,room,version,title,body,is_current,source,created_at').order('version'),
     sb.from('todo_tasks').select('id,title,list_name,due_date,status,priority,progress,tracked_seconds,timer_started_at').neq('status','done'),
     sb.from('todo_tasks').select('id,title,list_name,status,completed_at').eq('status','done').gte('completed_at',new Date(Date.now()-60*864e5).toISOString()).order('completed_at',{ascending:false}),
-    readVisits()]);
+    readVisits(),PLAN.load(sb)]);
   if(r[0].error||r[1].error||r[2].error||r[3].error){toast('Could not load the office data. Reload the page.');return false}
   docs=r[0].data||[];pbs=r[1].data||[];tasks=r[2].data||[];doneTasks=r[3].data||[];return true}
 /* who came in through the public office at /office. The database only answers the owner */
@@ -39,7 +39,7 @@ function curPb(id){return pbs.filter(function(p){return p.room===id&&p.is_curren
 function lastReviewDays(id){var rv=docs.filter(function(d){return d.kind==='review'&&(!id||id==='ceo'||d.room===id)});if(!rv.length)return null;var m=rv.reduce(function(a,d){return d.created_at>a?d.created_at:a},'');return Math.floor((Date.now()-new Date(m))/864e5)}
 /* what hub.js may ask for */
 function data(){return {rooms:ROOMS,ceo:CEO,docs:docs,tasks:tasks,room:room,isLate:isLate,due:dueTasks,tasksOf:roomTasks,playbook:curPb,visitors:visitsSince,reviewDays:lastReviewDays,
-  roomOf:function(t){return ROOMS.filter(function(r){return has(r,t.list_name)})[0]},done:function(n){return doneSince(n)},doneOf:function(r){return inRoom(r,doneTasks)}}}
+  roomOf:function(t){return ROOMS.filter(function(r){return has(r,t.list_name)})[0]},done:function(n){return doneSince(n)},doneOf:function(r){return inRoom(r,doneTasks)},plural:plural}}
 
 /* ---------- the office ---------- */
 function shell(){
@@ -98,30 +98,38 @@ function sync(){
   if(view)shut()}
 function closeHub(){if(history.state&&history.state.hub)history.back();else{history.replaceState(null,'',location.pathname+location.search);sync()}}
 function shut(){ /* back to the room of the project you were looking at */
-  var id=view.slice(0,2)==='p-'?view.slice(2):null,e=document.getElementById('hub');view=null;closeSheet();if(e)e.remove();HUB.resetWeek();
+  var id=view.slice(0,2)==='p-'?view.slice(2):null,e=document.getElementById('hub');view=null;closeSheet();if(e)e.remove();PLAN.reset();
   if(!scene)return;scene.resume();if(id&&id!==cur||!scene.inside())go(id||CEO.id);else{scene.back();paintCard()}}
 function paintHub(fresh){
-  var e=document.getElementById('hub');if(!e){e=document.createElement('div');e.className='hubs';e.id='hub';e.onclick=hubClick;e.onsubmit=addTask;root.querySelector('.office').appendChild(e)}
-  var m=e.querySelector('main'),n=e.querySelector('nav'),y=m&&!fresh?m.scrollTop:0,ny=n?n.scrollTop:0,q=e.querySelector('#hq'),typed=q&&!fresh?q.value:'';
-  e.innerHTML=HUB.page(view,data());e.querySelector('main').scrollTop=y;e.querySelector('nav').scrollTop=ny;q=e.querySelector('#hq');if(q&&typed)q.value=typed;
+  var e=document.getElementById('hub');if(!e){e=document.createElement('div');e.className='hubs';e.id='hub';e.onclick=hubClick;e.onsubmit=function(x){x.preventDefault();x.target.dataset.plf?PLAN.submit(x.target):addTask(x)};e.onchange=function(x){if(x.target.dataset.pli)PLAN.change(x.target)};e.onpointerdown=PLAN.down;root.querySelector('.office').appendChild(e)}
+  var m=e.querySelector('main'),n=e.querySelector('nav'),y=m&&!fresh?m.scrollTop:0,ny=n?n.scrollTop:0,typed={},f=fresh?null:document.activeElement&&document.activeElement.id,g=e.querySelector('.pgrid'),gy=g?[g.scrollLeft,g.scrollTop]:[0,44];
+  if(!fresh)e.querySelectorAll('input[id],textarea[id]').forEach(function(q){if(q.value!==q.defaultValue)typed[q.id]=[q.defaultValue,q.value]});
+  e.innerHTML=HUB.page(view,data());e.querySelector('main').scrollTop=y;e.querySelector('nav').scrollTop=ny;
+  /* keep what you were still typing, unless the saved text changed meanwhile */
+  Object.keys(typed).forEach(function(k){var q=document.getElementById(k);if(q&&q.type!=='range'&&q.defaultValue===typed[k][0])q.value=typed[k][1]});if(f){f=document.getElementById(f);if(f)f.focus({preventScroll:true})}
+  g=e.querySelector('.pgrid');if(g){var td=g.querySelector('.pcol.on');g.scrollLeft=fresh&&td?td.offsetLeft-60:gy[0];g.scrollTop=gy[1]}
   if(fresh){var on=e.querySelector('nav .on');if(on){on.focus({preventScroll:true});on.scrollIntoView({block:'nearest',inline:'nearest'})}}}
 function hubClick(e){
-  var b=e.target.closest('button');if(!b)return;var d=b.dataset;
+  if(PLAN.spot(e))return;var b=e.target.closest('button');if(!b)return;var d=b.dataset;
   if('close' in d)closeHub();else if(d.go)show(d.go);else if(d.done)finish(d.done,b);else if('visitors' in d)visitorsWin();
   else if(d.list)listWin.apply(null,d.list.split(':'));else if(d.new)docDialog(d.new.split(':')[0],null,d.new.split(':')[1]);
   else if(d.edit){var x=docs.filter(function(q){return q.id===d.edit})[0];docDialog(x.kind,x,x.room)}
   else if(d.pb)playbookWin(d.pb);else if(d.pbnew)playbookDialog(d.pbnew);
-  else if(d.week){HUB.shiftWeek(+d.week);paintHub()}}
+  else if(d.pl)PLAN.click(d.pl)}
 async function addTask(e){
-  e.preventDefault();var f=e.target,r=room(f.dataset.add||f.elements.room.value),title=f.elements.title.value.trim(),when=f.elements.when.value,b=f.querySelector('button');
+  var f=e.target,r=room(f.dataset.add||f.elements.room.value),title=f.elements.title.value.trim(),when=f.elements.when.value,b=f.querySelector('button');
   if(!title){f.elements.title.focus();return toast('Write what needs doing first.')}
   b.disabled=true;
-  /* the task goes in this project's own category. If it has none yet, make one */
+  if(!await putTask(r,title,when===''?null:MM.addDays(+when))){b.disabled=false;return toast('Could not save the task. Try again.')}
+  f.elements.title.value='';await refresh();toast('Added to '+esc(r.ceo?'your tasks':r.name))}
+/* the task goes in this project's own category. If it has none yet, make one */
+async function putTask(r,title,due){
   var q=await sb.from('todo_lists').select('name'),have=(q.data||[]).filter(function(l){return has(r,l.name)})[0],name=have?have.name:r.name;
   var x=q.error?q:have?{}:await sb.from('todo_lists').insert({name:name,sort_order:1000+q.data.length});
-  if(!x.error)x=await sb.from('todo_tasks').insert({title:title,list_name:name,bucket:when===''?'later':+when>1?'week':'sprint',due_date:when===''?null:MM.addDays(+when),priority:2});
-  if(x.error){b.disabled=false;return toast('Could not save the task. Try again.')}
-  f.elements.title.value='';await refresh();toast('Added to '+esc(r.ceo?'your tasks':r.name))}
+  if(!x.error)x=await sb.from('todo_tasks').insert({title:title,list_name:name,bucket:!due?'later':due>MM.addDays(1)?'week':'sprint',due_date:due,priority:2});
+  return !x.error}
+PLAN.init({sb:function(){return sb},data:data,show:show,refresh:refresh,paint:function(){if(view)paintHub();if(scene)scene.repaint()},
+  task:async function(title,due,quiet){var ok=await putTask(CEO,title,due);if(!quiet){if(ok)await refresh();else toast('Could not save the task. Try again.')}return ok}});
 async function finish(id,b){
   var t=tasks.filter(function(x){return x.id===id})[0];if(!t)return;b.disabled=true;
   var q=b.getBoundingClientRect(),was={status:t.status,completed_at:null,progress:t.progress||0,tracked_seconds:t.tracked_seconds||0,timer_started_at:t.timer_started_at};
