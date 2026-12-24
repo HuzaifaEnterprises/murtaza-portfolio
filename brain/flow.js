@@ -177,7 +177,7 @@ function clients(H){
   if(leadsFailed)return '<header><h1>Clients</h1></header><p class="hc">The clients did not load. Reload the page to try again.</p>';
   var d=dueLeads(),c=counts(),inc=income(),G=goal(),pct=G?Math.min(100,inc/G*100):0,known={};leads.forEach(function(l){known[l.name.toLowerCase().trim()]=1});
   var seen={},vis=H.visits().filter(function(v){var k=v.name.toLowerCase().trim();if(known[k]||seen[k])return false;return seen[k]=1}).slice(0,6);
-  return '<header><h1>Clients</h1><button class="fb lit" data-fl="lead:">+ Add a person</button></header>'+
+  return '<header><h1>Clients</h1><span class="fhb"><button class="fb" data-fl="many">Paste a list</button><button class="fb lit" data-fl="lead:">+ Add a person</button></span></header>'+
     '<section class="fg"><div><b>'+money(inc)+'</b><span>'+(G?'of '+money(G)+' ':'')+'a month from clients you won here</span><button class="fch" data-fl="goal">'+(G?'Change goal':'Set your monthly goal')+'</button></div><i><i style="width:'+pct+'%"></i></i>'+(inc?'':'<small>When you mark someone as Won you can add what they pay each month. It is optional and saved only behind your login.</small>')+'</section>'+
     '<div class="fo">'+OUT.map(function(q){var n=c[q[0]],t=target(q[0]);return '<div class="'+(t&&n>=t?'ok':'')+'"><small>'+q[1]+'</small><b>'+n+(t?'<span> of '+t+'</span>':'')+'</b><button data-fl="out:'+q[0]+'" aria-label="Add one: '+q[1]+'">+1</button></div>'}).join('')+'</div>'+
     '<p class="fn">This week, from Monday: '+[H.plural(c.follow,'follow-up'),c.reply+(c.reply===1?' reply':' replies'),H.plural(c.proposal,'proposal'),c.won+' won'].join(', ')+'. <button data-fl="targets">Change weekly targets</button></p>'+
@@ -221,6 +221,22 @@ function leadDlg(id,pre){
       if(!await put(l,{name:v.name,company:v.company||null,source:v.source,stage:v.stage,next_step:v.next_step||STEP[v.stage],next_date:v.next_date||null,link:v.link||null,offer:v.offer||null,value:n,monthly:v.monthly,notes:v.notes||null},moved?v.stage:null))return 'Could not save. Try again.';
       if(moved&&v.stage==='won')MM.bigLove('Won!');else MM.toast('Saved')},
      remove:l?'Delete':null,onremove:async function(){var q=await ctx.sb().from('office_leads').delete().eq('id',l.id);if(q.error)return 'Could not delete.';await ctx.refresh();MM.toast('Deleted')}})}
+/* many people at once: one per line, a name, a LinkedIn address, or "name, company, address" */
+function known(p){var n=p.name.toLowerCase().trim();return leads.some(function(l){return p.link&&l.link&&l.link.replace(/\/$/,'').toLowerCase()===p.link.replace(/\/$/,'').toLowerCase()||l.name.toLowerCase().trim()===n})}
+function readList(t){
+  var out=[],twice=0;String(t).split('\n').forEach(function(s){
+    s=s.replace(/^\s*(?:[-*•]|\d+[.)])\s+/,'').trim();if(!s)return;var p=person(s),u=(s.match(/https:\/\/\S+/)||[])[0],f=s.replace(/https?:\/\/\S+/g,'').split(/\s*[,;|\t]\s*/).map(function(x){return x.trim()}).filter(Boolean),o={name:(f[0]||p&&p.name||'').slice(0,120),company:(f[1]||'').slice(0,160)||null,link:p?p.link:u||null};
+    if(!o.name)return;if(known(o)||out.some(function(x){return x.name.toLowerCase()===o.name.toLowerCase()}))return twice++;out.push(o)});
+  return {list:out.slice(0,200),twice:twice}}
+function many(){
+  var d=MM.dialog('Paste a list of people',MM.field('One person per line','<textarea name="t" rows="8" maxlength="40000" placeholder="Jane Doe, Example Co, https://www.linkedin.com/in/jane-doe"></textarea>','A name is enough. The company and the LinkedIn address are optional.')+
+    '<div class="f2">'+MM.field('Found through','<select name="source">'+opts(SOURCE,'LinkedIn')+'</select>')+MM.field('They are','<select name="stage"><option value="contacted">Already contacted</option><option value="todo">Still to contact</option></select>')+'</div><p class="hint" id="mh"></p>',{save:'Add them',onsave:async function(v){
+      var r=readList(v.t);if(!r.list.length)return r.twice?'Everyone here is already in your list.':'Write at least one name.';
+      /* five a day, so the follow-ups never come as one pile */
+      var rows=r.list.map(function(p,i){return Object.assign(p,{source:v.source,stage:v.stage,touches:v.stage==='contacted'?1:0,next_step:STEP[v.stage],next_date:day((v.stage==='contacted'?1:0)+Math.floor(i/5)),monthly:true,history:[]})});
+      var x=await ctx.sb().from('office_leads').insert(rows);if(x.error)return 'Could not save. Try again.';await ctx.refresh();MM.toast(plural(rows.length)+' added'+(r.twice?', '+r.twice+' skipped (double)':''))}});
+  function plural(n){return n+(n===1?' person':' people')}
+  d.querySelector('textarea').oninput=function(e){var r=readList(e.target.value);d.querySelector('#mh').textContent=r.list.length||r.twice?plural(r.list.length)+(r.twice?', '+r.twice+' skipped (double)':'')+'. Five a day come up under Do today.':''}}
 function msg(id){var l=lead(id),k=l.stage==='contacted'?'follow':l.source==='Office visit'?'visit':'first';copy(tpl(k).replace(/\[name\]/g,l.name.split(' ')[0]),'Copied. Fill in the [parts], then send it yourself.')}
 function targets(){MM.dialog('Weekly targets',OUT.map(function(q){return MM.field(q[1],'<input name="'+q[0]+'" inputmode="numeric" value="'+target(q[0])+'">')}).join(''),{onsave:async function(v){var t={},bad=OUT.some(function(q){t[q[0]]=Math.round(+v[q[0]]);return !(t[q[0]]>=0&&t[q[0]]<1000)});if(bad)return 'Write whole numbers.';if(!await PLAN.save('setup',null,{targets:t},true))return 'Could not save. Try again.';ctx.paint()}})}
 function tplEdit(k){MM.dialog(TPL[k][0],MM.field('Message','<textarea name="t" rows="7" maxlength="2000">'+esc(tpl(k))+'</textarea>','[name] is filled in for you. Empty brings the first draft back.'),{onsave:async function(v){var o=Object.assign({},get('setup').tpl);if(v.t)o[k]=v.t;else delete o[k];if(!await PLAN.save('setup',null,{tpl:o},true))return 'Could not save. Try again.';ctx.paint()}})}
@@ -256,6 +272,7 @@ function palette(pre){
   u.onclick=function(e){var l=e.target.closest('li');if(l){at=+l.dataset.i;run()}};
   d.addEventListener('close',function(){d.remove()});d.addEventListener('pointerdown',function(e){if(e.target===d)d.close()});
   if(typeof pre==='string')q.value=pre;d.showModal();build();q.focus()}
+function count(v){var m='out:'+monday(),o={};o[v]=(get(m)[v]||0)+1;return PLAN.save(m,null,o)}
 /* what will happen to the line you are typing */
 function hint(H,id,s){
   var who=person(s);if(who)return 'Adds <b>'+esc(who.name||'this person')+'</b> to your clients';
@@ -273,7 +290,7 @@ function click(a){
   else if(k==='due')move(v,p[2]===''?null:day(+p[2]));else if(k==='spread')spread();
   else if(k==='lead')leadDlg(v||null);else if(k==='touch')touch(v);else if(k==='to')to(v,p[2]);else if(k==='next')nextDlg(v);else if(k==='msg')msg(v);
   else if(k==='visit'){var x=H.visits().filter(function(q){return String(q.id)===v})[0];leadDlg(null,{name:x.name,source:'Office visit',next_step:'Thank them for visiting'})}
-  else if(k==='out'){var m='out:'+monday(),o={};o[v]=(get(m)[v]||0)+1;PLAN.save(m,null,o)}
+  else if(k==='out')count(v);else if(k==='many')many()
   else if(k==='targets')targets();else if(k==='goal')goalDlg();else if(k==='tpl')copy(tpl(v),'Copied. Fill in the [parts], then send it yourself.');else if(k==='tpled')tplEdit(v)}
 /* the picture on the wall of the CEO Office */
 function draw(c,w,h,H,T){
@@ -282,5 +299,5 @@ function draw(c,w,h,H,T){
   T.box(c,32,244,w-64,20,'#E3DFD2',10);if(inc&&goal())T.box(c,32,244,Math.max(20,(w-64)*Math.min(1,inc/goal())),20,'#B9F12F',10);
   var bw=(w-64-48)/5;OUT.forEach(function(q,i){var x=32+i*(bw+12),n=k[q[0]],t=target(q[0]);T.box(c,x,288,bw,96,t&&n>=t?'#B9F12F':'#fff');T.txt(c,t?n+'/'+t:n,x+14,334,bw-20,'700 36px '+T.D);T.txt(c,q[1].replace(/^First m|^Calls held|^Intros asked/,function(x){return {F:'M',C:'Calls',I:'Intros'}[x[0]]}),x+14,366,bw-20,'400 23px '+T.F,T.GREY)});
   d.slice(0,Math.floor((h-400)/54)).forEach(function(l,i){var y=398+i*54;T.box(c,32,y,w-64,46,'#fff');T.txt(c,l.name+': '+(l.next_step||STEP[l.stage]),50,y+32,w-100,'600 25px '+T.F)})}
-return {stopped:function(id){return get('work:'+id).stop||''},hint:hint,evening:evening,arrive:arrive,person:person,add:function(p){leadDlg(null,p)},three:three,quick:quick,init:init,load:load,click:click,bar:bar,start:start,palette:palette,pickup:pickup,posts:posts,late:lateCard,here:startHere,week:weekCard,clients:clients,clientsCard:clientsCard,draw:draw,route:route,due:dueLeads,now:now};
+return {count:count,stopped:function(id){return get('work:'+id).stop||''},hint:hint,evening:evening,arrive:arrive,person:person,add:function(p){leadDlg(null,p)},three:three,quick:quick,init:init,load:load,click:click,bar:bar,start:start,palette:palette,pickup:pickup,posts:posts,late:lateCard,here:startHere,week:weekCard,clients:clients,clientsCard:clientsCard,draw:draw,route:route,due:dueLeads,now:now};
 })();
