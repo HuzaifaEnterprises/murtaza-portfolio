@@ -8,12 +8,13 @@ var canvas=stage.querySelector('canvas'),R;
 var GPU=(function(){try{var x=document.createElement('canvas').getContext('webgl2'),i=x.getExtension('WEBGL_debug_renderer_info'),s=String(x.getParameter(i?i.UNMASKED_RENDERER_WEBGL:x.RENDERER));x=x.getExtension('WEBGL_lose_context');if(x)x.loseContext();return s}catch(e){return ''}})();
 var SOFT=/swiftshader|basic render|llvmpipe|softpipe|software/i.test(GPU)&&!/[?&]full\b/.test(location.search);
 try{R=new T.WebGLRenderer({canvas:canvas,antialias:!SOFT,powerPreference:'high-performance'})}catch(e){return null}
-var REDUCED=!!opt.reduced||SOFT,LIME='#B9F12F',NAVY='#0B3048',COMPANY='Murtaza AI Automation';
+var REDUCED=!!opt.reduced||SOFT,LITE=!!opt.lite,LIME='#B9F12F',NAVY='#0B3048',COMPANY='Murtaza AI Automation';
 var SMALL=window.BrainPeople.small;
 R.shadowMap.enabled=true;R.shadowMap.type=T.PCFShadowMap;R.shadowMap.autoUpdate=false;R.toneMapping=T.NeutralToneMapping;R.toneMappingExposure=.86;R.outputColorSpace=T.SRGBColorSpace;
 /* How it stays fast: the whole office is only drawn while you move. When you stand still, that picture and its depth are kept,
    and only the people near you, the second hand and the air conditioning are drawn on top (see rest()). Shadows of the building are drawn once per light.
    While you move the picture is a little less sharp, and gets less sharp by itself on a slow device (see pace()). */
+/* LITE (/brain, the owner's own office): simpler rooms with hub screens on the walls, no garden or city, small people, no walking, fewer dots. The visit at /office does not use it */
 var MOVE=[1.25,1,.75,.55],quality=SMALL?1:0,pr=0;
 function saved(v){try{if(v)localStorage.setItem('office-speed',JSON.stringify({q:v,t:Date.now()}));else{var o=JSON.parse(localStorage.getItem('office-speed')||'null');return o&&Date.now()-o.t<2592e5?o.q:0}}catch(e){return 0}}
 (function(){var q=saved();if(q>3){quality=3;REDUCED=true}else if(q)quality=Math.max(quality,q)})();
@@ -59,7 +60,7 @@ function shade(x,z,w,d,a){shades.push([x,z,w,d,a==null?.55:a])}
 function flushShades(){var c=document.createElement('canvas');c.width=c.height=64;var g=c.getContext('2d'),im=g.createImageData(64,64);for(var y=0;y<64;y++)for(var x=0;x<64;x++){var e=function(t){t=Math.min(t,63-t)/20;t=Math.min(1,t);return t*t*(3-2*t)},i=(y*64+x)*4;im.data[i+3]=255*e(x)*e(y)}g.putImageData(im,0,0);
   [.3,.55].forEach(function(a){var l=shades.filter(function(s){return (s[4]>.4)===(a>.4)});if(!l.length)return;var m=new T.InstancedMesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({map:new T.CanvasTexture(c),transparent:true,opacity:a,color:'#0b0a08',depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}),l.length),o=new T.Object3D();
     l.forEach(function(s,i){o.position.set(s[0],.022,s[1]);o.rotation.set(-Math.PI/2,0,0);o.scale.set(s[2]*1.5,s[3]*1.5,1);o.updateMatrix();m.setMatrixAt(i,o.matrix)});m.frustumCulled=false;m.renderOrder=1;world.add(m)})}
-function acUnit(x,y,z,ry,g){ /* the moving parts: the flap, the display and the ribbons in the air stream */
+function acUnit(x,y,z,ry,g){if(LITE)return {}; /* the moving parts: the flap, the display and the ribbons in the air stream */
   var a=new T.Group();a.position.set(x,y,z);a.rotation.y=ry;(g||tops).add(a);
   var f=new T.Mesh(new T.BoxGeometry(.78,.012,.07),K.mat({color:'#F2F4F4',roughness:.5}));f.position.set(0,.03,.215);a.add(f);
   var d=plane(.13,.05,function(c,w,h){c.fillStyle='#10181C';c.fillRect(0,0,w,h);c.fillStyle='#9FF3E4';c.font='600 '+h*.8+'px "IBM Plex Mono",monospace';c.textAlign='center';c.textBaseline='middle';c.fillText('22°',w/2,h*.54)},128);d.position.set(.32,.15,.2075);a.add(d);
@@ -102,16 +103,16 @@ function buildRoom(r,n){
   var w=r.ceo?CW:RW,x=r.cx,z=r.z0,hw=w/2,outer=r.ceo?0:(Math.abs(x)+hw>ends[r.row][x<0?0:1]-.3?Math.sign(x):0),tint=r.ceo?'#D9D2C4':soft(r.color,.72),side='#EFECE5';
   B.box(r.ceo?'oak':'carpet',x,-.04,z+RD/2,w,.055,RD,r.ceo?'#ffffff':'#8D9196');
   B.box('carpet',x+(r.ceo?.5:0),.012,z+(r.ceo?2.35:2.55),r.ceo?3.6:3,.014,r.ceo?2.5:2,r.ceo?'#4C5560':soft(r.color,.55),{r:.006});
-  if(r.ceo)wall('x',x-hw,x+hw,z+.05,.1,tint,[[x-hw+.12,x-hw+1.02,.35,2.55]]);else{wall('x',x-hw,x+hw,z+.04,.08,'#E9E5DC');wall('x',x-hw+.09,x+hw-.09,z+.092,.02,tint)}
+  if(r.ceo)wall('x',x-hw,x+hw,z+.05,.1,tint,LITE?null:[[x-hw+.12,x-hw+1.02,.35,2.55]]);else{wall('x',x-hw,x+hw,z+.04,.08,'#E9E5DC');wall('x',x-hw+.09,x+hw-.09,z+.092,.02,tint)}
   [-1,1].forEach(function(s){wall('z',z+.1,z+RD,x+s*(hw-.05),.1,side,s===outer?[[z+1.5,z+3.6,.85,2.4]]:null);
     B.box('plastic',x+s*(hw-.11),0,z+RD/2,.02,.09,RD-.1,'#F7F5F0');shade(x+s*(hw-.12),z+RD/2,.35,RD*.72,.3)});
   B.box('plastic',x,0,z+.11,w-.2,.09,.02,'#F7F5F0');shade(x,z+.2,w*.72,.5,.3);
   glassFront(x,z+RD,w,1.5);doors.push({id:r.id,x:x,z:z+RD,k:0,was:-1,o:1.5});
   U.box('wall',x,WH,z+RD/2,w,.08,RD,'#F6F4EF');[[-w/4,1.3],[w/4,1.3],[-w/4,3.2],[w/4,3.2]].forEach(function(q){U.box('dark',x+q[0],WH-.012,z+q[1],1.24,.02,.34,'#D9DBDC');U.box('lamp',x+q[0],WH-.02,z+q[1],1.18,.012,.28)});
-  U.at(x-hw+.1,2.36,z+(r.ceo?1.9:1.7),Math.PI/2,function(){K.ac(U)});
+  if(!LITE)U.at(x-hw+.1,2.36,z+(r.ceo?1.9:1.7),Math.PI/2,function(){K.ac(U)});
   var name=put(plane(1.9,.24,function(c,W1,H1){c.fillStyle='#22282C';c.font='600 '+H1*.62+'px "Schibsted Grotesk",sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(r.name,W1/2,H1*.54,W1-10)},640),x,2.56,z+RD+.056,0,tops);name.material.toneMapped=true;
   r.door=V(x,0,z+RD+HALL*.5);
-  function deskTop(ox,oz){K.paper(B,ox-.55,.74,oz+.1,.2,4);K.mug(B,ox+.52,.74,oz+.02,r.ceo?'#22282C':soft(r.color,.15));K.lamp(B,ox-.62,.74,oz-.22)}
+  function deskTop(ox,oz){if(LITE)return;K.paper(B,ox-.55,.74,oz+.1,.2,4);K.mug(B,ox+.52,.74,oz+.02,r.ceo?'#22282C':soft(r.color,.15));K.lamp(B,ox-.62,.74,oz-.22)}
   if(r.ceo){
     /* credenza with the old computer against the wall, the big desk in front of it */
     B.box('walnut',x-1.55,0,z+.42,2.3,.7,.6);B.box('walnut',x-1.55,.7,z+.42,2.36,.04,.66);[-1,0,1].forEach(function(k){B.box('dark',x-1.55+k*.76,.6,z+.725,.3,.012,.012,'#B08A4A')});shade(x-1.55,z+.5,2.3,.8);
@@ -122,7 +123,7 @@ function buildRoom(r,n){
     r.desk=V(dx,0,z+1.38);chairsAt.push([x+.2,z+3.55,Math.PI-.25],[x+1.35,z+3.6,Math.PI+.25]);shade(x+.2,z+3.55,.6,.5);shade(x+1.35,z+3.6,.6,.5);
     B.at(x+hw-.27,0,z+1.15,-Math.PI/2,function(){K.shelf(B,1.5,1.4,4)});shade(x+hw-.3,z+1.15,.4,1.5);plants.push([x-hw+.55,z+2.7,1.7],[x+hw-.5,z+2.45,1.35]);
     /* a framed print between the boards and the calendar */
-    var art=put(plane(.46,.6,function(c,a,b){c.fillStyle='#F3EFE6';c.fillRect(0,0,a,b);[['#0B3048',.5,.62,.3],['#B9F12F',.62,.4,.15],['#C9A35A',.34,.36,.1]].forEach(function(q){c.fillStyle=q[0];c.beginPath();c.arc(a*q[1],b*q[2],a*q[3],0,7);c.fill()});c.fillStyle='#0B3048';c.fillRect(a*.2,b*.86,a*.6,b*.014)},256),x+2.32,1.66,z+.134,0,tops);art.material.toneMapped=true;U.box('dark',x+2.32,1.33,z+.115,.52,.66,.03,'#1F2326');
+    if(!LITE){var art=put(plane(.46,.6,function(c,a,b){c.fillStyle='#F3EFE6';c.fillRect(0,0,a,b);[['#0B3048',.5,.62,.3],['#B9F12F',.62,.4,.15],['#C9A35A',.34,.36,.1]].forEach(function(q){c.fillStyle=q[0];c.beginPath();c.arc(a*q[1],b*q[2],a*q[3],0,7);c.fill()});c.fillStyle='#0B3048';c.fillRect(a*.2,b*.86,a*.6,b*.014)},256),x+2.32,1.66,z+.134,0,tops);art.material.toneMapped=true;U.box('dark',x+2.32,1.33,z+.115,.52,.66,.03,'#1F2326')}
     r.seat=V(x+2.2,0,z+2.9);
   }else{
     var ox=x-.95,oz=z+.62,wood=n%2?'ash':'walnut';B.at(ox,0,oz,0,function(){K.desk(B,1.75,.92,wood,{ped:1})});B.at(ox,0,oz-.02,0,function(){K.crt(B)});shade(ox,oz,1.8,1);deskTop(ox,oz);
@@ -133,7 +134,7 @@ function buildRoom(r,n){
     var f=PROP[r.id];if(f){B.at(x+1.62,0,z+1.6,-.2,function(){f(B)});shade(x+1.62,z+1.6,1.3,.8)}
     r.seat=tall?V(x+1.35,0,z+1.35):V(x+1.62,0,z+2.72);
     /* a picture on the side wall, in the colours of the room */
-    var s=outer===1?-1:1;if(outer!==s){var pic=put(plane(.8,.58,function(c,a,b){c.fillStyle='#F3EFE6';c.fillRect(0,0,a,b);[r.color,'#2B3A44','#D9B45C',soft(r.color,.5)].forEach(function(k,i){c.fillStyle=k;c.globalAlpha=.85;c.beginPath();c.ellipse(a*(.28+i*.16),b*(.62-i*.09*(i%2?1:-1)),a*(.2-.02*i),b*(.3-.03*i),i*.7,0,7);c.fill()})},256),x+s*(hw-.128),1.72,z+2.7,-s*Math.PI/2,tops);pic.material.toneMapped=true;U.box('dark',x+s*(hw-.115),1.4,z+2.7,.02,.64,.86,'#1F2326')}
+    var s=outer===1?-1:1;if(outer!==s&&!LITE){var pic=put(plane(.8,.58,function(c,a,b){c.fillStyle='#F3EFE6';c.fillRect(0,0,a,b);[r.color,'#2B3A44','#D9B45C',soft(r.color,.5)].forEach(function(k,i){c.fillStyle=k;c.globalAlpha=.85;c.beginPath();c.ellipse(a*(.28+i*.16),b*(.62-i*.09*(i%2?1:-1)),a*(.2-.02*i),b*(.3-.03*i),i*.7,0,7);c.fill()})},256),x+s*(hw-.128),1.72,z+2.7,-s*Math.PI/2,tops);pic.material.toneMapped=true;U.box('dark',x+s*(hw-.115),1.4,z+2.7,.02,.64,.86,'#1F2326')}
   }
 }
 
@@ -151,7 +152,7 @@ function buildLobby(){
   U.at(1.95,WH-.62,z-HALL+.02,0,function(){});
   sofas.push([2.55,z+3.3,-Math.PI/2]);plants.push([2.75,z+4.75,1.7],[2.75,z+1.75,1.7],[-2.75,z+3.2,1.35]);
   B.box('walnut',1.55,.34,z+3.3,.5,.035,.9,'#ffffff',{r:.01});B.box('dark',1.55,0,z+3.3,.3,.34,.6,'#24282B');K.paper(B,1.55,.375,z+3.2,.3,3);shade(1.55,z+3.3,.55,1);
-  U.at(-CW/2+.1,2.36,z+3.4,Math.PI/2,function(){K.ac(U)});acUnit(-CW/2+.1,2.36,z+3.4,Math.PI/2);
+  if(!LITE)U.at(-CW/2+.1,2.36,z+3.4,Math.PI/2,function(){K.ac(U)});acUnit(-CW/2+.1,2.36,z+3.4,Math.PI/2);
   wallClock(CW/2-.12,2.05,z+3.3,-Math.PI/2,tops,.26);
 }
 
@@ -189,7 +190,7 @@ function light(){
   if(!S.fog)S.fog=new T.Fog(k[7],40,170);S.fog.color.set(k[7]);
   ['grass','paving'].forEach(function(n){M[n].color.set(k[6]).multiplyScalar(k[5])});if(leaf)leaf.color.set(k[6]).multiplyScalar(k[5]);if(city){city.color.set(k[6]).multiplyScalar(.35+k[5]*.65);city.emissiveIntensity=k[5]>.75?0:1.15-k[5]}
   M.road.color.set(k[6]).multiplyScalar(k[5]);if(lampPools){lampPools.visible=k[5]<.75;lampPools.material.opacity=.75*(1-k[5])}indoor()}
-var lampPools=null,hemi=new T.HemisphereLight('#FFFFFF','#8A7F70',1),sun=new T.DirectionalLight('#fff',2);S.add(hemi);S.add(sun);S.add(sun.target);sun.castShadow=true;sun.shadow.mapSize.setScalar(2048);sun.shadow.bias=-.0004;sun.shadow.normalBias=.035;
+var lampPools=null,hemi=new T.HemisphereLight('#FFFFFF','#8A7F70',1),sun=new T.DirectionalLight('#fff',2);S.add(hemi);S.add(sun);S.add(sun.target);sun.castShadow=true;sun.shadow.mapSize.setScalar(LITE?1024:2048);sun.shadow.bias=-.0004;sun.shadow.normalBias=.035;
 /* daylight from the side when you look at the building, ceiling light when you are in it */
 var lit='',lk='',shadows=true,focus=V(0,0,0);
 function indoor(){
@@ -235,7 +236,7 @@ function build(){
     [1.2,3.6].forEach(function(o){B.cyl('dark',s*2.7,-.1,front+o,.045,.06,1.0,'#1E2326');B.cyl('glow',s*2.7,.78,front+o,.05,.05,.12,'#FFE3AE');B.cyl('dark',s*2.7,.9,front+o,.08,.08,.025,'#1E2326')})});
   var tr=[],he=[];[-1,1].forEach(function(s){for(var i=0;i<5;i++)tr.push([s*(4.6+i*4.1),front+3.4+(i%2)*1.3,.85+(i%3)*.16]);for(i=0;i<4;i++)tr.push([s*(edge+2.6+(i%2)*1.8),i*5-1,1+(i%3)*.14]);for(i=0;i<Math.ceil((edge+1)/1.4);i++)he.push([s*(3.3+i*1.4),gz-.55,1,0]);
     if(ends[rowsN-1][s<0?0:1]<edge-1)tr.push([s*(edge-2.4),zL+1.9,.9],[s*(edge-3.4),zL+4.6,.8])});
-  greens(tr,he);skyline(gz);
+  if(!LITE){greens(tr,he);skyline(gz)}
   /* light under the garden lamps */
   var c=document.createElement('canvas');c.width=c.height=64;var g=c.getContext('2d'),q=g.createRadialGradient(32,32,1,32,32,32);q.addColorStop(0,'rgba(255,214,150,1)');q.addColorStop(.4,'rgba(255,190,110,.35)');q.addColorStop(1,'rgba(255,170,90,0)');g.fillStyle=q;g.fillRect(0,0,64,64);
   var lp=[];[-1,1].forEach(function(s){[1.2,3.6].forEach(function(o){lp.push([s*2.7,front+o,4])});lp.push([s*2.05,gz+.9,3.6])});lp.push([0,front+1.6,8]);
@@ -261,8 +262,9 @@ function crowd(m,r){var n=m.count,at=[],all=m.instanceMatrix.array.slice();for(v
 function inView(x,y,z,r){sv.set(x,y,z).applyMatrix4(cam.matrixWorldInverse);if(sv.z>r)return false;var e=cam.projectionMatrix.elements;
   function out(a,b,v){return a*v+b*sv.z>r*Math.sqrt(a*a+b*b)}
   return !(out(e[0],1+e[8],sv.x)||out(-e[0],1-e[8],sv.x)||out(e[5],1+e[9],sv.y)||out(-e[5],1-e[9],sv.y))}
-/* in the CEO Office Murtaza speaks to the visitor behind the screen, so their character does not stand in front of the boards */
-function aside(){return !!boss&&mode==='room'&&inRoom===ceo.id}
+/* in the CEO Office Murtaza speaks to the visitor behind the screen, so their character does not stand in front of the boards.
+   In the light office you look through your own eyes in every room but your own */
+function aside(){return LITE?!!inRoom&&inRoom!==ceo.id:!!boss&&mode==='room'&&inRoom===ceo.id}
 function cull(all){ /* all = for the shadows of the building, drawn once */
   P.all.forEach(function(p){var g=p.g.position,v=!all&&(!inRoom||p===me&&!aside()||p.room===inRoom)&&inView(g.x,.95,g.z,1.35);p.off=!v;p.g.visible=v;if(p.chair)p.chair.visible=v});
   crowds.forEach(function(c){var key='',n=0,a=c.m.instanceMatrix.array;c.at.forEach(function(q,i){if(all||inView(q[0],c.r*.5,q[1],c.r))key+=i+','});if(key===c.key)return;c.key=key;
@@ -288,12 +290,12 @@ function draw(){
   if(shadows){shadows=false;cull(true);R.shadowMap.needsUpdate=true}
   var k=restKey();
   if(!k){held='';sharp(MOVE[quality]);cull();R.render(S,cam);return}
-  if(k!==held){sharp(SMALL?2:1.75);keep();held=k}else if(mode==='overview')return;
+  if(k!==held){sharp(LITE?1.25:SMALL?2:1.75);keep();held=k}else if(mode==='overview')return;
   onTop()}
 /* how far everything is that the arrival needs: name: [weight, 0 to 1]. Only counted when the page shows a loading bar (opt.arrive) */
 var loads={me:[250,0],host:[330,0],moves:[300,0],chair:[190,0],sofa:[40,0],plant:[230,0],paint:[400,0],ready:[260,0]},told=0;
 function got(k,f){if(!opt.arrive||!loads[k])return;loads[k][1]=Math.max(loads[k][1],f);var a=0,b=0;for(var i in loads){a+=loads[i][0]*loads[i][1];b+=loads[i][0]}if(a/b>told){told=a/b;opt.arrive.progress(told)}}
-function props(){var all=Promise.all([['chair',function(){return chairsAt}],['sofa',function(){return sofas}],['plant',function(){return plants}]].map(function(q){
+function props(){if(LITE)return Promise.resolve();var all=Promise.all([['chair',function(){return chairsAt}],['sofa',function(){return sofas}],['plant',function(){return plants}]].map(function(q){
   return (files[q[0]]=files[q[0]]||P.model(q[0]+'.glb',function(f){got(q[0],f)})).then(function(g){P.plain(g.scene);if(dead||!world)return;var list=q[1]();if(!list.length)return;g.scene.updateMatrixWorld(true);
     g.scene.traverse(function(n){if(!n.isMesh)return;var m=new T.InstancedMesh(n.geometry,n.material,list.length),o=new T.Object3D();if(n.material.alphaTest||n.material.transparent){n.material.transparent=false;n.material.alphaTest=.5;n.material.side=T.DoubleSide}if(/fabric_navy/.test(n.material.name))n.material.color.set('#28598F');if(/Mango/.test(n.material.name))n.material.color.set('#A8502E')
       list.forEach(function(p,i){var pl=q[0]==='plant';o.position.set(p[0],.01,p[1]);o.rotation.y=pl?i*2.1:p[2];o.scale.setScalar(pl?p[2]:q[0]==='chair'?1.12:1);o.updateMatrix();m.setMatrixAt(i,o.matrix.clone().multiply(n.matrixWorld))});m.userData.keep=true;m.castShadow=m.receiveShadow=true;m.frustumCulled=false;crowd(m,1.8);world.add(m);shadows=true;dirty++})}).catch(function(e){console.warn('Model not loaded: '+q[0])}).then(function(){got(q[0],1)})}));
@@ -301,7 +303,7 @@ function props(){var all=Promise.all([['chair',function(){return chairsAt}],['so
 /* ---- who works here ---- */
 var CAST={crochet:'crochet:f',bbb:'bbb:f',tiktok:'tiktok:m',huzaifa:'huzaifa:m',tarot:'tarot:f',chiro:'chiro:f',linkedin:'linkedin:f',library:'library:m',tarletta:'extra1:f',trent:'library:m',gta:'tiktok:m',lounge:'extra2:m'},
   /* in the private office you are the CEO. In the public visit you are a client, and the CEO sits in his own office */
-  me=opt.demo?P.add(folk,opt.visitor[0],opt.visitor[1],{role:'client'}):P.add(folk,'ceo','m',{role:'ceo'}),boss=opt.demo?P.add(folk,'ceo','m',{room:ceo.id,want:'sit',sit:true,wait:true,onready:function(p){dirty++;blob(p,.8)}}):null,host=P.add(folk,'reception','f',{role:'host',smile:1}),staff=[],bossChair=K.chair(true);
+  me=opt.demo?P.add(folk,opt.visitor[0],opt.visitor[1],{role:'client'}):P.add(folk,'ceo','m',{role:'ceo'}),boss=opt.demo?P.add(folk,'ceo','m',{room:ceo.id,want:'sit',sit:true,wait:true,onready:function(p){dirty++;blob(p,.8)}}):null,host=P.add(folk,'reception','f',{role:'host',smile:1,wait:LITE}),staff=[],bossChair=K.chair(true);
 folk.add(bossChair);
 var tier=SMALL;
 function hire(){ /* everyone has a desk. A person is only downloaded when you go to that room, or on a laptop when you look at the whole office */
@@ -377,10 +379,11 @@ function buildShell(r){
   clearShell();var g=shell=new T.Group(),w=r.ceo?CW:RW,ox=r.ceo?-.02:-.12;g.position.set(r.cx,0,r.z0);world.add(g);alive=new T.Group();alive.position.copy(g.position);S.add(alive);
   var bw=r.ceo?1.24:1.22,bh=.88,by=1.99;
   function hot(k,m,x,y,z){m.userData.hot=k;var e=document.createElement('button');e.className='hot';e.style.setProperty('--c',r.color);e.onclick=function(){openHot(k)};stage.appendChild(e);hots.push({k:k,m:m,el:e,x:r.cx+x,y:y,z:r.z0+z})}
-  function pinup(k,x,y,z,pw,ph,wide){var c=document.createElement('canvas');c.width=wide||560;c.height=Math.round(c.width*ph/pw);var t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;
+  function pinup(k,x,y,z,pw,ph,wide,name){var c=document.createElement('canvas');c.width=wide||560;c.height=Math.round(c.width*ph/pw);var t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;
     var f=new T.Mesh(new T.RoundedBoxGeometry(pw+.05,ph+.05,.035,2,.008),K.mat({color:'#23282B',roughness:.4,metalness:.2}));f.position.set(x,y,z);g.add(f);
-    var m=new T.Mesh(new T.PlaneGeometry(pw,ph),new T.MeshBasicMaterial({map:t,toneMapped:false,color:'#F4F1EC'}));m.position.set(x,y,z+.019);m.userData.c=c;g.add(m);hot(k,m,x,y-ph/2-.12,z);return m}
+    var m=new T.Mesh(new T.PlaneGeometry(pw,ph),new T.MeshBasicMaterial({map:t,toneMapped:false,color:'#F4F1EC'}));m.position.set(x,y,z+.019);m.userData.c=c;m.userData.name=name;g.add(m);hot(k,m,x,y-ph/2-.12,z);return m}
   function zone(k,x,y,z,zw,zh,zd,py){var m=new T.Mesh(new T.BoxGeometry(zw,zh,zd),new T.MeshBasicMaterial({visible:false}));m.position.set(x,y,z);g.add(m);hot(k,m,x,py,z+zd/2)}
+  if(opt.screens){opt.screens(r.id,tall).forEach(function(s){pinup(s.k,s.x,s.y,.125,s.w,s.h,s.px,s.label)});r.ceo?zone('computer',-1.55,1,.42,.75,.75,.7,.82):zone('computer',-.95,1.02,.62,.75,.75,.8,.74);paintBoards();return}
   ['tasks','priority','goal'].forEach(function(k,i){pinup(k,ox+(i-1)*(bw+.08),by,.125,bw,bh)});
   var n0=clocks.length;wallClock(r.ceo?2.62:2.13,r.ceo?2.3:2.32,.12,0,g,r.ceo?.2:.17);clocks[n0].shell=true;var sec=clocks[n0].s;sec.position.add(clocks[n0].g.position);alive.add(sec);
   if(r.ceo){pinup('review',2.95,1.62,.125,.36,.42,320);zone('computer',-1.55,1,.42,.75,.75,.7,.82);zone('note',.42,.8,2.15,.7,.12,.6,.78)}
@@ -389,7 +392,7 @@ function buildShell(r){
   paintBoards()}
 function paintBoards(){
   if(!shell||!opt.data)return;var d=opt.data(inRoom);
-  hots.forEach(function(q){var c=q.m.userData.c;if(c){var x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);(opt.draw&&opt.draw[q.k]||DRAW[q.k])(x,c.width,c.height,d);q.m.material.map.needsUpdate=true}dirty++;q.el.innerHTML='<span></span>';q.el.firstChild.textContent=d.labels[q.k];q.w=q.el.offsetWidth/2+6})}
+  hots.forEach(function(q){var c=q.m.userData.c;if(c){var x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);(opt.draw&&opt.draw[q.k]||DRAW[q.k])(x,c.width,c.height,d,byId(inRoom));q.m.material.map.needsUpdate=true}dirty++;q.el.innerHTML='<span></span>';q.el.firstChild.textContent=q.m.userData.name||(d.labels?d.labels[q.k]:'Projects');q.w=q.el.offsetWidth/2+6})}
 function roomCam(r){ /* eye height, just inside the door */
   var a=W/H,w=r.ceo?CW:RW,z=RD-.12,half=r.ceo?2.95:2.42,f=2*Math.atan(Math.max(Math.tan(.41),half/(z-.1)/a))*57.2958;
   return {p:V(r.cx+(r.ceo?.1:.05),1.66,r.z0+z),l:V(r.cx+(r.ceo?.1:-.02),a<1.15?1.36:1.36,r.z0),f:Math.min(86,f)}}
@@ -411,6 +414,9 @@ var cp=V(0,5,20),cl=V(0,0,0);
 function fly(p,l,dur,cb,f){f=f||FOV;if(REDUCED||!dur){cp.copy(p);cl.copy(l);cf=f;tween=null;mode='hold';if(cb)cb();return}tween={p0:cp.clone(),l0:cl.clone(),f0:cf,p:p,l:l,f:f,t:0,d:dur,cb:cb};mode='tween'}
 function cut(){stage.classList.remove('cut');void stage.offsetWidth;stage.classList.add('cut')}
 function toOverview(d){if(inRoom)leaveRoom();if(eye)cut();if(me.at===null||!me.at)pose('desk');setEye(false);cp.copy(over.p).lerp(over.l,.16);cl.copy(over.l);cf=FOV;fly(over.p,over.l,d,function(){mode='overview';fill()})}
+/* right in front of one of the wall screens, or the computer */
+function look(k,cb){var q=hots.filter(function(h){return h.k===k})[0];if(!q||!warm||mode!=='room'&&mode!=='tween'){cb();return}if(k==='computer'){toScreen(byId(inRoom),cb);return}
+  var p=q.m.getWorldPosition(V(0,0,0)),g=q.m.geometry.parameters,t=Math.tan(FOV*Math.PI/360),d=Math.min(RD-.35,Math.max(g.height/2/t,g.width/2/t/(W/H)));fly(V(p.x,p.y,p.z+d),p,.4,cb,2*Math.atan(Math.max(g.height/2/d,g.width/2/d/(W/H)))*57.2958)}
 function toScreen(r,cb){var p=r.scr;fly(V(p.x,p.y+.02,p.z+.62),V(p.x,p.y,p.z),.6,cb,34)}
 /* at the desk: slide the picture so that both you and the receptionist stay clear of the panel */
 var deskAt=0;function deskShift(){var c=deskCam(),q=new T.PerspectiveCamera(c.f,W/H,.1,50);q.position.copy(c.p);q.lookAt(c.l);q.updateMatrixWorld();q.updateProjectionMatrix();
@@ -431,7 +437,7 @@ function route(id){
 function startTrail(){var b=me.g.position,n=me.path[0],d=V(b.x-n.x,0,b.z-n.z).normalize(),L=ends[Math.max(0,Math.min(rowsN-1,Math.floor(b.z/(RD+HALL))))],a=b.clone().addScaledVector(d,2.3);a.x=Math.max(-L[0]+.4,Math.min(L[1]-.4,a.x));trail=[a,b.clone()]}
 function behind(dist){var b=me.g.position,l=trail[trail.length-1];if(l.distanceTo(b)>.06)trail.push(b.clone());if(trail.length>400)trail.splice(0,100);var p=b,s=0;for(var i=trail.length-1;i>=0;i--){var q=trail[i],d=p.distanceTo(q);if(s+d>=dist)return p.clone().lerp(q,(dist-s)/d);s+=d;p=q}return p.clone()}
 function finishIntro(){var f=introDone;introDone=null;gateT=1;stage.classList.remove("intro");if(f)f();paintAsk()}
-function atDesk(dur){mode='desk';me.at='desk';focus.set(-.2,0,zL+2.8);setEye(true);P.play(host,'talk',.4);host.act=time+5;host.talkT=time+3.4;var c=deskCam();fly(c.p,c.l,dur,function(){mode='desk';paintAsk()},c.f)}
+function atDesk(dur){if(LITE)host.load();mode='desk';me.at='desk';focus.set(-.2,0,zL+2.8);setEye(true);P.play(host,'talk',.4);host.act=time+5;host.talkT=time+3.4;var c=deskCam();fly(c.p,c.l,dur,function(){mode='desk';paintAsk()},c.f)}
 function skip(){
   if(introDone){pose('desk');cut();atDesk(0);finishIntro()}
   else if(pending){var p=pending;pending=null;me.path=[];tween=null;cut();toRoom(p.id,p.cb,true)}}
@@ -587,7 +593,7 @@ return {start:start,stop:stop,tick:tick,intro:intro,skip:skip,visit:visit,enter:
   isBusy:function(){return !!(introDone||pending||tween)},
   pause:function(){paused=true;stop()},
   leave:function(){paused=false;start();toOverview(.6)}, /* back to the overview */
-  computer:computer,
+  computer:computer,look:look,resume:function(){paused=false;start()},
   back:function(cb){paused=false;start();var c=roomCam(byId(inRoom));fly(c.p,c.l,.45,function(){mode='room';if(cb)cb()},c.f)}, /* from the computer back into the room */
   inside:function(){return inRoom},
   /* how far the person who works in this room is, 0 to 1 */

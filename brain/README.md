@@ -10,10 +10,11 @@ This repository is public, so this folder holds code only. Playbooks, goals, pri
 | `demo/` | The public visit at `/office` (visitors only give their name, which `sign` saves in the visitor book; it can read nothing). `work.js` is what each room shows, `visit.js` the front door, receptionist, tour, project pages and contact box, `visit.css` the look. Only work that is already public on the main site goes in `work.js`: no new claims, results or quotes, no proposal pages, nothing from the private office |
 | `scene.js` | The 3D world and camera: gate, garden, lobby, rooms (`buildRoom`, `PROP`), the live boards (`DRAW`), walking, light by time of day (`SKY`), who works where (`CAST`) |
 | `kit.js` | Materials drawn in code, furniture, and the batcher that joins still things into a few draw calls |
-| `people.js` | Loads the realistic people and moves them: motion clips, typing, waving, looking at you. In `/brain` you walk as the CEO. In the demo the visitor walks as the character they picked at the door (`LOOKS` in `demo/visit.js`), and the CEO sits in his own office |
+| `people.js` | Loads the realistic people and moves them: motion clips, typing, waving, looking at you. In `/brain` you are the CEO at the desk of the CEO Office. In the demo the visitor walks as the character they picked at the door (`LOOKS` in `demo/visit.js`), and the CEO sits in his own office |
 | `office.css` | The receptionist's question, the loading picture, the menu, the list of rooms on phones |
 | `assets/` | People, moves and furniture models. Sources and licences: `assets/CREDITS.md`. After changing a file here, raise `VER` in `people.js`: browsers keep these files for a year (`vercel.json`). The same goes for `vendor/` and its `?v=` in both `index.html` files |
-| `brain.js` | Login check, the day card, the round, the card inside a room, files, playbook versions, review drafts |
+| `brain.js` | `/brain` only: login check, data, the card inside a room, adding and ticking tasks, playbook versions, review drafts, opening and closing the big screens |
+| `hub.js`, `hub.css` | `/brain` only: the big screens (Today, Planner 2027, Projects, one per project) and the small pictures of them on the walls (`draw`). Parts that have no data yet (Claude at work, Gmail, Drive) say so: never fill them with samples |
 | `enhance-prompt.md` | A prompt to paste into Claude to improve this page further |
 | `markdown.js`, `markdown.css` | Turns saved Markdown into safe, tidy HTML: tables, nested lists, checklists, links |
 | `playbook-prompt.md` | The prompt to paste into other Claude projects. The page shows this same file |
@@ -23,7 +24,7 @@ This repository is public, so this folder holds code only. Playbooks, goals, pri
 - `brain_playbooks`: every version of every room's playbook. Save only with `brain_save_playbook(room, title, body, source)`, which keeps older versions.
 - `brain_docs`: goals, priorities, notes, reviews.
 - `office_visits`: the visitor book of `/office`: name, time, and the room if the link had one. Visitors can only add a line, through `office_visit(name, room)`, which cleans the name and stops at 300 visits an hour and 1,000 a day. Only the owner's login can read it (Menu > Visitors, or the computer in the CEO Office).
-- `todo_tasks`: the FMMM tasks. Here they can only be marked done (with undo). Add and edit them on `/FMMM/tasks`.
+- `todo_tasks`: the FMMM tasks. Here they can be added and marked done (with undo). Edit them on `/FMMM/tasks`. A project without its own category gets one (`todo_lists`) with its first task.
 
 ## Add a project
 1. Add a line to `rooms.js` with the next free `spot`.
@@ -32,14 +33,15 @@ This repository is public, so this folder holds code only. Playbooks, goals, pri
 4. If visitors may see it, add the room to `demo/work.js` with work that is already public. Ask the owner before naming a new client there.
 
 ## Speed
+- `/brain` runs the light office (`lite` in `scene.js`): you start in the CEO Office, rooms change with a cut, small people, no garden, city, plants or gadgets, fewer dots. `/office` never uses it, so check both after a change to `scene.js`.
 - Everything uses one simple material (`K.mat`). Rich materials need large shaders, and some laptops took more than a minute to prepare them.
 - Shaders are prepared in the background (`prepare`) while a photo of the gate (`assets/gate-*.jpg`) shows. After 4.5 seconds the reception opens anyway.
-- The demo's arrival (`opt.arrive` in `scene.js`) starts when everything it needs is there, always plays to the end and has no skip. A bar shows the real progress. If loading fails or stands still, the visitor goes straight to the receptionist, and without the 3D files to the list of rooms. `/brain` keeps its skip.
+- The demo's arrival (`opt.arrive` in `scene.js`) starts when everything it needs is there, always plays to the end and has no skip. A bar shows the real progress. If loading fails or stands still, the visitor goes straight to the receptionist, and without the 3D files to the list of rooms.
 - Standing still, only the people near you are drawn again (`keep`, `onTop`). A person is downloaded when you enter their room.
 - Without a graphics chip (`SOFT`) the office is less sharp and changes rooms with a cut. `?full` turns that off for testing.
 - `?speed` in the address shows a readout to screenshot: pictures a second, opening time and the graphics chip.
 - Keep it to three buttons at most inside a room.
 
 ## Views
-Overview (all rooms) → inside a room (`cur` is set, boards open files) → the computer (all files, playbook). Escape goes one step back.
+In `/brain`: all rooms → inside a room (`cur`) → a big screen (`view` in `brain.js`, `#today`, `#planner`, `#projects` or `#p-<room>` in the address, so the back button closes it) → a window on top (playbook, list). Escape goes one step back.
 After changing a file, raise its `?v=` number in `index.html` and `demo/index.html`.
