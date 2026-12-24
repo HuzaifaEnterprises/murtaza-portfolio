@@ -28,10 +28,12 @@ async function begin(id){if(!await PLAN.save('work:now',null,{room:id,start:new 
 function stop(next){
   var n=now();if(!n)return;var H=ctx.data(),r=H.room(n.room),s=secs(n);
   MM.dialog(next?'Switching to '+esc(H.room(next).name):'Stop working',MM.field('Where did you stop in '+esc(r.name)+'?','<input name="t" maxlength="300" autocomplete="off" placeholder="For example: page is done, still needs the prices">','You worked '+clock(s)+(s>=CAP?'. A forgotten timer counts 3 hours at most':'')+'. Leave it empty to keep the last note.'),{save:next?'Save and switch':'Save and stop',onsave:async function(v){
-    if(v.t&&!await PLAN.save('work:'+n.room,null,{stop:v.t,at:new Date().toISOString()},true))return 'Could not save. Try again.';
-    var k='log:'+MM.iso(new Date(n.start)),p={};p[n.room]=Math.round((get(k)[n.room]||0)+s);
-    if(!await PLAN.save(k,null,p,true)||!await PLAN.save('work:now',null,{room:null,start:null},true))return 'Could not save. Try again.';
+    if(!await halt(n,v.t))return 'Could not save. Try again.';
     if(next)begin(next);else{bar();ctx.paint();MM.toast('Saved. '+clock(s)+' on '+esc(r.name))}}})}
+async function halt(n,note){
+  if(note&&!await PLAN.save('work:'+n.room,null,{stop:note,at:new Date().toISOString()},true))return false;
+  var k='log:'+MM.iso(new Date(n.start)),p={};p[n.room]=Math.round((get(k)[n.room]||0)+secs(n));
+  return await PLAN.save(k,null,p,true)&&await PLAN.save('work:now',null,{room:null,start:null},true)}
 function bar(){
   var e=document.getElementById('ses'),n=now();if(!e)return;clearInterval(timer);e.hidden=!n;if(!n)return;
   var r=ctx.data().room(n.room);if(!r){e.hidden=true;return}
@@ -91,14 +93,58 @@ function lateCard(H){
 
 /* ---------- start here: three tasks, at most two rooms, one of them your own work ---------- */
 var OWN=['ceo','content','linkedin'];
+/* the three chosen the evening before (or by hand) win over the automatic ones */
+function chosen(H,k){return (get('day:'+k).three||[]).map(function(id){return H.tasks.filter(function(t){return t.id===id})[0]}).filter(Boolean)}
 function three(H){
+  var c=chosen(H,MM.today());if(c.length)return c;
   var td=MM.today(),l=H.tasks.filter(function(t){return t.status==='doing'||t.due_date&&t.due_date<=td}).sort(function(a,b){return (b.status==='doing')-(a.status==='doing')||a.priority-b.priority||String(a.due_date).localeCompare(String(b.due_date))});
   function rid(t){var r=H.roomOf(t);return r?r.id:'?'}
   var own=l.filter(function(t){return OWN.indexOf(rid(t))>-1})[0],rest=l.filter(function(t){return OWN.indexOf(rid(t))<0}),room=rest[0]&&rid(rest[0]),out=rest.filter(function(t){return rid(t)===room}).slice(0,own?2:3);
   if(own)out.push(own);l.some(function(t){if(out.length>2)return true;if(out.indexOf(t)<0&&(rid(t)===room||own&&rid(t)===rid(own)||!room))out.push(t)});return out}
 function startHere(H){
   var l=three(H),n=now();
-  return '<section class="hc"><div class="ht"><h2>Start here</h2><span>'+(l.length?'Your 3 for today, one is your own':'')+'</span></div>'+(l.length?'<ul class="hl h3l">'+l.map(function(t){var r=H.roomOf(t),own=r&&OWN.indexOf(r.id)>-1;return '<li>'+H.tick(t)+H.dot(r)+'<div><b>'+esc(t.title)+'</b><small>'+esc(r?r.name:t.list_name)+(own?', your own growth':'')+'</small></div>'+(r?'<button class="fgo" data-fl="start:'+r.id+'">'+(n&&n.room===r.id?'Working':'Start')+'</button>':'')+'</li>'}).join('')+'</ul>':'<p class="he">Nothing is due. A good moment for your own content or a new client.</p>')+'</section>'}
+  return '<section class="hc"><div class="ht"><h2>Start here</h2><span>'+(l.length?(chosen(H,MM.today()).length?'You chose these. ':'Picked for you. ')+'<button class="fch" data-fl="choose">Change</button>':'')+'</span></div>'+(l.length?'<ul class="hl h3l">'+l.map(function(t){var r=H.roomOf(t),own=r&&OWN.indexOf(r.id)>-1;return '<li>'+H.tick(t)+H.dot(r)+'<div><b>'+esc(t.title)+'</b><small>'+esc(r?r.name:t.list_name)+(own?', your own growth':'')+'</small></div>'+(r?'<button class="fgo" data-fl="start:'+r.id+'">'+(n&&n.room===r.id?'Working':'Start')+'</button>':'')+'</li>'}).join('')+'</ul>':'<p class="he">Nothing is due. A good moment for your own content or a new client.</p>')+'</section>'}
+/* ---------- closing the day: tomorrow is decided tonight, so the morning starts without a choice ---------- */
+function shift(){var late=new Date().getHours()<4,d=late?day(-1):MM.today();return {day:d,next:late?MM.today():day(1)}} /* work after midnight still belongs to the evening before */
+function evening(H){
+  var h=new Date().getHours(),s=shift();if(h>=4&&h<17||get('day:'+s.day).closed)return '';
+  var n=finished(H,s.day).length;
+  return '<section class="fev"><div><h2>Close your day</h2><p>'+(n?H.plural(n,'task')+' finished. ':'')+'One minute now, and tomorrow starts by itself.</p></div><button class="fb lit" data-fl="close">Close my day</button></section>'}
+function finished(H,k){return H.done(3).filter(function(t){return MM.iso(new Date(t.completed_at))>=k})}
+function boxes(H,l,on){return '<div class="fpk">'+l.map(function(t,i){var r=H.roomOf(t);return '<label><input type="checkbox" name="k'+i+'"'+(on.indexOf(t)>-1?' checked':'')+'><i style="background:'+(r?r.color:'#B1BABC')+'"></i><span><b>'+esc(first(t.title,90))+'</b><small>'+esc((r?r.name:t.list_name)+(t.due_date?', '+MM.fmt(t.due_date):''))+'</small></span></label>'}).join('')+'</div>'}
+function picks(v,l){return l.filter(function(t,i){return v['k'+i]}).map(function(t){return t.id})}
+/* what could be next: started, then the nearest dates; your own work always gets a place */
+function soon(H,on){
+  var l=H.tasks.slice().sort(function(a,b){return (b.status==='doing')-(a.status==='doing')||String(a.due_date||'9999').localeCompare(String(b.due_date||'9999'))||a.priority-b.priority});
+  function own(t){var r=H.roomOf(t);return r&&OWN.indexOf(r.id)>-1}
+  return on.concat(l.filter(own).filter(function(t){return on.indexOf(t)<0}).slice(0,3),l.filter(function(t){return !own(t)&&on.indexOf(t)<0}).slice(0,7-on.length))}
+function closeDay(){
+  var H=ctx.data(),s=shift(),f=finished(H,s.day),on=chosen(H,s.next);if(!on.length)on=chosen(H,s.day);if(!on.length)on=three(H);on=on.slice(0,3);
+  var l=soon(H,on),n=now(),rest=H.tasks.filter(function(t){return t.due_date===s.day});
+  MM.dialog('Close your day',(f.length?'<div><b>Finished: '+f.length+'</b><ul class="fsm">'+f.slice(0,6).map(function(t){return '<li>'+esc(first(t.title,80))+'</li>'}).join('')+(f.length>6?'<li>and '+(f.length-6)+' more</li>':'')+'</ul></div>':'')+
+    (n?MM.field('Where did you stop in '+esc(H.room(n.room).name)+'?','<input name="t" maxlength="300" autocomplete="off">','The timer stops too: '+clock(secs(n))+'.'):'')+
+    (l.length?'<div><b>Your 3 for tomorrow</b>'+boxes(H,l,on)+'</div>':'')+
+    (rest.length?'<label class="fck"><input type="checkbox" name="mv" checked> <span>Move what is still open today to tomorrow ('+rest.length+')</span></label>':''),{save:'Close my day',onsave:async function(v){
+      var ids=picks(v,l);if(ids.length>3)return 'Choose 3 at most. That is what makes it easy.';
+      if(n&&!await halt(n,v.t))return 'Could not save. Try again.';
+      var go=l.filter(function(t){return ids.indexOf(t.id)>-1&&t.due_date&&t.due_date<s.day});if(v.mv)go=go.concat(rest);else go=go.concat(rest.filter(function(t){return ids.indexOf(t.id)>-1}));
+      if(go.length){var r=await Promise.all(go.map(function(t){return ctx.sb().from('todo_tasks').update(when(s.next)).eq('id',t.id)}));if(r.some(function(x){return x.error})){await ctx.refresh();return 'Some tasks did not move. Try again.'}}
+      if(!await PLAN.save('day:'+s.next,s.next,{three:ids},true)||!await PLAN.save('day:'+s.day,s.day,{closed:true},true))return 'Could not save. Try again.';
+      await ctx.refresh();bar();MM.toast('Day closed. Tomorrow is ready.')}})}
+function choose(){
+  var H=ctx.data(),k=MM.today(),on=three(H),l=soon(H,on);
+  MM.dialog('Your 3 for today',boxes(H,l,on),{onsave:async function(v){var ids=picks(v,l);if(!ids.length||ids.length>3)return 'Choose 1, 2 or 3.';if(!await PLAN.save('day:'+k,k,{three:ids},true))return 'Could not save. Try again.';ctx.paint()}})}
+
+/* ---------- arriving from the phone: the app icon's shortcuts, or a page shared to the office ---------- */
+/* a LinkedIn profile address is a person, not a task */
+function person(s){
+  var m=String(s||'').match(/https:\/\/(?:[a-z]+\.)?linkedin\.com\/in\/([^\/?#\s]+)/i);if(!m)return null;var n=m[1];try{n=decodeURIComponent(n)}catch(e){}
+  n=n.split('-').filter(function(w){return w&&!/\d/.test(w)}).map(function(w){return w[0].toUpperCase()+w.slice(1)}).join(' ');return {name:n,link:m[0].replace(/^https:\/\/[^\/]+/i,'https://www.linkedin.com'),source:'LinkedIn'}}
+function arrive(){
+  var q=new URLSearchParams(location.search);if(!['add','title','text','url'].some(function(k){return q.has(k)}))return;
+  history.replaceState(history.state,'',location.pathname+location.hash);
+  var s=[q.get('title'),q.get('text'),q.get('url')].filter(Boolean).join(' ').slice(0,600),p=person(s);if(p)leadDlg(null,p);else palette(s)}
+
 function weekCard(H){
   var h=hours(7),ids=Object.keys(h.rooms).filter(function(k){return h.rooms[k]>59&&H.room(k)}).sort(function(a,b){return h.rooms[b]-h.rooms[a]});if(!ids.length)return '';
   return '<section class="hc"><div class="ht"><h2>Where your week went</h2><span>'+clock(h.total)+'</span></div><ul class="fw">'+ids.slice(0,6).map(function(k){var r=H.room(k);return '<li><span>'+esc(r.name)+'</span><i><i style="width:'+Math.max(2,h.rooms[k]/h.rooms[ids[0]]*100)+'%;background:'+r.color+'"></i></i><b>'+clock(h.rooms[k])+'</b></li>'}).join('')+'</ul></section>'}
@@ -187,7 +233,7 @@ function route(H,s){
   if(!best){var len=0;H.rooms.forEach(function(r){words(r).forEach(function(w){if(w.length>len&&low.search(new RegExp('[^a-z0-9]'+w.toLowerCase().replace(/[^a-z0-9 ]/g,'.')+'[^a-z0-9]'))>-1){best=r;len=w.length}})})}
   var o=PLAN.parse(s);return {room:best||H.ceo,sure:!!best,title:o.title,day:o.day,time:o.time}}
 var PAGES=[['today','Today'],['clients','Clients'],['planner','Planner 2027'],['planner-week','My week'],['planner-map','Goal map'],['projects','Projects']];
-function palette(){
+function palette(pre){
   if(document.getElementById('pal'))return;var H=ctx.data(),d=document.createElement('dialog'),at=0,list=[];d.id='pal';d.className='pal';
   d.innerHTML='<input id="palq" autocomplete="off" aria-label="Go somewhere or add a task" placeholder="Go to a project, or write a task"><ul role="listbox"></ul><p>Try "heidi" or "heidi: fix the blog page tomorrow"</p>';document.body.appendChild(d);
   var q=d.querySelector('input'),u=d.querySelector('ul');
@@ -199,15 +245,18 @@ function palette(){
     if(k.length>1){H.tasks.filter(function(t){return t.title.toLowerCase().indexOf(k)>-1}).slice(0,4).forEach(function(t){var r=H.roomOf(t);if(r)list.push({c:r.color,t:t.title,s:'Task in '+r.name,f:function(){ctx.show(ctx.home(r.id))}})});
       leads.filter(function(l){return l.name.toLowerCase().indexOf(k)>-1}).slice(0,4).forEach(function(l){list.push({t:l.name,s:stageName(l.stage),f:function(){leadDlg(l.id)}})});
       var o=route(H,s),add={c:o.room.color,t:'Add: '+o.title,s:(o.time?'Planner':o.room.ceo?'My own tasks':o.room.name)+', '+(o.day?MM.fmt(o.day):o.time?'Today':'no date')+(o.time?' '+o.time:''),f:function(){quick(o)}};if(/\s/.test(s)||!list.length)list.unshift(add);else list.push(add)}
+    var who=person(s);if(who)list=[{c:'#B9F12F',t:'Add '+(who.name||'this person')+' to Clients',s:'LinkedIn',f:function(){leadDlg(null,who)}}];
+    if(!k||'close my day'.indexOf(k)>-1)list.push({t:'Close my day',s:'Pick tomorrow\'s 3',f:closeDay});
     at=0;draw()}
   function draw(){u.innerHTML=list.map(function(x,i){return '<li role="option" data-i="'+i+'" aria-selected="'+(i===at)+'"><i style="background:'+(x.c||'#B1BABC')+'"></i><b>'+esc(x.t)+'</b><span>'+esc(x.s)+'</span></li>'}).join('');var o=u.children[at];if(o)o.scrollIntoView({block:'nearest'})}
   function run(){var x=list[at];if(!x)return;d.close();x.f()}
   q.oninput=build;q.onkeydown=function(e){if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();at=(at+(e.key==='ArrowDown'?1:-1)+list.length)%Math.max(1,list.length);draw()}else if(e.key==='Enter'){e.preventDefault();run()}};
   u.onclick=function(e){var l=e.target.closest('li');if(l){at=+l.dataset.i;run()}};
   d.addEventListener('close',function(){d.remove()});d.addEventListener('pointerdown',function(e){if(e.target===d)d.close()});
-  d.showModal();build();q.focus()}
+  if(typeof pre==='string')q.value=pre;d.showModal();build();q.focus()}
 /* what will happen to the line you are typing */
 function hint(H,id,s){
+  var who=person(s);if(who)return 'Adds <b>'+esc(who.name||'this person')+'</b> to your clients';
   if(!s.trim())return id?'Write the day in the text if it is not for today.':'Name the project and the day in the text. '+(matchMedia('(hover:hover)').matches?'Press Ctrl K anywhere for the same box.':'"Go or add" on top does the same everywhere.');
   var o=route(H,s),r=id?H.room(id):o.room;return 'Goes to <b>'+esc(r.ceo?'your own tasks':r.name)+'</b>, '+esc(MM.fmt(o.day||MM.today()).toLowerCase().replace(/^\w{3},? /,function(x){return x[0].toUpperCase()+x.slice(1)}))+(o.time?', in your planner at '+o.time:'')}
 async function quick(o){
@@ -218,7 +267,7 @@ async function quick(o){
 
 function click(a){
   var p=a.split(':'),k=p[0],v=p[1],H=ctx.data();
-  if(k==='start')start(v);else if(k==='stop')stop();else if(k==='claude')claude(v);else if(k==='link')linkDlg(v);else if(k==='posts')copy(postPrompt(H),'Prompt copied. Paste it in Claude.');
+  if(k==='close')closeDay();else if(k==='choose')choose();else if(k==='start')start(v);else if(k==='stop')stop();else if(k==='claude')claude(v);else if(k==='link')linkDlg(v);else if(k==='posts')copy(postPrompt(H),'Prompt copied. Paste it in Claude.');
   else if(k==='due')move(v,p[2]===''?null:day(+p[2]));else if(k==='spread')spread();
   else if(k==='lead')leadDlg(v||null);else if(k==='touch')touch(v);else if(k==='to')to(v,p[2]);else if(k==='next')nextDlg(v);else if(k==='msg')msg(v);
   else if(k==='visit'){var x=H.visits().filter(function(q){return String(q.id)===v})[0];leadDlg(null,{name:x.name,source:'Office visit',next_step:'Thank them for visiting'})}
@@ -231,5 +280,5 @@ function draw(c,w,h,H,T){
   T.box(c,32,244,w-64,20,'#E3DFD2',10);if(inc)T.box(c,32,244,Math.max(20,(w-64)*Math.min(1,inc/GOAL)),20,'#B9F12F',10);
   var bw=(w-64-48)/5;OUT.forEach(function(q,i){var x=32+i*(bw+12),n=k[q[0]],t=target(q[0]);T.box(c,x,288,bw,96,n>=t?'#B9F12F':'#fff');T.txt(c,n+'/'+t,x+14,334,bw-20,'700 36px '+T.D);T.txt(c,q[1].replace(/^First m|^Calls held|^Intros asked/,function(x){return {F:'M',C:'Calls',I:'Intros'}[x[0]]}),x+14,366,bw-20,'400 23px '+T.F,T.GREY)});
   d.slice(0,Math.floor((h-400)/54)).forEach(function(l,i){var y=398+i*54;T.box(c,32,y,w-64,46,'#fff');T.txt(c,l.name+': '+(l.next_step||STEP[l.stage]),50,y+32,w-100,'600 25px '+T.F)})}
-return {hint:hint,three:three,quick:quick,init:init,load:load,click:click,bar:bar,start:start,palette:palette,pickup:pickup,posts:posts,late:lateCard,here:startHere,week:weekCard,clients:clients,clientsCard:clientsCard,draw:draw,route:route,due:dueLeads,now:now};
+return {hint:hint,evening:evening,arrive:arrive,person:person,add:function(p){leadDlg(null,p)},three:three,quick:quick,init:init,load:load,click:click,bar:bar,start:start,palette:palette,pickup:pickup,posts:posts,late:lateCard,here:startHere,week:weekCard,clients:clients,clientsCard:clientsCard,draw:draw,route:route,due:dueLeads,now:now};
 })();

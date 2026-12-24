@@ -1,0 +1,72 @@
+{
+ "name": "Murtaza AI Automation",
+ "short_name": "My office",
+ "id": "/brain",
+ "start_url": "/brain",
+ "scope": "/brain",
+ "display": "standalone",
+ "background_color": "#0B3048",
+ "theme_color": "#0B3048",
+ "icons": [
+  {
+   "src": "/brain/assets/app-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/brain/assets/app-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/brain/assets/app-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Add a task",
+   "url": "/brain?add=1",
+   "icons": [
+    {
+     "src": "/brain/assets/app-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Today",
+   "url": "/brain#today",
+   "icons": [
+    {
+     "src": "/brain/assets/app-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Clients",
+   "url": "/brain#clients",
+   "icons": [
+    {
+     "src": "/brain/assets/app-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  }
+ ],
+ "share_target": {
+  "action": "/brain",
+  "method": "GET",
+  "params": {
+   "title": "title",
+   "text": "text",
+   "url": "url"
+  }
+ }
+}

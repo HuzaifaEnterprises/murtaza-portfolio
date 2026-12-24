@@ -124,6 +124,7 @@ function hubClick(e){
 async function addTask(e){
   var f=e.target,s=f.elements.title.value.trim(),b=f.querySelector('button');
   if(!s){f.elements.title.focus();return toast('Write what needs doing first.')}
+  if(FLOW.person(s)){FLOW.add(FLOW.person(s));return}
   var o=FLOW.route(data(),s);if(f.dataset.add){o.room=room(f.dataset.add)}if(!o.day)o.day=MM.today();
   b.disabled=true;await FLOW.quick(o);b.disabled=false}
 /* the task goes in this project's own category. If it has none yet, make one */
@@ -241,6 +242,6 @@ MM.init({
     /* everyone else gets their own office. Nothing of the owner is asked for */
     if(MM.me.user_id!==OWNER)return MEMBER.partner(sb);
     if(scene)scene.destroy();scene=null;view=null;
-    await load();shell()}
+    await load();shell();FLOW.arrive()}
 });
 })();
