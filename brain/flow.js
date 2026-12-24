@@ -136,6 +136,12 @@ function choose(){
   var H=ctx.data(),k=MM.today(),on=three(H),l=soon(H,on);
   MM.dialog('Your 3 for today',boxes(H,l,on),{onsave:async function(v){var ids=picks(v,l);if(!ids.length||ids.length>3)return 'Choose 1, 2 or 3.';if(!await PLAN.save('day:'+k,k,{three:ids},true))return 'Could not save. Try again.';ctx.paint()}})}
 
+/* ---------- how it works, shown until you close it ---------- */
+var GUIDE=[['In the morning','Your 3 tasks are ready under "Start here". Press Start on the first one.'],['While you work','Type anything into the box: "heidi: fix the blog page tomorrow". It finds the project and the day.'],['When you switch','The office asks where you stopped. Next time you see that line first.'],['Once a day','Clients shows who needs a message. You copy a draft and send it yourself.'],['In the evening','Close my day picks tomorrow\'s 3, so the morning starts without a choice.']];
+function steps(){return '<ol class="fgd">'+GUIDE.map(function(g){return '<li><b>'+g[0]+'</b><span>'+g[1]+'</span></li>'}).join('')+'</ol>'}
+function guide(){return get('setup').guide?'':'<section class="hc"><div class="ht"><h2>How your day works here</h2></div>'+steps()+'<button class="hb" data-fl="guide">Got it</button></section>'}
+function guideWin(){MM.dialog('How your day works here',steps(),{save:false})}
+
 /* ---------- arriving from the phone: the app icon's shortcuts, or a page shared to the office ---------- */
 /* a LinkedIn profile address is a person, not a task */
 function person(s){
@@ -286,7 +292,7 @@ async function quick(o){
 
 function click(a){
   var p=a.split(':'),k=p[0],v=p[1],H=ctx.data();
-  if(k==='close')closeDay();else if(k==='choose')choose();else if(k==='start')start(v);else if(k==='stop')stop();else if(k==='claude')claude(v);else if(k==='link')linkDlg(v);else if(k==='posts')copy(postPrompt(H),'Prompt copied. Paste it in Claude.');
+  if(k==='close')closeDay();else if(k==='guide')PLAN.save('setup',null,{guide:true});else if(k==='choose')choose();else if(k==='start')start(v);else if(k==='stop')stop();else if(k==='claude')claude(v);else if(k==='link')linkDlg(v);else if(k==='posts')copy(postPrompt(H),'Prompt copied. Paste it in Claude.');
   else if(k==='due')move(v,p[2]===''?null:day(+p[2]));else if(k==='spread')spread();
   else if(k==='lead')leadDlg(v||null);else if(k==='touch')touch(v);else if(k==='to')to(v,p[2]);else if(k==='next')nextDlg(v);else if(k==='msg')msg(v);
   else if(k==='visit'){var x=H.visits().filter(function(q){return String(q.id)===v})[0];leadDlg(null,{name:x.name,source:'Office visit',next_step:'Thank them for visiting'})}
@@ -299,5 +305,5 @@ function draw(c,w,h,H,T){
   T.box(c,32,244,w-64,20,'#E3DFD2',10);if(inc&&goal())T.box(c,32,244,Math.max(20,(w-64)*Math.min(1,inc/goal())),20,'#B9F12F',10);
   var bw=(w-64-48)/5;OUT.forEach(function(q,i){var x=32+i*(bw+12),n=k[q[0]],t=target(q[0]);T.box(c,x,288,bw,96,t&&n>=t?'#B9F12F':'#fff');T.txt(c,t?n+'/'+t:n,x+14,334,bw-20,'700 36px '+T.D);T.txt(c,q[1].replace(/^First m|^Calls held|^Intros asked/,function(x){return {F:'M',C:'Calls',I:'Intros'}[x[0]]}),x+14,366,bw-20,'400 23px '+T.F,T.GREY)});
   d.slice(0,Math.floor((h-400)/54)).forEach(function(l,i){var y=398+i*54;T.box(c,32,y,w-64,46,'#fff');T.txt(c,l.name+': '+(l.next_step||STEP[l.stage]),50,y+32,w-100,'600 25px '+T.F)})}
-return {count:count,stopped:function(id){return get('work:'+id).stop||''},hint:hint,evening:evening,arrive:arrive,person:person,add:function(p){leadDlg(null,p)},three:three,quick:quick,init:init,load:load,click:click,bar:bar,start:start,palette:palette,pickup:pickup,posts:posts,late:lateCard,here:startHere,week:weekCard,clients:clients,clientsCard:clientsCard,draw:draw,route:route,due:dueLeads,now:now};
+return {guide:guide,guideWin:guideWin,count:count,stopped:function(id){return get('work:'+id).stop||''},hint:hint,evening:evening,arrive:arrive,person:person,add:function(p){leadDlg(null,p)},three:three,quick:quick,init:init,load:load,click:click,bar:bar,start:start,palette:palette,pickup:pickup,posts:posts,late:lateCard,here:startHere,week:weekCard,clients:clients,clientsCard:clientsCard,draw:draw,route:route,due:dueLeads,now:now};
 })();
