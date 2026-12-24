@@ -70,12 +70,17 @@ function shell(){
   document.getElementById('pr').onclick=promptDialog;
   var mn=root.querySelector('.menu');mn.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){show(b.dataset.go)}});
   root.querySelectorAll('.rb').forEach(function(c){c.onclick=function(){go(c.dataset.r)}});
+  /* a phone needs a moment to build the 3D office, so a page that was asked for (#today) comes first */
+  if(HUB.valid(data(),location.hash.slice(1))){var o=root.querySelector('.office');paintBadges();sync();setTimeout(function(){if(o.isConnected)build()},80)}
+  else{build();sync()}
+}
+function build(){
   scene=window.BrainScene&&BrainScene(root.querySelector('.stage'),ROOMS,{lite:true,quote:QUOTES[Math.floor(Date.now()/864e5)%QUOTES.length],reduced:MM.REDUCED,phase:phase,onPick:go,onHot:openScreen,screens:screens,draw:HUB.draw,data:data});
   window.brainScene=scene;
   paintBadges();
   if(!scene)root.querySelector('.office').classList.add('flat');
   else{scene.start();go(CEO.id);if(document.fonts)document.fonts.ready.then(function(){if(scene)scene.repaint()})}
-  sync();
+  if(scene&&view)scene.pause();
 }
 /* the sky follows the real clock when you arrive; the menu changes it */
 var phase=(function(h){return h>=5&&h<9?'dawn':h>=9&&h<17?'day':h>=17&&h<20?'dusk':'night'})(new Date().getHours());
