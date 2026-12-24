@@ -34,3 +34,4 @@
 /* on a phone the short messages come from the top, so they never cover the buttons of a room */
 @media (max-width:760px){body.brain #toast{bottom:auto;top:calc(66px + env(safe-area-inset-top));transform:translate(-50%,-220px)}body.brain #toast.show{transform:translate(-50%,0)}}
 .fhb{display:flex;gap:9px;flex-wrap:wrap}
+.fgd{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:14px 20px}.fgd b{display:block;margin-bottom:3px}.fgd span{line-height:1.35}.dlg .fgd{grid-template-columns:minmax(0,1fr)}

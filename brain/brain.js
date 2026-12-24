@@ -14,7 +14,9 @@ var KIND={
 };
 
 /* ---------- data ---------- */
+var loadedAt=0;
 async function load(){
+  loadedAt=Date.now();
   var r=await Promise.all([
     sb.from('brain_docs').select('*').order('created_at'),
     sb.from('brain_playbooks').select('id,room,version,title,body,is_current,source,created_at').order('version'),
@@ -49,13 +51,13 @@ function shell(){
   document.body.classList.add('brain');
   var d=new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'});
   root.innerHTML='<div class="office"><header class="bn"><a class="brand" href="/FMMM"><span class="dot"></span><em>Murtaza AI Automation</em></a><span class="ses" id="ses" hidden></span><span class="sub">'+esc(d)+'</span><button class="pbt" id="pbt"><span>Go or add</span><kbd>Ctrl K</kbd></button>'+
-    '<details class="menu"><summary>Menu</summary><div><button data-go="today">Today</button><button data-go="clients">Clients</button><button data-go="planner">Planner 2027</button><button data-go="projects">Projects</button><button id="vb">Visitors</button><button id="tm">Team</button><button id="pr">Playbook prompt</button><button id="th">'+(isNight()?'Switch to day':'Switch to night')+'</button><button id="so">Sign out</button></div></details></header>'+
+    '<details class="menu"><summary>Menu</summary><div><button data-go="today">Today</button><button data-go="clients">Clients</button><button data-go="planner">Planner 2027</button><button data-go="projects">Projects</button><button id="vb">Visitors</button><button id="gd">How it works</button><button id="tm">Team</button><button id="pr">Playbook prompt</button><button id="th">'+(isNight()?'Switch to day':'Switch to night')+'</button><button id="so">Sign out</button></div></details></header>'+
     '<div class="stage"><canvas id="sc" aria-hidden="true"></canvas><section class="rcard" id="rc" aria-label="This room" hidden></section></div>'+
     '<nav class="rbar" aria-label="Rooms">'+ROOMS.map(function(r){return '<button class="rb'+(r.ceo?' ceo':'')+'" data-r="'+r.id+'" style="--c:'+r.color+'"><i></i>'+esc(r.name)+'<b hidden></b></button>'}).join('')+'</nav></div>';
   document.getElementById('so').onclick=async function(){await sb.auth.signOut();MM.loginView()};
   document.getElementById('th').onclick=function(){phase=isNight()?'day':'night';var t=isNight()?'dark':'light';document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('theme',t)}catch(e){}this.textContent=isNight()?'Switch to day':'Switch to night';if(scene)scene.setPhase(phase)};
   document.getElementById('pbt').onclick=FLOW.palette;FLOW.bar();
-  document.getElementById('vb').onclick=visitorsWin;
+  document.getElementById('vb').onclick=visitorsWin;document.getElementById('gd').onclick=FLOW.guideWin;
   document.getElementById('tm').onclick=function(){TEAM.open({sb:sb,win:win,rooms:ROOMS})};
   document.getElementById('pr').onclick=promptDialog;
   var mn=root.querySelector('.menu');mn.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){show(b.dataset.go)}});
@@ -223,6 +225,10 @@ async function promptDialog(){
   var d=MM.dialog('Playbook prompt','<p class="hint">Paste this into each of your other Claude projects. It writes the playbook and saves it here.</p><textarea class="promptbox" readonly>'+esc(t)+'</textarea><p><button type="button" class="btn" id="cp">Copy the prompt</button></p>',{cls:'wide',save:false});
   d.querySelector('#cp').onclick=async function(){try{await navigator.clipboard.writeText(t);toast('Copied')}catch(e){var a=d.querySelector('textarea');a.select();document.execCommand('copy');toast('Copied')}}}
 
+/* back after a while, or on another day: Claude, the phone or the task page may have changed things */
+document.addEventListener('visibilitychange',async function(){
+  if(document.hidden||!scene&&!view||Date.now()-loadedAt<12e4||document.querySelector('dialog[open]')||!root.querySelector('.office:not(.member)'))return;
+  var d=root.querySelector('.bn .sub');if(d)d.textContent=new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'});await refresh();FLOW.bar()});
 window.addEventListener('popstate',sync);
 document.addEventListener('click',function(e){var m=document.querySelector('.menu[open]');if(m&&!m.querySelector('summary').contains(e.target))m.open=false});
 document.addEventListener('keydown',function(e){
