@@ -11,6 +11,14 @@
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     },
     {
+      "source": "/TikTok-Returns",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
+      "source": "/TikTok-Returns/(.*)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
       "source": "/farooqkalmati",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     },
@@ -377,6 +385,8 @@
     { "source": "/murtaza-can-do/:path*", "destination": "/website/murtaza-can-do/:path*" },
     { "source": "/TikTok-December", "destination": "/clients/TikTok-December" },
     { "source": "/TikTok-December/:path*", "destination": "/clients/TikTok-December/:path*" },
+    { "source": "/TikTok-Returns", "destination": "/clients/TikTok-Returns" },
+    { "source": "/TikTok-Returns/:path*", "destination": "/clients/TikTok-Returns/:path*" },
     { "source": "/r\\+r", "destination": "/tarot/r+r" },
     { "source": "/r\\+r/:path*", "destination": "/tarot/r+r/:path*" },
     { "source": "/r%2Br", "destination": "/tarot/r+r" },
