@@ -2,7 +2,8 @@
    Private data only comes from Supabase: office_leads (people), planner_items (keys work:<room>, work:now, log:<date>, out:<monday>, setup). Nothing is sent to anyone from here. */
 window.FLOW=(function(){
 var esc=MM.esc,ctx=null,leads=[],leadsFailed=false,timer=0,CAP=3*3600;
-var GOAL=10000;
+/* the income goal and the weekly targets are private: they live in the setup row of planner_items, never in this file */
+function goal(){return +get('setup').income||0}
 function init(c){ctx=c;document.addEventListener('keydown',function(e){
   if(!document.getElementById('pbt'))return; /* only in the owner's office */
   if((e.ctrlKey||e.metaKey)&&!e.altKey&&!e.shiftKey&&e.key.toLowerCase()==='k'||e.key==='/'&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)&&!document.querySelector('dialog[open]')){e.preventDefault();palette()}})}
@@ -156,7 +157,7 @@ var STEP={todo:'Send the first message',contacted:'Follow up',talking:'Offer a 2
 var TPL={first:['First message','Hi [name], I saw your post about [topic]. The part about [detail] stayed with me. Which part of that work still gets done by hand on your side?'],
   follow:['Follow-up','Hi [name], one thought on [topic]. I would start with one person, write down every step they repeat, and automate only that. If you tell me one process, I\'ll map it on one page for you, free. Worth 20 minutes?'],
   visit:['After an office visit','Hi [name], I saw you walked into my office, thank you for visiting. Which room did you like? If one process in your company eats your team\'s hours, bring it to me and we\'ll map it together in 20 minutes, free.']};
-var OUT=[['held','Calls held',1],['msg','First messages',12],['email','Emails',3],['post','Posts',1],['intro','Intros asked',1]];
+var OUT=[['held','Calls held'],['msg','First messages'],['email','Emails'],['post','Posts'],['intro','Intros asked']];
 function stageName(k){return STAGE.filter(function(s){return s[0]===k})[0][1]}
 function open(l){return l.stage!=='won'}
 function dueLeads(){var t=MM.today();return leads.filter(function(l){return l.next_date&&l.next_date<=t}).sort(function(a,b){return a.next_date.localeCompare(b.next_date)||MM.az(a.name,b.name)})}
@@ -167,17 +168,18 @@ function counts(){
   var m=monday(),c={held:0,msg:0,email:0,post:0,intro:0,follow:0,reply:0,proposal:0,won:0},o=get('out:'+m);
   leads.forEach(function(l){(l.history||[]).forEach(function(h){if(h.at<m)return;if(h.from==='call')c.held++;if(h.to==='contacted')c[l.source==='Cold email'?'email':'msg']++;else if(h.to==='talking')c.reply++;else if(h.to in c)c[h.to]++})});
   OUT.forEach(function(q){c[q[0]]+=o[q[0]]||0});return c}
-function target(k){var t=(get('setup').targets||{})[k];return t==null?OUT.filter(function(q){return q[0]===k})[0][2]:t}
+function target(k){return +(get('setup').targets||{})[k]||0}
+function goalDlg(){MM.dialog('Monthly goal',MM.field('What you want to earn each month, in US dollars','<input name="g" inputmode="decimal" value="'+(goal()||'')+'">','Saved only behind your login.'),{onsave:async function(v){var n=Math.round(+v.g.replace(/[$,\s]/g,''));if(!(n>=0&&n<1e8))return 'Write the amount as a number.';if(!await PLAN.save('setup',null,{income:n},true))return 'Could not save. Try again.';ctx.paint()}})}
 function row(l,due){return '<li><div><button class="fnm" data-fl="lead:'+l.id+'"><b>'+esc(l.name)+'</b></button><small>'+esc([l.company,stageName(l.stage)].filter(Boolean).join(', '))+'</small><p>'+esc(l.next_step||STEP[l.stage])+(l.next_date?' <small'+(l.next_date<MM.today()?' class="late"':'')+'>'+esc(MM.fmt(l.next_date))+'</small>':'')+'</p><p class="fmv">'+
   (l.stage==='todo'?'<button data-fl="touch:'+l.id+'">Sent it</button><button data-fl="msg:'+l.id+'">Copy message</button>':l.stage==='contacted'?'<button data-fl="to:'+l.id+':talking">They replied</button><button data-fl="touch:'+l.id+'">Followed up</button><button data-fl="msg:'+l.id+'">Copy message</button>':'<button data-fl="next:'+l.id+'">Done, set next step</button>')+
   (l.link?'<a href="'+esc(l.link)+'" target="_blank" rel="noopener noreferrer">Open profile ↗</a>':'')+'</p></div></li>'}
 function clients(H){
   if(leadsFailed)return '<header><h1>Clients</h1></header><p class="hc">The clients did not load. Reload the page to try again.</p>';
-  var d=dueLeads(),c=counts(),inc=income(),pct=Math.min(100,inc/GOAL*100),known={};leads.forEach(function(l){known[l.name.toLowerCase().trim()]=1});
+  var d=dueLeads(),c=counts(),inc=income(),G=goal(),pct=G?Math.min(100,inc/G*100):0,known={};leads.forEach(function(l){known[l.name.toLowerCase().trim()]=1});
   var seen={},vis=H.visits().filter(function(v){var k=v.name.toLowerCase().trim();if(known[k]||seen[k])return false;return seen[k]=1}).slice(0,6);
   return '<header><h1>Clients</h1><button class="fb lit" data-fl="lead:">+ Add a person</button></header>'+
-    '<section class="fg"><div><b>'+money(inc)+'</b><span>of '+money(GOAL)+' a month from clients you won here</span></div><i><i style="width:'+pct+'%"></i></i>'+(inc?'':'<small>When you mark someone as Won you can add what they pay each month. It is optional and saved only behind your login.</small>')+'</section>'+
-    '<div class="fo">'+OUT.map(function(q){var n=c[q[0]],t=target(q[0]);return '<div class="'+(n>=t?'ok':'')+'"><small>'+q[1]+'</small><b>'+n+'<span> of '+t+'</span></b><button data-fl="out:'+q[0]+'" aria-label="Add one: '+q[1]+'">+1</button></div>'}).join('')+'</div>'+
+    '<section class="fg"><div><b>'+money(inc)+'</b><span>'+(G?'of '+money(G)+' ':'')+'a month from clients you won here</span><button class="fch" data-fl="goal">'+(G?'Change goal':'Set your monthly goal')+'</button></div><i><i style="width:'+pct+'%"></i></i>'+(inc?'':'<small>When you mark someone as Won you can add what they pay each month. It is optional and saved only behind your login.</small>')+'</section>'+
+    '<div class="fo">'+OUT.map(function(q){var n=c[q[0]],t=target(q[0]);return '<div class="'+(t&&n>=t?'ok':'')+'"><small>'+q[1]+'</small><b>'+n+(t?'<span> of '+t+'</span>':'')+'</b><button data-fl="out:'+q[0]+'" aria-label="Add one: '+q[1]+'">+1</button></div>'}).join('')+'</div>'+
     '<p class="fn">This week, from Monday: '+[H.plural(c.follow,'follow-up'),c.reply+(c.reply===1?' reply':' replies'),H.plural(c.proposal,'proposal'),c.won+' won'].join(', ')+'. <button data-fl="targets">Change weekly targets</button></p>'+
     '<div class="hg"><section class="hc"><div class="ht"><h2>Do today</h2><span>'+(d.length||'')+'</span></div>'+(d.length?'<ul class="fl">'+d.slice(0,12).map(function(l){return row(l)}).join('')+'</ul>':'<p class="he">'+(leads.length?'Nobody is waiting on you today.':'Add the first person: someone who visited your office, a referral, or a business owner you want to message.')+'</p>')+'</section>'+
     '<section class="hc"><div class="ht"><h2>Visited your office</h2><span>'+(vis.length?'not in your list yet':'')+'</span></div>'+(vis.length?'<ul class="hl">'+vis.map(function(v){return '<li><div><b>'+esc(v.name)+'</b><small>'+MM.ago(v.visited_at)+'</small></div><button class="fgo" data-fl="visit:'+v.id+'">Add</button></li>'}).join('')+'</ul>':'<p class="he">Everyone who enters their name in your public office shows here.</p>')+'</section></div>'+
@@ -272,13 +274,13 @@ function click(a){
   else if(k==='lead')leadDlg(v||null);else if(k==='touch')touch(v);else if(k==='to')to(v,p[2]);else if(k==='next')nextDlg(v);else if(k==='msg')msg(v);
   else if(k==='visit'){var x=H.visits().filter(function(q){return String(q.id)===v})[0];leadDlg(null,{name:x.name,source:'Office visit',next_step:'Thank them for visiting'})}
   else if(k==='out'){var m='out:'+monday(),o={};o[v]=(get(m)[v]||0)+1;PLAN.save(m,null,o)}
-  else if(k==='targets')targets();else if(k==='tpl')copy(tpl(v),'Copied. Fill in the [parts], then send it yourself.');else if(k==='tpled')tplEdit(v)}
+  else if(k==='targets')targets();else if(k==='goal')goalDlg();else if(k==='tpl')copy(tpl(v),'Copied. Fill in the [parts], then send it yourself.');else if(k==='tpled')tplEdit(v)}
 /* the picture on the wall of the CEO Office */
 function draw(c,w,h,H,T){
   var inc=income(),d=dueLeads(),k=counts();T.base(c,w,h,'Clients',d.length?d.length+' to do today':'');
-  T.txt(c,money(inc),32,186,w*.6,'700 70px '+T.D);T.txt(c,'of '+money(GOAL)+' a month',32,226,w-64,'400 28px '+T.F,T.GREY);
-  T.box(c,32,244,w-64,20,'#E3DFD2',10);if(inc)T.box(c,32,244,Math.max(20,(w-64)*Math.min(1,inc/GOAL)),20,'#B9F12F',10);
-  var bw=(w-64-48)/5;OUT.forEach(function(q,i){var x=32+i*(bw+12),n=k[q[0]],t=target(q[0]);T.box(c,x,288,bw,96,n>=t?'#B9F12F':'#fff');T.txt(c,n+'/'+t,x+14,334,bw-20,'700 36px '+T.D);T.txt(c,q[1].replace(/^First m|^Calls held|^Intros asked/,function(x){return {F:'M',C:'Calls',I:'Intros'}[x[0]]}),x+14,366,bw-20,'400 23px '+T.F,T.GREY)});
+  T.txt(c,money(inc),32,186,w*.6,'700 70px '+T.D);T.txt(c,(goal()?'of '+money(goal())+' ':'')+'a month',32,226,w-64,'400 28px '+T.F,T.GREY);
+  T.box(c,32,244,w-64,20,'#E3DFD2',10);if(inc&&goal())T.box(c,32,244,Math.max(20,(w-64)*Math.min(1,inc/goal())),20,'#B9F12F',10);
+  var bw=(w-64-48)/5;OUT.forEach(function(q,i){var x=32+i*(bw+12),n=k[q[0]],t=target(q[0]);T.box(c,x,288,bw,96,t&&n>=t?'#B9F12F':'#fff');T.txt(c,t?n+'/'+t:n,x+14,334,bw-20,'700 36px '+T.D);T.txt(c,q[1].replace(/^First m|^Calls held|^Intros asked/,function(x){return {F:'M',C:'Calls',I:'Intros'}[x[0]]}),x+14,366,bw-20,'400 23px '+T.F,T.GREY)});
   d.slice(0,Math.floor((h-400)/54)).forEach(function(l,i){var y=398+i*54;T.box(c,32,y,w-64,46,'#fff');T.txt(c,l.name+': '+(l.next_step||STEP[l.stage]),50,y+32,w-100,'600 25px '+T.F)})}
-return {hint:hint,evening:evening,arrive:arrive,person:person,add:function(p){leadDlg(null,p)},three:three,quick:quick,init:init,load:load,click:click,bar:bar,start:start,palette:palette,pickup:pickup,posts:posts,late:lateCard,here:startHere,week:weekCard,clients:clients,clientsCard:clientsCard,draw:draw,route:route,due:dueLeads,now:now};
+return {stopped:function(id){return get('work:'+id).stop||''},hint:hint,evening:evening,arrive:arrive,person:person,add:function(p){leadDlg(null,p)},three:three,quick:quick,init:init,load:load,click:click,bar:bar,start:start,palette:palette,pickup:pickup,posts:posts,late:lateCard,here:startHere,week:weekCard,clients:clients,clientsCard:clientsCard,draw:draw,route:route,due:dueLeads,now:now};
 })();

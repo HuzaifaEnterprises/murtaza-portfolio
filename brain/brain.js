@@ -87,9 +87,9 @@ function openScreen(k){
 /* at most three buttons in a room. The screens on the wall can be clicked too */
 function paintCard(){
   var el=document.getElementById('rc');if(!el)return;el.hidden=!cur;if(!cur){el.innerHTML='';return}
-  var r=room(cur),l=r.ceo?dueTasks():roomTasks(r),n=l.filter(isLate).length;
+  var r=room(cur),l=r.ceo?dueTasks():roomTasks(r),n=l.filter(isLate).length,nx=r.ceo&&FLOW.three(data())[0]||l[0],sp=r.ceo?'':FLOW.stopped(r.id);
   el.style.setProperty('--c',r.color);
-  el.innerHTML='<h2>'+esc(r.name)+'</h2><p>'+(l.length?plural(l.length,r.ceo?'task':'open task')+(r.ceo?' for today':'')+(n?', '+n+' late':'')+'. Next: '+esc(l[0].title):r.ceo?'Nothing due today.':'No open tasks here.')+'</p>'+
+  el.innerHTML='<h2>'+esc(r.name)+'</h2><p>'+(l.length?plural(l.length,r.ceo?'task':'open task')+(r.ceo?' for today':'')+(n?', '+n+' late':'')+'. '+(sp?'You stopped at: '+esc(sp.length>90?sp.slice(0,88)+'…':sp):'Next: '+esc(nx.title)):r.ceo?'Nothing due today.':'No open tasks here.')+'</p>'+
     '<button class="btn full" data-k="'+(r.ceo?'today':'board')+'">'+(r.ceo?'Open Today':'Open this project')+'</button><div class="go">'+(r.ceo?'<button class="btn ghost" data-k="planner">Planner 2027</button>':'<button class="btn ghost" id="sw">Start working</button>')+'<button class="btn ghost" id="of">All rooms</button></div>';
   el.querySelectorAll('[data-k]').forEach(function(b){b.onclick=function(){openScreen(b.dataset.k)}});
   el.querySelector('#of').onclick=toOffice;var c=el.querySelector('#sw');if(c)c.onclick=function(){FLOW.start(r.id)}}
