@@ -104,7 +104,7 @@ function three(H){
   if(own)out.push(own);l.some(function(t){if(out.length>2)return true;if(out.indexOf(t)<0&&(rid(t)===room||own&&rid(t)===rid(own)||!room))out.push(t)});return out}
 function startHere(H){
   var l=three(H),n=now();
-  return '<section class="hc"><div class="ht"><h2>Start here</h2><span>'+(l.length?(chosen(H,MM.today()).length?'You chose these. ':'Picked for you. ')+'<button class="fch" data-fl="choose">Change</button>':'')+'</span></div>'+(l.length?'<ul class="hl h3l">'+l.map(function(t){var r=H.roomOf(t),own=r&&OWN.indexOf(r.id)>-1;return '<li>'+H.tick(t)+H.dot(r)+'<div><b>'+esc(t.title)+'</b><small>'+esc(r?r.name:t.list_name)+(own?', your own growth':'')+'</small></div>'+(r?'<button class="fgo" data-fl="start:'+r.id+'">'+(n&&n.room===r.id?'Working':'Start')+'</button>':'')+'</li>'}).join('')+'</ul>':'<p class="he">Nothing is due. A good moment for your own content or a new client.</p>')+'</section>'}
+  return '<section class="hc"><div class="ht"><h2>Start here</h2><span>'+(l.length?(chosen(H,MM.today()).length?'You chose these. ':'Picked for you. ')+'<button class="fch" data-fl="choose">Change</button>':'')+'</span></div>'+(!chosen(H,MM.today()).length&&(get('day:'+MM.today()).three||[]).length?'<p class="fdn"><b>Your 3 for today are done.</b> Everything from here is extra.</p>':'')+(l.length?'<ul class="hl h3l">'+l.map(function(t){var r=H.roomOf(t),own=r&&OWN.indexOf(r.id)>-1;return '<li>'+H.tick(t)+H.dot(r)+'<div><b>'+esc(t.title)+'</b><small>'+esc(r?r.name:t.list_name)+(own?', your own growth':'')+'</small></div>'+(r?'<button class="fgo" data-fl="start:'+r.id+'">'+(n&&n.room===r.id?'Working':'Start')+'</button>':'')+'</li>'}).join('')+'</ul>':'<p class="he">Nothing is due. A good moment for your own content or a new client.</p>')+'</section>'}
 /* ---------- closing the day: tomorrow is decided tonight, so the morning starts without a choice ---------- */
 function shift(){var late=new Date().getHours()<4,d=late?day(-1):MM.today();return {day:d,next:late?MM.today():day(1)}} /* work after midnight still belongs to the evening before */
 function evening(H){
@@ -249,12 +249,40 @@ function tplEdit(k){MM.dialog(TPL[k][0],MM.field('Message','<textarea name="t" r
 function clientsCard(H){var d=dueLeads();return '<section class="hc"><div class="ht"><h2>Clients today</h2><span>'+(d.length?H.plural(d.length,'person','people')+' waiting':'')+'</span></div>'+(d.length?'<ul class="fl">'+d.slice(0,3).map(function(l){return row(l)}).join('')+'</ul>':'<p class="he">'+(leads.length?'Nobody is waiting on you.':'Your client list is empty. Start with the people who visited your office.')+'</p>')+'<button class="hb" data-go="clients">Open clients</button></section>'}
 
 /* ---------- one box for everything (Ctrl K or /) ---------- */
+/* ---------- repeating tasks: "content: draft 3 posts every monday". Kept in the row "repeat"; the office adds the task when its day comes ---------- */
+var DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+function every(s){
+  var m=s.match(/\s*\b(?:every|each)\s+(day|weekday|week|month|sun|mon|tue|tues|wed|thu|thur|thurs|fri|sat)(?:day|nesday|rsday|sday|urday)?s?\b(?:\s+on\s+the\s+(\d{1,2})(?:st|nd|rd|th)?\b)?/i);if(!m)return null;
+  var k=m[1].toLowerCase(),i=DAYS.map(function(d){return d.slice(0,3).toLowerCase()}).indexOf(k.slice(0,3)),o=k==='day'?{by:'day'}:k==='weekday'?{by:'weekday'}:k==='month'?{by:'month',on:Math.max(1,Math.min(28,+m[2]||1))}:{by:'week',on:k==='week'?1:i};
+  return {rule:o,rest:(s.slice(0,m.index)+' '+s.slice(m.index+m[0].length)).replace(/\s+/g,' ').trim()}}
+function ruleText(o){return o.by==='day'?'every day':o.by==='weekday'?'Monday to Friday':o.by==='month'?'every month on day '+o.on:'every '+DAYS[o.on]}
+function hits(o,k){var d=new Date(k+'T12:00:00'),w=d.getDay();return o.by==='day'||o.by==='weekday'&&w>0&&w<6||o.by==='week'&&w===o.on||o.by==='month'&&d.getDate()===o.on}
+function repeats(){var r=get('repeat');return Object.keys(r).filter(function(k){return k[0]!=='_'&&r[k]}).map(function(k){return Object.assign({id:k},r[k])})}
+/* the newest day that is due and was not added yet. Missed weeks do not pile up: they come once, for today */
+function dueRepeat(o){for(var i=0;i<32;i++){var k=day(-i);if(k<=o.last)return null;if(hits(o,k))return k}return null}
+var adding=false;
+async function runRepeats(){
+  if(adding)return;adding=true;var n=0,l=repeats();
+  try{for(var i=0;i<l.length;i++){var o=l[i],k=dueRepeat(o),H=ctx.data(),r=H.room(o.room);if(!k||!r)continue;
+    var p={},q=Object.assign({},o);delete q.id;q.last=MM.today();p[o.id]=q;if(!await PLAN.save('repeat',null,p,true))break;
+    if(H.tasks.some(function(t){return t.title===o.title}))continue; /* the last one is still open */
+    if(await ctx.put(r,o.title,MM.today()))n++;else{var b={};b[o.id]=Object.assign({},q,{last:o.last});await PLAN.save('repeat',null,b,true);break}}}
+  finally{adding=false}
+  if(n)await ctx.refresh();return n}
+async function addRepeat(o){
+  var p={},id='r'+Date.now().toString(36);p[id]=Object.assign({title:o.title,room:o.room.id,last:day(-1)},o.rule);
+  if(!await PLAN.save('repeat',null,p,true))return false;var q=document.getElementById('hq');if(q)q.value='';await runRepeats();ctx.paint();MM.toast('Repeats '+ruleText(o.rule)+' in '+esc(o.room.ceo?'your own tasks':o.room.name));return true}
+function repeatWin(){
+  var H=ctx.data(),l=repeats(),d=MM.dialog('Repeating tasks',(l.length?'<ul class="frp">'+l.map(function(o){var r=H.room(o.room);return '<li><i style="background:'+(r?r.color:'#B1BABC')+'"></i><span><b>'+esc(o.title)+'</b><small>'+esc((r?r.name:'')+', '+ruleText(o))+'</small></span><button type="button" data-rp="'+esc(o.id)+'">Stop</button></li>'}).join('')+'</ul>':'<p>None yet.</p>')+'<p class="hint">Type it in any box, for example: "content: draft 3 posts every monday" or "send the invoice every month on the 25th".</p>',{save:false});
+  d.querySelectorAll('[data-rp]').forEach(function(b){b.onclick=async function(){var p={};p[b.dataset.rp]=null;b.disabled=true;if(await PLAN.save('repeat',null,p,true)){b.closest('li').remove();MM.toast('It will not come back. Open ones stay.')}else b.disabled=false}})}
+
 /* "heidi: fix the blog page tomorrow" finds the project and the day */
 function route(H,s){
   var low=' '+s.toLowerCase()+' ',best=null,m=s.match(/^\s*([^:]{2,30}):\s+(.+)$/);
   function words(r){return [r.name].concat(r.lists).filter(function(w){return !/^(work|fun|break|study|personal|murtaza|content|learning|reels|gaming|mindmap)$/i.test(w)}).concat(r.name.split(/\s+/).filter(function(w){return w.length>4&&!/^(times|office|plan|room|creation|murtaza|automation|personal|learning|content|enterprises)$/i.test(w)}))}
-  if(m)H.rooms.some(function(r){if([r.name].concat(r.lists,words(r)).some(function(w){return w.toLowerCase()===m[1].trim().toLowerCase()})){best=r;s=m[2];return true}});
+  if(m)H.rooms.some(function(r){if([r.name,r.name.split(' ')[0]].concat(r.lists,words(r)).some(function(w){return w.toLowerCase()===m[1].trim().toLowerCase()})){best=r;s=m[2];return true}});
   if(!best){var len=0;H.rooms.forEach(function(r){words(r).forEach(function(w){if(w.length>len&&low.search(new RegExp('[^a-z0-9]'+w.toLowerCase().replace(/[^a-z0-9 ]/g,'.')+'[^a-z0-9]'))>-1){best=r;len=w.length}})})}
+  var e=every(s);if(e&&e.rest)return {room:best||H.ceo,sure:!!best,title:e.rest,day:null,time:null,rule:e.rule};
   var o=PLAN.parse(s);return {room:best||H.ceo,sure:!!best,title:o.title,day:o.day,time:o.time}}
 var PAGES=[['today','Today'],['clients','Clients'],['planner','Planner 2027'],['planner-week','My week'],['planner-map','Goal map'],['projects','Projects']];
 function palette(pre){
@@ -268,8 +296,9 @@ function palette(pre){
     PAGES.forEach(function(p){if(!k||p[1].toLowerCase().indexOf(k)>-1)list.push({t:p[1],s:'Page',f:function(){ctx.show(p[0])}})});
     if(k.length>1){H.tasks.filter(function(t){return t.title.toLowerCase().indexOf(k)>-1}).slice(0,4).forEach(function(t){var r=H.roomOf(t);if(r)list.push({c:r.color,t:t.title,s:'Task in '+r.name,f:function(){ctx.show(ctx.home(r.id))}})});
       leads.filter(function(l){return l.name.toLowerCase().indexOf(k)>-1}).slice(0,4).forEach(function(l){list.push({t:l.name,s:stageName(l.stage),f:function(){leadDlg(l.id)}})});
-      var o=route(H,s),add={c:o.room.color,t:'Add: '+o.title,s:(o.time?'Planner':o.room.ceo?'My own tasks':o.room.name)+', '+(o.day?MM.fmt(o.day):o.time?'Today':'no date')+(o.time?' '+o.time:''),f:function(){quick(o)}};if(/\s/.test(s)||!list.length)list.unshift(add);else list.push(add)}
+      var o=route(H,s),add={c:o.room.color,t:'Add: '+o.title,s:o.rule?(o.room.ceo?'My own tasks':o.room.name)+', '+ruleText(o.rule):(o.time?'Planner':o.room.ceo?'My own tasks':o.room.name)+', '+(o.day?MM.fmt(o.day):o.time?'Today':'no date')+(o.time?' '+o.time:''),f:function(){quick(o)}};if(/\s/.test(s)||!list.length)list.unshift(add);else list.push(add)}
     var who=person(s);if(who)list=[{c:'#B9F12F',t:'Add '+(who.name||'this person')+' to Clients',s:'LinkedIn',f:function(){leadDlg(null,who)}}];
+    if(k&&'repeating tasks'.indexOf(k)>-1)list.push({t:'Repeating tasks',s:'See or stop them',f:repeatWin});
     if(!k||'close my day'.indexOf(k)>-1)list.push({t:'Close my day',s:'Pick tomorrow\'s 3',f:closeDay});
     at=0;draw()}
   function draw(){u.innerHTML=list.map(function(x,i){return '<li role="option" data-i="'+i+'" aria-selected="'+(i===at)+'"><i style="background:'+(x.c||'#B1BABC')+'"></i><b>'+esc(x.t)+'</b><span>'+esc(x.s)+'</span></li>'}).join('');var o=u.children[at];if(o)o.scrollIntoView({block:'nearest'})}
@@ -283,8 +312,9 @@ function count(v){var m='out:'+monday(),o={};o[v]=(get(m)[v]||0)+1;return PLAN.s
 function hint(H,id,s){
   var who=person(s);if(who)return 'Adds <b>'+esc(who.name||'this person')+'</b> to your clients';
   if(!s.trim())return id?'Write the day in the text if it is not for today.':'Name the project and the day in the text. '+(matchMedia('(hover:hover)').matches?'Press Ctrl K anywhere for the same box.':'"Go or add" on top does the same everywhere.');
-  var o=route(H,s),r=id?H.room(id):o.room;return 'Goes to <b>'+esc(r.ceo?'your own tasks':r.name)+'</b>, '+esc(MM.fmt(o.day||MM.today()).toLowerCase().replace(/^\w{3},? /,function(x){return x[0].toUpperCase()+x.slice(1)}))+(o.time?', in your planner at '+o.time:'')}
+  var o=route(H,s),r=id?H.room(id):o.room;return 'Goes to <b>'+esc(r.ceo?'your own tasks':r.name)+'</b>, '+(o.rule?ruleText(o.rule):esc(MM.fmt(o.day||MM.today()).toLowerCase().replace(/^\w{3},? /,function(x){return x[0].toUpperCase()+x.slice(1)})))+(o.time?', in your planner at '+o.time:'')}
 async function quick(o){
+  if(o.rule){if(await addRepeat(o))return true;MM.toast('Could not save it. Try again.');return false}
   var ok=o.time?await PLAN.plan({title:o.title,day:o.day||MM.today(),time:o.time}):await ctx.put(o.room,o.title,o.day);
   if(!ok){MM.toast('Could not save it. Try again.');return false}
   var q=document.getElementById('hq');if(q)q.value='';if(o.time)ctx.paint();else await ctx.refresh();
@@ -305,5 +335,5 @@ function draw(c,w,h,H,T){
   T.box(c,32,244,w-64,20,'#E3DFD2',10);if(inc&&goal())T.box(c,32,244,Math.max(20,(w-64)*Math.min(1,inc/goal())),20,'#B9F12F',10);
   var bw=(w-64-48)/5;OUT.forEach(function(q,i){var x=32+i*(bw+12),n=k[q[0]],t=target(q[0]);T.box(c,x,288,bw,96,t&&n>=t?'#B9F12F':'#fff');T.txt(c,t?n+'/'+t:n,x+14,334,bw-20,'700 36px '+T.D);T.txt(c,q[1].replace(/^First m|^Calls held|^Intros asked/,function(x){return {F:'M',C:'Calls',I:'Intros'}[x[0]]}),x+14,366,bw-20,'400 23px '+T.F,T.GREY)});
   d.slice(0,Math.floor((h-400)/54)).forEach(function(l,i){var y=398+i*54;T.box(c,32,y,w-64,46,'#fff');T.txt(c,l.name+': '+(l.next_step||STEP[l.stage]),50,y+32,w-100,'600 25px '+T.F)})}
-return {guide:guide,guideWin:guideWin,count:count,stopped:function(id){return get('work:'+id).stop||''},hint:hint,evening:evening,arrive:arrive,person:person,add:function(p){leadDlg(null,p)},three:three,quick:quick,init:init,load:load,click:click,bar:bar,start:start,palette:palette,pickup:pickup,posts:posts,late:lateCard,here:startHere,week:weekCard,clients:clients,clientsCard:clientsCard,draw:draw,route:route,due:dueLeads,now:now};
+return {repeatWin:repeatWin,runRepeats:runRepeats,guide:guide,guideWin:guideWin,count:count,stopped:function(id){return get('work:'+id).stop||''},hint:hint,evening:evening,arrive:arrive,person:person,add:function(p){leadDlg(null,p)},three:three,quick:quick,init:init,load:load,click:click,bar:bar,start:start,palette:palette,pickup:pickup,posts:posts,late:lateCard,here:startHere,week:weekCard,clients:clients,clientsCard:clientsCard,draw:draw,route:route,due:dueLeads,now:now};
 })();
