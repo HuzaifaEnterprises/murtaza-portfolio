@@ -182,5 +182,5 @@ function draw(c,w,h,H){
   var at=p.map(function(_,i){return [cx+(i%2?1:-1)*rx,cy+(i<2?-1:1)*ry*.72]});at.forEach(function(q){c.beginPath();c.moveTo(cx,cy);c.lineTo(q[0],q[1]);c.stroke()});
   c.fillStyle='#0B3048';c.beginPath();c.roundRect(cx-r*1.15,cy-r*.75,r*2.3,r*1.5,16);c.fill();c.textAlign='center';t(YEAR,cx,cy+4,r*2,'700 50px '+G,'#F2F0E9');t(l.length?H.plural(l.length,'goal'):'No goals yet',cx,cy+38,r*2,'600 25px '+F,'#B9F12F');
   p.forEach(function(q,i){c.fillStyle='#fff';c.beginPath();c.roundRect(at[i][0]-w*.15,at[i][1]-34,w*.3,68,12);c.fill();t(q.title,at[i][0],at[i][1]+9,w*.27,'600 27px '+F,'#0B3048')});c.textAlign='left'}
-return {init:function(c){ctx=c},load:load,page:page,draw:draw,click:click,submit:submit,change:change,down:down,spot:spot,parse:parse,reset:function(){day=null;week=0;open=null},views:['planner','planner-week','planner-year','planner-map']};
+return {get:function(k){return rows[k]||{}},save:save,plan:newPlan,init:function(c){ctx=c},load:load,page:page,draw:draw,click:click,submit:submit,change:change,down:down,spot:spot,parse:parse,reset:function(){day=null;week=0;open=null},views:['planner','planner-week','planner-year','planner-map']};
 })();

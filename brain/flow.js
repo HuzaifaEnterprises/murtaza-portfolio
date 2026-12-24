@@ -1,0 +1,234 @@
+/* The daily flow of /brain: pick a project up where you left it, one box to go anywhere or add anything, clearing late tasks, and the clients page.
+   Private data only comes from Supabase: office_leads (people), planner_items (keys work:<room>, work:now, log:<date>, out:<monday>, setup). Nothing is sent to anyone from here. */
+window.FLOW=(function(){
+var esc=MM.esc,ctx=null,leads=[],leadsFailed=false,timer=0,CAP=3*3600;
+var GOAL=10000;
+function init(c){ctx=c;document.addEventListener('keydown',function(e){
+  if((e.ctrlKey||e.metaKey)&&!e.altKey&&!e.shiftKey&&e.key.toLowerCase()==='k'||e.key==='/'&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)&&!document.querySelector('dialog[open]')){e.preventDefault();palette()}})}
+async function load(sb){var r=await sb.from('office_leads').select('*').order('next_date').limit(2000);leadsFailed=!!r.error;if(!r.error)leads=r.data||[]}
+function get(k){return PLAN.get(k)}
+function day(n,from){var d=from?new Date(from+'T12:00:00'):new Date();d.setDate(d.getDate()+n);return MM.iso(d)}
+function monday(){var d=new Date();return day(-((d.getDay()+6)%7))}
+function first(s,n){s=String(s||'').replace(/[*_`]/g,'').trim();return s.length>n?s.slice(0,n).replace(/\s+\S*$/,'')+'…':s}
+async function copy(t,msg){try{await navigator.clipboard.writeText(t);MM.toast(msg);return true}catch(e){
+  MM.dialog('Copy this text','<textarea rows="10" readonly style="width:100%">'+esc(t)+'</textarea>',{save:false});return false}}
+
+/* ---------- working on one project ---------- */
+function now(){var n=get('work:now');return n.room&&n.start?n:null}
+function secs(n){return Math.max(0,Math.min(CAP,(Date.now()-new Date(n.start))/1e3))}
+function hours(days){var o={},t=0,k;for(var i=0;i<days;i++){k=get('log:'+day(-i));Object.keys(k).forEach(function(r){if(r[0]!=='_'){o[r]=(o[r]||0)+k[r];t+=k[r]}})}
+  var n=now();if(n){o[n.room]=(o[n.room]||0)+secs(n);t+=secs(n)}return {rooms:o,total:t}}
+function clock(s){var h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h?h+' h '+m+' min':m+' min'}
+function start(id){
+  var n=now();if(n&&n.room===id)return ctx.show('p-'+id);
+  if(n)return stop(id);begin(id)}
+async function begin(id){if(!await PLAN.save('work:now',null,{room:id,start:new Date().toISOString()},true))return;bar();ctx.show(ctx.home(id));ctx.paint();MM.toast('Working on '+esc(ctx.data().room(id).name)+'. One project at a time.')}
+/* leaving a project asks for one line, so coming back needs no thinking */
+function stop(next){
+  var n=now();if(!n)return;var H=ctx.data(),r=H.room(n.room),s=secs(n);
+  MM.dialog(next?'Switching to '+esc(H.room(next).name):'Stop working',MM.field('Where did you stop in '+esc(r.name)+'?','<input name="t" maxlength="300" autocomplete="off" placeholder="For example: page is done, still needs the prices">','You worked '+clock(s)+(s>=CAP?'. A forgotten timer counts 3 hours at most':'')+'. Leave it empty to keep the last note.'),{save:next?'Save and switch':'Save and stop',onsave:async function(v){
+    if(v.t&&!await PLAN.save('work:'+n.room,null,{stop:v.t,at:new Date().toISOString()},true))return 'Could not save. Try again.';
+    var k='log:'+MM.iso(new Date(n.start)),p={};p[n.room]=Math.round((get(k)[n.room]||0)+s);
+    if(!await PLAN.save(k,null,p,true)||!await PLAN.save('work:now',null,{room:null,start:null},true))return 'Could not save. Try again.';
+    if(next)begin(next);else{bar();ctx.paint();MM.toast('Saved. '+clock(s)+' on '+esc(r.name))}}})}
+function bar(){
+  var e=document.getElementById('ses'),n=now();if(!e)return;clearInterval(timer);e.hidden=!n;if(!n)return;
+  var r=ctx.data().room(n.room);if(!r){e.hidden=true;return}
+  e.innerHTML='<button data-sg style="--c:'+r.color+'"><i></i><span>'+esc(r.name)+'</span> <b></b></button><button data-st>Stop</button>';
+  function t(){var b=e.querySelector('b');if(b)b.textContent=clock(secs(n))}t();timer=setInterval(t,20000);
+  e.querySelector('[data-sg]').onclick=function(){ctx.show(ctx.home(n.room))};e.querySelector('[data-st]').onclick=function(){stop()}}
+
+/* the first points under "Priorities" in the playbook */
+function priorities(H,id){
+  var p=H.playbook(id),m=p&&p.body.match(/^##+\s+[^\n]*priorit[^\n]*\n([\s\S]*?)(?=\n##? |$(?![\s\S]))/im);if(!m)return [];
+  return (m[1].match(/^(?:\d+\.|[-*])\s+.+$/gm)||[]).slice(0,3).map(function(l){l=l.replace(/^(?:\d+\.|[-*])\s+(\[.\]\s*)?/,'').replace(/\[([^\]]*)\]\([^)]*\)/g,'$1');var b=l.match(/^\*\*(.+?)\*\*/);return first(b?b[1].replace(/[.:]$/,''):l,120)})}
+function prompt(H,id){
+  var r=H.room(id),w=get('work:'+id),l=H.tasksOf(r).slice(0,8);
+  return 'Continue my '+r.name+' work.\n\nRead the current playbook of room "'+id+'" in my Supabase project qypzizczwdtrzwgirjns (table brain_playbooks, is_current = true). It is background, not a limit: if there is a better or shorter way, say so.\n'+
+    (w.stop?'\nWhere I stopped: '+w.stop+'\n':'')+(l.length?'\nMy open tasks here:\n'+l.map(function(t){return '- '+t.title+(t.due_date?' (due '+t.due_date+')':'')}).join('\n')+'\n':'')+
+    '\nTell me in 5 short lines: where it stands, the one next step, what you need from me, what waits on others. Then start on the next step.\n\nWhen the work is done, save the updated playbook with brain_save_playbook(\''+id+'\', title, body, \'claude-project\'). Keep every part that this work did not change.'}
+function pickup(H,r){
+  var w=get('work:'+r.id),l=H.tasksOf(r),n=now(),on=n&&n.room===r.id,p=priorities(H,r.id),h=hours(7).rooms[r.id]||0;
+  return '<section class="fp"><div class="fpt"><h2>Pick up here</h2>'+
+    '<dl><div><dt>You stopped at</dt><dd>'+(w.stop?esc(w.stop)+' <small>'+MM.ago(w.at)+'</small>':'<span class="he">No note yet. You get asked for one line when you stop.</span>')+'</dd></div>'+
+    '<div><dt>Next task</dt><dd>'+(l.length?esc(l[0].title)+(l[0].due_date?' <small'+(H.isLate(l[0])?' class="late"':'')+'>'+esc(MM.fmt(l[0].due_date))+'</small>':''):'<span class="he">Nothing open.</span>')+'</dd></div>'+
+    (p.length?'<div><dt>Playbook says</dt><dd><ol>'+p.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ol></dd></div>':'')+
+    (h>59?'<div><dt>Last 7 days</dt><dd>'+clock(h)+' of work</dd></div>':'')+'</dl></div>'+
+    '<div class="fpb"><button class="fb lit" data-fl="'+(on?'stop':'start:'+r.id)+'">'+(on?'Stop and leave a note':'Start working')+'</button><button class="fb" data-fl="claude:'+r.id+'">Continue with Claude</button><button class="fl2" data-fl="link:'+r.id+'">'+(w.claude?'Change the Claude project link':'Set the Claude project link')+'</button></div></section>'}
+function claude(id){
+  var w=get('work:'+id);if(!w.claude)return linkDlg(id,true);openClaude(id,w.claude)}
+function openClaude(id,url){var t=prompt(ctx.data(),id);window.open(url,'_blank','noopener');copy(t,'Prompt copied. Paste it in Claude with Ctrl V.')}
+function linkDlg(id,go){
+  var w=get('work:'+id),r=ctx.data().room(id);
+  MM.dialog('Claude project of '+esc(r.name),MM.field('Address of the project','<input name="u" type="url" inputmode="url" value="'+esc(w.claude||'')+'" placeholder="https://claude.ai/project/...">','Open the project in Claude once and copy its address. After that, one click opens it and copies a ready prompt. Leave it empty to use a new chat.'),{save:go?'Save and open':'Save',onsave:async function(v){
+    var u=v.u||(go?'https://claude.ai/new':'');if(u&&!/^https:\/\/claude\.ai\//.test(u))return 'The address starts with https://claude.ai/';
+    if(v.u!==(w.claude||'')&&!await PLAN.save('work:'+id,null,{claude:v.u||null},true))return 'Could not save. Try again.';
+    ctx.paint();if(go)openClaude(id,u)}})}
+/* finished work is the best source for posts */
+function posts(H){
+  var l=H.done(7);if(!l.length)return '';
+  return '<section class="hc"><div class="ht"><h2>Turn this week into posts</h2><span>'+H.plural(l.length,'finished task')+'</span></div><p class="he">You finished these in the last 7 days. The button copies a prompt that asks Claude for the 2 best stories, in your voice.</p><ul class="fsm">'+l.slice(0,5).map(function(t){return '<li>'+esc(t.title)+'</li>'}).join('')+'</ul><button class="hb" data-fl="posts">Copy the post prompt</button></section>'}
+function postPrompt(H){return 'These are the tasks I finished in the last 7 days:\n'+H.done(7).slice(0,40).map(function(t){var r=H.roomOf(t);return '- '+t.title+(r?' ('+r.name+')':'')}).join('\n')+
+  '\n\nRead the current playbooks of rooms "content" and "linkedin" in my Supabase project qypzizczwdtrzwgirjns (table brain_playbooks, is_current = true) for my voice and format.\n\nPick the 2 tasks that a business owner who wants to use AI would find most useful. For each, write one LinkedIn post and one 20 to 30 second reel script: the problem, what I built, what changed. Do not name a client or show their numbers unless I say yes. Do not invent results; ask me when you need one.'}
+
+/* ---------- late tasks: one tap each ---------- */
+async function move(id,due){
+  var t=ctx.data().tasks.filter(function(x){return x.id===id})[0];if(!t)return;
+  var was={due_date:t.due_date,bucket:t.bucket||'sprint'};
+  var x=await ctx.sb().from('todo_tasks').update(when(due)).eq('id',id);if(x.error)return MM.toast('Could not move it. Try again.');
+  await ctx.refresh();MM.toast(esc(first(t.title,40))+': '+(due?esc(MM.fmt(due)):'no date')+' <button class="undo" id="un">Undo</button>',6000);
+  var u=document.getElementById('un');if(u)u.onclick=async function(){u.disabled=true;var y=await ctx.sb().from('todo_tasks').update(was).eq('id',id);if(y.error)return MM.toast('Could not undo.');await ctx.refresh();MM.toast('Moved back')}}
+function when(due){return {due_date:due,bucket:!due?'later':due>MM.addDays(1)?'week':'sprint'}}
+/* two a day from today, so the list becomes a plan and not a pile */
+function spread(){
+  var H=ctx.data(),l=H.late();MM.dialog('Plan the late tasks','<p>This gives your '+H.plural(l.length,'late task')+' new dates, two a day from today, oldest first. You can still move each one.</p><ul class="fsm">'+l.map(function(t,i){return '<li>'+esc(first(t.title,60))+': <b>'+esc(MM.fmt(day(Math.floor(i/2))))+'</b></li>'}).join('')+'</ul>',{save:'Give them these dates',onsave:async function(){
+    var r=await Promise.all(l.map(function(t,i){return ctx.sb().from('todo_tasks').update(when(day(Math.floor(i/2)))).eq('id',t.id)}));await ctx.refresh();if(r.some(function(x){return x.error}))return 'Some tasks were not saved. Try again.';MM.toast('Every late task has a new date')}})}
+function lateCard(H){
+  var l=H.late();if(!l.length)return '';
+  return '<section class="hc"><div class="ht"><h2>Late</h2><span>'+H.plural(l.length,'task')+'</span></div><ul class="hl">'+l.slice(0,6).map(function(t){var r=H.roomOf(t);return '<li>'+H.tick(t)+H.dot(r)+'<div><b>'+esc(t.title)+'</b><small>'+esc((r?r.name:t.list_name)+', '+MM.fmt(t.due_date))+'</small><p class="fmv"><button data-fl="due:'+t.id+':0">Today</button><button data-fl="due:'+t.id+':7">Next week</button><button data-fl="due:'+t.id+':">No date</button></p></div></li>'}).join('')+'</ul>'+
+    (l.length>1?'<button class="hb" data-fl="spread">Plan all '+l.length+' for me</button>':'')+'</section>'}
+
+/* ---------- start here: three tasks, at most two rooms, one of them your own work ---------- */
+var OWN=['ceo','content','linkedin'];
+function three(H){
+  var td=MM.today(),l=H.tasks.filter(function(t){return t.status==='doing'||t.due_date&&t.due_date<=td}).sort(function(a,b){return (b.status==='doing')-(a.status==='doing')||a.priority-b.priority||String(a.due_date).localeCompare(String(b.due_date))});
+  function rid(t){var r=H.roomOf(t);return r?r.id:'?'}
+  var own=l.filter(function(t){return OWN.indexOf(rid(t))>-1})[0],rest=l.filter(function(t){return OWN.indexOf(rid(t))<0}),room=rest[0]&&rid(rest[0]),out=rest.filter(function(t){return rid(t)===room}).slice(0,own?2:3);
+  if(own)out.push(own);l.some(function(t){if(out.length>2)return true;if(out.indexOf(t)<0&&(rid(t)===room||own&&rid(t)===rid(own)||!room))out.push(t)});return out}
+function startHere(H){
+  var l=three(H),n=now();
+  return '<section class="hc"><div class="ht"><h2>Start here</h2><span>'+(l.length?'Your 3 for today, one is your own':'')+'</span></div>'+(l.length?'<ul class="hl h3l">'+l.map(function(t){var r=H.roomOf(t),own=r&&OWN.indexOf(r.id)>-1;return '<li>'+H.tick(t)+H.dot(r)+'<div><b>'+esc(t.title)+'</b><small>'+esc(r?r.name:t.list_name)+(own?', your own growth':'')+'</small></div>'+(r?'<button class="fgo" data-fl="start:'+r.id+'">'+(n&&n.room===r.id?'Working':'Start')+'</button>':'')+'</li>'}).join('')+'</ul>':'<p class="he">Nothing is due. A good moment for your own content or a new client.</p>')+'</section>'}
+function weekCard(H){
+  var h=hours(7),ids=Object.keys(h.rooms).filter(function(k){return h.rooms[k]>59&&H.room(k)}).sort(function(a,b){return h.rooms[b]-h.rooms[a]});if(!ids.length)return '';
+  return '<section class="hc"><div class="ht"><h2>Where your week went</h2><span>'+clock(h.total)+'</span></div><ul class="fw">'+ids.slice(0,6).map(function(k){var r=H.room(k);return '<li><span>'+esc(r.name)+'</span><i><i style="width:'+Math.max(2,h.rooms[k]/h.rooms[ids[0]]*100)+'%;background:'+r.color+'"></i></i><b>'+clock(h.rooms[k])+'</b></li>'}).join('')+'</ul></section>'}
+
+/* ---------- clients ---------- */
+var STAGE=[['todo','To contact'],['contacted','Contacted'],['talking','Talking'],['call','Call booked'],['proposal','Proposal sent'],['won','Won'],['later','Not now']];
+var SOURCE=['LinkedIn','Cold email','Referral','Office visit','Other'],OFFER=['Process review','First automation','Monthly care'];
+var STEP={todo:'Send the first message',contacted:'Follow up',talking:'Offer a 20 minute call',call:'Have the call',proposal:'Ask what they think of the proposal',won:'Ask for a referral',later:'Check again'};
+var TPL={first:['First message','Hi [name], I saw your post about [topic]. The part about [detail] stayed with me. Which part of that work still gets done by hand on your side?'],
+  follow:['Follow-up','Hi [name], one thought on [topic]. I would start with one person, write down every step they repeat, and automate only that. If you tell me one process, I\'ll map it on one page for you, free. Worth 20 minutes?'],
+  visit:['After an office visit','Hi [name], I saw you walked into my office, thank you for visiting. Which room did you like? If one process in your company eats your team\'s hours, bring it to me and we\'ll map it together in 20 minutes, free.']};
+var OUT=[['held','Calls held',1],['msg','First messages',25],['email','Emails',5],['post','Posts',2],['intro','Intros asked',1]];
+function stageName(k){return STAGE.filter(function(s){return s[0]===k})[0][1]}
+function open(l){return l.stage!=='won'}
+function dueLeads(){var t=MM.today();return leads.filter(function(l){return l.next_date&&l.next_date<=t}).sort(function(a,b){return a.next_date.localeCompare(b.next_date)||MM.az(a.name,b.name)})}
+function won(){return leads.filter(function(l){return l.stage==='won'})}
+function income(){return won().reduce(function(a,l){return a+(l.monthly?+l.value||0:0)},0)}
+function money(n){return '$'+Math.round(n).toLocaleString('en-US')}
+function counts(){
+  var m=monday(),c={held:0,msg:0,email:0,post:0,intro:0,follow:0,reply:0,proposal:0,won:0},o=get('out:'+m);
+  leads.forEach(function(l){(l.history||[]).forEach(function(h){if(h.at<m)return;if(h.from==='call')c.held++;if(h.to==='contacted')c[l.source==='Cold email'?'email':'msg']++;else if(h.to==='talking')c.reply++;else if(h.to in c)c[h.to]++})});
+  OUT.forEach(function(q){c[q[0]]+=o[q[0]]||0});return c}
+function target(k){var t=(get('setup').targets||{})[k];return t==null?OUT.filter(function(q){return q[0]===k})[0][2]:t}
+function row(l,due){return '<li><div><button class="fnm" data-fl="lead:'+l.id+'"><b>'+esc(l.name)+'</b></button><small>'+esc([l.company,stageName(l.stage)].filter(Boolean).join(', '))+'</small><p>'+esc(l.next_step||STEP[l.stage])+(l.next_date?' <small'+(l.next_date<MM.today()?' class="late"':'')+'>'+esc(MM.fmt(l.next_date))+'</small>':'')+'</p><p class="fmv">'+
+  (l.stage==='todo'?'<button data-fl="touch:'+l.id+'">Sent it</button><button data-fl="msg:'+l.id+'">Copy message</button>':l.stage==='contacted'?'<button data-fl="to:'+l.id+':talking">They replied</button><button data-fl="touch:'+l.id+'">Followed up</button><button data-fl="msg:'+l.id+'">Copy message</button>':'<button data-fl="next:'+l.id+'">Done, set next step</button>')+
+  (l.link?'<a href="'+esc(l.link)+'" target="_blank" rel="noopener noreferrer">Open profile ↗</a>':'')+'</p></div></li>'}
+function clients(H){
+  if(leadsFailed)return '<header><h1>Clients</h1></header><p class="hc">The clients did not load. Reload the page to try again.</p>';
+  var d=dueLeads(),c=counts(),inc=income(),pct=Math.min(100,inc/GOAL*100),known={};leads.forEach(function(l){known[l.name.toLowerCase().trim()]=1});
+  var seen={},vis=H.visits().filter(function(v){var k=v.name.toLowerCase().trim();if(known[k]||seen[k])return false;return seen[k]=1}).slice(0,6);
+  return '<header><h1>Clients</h1><button class="fb lit" data-fl="lead:">+ Add a person</button></header>'+
+    '<section class="fg"><div><b>'+money(inc)+'</b><span>of '+money(GOAL)+' a month from clients you won here</span></div><i><i style="width:'+pct+'%"></i></i>'+(inc?'':'<small>When you mark someone as Won you can add what they pay each month. It is optional and saved only behind your login.</small>')+'</section>'+
+    '<div class="fo">'+OUT.map(function(q){var n=c[q[0]],t=target(q[0]);return '<div class="'+(n>=t?'ok':'')+'"><small>'+q[1]+'</small><b>'+n+'<span> of '+t+'</span></b><button data-fl="out:'+q[0]+'" aria-label="Add one: '+q[1]+'">+1</button></div>'}).join('')+'</div>'+
+    '<p class="fn">This week, from Monday: '+[H.plural(c.follow,'follow-up'),c.reply+(c.reply===1?' reply':' replies'),H.plural(c.proposal,'proposal'),c.won+' won'].join(', ')+'. <button data-fl="targets">Change weekly targets</button></p>'+
+    '<div class="hg"><section class="hc"><div class="ht"><h2>Do today</h2><span>'+(d.length||'')+'</span></div>'+(d.length?'<ul class="fl">'+d.slice(0,12).map(function(l){return row(l)}).join('')+'</ul>':'<p class="he">'+(leads.length?'Nobody is waiting on you today.':'Add the first person: someone who visited your office, a referral, or a business owner you want to message.')+'</p>')+'</section>'+
+    '<section class="hc"><div class="ht"><h2>Visited your office</h2><span>'+(vis.length?'not in your list yet':'')+'</span></div>'+(vis.length?'<ul class="hl">'+vis.map(function(v){return '<li><div><b>'+esc(v.name)+'</b><small>'+MM.ago(v.visited_at)+'</small></div><button class="fgo" data-fl="visit:'+v.id+'">Add</button></li>'}).join('')+'</ul>':'<p class="he">Everyone who enters their name in your public office shows here.</p>')+'</section></div>'+
+    (leads.length?'<div class="fb7">'+STAGE.map(function(s){var l=leads.filter(function(x){return x.stage===s[0]});return '<div><h3>'+s[1]+' <small>'+(l.length||'')+'</small></h3>'+l.slice(0,30).map(function(x){return '<button data-fl="lead:'+x.id+'"><b>'+esc(x.name)+'</b><small>'+esc(x.company||x.source)+(x.next_date?', '+esc(MM.fmt(x.next_date)):'')+'</small></button>'}).join('')+'</div>'}).join('')+'</div>':'')+
+    '<section class="hc"><div class="ht"><h2>Message drafts</h2><span>Change them to your own words</span></div><div class="ft">'+Object.keys(TPL).map(function(k){return '<div><b>'+TPL[k][0]+'</b><p>'+esc(tpl(k))+'</p><p class="fmv"><button data-fl="tpl:'+k+'">Copy</button><button data-fl="tpled:'+k+'">Edit</button></p></div>'}).join('')+'</div></section>'}
+function tpl(k){return (get('setup').tpl||{})[k]||TPL[k][1]}
+function lead(id){return leads.filter(function(l){return l.id===id})[0]}
+async function put(l,p,to){
+  p.updated_at=new Date().toISOString();if(to)p.history=(l&&l.history||[]).concat([l&&l.stage==='call'&&to!=='follow'&&to!=='later'?{at:MM.today(),to:to,from:'call'}:{at:MM.today(),to:to}]).slice(-200);
+  var x=l?await ctx.sb().from('office_leads').update(p).eq('id',l.id):await ctx.sb().from('office_leads').insert(p);if(x.error)return false;await ctx.refresh();return true}
+/* follow-ups come 3, 7 and 14 days after the first message, then the person rests for two months */
+async function touch(id){
+  var l=lead(id),n=(l.touches||0)+1,t=MM.today(),p={touches:n,last_contact:t},to='follow';
+  if(l.stage==='todo'){p.stage='contacted';p.touches=n=1;to='contacted'}
+  var gap=[0,3,4,7][n];if(gap){p.next_date=day(gap);p.next_step='Follow up'+(n>1?' ('+n+' of 3)':'')}else{p.stage='later';p.next_date=day(60);p.next_step='Check again'}
+  if(!await put(l,p,to))return MM.toast('Could not save. Try again.');
+  MM.toast(gap?'Next follow-up '+esc(MM.fmt(p.next_date)):'Three follow-ups done. Moved to Not now, check again '+esc(MM.fmt(p.next_date)))}
+async function to(id,s){var l=lead(id);if(!await put(l,{stage:s,last_contact:MM.today(),next_step:STEP[s],next_date:MM.today()},s))return MM.toast('Could not save. Try again.');if(s==='won')MM.bigLove('Won!');MM.toast(esc(l.name)+': '+stageName(s))}
+function nextDlg(id){
+  var l=lead(id),i=STAGE.map(function(s){return s[0]}).indexOf(l.stage),sg=i<5?STAGE[i+1][0]:l.stage;
+  MM.dialog(esc(l.name),MM.field('Where are you now?',stages(l.stage))+MM.field('Next step','<input name="next_step" maxlength="300" placeholder="'+esc(STEP[sg])+'">')+MM.field('When','<input type="date" name="next_date" value="'+day(3)+'">'),{onsave:async function(v){
+    var moved=v.stage!==l.stage;if(v.stage!=='won'&&!v.next_date)return 'Pick a day, so nobody gets forgotten.';
+    if(!await put(l,{stage:v.stage,next_step:v.next_step||STEP[v.stage],next_date:v.next_date||null,last_contact:MM.today()},moved?v.stage:'follow'))return 'Could not save. Try again.';if(moved&&v.stage==='won')MM.bigLove('Won!')}})}
+function opts(a,v){return a.map(function(o){var k=o.pop?o[0]:o,t=o.pop?o[1]:o;return '<option value="'+k+'"'+(k===v?' selected':'')+'>'+t+'</option>'}).join('')}
+function stages(v){return '<select name="stage">'+opts(STAGE,v)+'</select>'}
+function leadDlg(id,pre){
+  var l=id?lead(id):null,x=l||Object.assign({stage:'todo',source:'LinkedIn',monthly:true,next_date:MM.today()},pre);
+  MM.dialog(l?esc(l.name):'Add a person',MM.field('Name','<input name="name" maxlength="120" value="'+esc(x.name||'')+'">')+MM.field('Company or role','<input name="company" maxlength="160" value="'+esc(x.company||'')+'">')+
+    '<div class="f2">'+MM.field('Found through','<select name="source">'+opts(SOURCE,x.source)+'</select>')+MM.field('Stage',stages(x.stage))+'</div>'+
+    '<div class="f2">'+MM.field('Next step','<input name="next_step" maxlength="300" value="'+esc(x.next_step||'')+'" placeholder="'+esc(STEP[x.stage])+'">')+MM.field('On','<input type="date" name="next_date" value="'+esc(x.next_date||'')+'">')+'</div>'+
+    '<details'+(l&&(l.link||l.notes||l.offer||l.value)?' open':'')+'><summary>More</summary>'+MM.field('Profile or website','<input name="link" type="url" inputmode="url" value="'+esc(x.link||'')+'" placeholder="https://">')+
+    '<div class="f2">'+MM.field('What they may buy','<select name="offer"><option value="">Not clear yet</option>'+opts(OFFER,x.offer)+'</select>')+MM.field('Worth, in US dollars (optional)','<input name="value" inputmode="decimal" value="'+(x.value==null?'':+x.value)+'">')+'</div><label class="fck"><input type="checkbox" name="monthly"'+(x.monthly?' checked':'')+'> They pay this every month</label>'+
+    MM.field('Notes','<textarea name="notes" rows="3" maxlength="8000">'+esc(x.notes||'')+'</textarea>')+'</details>',
+    {onsave:async function(v){
+      if(!v.name)return 'Write a name.';if(v.link&&!/^https:\/\/\S+$/.test(v.link))return 'The address starts with https://';
+      var n=v.value===''?null:+v.value.replace(/[$,\s]/g,'');if(n!==null&&!(n>=0))return 'Write the amount as a number.';
+      if(v.stage!=='won'&&!v.next_date)return 'Pick a day for the next step, so nobody gets forgotten.';
+      var moved=!l&&v.stage!=='todo'||l&&v.stage!==l.stage;
+      if(!await put(l,{name:v.name,company:v.company||null,source:v.source,stage:v.stage,next_step:v.next_step||STEP[v.stage],next_date:v.next_date||null,link:v.link||null,offer:v.offer||null,value:n,monthly:v.monthly,notes:v.notes||null},moved?v.stage:null))return 'Could not save. Try again.';
+      if(moved&&v.stage==='won')MM.bigLove('Won!');else MM.toast('Saved')},
+     remove:l?'Delete':null,onremove:async function(){var q=await ctx.sb().from('office_leads').delete().eq('id',l.id);if(q.error)return 'Could not delete.';await ctx.refresh();MM.toast('Deleted')}})}
+function msg(id){var l=lead(id),k=l.stage==='contacted'?'follow':l.source==='Office visit'?'visit':'first';copy(tpl(k).replace(/\[name\]/g,l.name.split(' ')[0]),'Copied. Fill in the [parts], then send it yourself.')}
+function targets(){MM.dialog('Weekly targets',OUT.map(function(q){return MM.field(q[1],'<input name="'+q[0]+'" inputmode="numeric" value="'+target(q[0])+'">')}).join(''),{onsave:async function(v){var t={},bad=OUT.some(function(q){t[q[0]]=Math.round(+v[q[0]]);return !(t[q[0]]>=0&&t[q[0]]<1000)});if(bad)return 'Write whole numbers.';if(!await PLAN.save('setup',null,{targets:t},true))return 'Could not save. Try again.';ctx.paint()}})}
+function tplEdit(k){MM.dialog(TPL[k][0],MM.field('Message','<textarea name="t" rows="7" maxlength="2000">'+esc(tpl(k))+'</textarea>','[name] is filled in for you. Empty brings the first draft back.'),{onsave:async function(v){var o=Object.assign({},get('setup').tpl);if(v.t)o[k]=v.t;else delete o[k];if(!await PLAN.save('setup',null,{tpl:o},true))return 'Could not save. Try again.';ctx.paint()}})}
+function clientsCard(H){var d=dueLeads();return '<section class="hc"><div class="ht"><h2>Clients today</h2><span>'+(d.length?H.plural(d.length,'person','people')+' waiting':'')+'</span></div>'+(d.length?'<ul class="fl">'+d.slice(0,3).map(function(l){return row(l)}).join('')+'</ul>':'<p class="he">'+(leads.length?'Nobody is waiting on you.':'Your client list is empty. Start with the people who visited your office.')+'</p>')+'<button class="hb" data-go="clients">Open clients</button></section>'}
+
+/* ---------- one box for everything (Ctrl K or /) ---------- */
+/* "heidi: fix the blog page tomorrow" finds the project and the day */
+function route(H,s){
+  var low=' '+s.toLowerCase()+' ',best=null,m=s.match(/^\s*([^:]{2,30}):\s+(.+)$/);
+  function words(r){return [r.name].concat(r.lists).filter(function(w){return !/^(work|fun|break|study|personal|murtaza|content|learning|reels|gaming|mindmap)$/i.test(w)}).concat(r.name.split(/\s+/).filter(function(w){return w.length>4&&!/^(times|office|plan|room|creation|murtaza|automation|personal|learning|content|enterprises)$/i.test(w)}))}
+  if(m)H.rooms.some(function(r){if([r.name].concat(r.lists,words(r)).some(function(w){return w.toLowerCase()===m[1].trim().toLowerCase()})){best=r;s=m[2];return true}});
+  if(!best){var len=0;H.rooms.forEach(function(r){words(r).forEach(function(w){if(w.length>len&&low.search(new RegExp('[^a-z0-9]'+w.toLowerCase().replace(/[^a-z0-9 ]/g,'.')+'[^a-z0-9]'))>-1){best=r;len=w.length}})})}
+  var o=PLAN.parse(s);return {room:best||H.ceo,sure:!!best,title:o.title,day:o.day,time:o.time}}
+var PAGES=[['today','Today'],['clients','Clients'],['planner','Planner 2027'],['planner-week','My week'],['planner-map','Goal map'],['projects','Projects']];
+function palette(){
+  if(document.getElementById('pal'))return;var H=ctx.data(),d=document.createElement('dialog'),at=0,list=[];d.id='pal';d.className='pal';
+  d.innerHTML='<input id="palq" autocomplete="off" aria-label="Go somewhere or add a task" placeholder="Go to a project, or write a task"><ul role="listbox"></ul><p>Try "heidi" or "heidi: fix the blog page tomorrow"</p>';document.body.appendChild(d);
+  var q=d.querySelector('input'),u=d.querySelector('ul');
+  function build(){
+    var s=q.value.trim(),k=s.toLowerCase();list=[];
+    H.rooms.forEach(function(r){var hit=!k||[r.name].concat(r.lists).some(function(w){return w.toLowerCase().indexOf(k)>-1});if(hit&&!r.ceo)list.push({c:r.color,t:r.name,s:k?'Open':H.plural(H.tasksOf(r).length,'open task'),n:H.tasksOf(r).length,f:function(){ctx.show('p-'+r.id)}});if(hit&&k&&!r.ceo)list.push({c:r.color,t:'Start working on '+r.name,s:'Timer on',f:function(){start(r.id)}})});
+    if(!k)list=list.sort(function(a,b){return b.n-a.n}).slice(0,5);
+    PAGES.forEach(function(p){if(!k||p[1].toLowerCase().indexOf(k)>-1)list.push({t:p[1],s:'Page',f:function(){ctx.show(p[0])}})});
+    if(k.length>1){H.tasks.filter(function(t){return t.title.toLowerCase().indexOf(k)>-1}).slice(0,4).forEach(function(t){var r=H.roomOf(t);if(r)list.push({c:r.color,t:t.title,s:'Task in '+r.name,f:function(){ctx.show(ctx.home(r.id))}})});
+      leads.filter(function(l){return l.name.toLowerCase().indexOf(k)>-1}).slice(0,4).forEach(function(l){list.push({t:l.name,s:stageName(l.stage),f:function(){leadDlg(l.id)}})});
+      var o=route(H,s),add={c:o.room.color,t:'Add: '+o.title,s:(o.time?'Planner':o.room.ceo?'My own tasks':o.room.name)+', '+(o.day?MM.fmt(o.day):o.time?'Today':'no date')+(o.time?' '+o.time:''),f:function(){quick(o)}};if(/\s/.test(s)||!list.length)list.unshift(add);else list.push(add)}
+    at=0;draw()}
+  function draw(){u.innerHTML=list.map(function(x,i){return '<li role="option" data-i="'+i+'" aria-selected="'+(i===at)+'"><i style="background:'+(x.c||'#B1BABC')+'"></i><b>'+esc(x.t)+'</b><span>'+esc(x.s)+'</span></li>'}).join('');var o=u.children[at];if(o)o.scrollIntoView({block:'nearest'})}
+  function run(){var x=list[at];if(!x)return;d.close();x.f()}
+  q.oninput=build;q.onkeydown=function(e){if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();at=(at+(e.key==='ArrowDown'?1:-1)+list.length)%Math.max(1,list.length);draw()}else if(e.key==='Enter'){e.preventDefault();run()}};
+  u.onclick=function(e){var l=e.target.closest('li');if(l){at=+l.dataset.i;run()}};
+  d.addEventListener('close',function(){d.remove()});d.addEventListener('pointerdown',function(e){if(e.target===d)d.close()});
+  d.showModal();build();q.focus()}
+/* what will happen to the line you are typing */
+function hint(H,id,s){
+  if(!s.trim())return id?'Write the day in the text if it is not for today.':'Name the project and the day in the text. '+(matchMedia('(hover:hover)').matches?'Press Ctrl K anywhere for the same box.':'"Go or add" on top does the same everywhere.');
+  var o=route(H,s),r=id?H.room(id):o.room;return 'Goes to <b>'+esc(r.ceo?'your own tasks':r.name)+'</b>, '+esc(MM.fmt(o.day||MM.today()).toLowerCase().replace(/^\w{3},? /,function(x){return x[0].toUpperCase()+x.slice(1)}))+(o.time?', in your planner at '+o.time:'')}
+async function quick(o){
+  var ok=o.time?await PLAN.plan({title:o.title,day:o.day||MM.today(),time:o.time}):await ctx.put(o.room,o.title,o.day);
+  if(!ok){MM.toast('Could not save it. Try again.');return false}
+  var q=document.getElementById('hq');if(q)q.value='';if(o.time)ctx.paint();else await ctx.refresh();
+  MM.toast(o.time?'In your planner, '+esc(MM.fmt(o.day||MM.today())):'Added to '+esc(o.room.ceo?'your tasks':o.room.name)+(o.day?', '+esc(MM.fmt(o.day)):''));return true}
+
+function click(a){
+  var p=a.split(':'),k=p[0],v=p[1],H=ctx.data();
+  if(k==='start')start(v);else if(k==='stop')stop();else if(k==='claude')claude(v);else if(k==='link')linkDlg(v);else if(k==='posts')copy(postPrompt(H),'Prompt copied. Paste it in Claude.');
+  else if(k==='due')move(v,p[2]===''?null:day(+p[2]));else if(k==='spread')spread();
+  else if(k==='lead')leadDlg(v||null);else if(k==='touch')touch(v);else if(k==='to')to(v,p[2]);else if(k==='next')nextDlg(v);else if(k==='msg')msg(v);
+  else if(k==='visit'){var x=H.visits().filter(function(q){return String(q.id)===v})[0];leadDlg(null,{name:x.name,source:'Office visit',next_step:'Thank them for visiting'})}
+  else if(k==='out'){var m='out:'+monday(),o={};o[v]=(get(m)[v]||0)+1;PLAN.save(m,null,o)}
+  else if(k==='targets')targets();else if(k==='tpl')copy(tpl(v),'Copied. Fill in the [parts], then send it yourself.');else if(k==='tpled')tplEdit(v)}
+/* the picture on the wall of the CEO Office */
+function draw(c,w,h,H,T){
+  var inc=income(),d=dueLeads(),k=counts();T.base(c,w,h,'Clients',d.length?d.length+' to do today':'');
+  T.txt(c,money(inc),32,186,w*.6,'700 70px '+T.D);T.txt(c,'of '+money(GOAL)+' a month',32,226,w-64,'400 28px '+T.F,T.GREY);
+  T.box(c,32,244,w-64,20,'#E3DFD2',10);if(inc)T.box(c,32,244,Math.max(20,(w-64)*Math.min(1,inc/GOAL)),20,'#B9F12F',10);
+  var bw=(w-64-48)/5;OUT.forEach(function(q,i){var x=32+i*(bw+12),n=k[q[0]],t=target(q[0]);T.box(c,x,288,bw,96,n>=t?'#B9F12F':'#fff');T.txt(c,n+'/'+t,x+14,334,bw-20,'700 36px '+T.D);T.txt(c,q[1].replace(/^First m|^Calls held|^Intros asked/,function(x){return {F:'M',C:'Calls',I:'Intros'}[x[0]]}),x+14,366,bw-20,'400 23px '+T.F,T.GREY)});
+  d.slice(0,Math.floor((h-400)/54)).forEach(function(l,i){var y=398+i*54;T.box(c,32,y,w-64,46,'#fff');T.txt(c,l.name+': '+(l.next_step||STEP[l.stage]),50,y+32,w-100,'600 25px '+T.F)})}
+return {hint:hint,three:three,quick:quick,init:init,load:load,click:click,bar:bar,start:start,palette:palette,pickup:pickup,posts:posts,late:lateCard,here:startHere,week:weekCard,clients:clients,clientsCard:clientsCard,draw:draw,route:route,due:dueLeads,now:now};
+})();
