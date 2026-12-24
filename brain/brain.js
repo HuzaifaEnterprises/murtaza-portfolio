@@ -30,7 +30,7 @@ async function load(){
     readPlaybooks(),
     sb.from('todo_tasks').select('id,title,list_name,due_date,status,priority,progress,tracked_seconds,timer_started_at').neq('status','done'),
     sb.from('todo_tasks').select('id,title,list_name,status,completed_at').eq('status','done').gte('completed_at',new Date(Date.now()-60*864e5).toISOString()).order('completed_at',{ascending:false}),
-    readVisits(),PLAN.load(sb),FLOW.load(sb),STUDIO.load(sb),readContacts()]);
+    readVisits(),PLAN.load(sb),FLOW.load(sb),STUDIO.load(sb),readContacts(),PAPERS.load(sb)]);
   if(r[0].error||r[1].error||r[2].error||r[3].error){toast('No connection. You see what was loaded before.');return false}
   docs=r[0].data||[];pbs=r[1].data||[];tasks=r[2].data||[];doneTasks=r[3].data||[];return true}
 /* who came in through the public office at /office. The database only answers the owner */
@@ -60,7 +60,7 @@ function shell(){
   document.body.classList.add('brain');
   var d=new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'});
   root.innerHTML='<div class="office"><header class="bn"><a class="brand" href="/FMMM"><span class="dot"></span><em>Murtaza AI Automation</em></a><span class="ses" id="ses" hidden></span><span class="sub">'+esc(d)+'</span><button class="pbt" id="pbt"><span>Go or add</span><kbd>Ctrl K</kbd></button>'+
-    '<details class="menu"><summary>Menu</summary><div><button data-go="today">Today</button><button data-go="clients">Clients</button><button data-go="planner">Planner 2027</button><button data-go="projects">Projects</button><button id="vb">Visitors</button><button id="rp">Repeating tasks</button><button id="gd">How it works</button><button id="tm">Team</button><button id="pr">Playbook prompt</button><button id="th">'+(isNight()?'Switch to day':'Switch to night')+'</button><button id="so">Sign out</button></div></details></header>'+
+    '<details class="menu"><summary>Menu</summary><div><button data-go="today">Today</button><button data-go="clients">Clients</button><button data-go="planner">Planner 2027</button><button data-go="projects">Projects</button><button data-go="docs">Documents</button><button id="vb">Visitors</button><button id="rp">Repeating tasks</button><button id="gd">How it works</button><button id="tm">Team</button><button id="pr">Playbook prompt</button><button id="th">'+(isNight()?'Switch to day':'Switch to night')+'</button><button id="so">Sign out</button></div></details></header>'+
     '<div class="stage"><canvas id="sc" aria-hidden="true"></canvas><section class="rcard" id="rc" aria-label="This room" hidden></section></div>'+
     '<nav class="rbar" aria-label="Rooms">'+ROOMS.map(function(r){return '<button class="rb'+(r.ceo?' ceo':'')+'" data-r="'+r.id+'" style="--c:'+r.color+'"><i></i>'+esc(r.name)+'<b hidden></b></button>'}).join('')+'</nav></div>';
   document.getElementById('so').onclick=async function(){await sb.auth.signOut();MM.loginView()};
@@ -111,7 +111,7 @@ function paintCard(){
   el.querySelector('#of').onclick=toOffice;var c=el.querySelector('#sw');if(c)c.onclick=function(){FLOW.start(r.id)}}
 
 /* ---------- the big screens ----------
-   The open page is in the address (#today, #planner, #projects, #p-bbb), so the back button closes it and it can be bookmarked */
+   The open page is in the address (#today, #planner, #projects, #docs, #p-bbb), so the back button closes it and it can be bookmarked */
 function show(v){if(view===v)return;if(view)history.replaceState(history.state,'','#'+v);else history.pushState({hub:true},'','#'+v);sync()}
 function sync(){
   var v=location.hash.slice(1),H=data();if(!root.querySelector('.office:not(.member)'))return;flush();
@@ -131,20 +131,23 @@ function hintNow(q){document.getElementById('hh').innerHTML=FLOW.hint(data(),q.f
 function drafts(e,put){DRAFT.forEach(function(k){var q=e.querySelector('#'+k);if(!q)return;if(!put)return draft(q);try{if(!q.value)q.value=sessionStorage.getItem(draftKey(q))||''}catch(x){}if(k==='hq'&&q.value)hintNow(q)})}
 function paintHub(fresh){
   var e=document.getElementById('hub');if(!e){e=document.createElement('div');e.className='hubs';e.id='hub';e.onclick=hubClick;e.onsubmit=function(x){x.preventDefault();x.target.dataset.plf?PLAN.submit(x.target):addTask(x)};e.onchange=function(x){if(x.target.dataset.pli)PLAN.change(x.target)};e.onpointerdown=PLAN.down;e.oninput=function(x){if(DRAFT.indexOf(x.target.id)>-1)draft(x.target);if(x.target.id==='hq')hintNow(x.target)};root.querySelector('.office').appendChild(e)}
-  var m=e.querySelector('main'),n=e.querySelector('nav'),y=m&&!fresh?m.scrollTop:0,ny=n?n.scrollTop:0,typed={},f=fresh?null:document.activeElement&&document.activeElement.id,g=e.querySelector('.pgrid'),gy=g?[g.scrollLeft,g.scrollTop]:[0,44];
+  var m=e.querySelector('main'),n=e.querySelector('nav'),y=m&&!fresh?m.scrollTop:0,ny=n?n.scrollTop:0,nx=n?n.scrollLeft:0,typed={},f=fresh?null:document.activeElement&&document.activeElement.id,g=e.querySelector('.pgrid'),gy=g?[g.scrollLeft,g.scrollTop]:[0,44];
   if(!fresh)e.querySelectorAll('input[id],textarea[id]').forEach(function(q){if(q.value!==q.defaultValue)typed[q.id]=[q.defaultValue,q.value]});
-  drafts(e);e.innerHTML=HUB.page(view,data());e.querySelector('main').scrollTop=y;e.querySelector('nav').scrollTop=ny;
+  drafts(e);e.innerHTML=HUB.page(view,data());e.querySelector('main').scrollTop=y;n=e.querySelector('nav');n.scrollTop=ny;n.scrollLeft=nx;
   /* keep what you were still typing, unless the saved text changed meanwhile */
   Object.keys(typed).forEach(function(k){var q=document.getElementById(k);if(q&&q.type!=='range'&&q.defaultValue===typed[k][0])q.value=typed[k][1]});drafts(e,true);if(f){f=document.getElementById(f);if(f)f.focus({preventScroll:true})}
   g=e.querySelector('.pgrid');if(g){var td=g.querySelector('.pcol.on');g.scrollLeft=fresh&&td?td.offsetLeft-60:gy[0];g.scrollTop=gy[1]}
   if(fresh){var on=e.querySelector('nav .on');if(on){on.focus({preventScroll:true});on.scrollIntoView({block:'nearest',inline:'nearest'})}}}
 function hubClick(e){
-  if(PLAN.spot(e))return;var b=e.target.closest('button');if(!b)return;var d=b.dataset;
+  if(PLAN.spot(e))return;
+  /* a link from one document to another page of the office stays in this tab */
+  var a=e.target.closest('a[href*="/brain#"]'),to=a&&a.hash.slice(1);if(to&&HUB.valid(data(),to)){e.preventDefault();show(to);return}
+  var b=e.target.closest('button');if(!b)return;var d=b.dataset;
   if('close' in d)closeHub();else if(d.go)show(d.go);else if(d.done)finish(d.done,b);else if('visitors' in d)visitorsWin();
   else if(d.list)listWin.apply(null,d.list.split(':'));else if(/^link:/.test(d.new||''))linkDialog(d.new.slice(5));else if(d.new)docDialog(d.new.split(':')[0],null,d.new.split(':')[1]);
   else if(d.edit){var x=docs.filter(function(q){return q.id===d.edit})[0];docDialog(x.kind,x,x.room)}
   else if(d.pb)playbookWin(d.pb);else if(d.pbnew)playbookDialog(d.pbnew);
-  else if(d.fl)FLOW.click(d.fl);else if(d.sd)STUDIO.click(d.sd);else if(d.pl)PLAN.click(d.pl)}
+  else if(d.fl)FLOW.click(d.fl);else if(d.sd)STUDIO.click(d.sd);else if(d.pl)PLAN.click(d.pl);else if(d.pp)PAPERS.click(d.pp,b)}
 async function addTask(e){
   var f=e.target,s=f.elements.title.value.trim(),b=f.querySelector('button');
   if(!s){f.elements.title.focus();return toast('Write what needs doing first.')}
@@ -158,7 +161,7 @@ async function putTask(r,title,due){
   if(!x.error)x=await sb.from('todo_tasks').insert({title:title,list_name:name,bucket:!due?'later':due>MM.addDays(1)?'week':'sprint',due_date:due,priority:2});
   return !x.error}
 var ctx={home:home,put:putTask,sb:function(){return sb},data:data,show:show,refresh:refresh,paint:function(){if(view)paintHub();if(scene)scene.repaint()},
-  task:async function(title,due,quiet){var ok=await putTask(CEO,title,due);if(!quiet){if(ok)await refresh();else toast('Could not save the task. Try again.')}return ok}};PLAN.init(ctx);FLOW.init(ctx);STUDIO.init(ctx);
+  task:async function(title,due,quiet){var ok=await putTask(CEO,title,due);if(!quiet){if(ok)await refresh();else toast('Could not save the task. Try again.')}return ok}};PLAN.init(ctx);FLOW.init(ctx);STUDIO.init(ctx);PAPERS.init(ctx);
 async function finish(id,b){
   var t=tasks.filter(function(x){return x.id===id})[0];if(!t)return;b.disabled=true;
   var q=b.getBoundingClientRect(),was={status:t.status,completed_at:null,progress:t.progress||0,tracked_seconds:t.tracked_seconds||0,timer_started_at:t.timer_started_at};

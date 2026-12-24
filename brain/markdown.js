@@ -77,7 +77,7 @@ function render(L){
         if(k>i&&k<L.length&&(m=L[k].match(LI))&&Math.abs(m[1].length-base)<2&&/\d/.test(m[2])===ord)i=k}
       out.push((ord?'<ol>':'<ul>')+items.join('')+(ord?'</ol>':'</ul>'));continue}
     var p=[L[i++].trim()];while(i<L.length&&L[i].trim()&&!starts(L,i))p.push(L[i++].trim());
-    out.push('<p>'+inline(p.join(' '))+'</p>')}
+    out.push('<p>'+inline(p.join('\n').replace(/\\\n/g,'<br>').replace(/\n/g,' '))+'</p>')}
   return out.join('')}
 
 return function(src){
