@@ -14,6 +14,7 @@ tarletta = Tarletta Williams
 lounge = Personal Room (relaxing, breaks, ideas)
 trent = Trent Rhodes
 gta = GTA VI
+content = Content Creation Murtaza (LinkedIn reels and the AI content team)
 
 STEP 2. Write the playbook in Markdown, using exactly these headings in this order:
 
