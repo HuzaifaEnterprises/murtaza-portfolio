@@ -1,0 +1,14 @@
+{
+ "title": "I built Claude a brain",
+ "lines": [
+  "Claude knew nothing, so I built him a brain.",
+  "This is a demo client. I type: write Monday's update to Sara about the clinic.",
+  "Without the brain, he gives me 8 blanks.",
+  "With it, he gets all 10 details right.",
+  "The brain is one folder: me, my clients, my projects, my rules.",
+  "So I train him like a new employee, and stop repeating myself. Because before that,"
+ ],
+ "screen": "screens/brain.mp4",
+ "tag": "Animation of a real test, demo client",
+ "end_line": "8 blanks without it, 10 of 10 with it"
+}
