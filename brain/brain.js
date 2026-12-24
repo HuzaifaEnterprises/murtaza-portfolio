@@ -112,7 +112,7 @@ function paintHub(fresh){
 function hubClick(e){
   if(PLAN.spot(e))return;var b=e.target.closest('button');if(!b)return;var d=b.dataset;
   if('close' in d)closeHub();else if(d.go)show(d.go);else if(d.done)finish(d.done,b);else if('visitors' in d)visitorsWin();
-  else if(d.list)listWin.apply(null,d.list.split(':'));else if(d.new)docDialog(d.new.split(':')[0],null,d.new.split(':')[1]);
+  else if(d.list)listWin.apply(null,d.list.split(':'));else if(d.new==='link:ceo')linkDialog();else if(d.new)docDialog(d.new.split(':')[0],null,d.new.split(':')[1]);
   else if(d.edit){var x=docs.filter(function(q){return q.id===d.edit})[0];docDialog(x.kind,x,x.room)}
   else if(d.pb)playbookWin(d.pb);else if(d.pbnew)playbookDialog(d.pbnew);
   else if(d.pl)PLAN.click(d.pl)}
@@ -196,6 +196,11 @@ function docDialog(kind,d,scope){
       var r=d?await sb.from('brain_docs').update(p).eq('id',d.id):await sb.from('brain_docs').insert(Object.assign(p,{room:v.room||rid,kind:kind}));
       if(r.error)return 'Could not save. Try again.';await refresh();toast('Saved')},
     remove:d?'Delete':null,onremove:async function(){var r=await sb.from('brain_docs').delete().eq('id',d.id);if(r.error)return 'Could not delete.';await refresh();toast('Deleted')}})}
+/* a link on the Today page is a CEO Office note with only the address in it (hub.js, links) */
+function linkDialog(){
+  MM.dialog('Add a link',MM.field('Name','<input name="title" maxlength="80" placeholder="For example: Supplier list">')+MM.field('Address','<input name="url" type="url" inputmode="url" maxlength="2000" placeholder="https://">'),{onsave:async function(v){
+    var u=(v.url||'').trim();if(!v.title)return 'Give it a name.';if(!/^https:\/\/\S+$/.test(u))return 'Paste the whole address. It starts with https://';
+    var r=await sb.from('brain_docs').insert({room:'ceo',kind:'note',title:v.title,body:u,due_date:null});if(r.error)return 'Could not save. Try again.';await refresh();toast('Saved')}})}
 function playbookDialog(id,p){
   var r=room(id);
   var inner=MM.field('Title','<input name="title" maxlength="200" value="'+esc(p?p.title:r.name+' playbook')+'">')+

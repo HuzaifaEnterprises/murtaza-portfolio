@@ -15,9 +15,12 @@ function adder(H,id){return '<form class="ha" data-add="'+(id||'')+'"><label for
   '<select name="when" aria-label="When"><option value="0">Today</option><option value="1">Tomorrow</option><option value="7">In a week</option><option value="">No date</option></select><button>Add task</button></div><small>This adds a task to your list. Giving Claude the command from here is not connected yet.</small></form>'}
 function off(title,text){return card(title,'Not connected yet','<p class="he">'+text+'</p>','off')}
 
+/* a CEO Office note whose text is only a web address is a link here. The addresses are private: they live in brain_docs, never in this repository */
+function links(H){var l=H.docs.filter(function(d){return d.kind==='note'&&d.room===H.ceo.id&&/^https:\/\/\S+$/.test((d.body||'').trim())}).sort(function(a,b){return a.created_at.localeCompare(b.created_at)});
+  return '<div class="hq"><h2>My links</h2>'+l.map(function(d){return '<a class="hb" href="'+esc(d.body.trim())+'" target="_blank" rel="noopener noreferrer">'+esc(d.title||'Link')+' ↗</a>'}).join('')+(l.length?'<button data-list="note:'+H.ceo.id+'">Change</button>':'<button data-new="link:'+H.ceo.id+'">+ Add a link</button>')+'</div>'}
 function today(H){
   var due=H.due(),late=due.filter(H.isLate),now=due.filter(function(t){return !H.isLate(t)}),days=H.reviewDays();
-  return '<header><h1>'+esc(new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'}))+'</h1></header>'+adder(H)+
+  return '<header><h1>'+esc(new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'}))+'</h1></header>'+adder(H)+links(H)+
     '<div class="hg">'+card('My tasks today',now.length?String(now.length):'',rows(H,now,'Nothing else is due today.')+'<a class="hb" href="/FMMM/tasks">Open the task board</a>')+
     card('Waiting on you',late.length?late.length+' late':'',rows(H,late,'Nothing is late.'))+'</div>'+
     '<div class="hs"><div><b>'+H.done(7).length+'</b>done in 7 days</div><button data-visitors><b>'+H.visitors(7)+'</b>visitors in 7 days</button><button data-new="review:*"><b>'+(days===null?'None':days)+'</b>'+(days===null?'reviews yet. Write one':days===1?'day since your review':'days since your review')+'</button></div>'+

@@ -34,6 +34,8 @@
 .pbx{position:relative;max-height:300px;overflow:hidden;font-size:16px;-webkit-mask:linear-gradient(#000 78%,transparent);mask:linear-gradient(#000 78%,transparent)}.pbx h1{font-size:22px}.pbx h2{font-size:18px}
 .hn{background:#E1F0B1;border-radius:8px;padding:10px 12px}.h1c{display:grid;gap:18px;align-content:start;min-width:0}
 .il{list-style:none;margin:0;padding:0}.hubs .il button{display:grid;grid-template-columns:110px 1fr;gap:10px;width:100%;min-height:46px;align-items:center;border:0;border-top:1px solid #D8D5C9;background:none;padding:6px 0}.il span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#3E5A6B}.hubs .il button:hover{background:#F2F0E9}
+/* links */
+.hq{display:flex;flex-wrap:wrap;align-items:center;gap:9px}.hq h2{margin-right:5px}.hq .hb{align-self:auto;background:#fff;overflow-wrap:anywhere}.hubs .hq button{border:0;background:none;color:#3E5A6B;min-height:42px;padding:0 8px;text-decoration:underline}.hubs .hq button:hover{color:#0B3048}
 /* without 3D the room buttons are the page: a list longer than the screen starts at the top */
 .flat .rbar{align-content:safe center}
 /* a playbook, a list or the visitor book on top of a hub page */
