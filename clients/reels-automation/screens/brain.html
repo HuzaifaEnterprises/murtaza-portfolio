@@ -1,0 +1,50 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=1080"><meta name=robots content="noindex,nofollow"><title>Claude with a brain: second screen</title>
+<style>
+@font-face{font-family:SG;src:url(/assets/fonts/schibsted-grotesk.woff2);font-weight:400 900}@font-face{font-family:PM;src:url(/assets/fonts/ibm-plex-mono-500.woff2)}
+*{box-sizing:border-box;margin:0}html,body{background:#F2F0E9;overflow:hidden}
+#root{position:relative;width:1080px;height:810px;overflow:hidden;background:#F2F0E9;color:#0B3048;font:600 30px/1.3 SG;transform-origin:0 0}
+.bar{position:absolute;inset:0 0 auto 0;height:66px;background:#0B3048;color:#F2F0E9;display:flex;align-items:center;padding:0 24px;font:26px PM;z-index:9}.bar b{margin-left:auto;background:#B9F12F;color:#0B3048;border-radius:30px;padding:5px 18px;font:800 22px SG}
+.sc{position:absolute;inset:66px 0 0 0;padding:34px 46px;opacity:0;perspective:1400px}
+h1{font:800 54px/1.05 SG}.w{background:#fff;border-radius:24px;box-shadow:0 14px 50px #0b304826}
+.q{position:absolute;font:800 200px/1 SG;color:#0b304818}
+.file{position:absolute;width:250px;height:112px;background:#fff;border-radius:18px;border-top:10px solid #B9F12F;box-shadow:0 14px 40px #0b304833;padding:16px 20px;font:26px PM}.file small{display:block;font:600 21px SG;opacity:.75;margin-top:4px}
+#core{position:absolute;left:410px;top:262px;width:260px;height:180px;border-radius:40px;background:#0B3048;color:#B9F12F;font:800 46px/1.05 SG;display:grid;place-items:center;text-align:center;box-shadow:0 0 0 14px #b9f12f55}
+svg{position:absolute;inset:0;width:100%;height:100%}line{stroke:#0B3048;stroke-width:5;stroke-dasharray:600}
+#type{padding:34px 38px;margin-top:26px;font:700 50px/1.3 SG;min-height:240px}#type span{opacity:.0}#cnt{font:800 120px/1 SG;margin-top:26px}#cnt em{font:800 40px SG}
+.mail{padding:24px 32px;margin-top:20px;font:600 30px/1.62 SG;width:680px}.mail i{font-style:normal;background:#FFC9BD;border-radius:8px;padding:2px 10px}.mail u{text-decoration:none;background:linear-gradient(#B9F12F,#B9F12F) 0 0/0% 100% no-repeat;border-radius:6px;padding:0 5px}
+.big{position:absolute;right:46px;top:230px;width:270px;text-align:center;font:800 150px/1 SG}.big small{display:block;font:800 32px/1.15 SG;margin-top:12px}
+.row{display:flex;align-items:center;gap:24px;padding:26px 28px;margin-top:20px;font:800 36px SG}.row code{font:28px PM;width:240px;color:#0B3048}
+.day{position:absolute;top:170px;width:474px;height:380px;padding:34px 38px;font:800 44px/1.1 SG}.day b{display:block;font:800 140px/1 SG;margin-bottom:14px}.day p{font:600 30px SG;margin-top:12px;color:#0B3048}
+</style><script src="gsap.min.js"></script></head><body>
+<div id=root data-composition-id="brain" data-start="0" data-duration="26" data-width="1080" data-height="810" data-fps="30">
+<div class=bar>claude, new chat<b>DEMO CLIENT</b></div>
+<div class=sc id=a><div class=q style="left:80px;top:90px">?</div><div class=q style="left:880px;top:120px">?</div><div class=q style="left:120px;top:480px">?</div><div class=q style="left:860px;top:480px">?</div>
+<svg viewBox="0 0 1080 744"><line x1=540 y1=350 x2=185 y2=130 /><line x1=540 y1=350 x2=895 y2=130 /><line x1=540 y1=350 x2=185 y2=585 /><line x1=540 y1=350 x2=895 y2=585 /></svg>
+<div id=core>Who is<br>Sara?</div>
+<div class=file style="left:60px;top:70px">me.md<small>who I am</small></div><div class=file style="left:770px;top:70px">clients.md<small>what they like</small></div><div class=file style="left:60px;top:530px">projects.md<small>what is open now</small></div><div class=file style="left:770px;top:530px">rules.md<small>what I never want</small></div></div>
+<div class=sc id=b><h1>My whole message</h1><div class=w id=type></div><div id=cnt><span id=n>0</span> <em>words</em></div></div>
+<div class=sc id=c><h1>Without the brain</h1><div class="w mail">Hi Sara,<br>Clinic update, Monday <i>[date]</i><br>Done: <i>[what was finished]</i><br>In progress: <i>[what, and when]</i><br>Issues: <i>[anything stuck]</i><br>Needed from you: <i>[decision]</i><br>Next is <i>[next step]</i> by <i>[day]</i><br>Best, <i>[your name]</i></div><div class=big style="color:#C23B1E"><span id=k>0</span><small>blanks for me to fill</small></div></div>
+<div class=sc id=d><h1>With the brain</h1><div class="w mail"><div>Sara,</div><div><u>The glass doors are late.</u></div><div>They now arrive on <u>14 January</u>.</div><div>Handover is <u>still 28 January</u>.</div><div><u>Painting is done.</u></div><div>Which wall colour for <u>room 4</u>?</div><div>Please tell me by <u>Thursday</u>.</div><div><u>Bilal, Northline</u> &nbsp;cc: <u>Hamid</u></div></div><div class=big><span id=g>0</span><small>of 10 things right</small></div></div>
+<div class=sc id=e><h1>The brain is one folder</h1><div class="w row"><code>me.md</code>who I am, how I write</div><div class="w row"><code>clients.md</code>what each one likes</div><div class="w row"><code>projects.md</code>what is open, with dates</div><div class="w row"><code>rules.md</code>what I never want again</div></div>
+<div class=sc id=f><h1>Same 8 words</h1><div class="w day" style="left:46px;color:#C23B1E"><b>8</b>blanks<p>without the brain</p></div><div class="w day" style="left:560px"><b>10/10</b>details right<p>with the brain</p></div><p style="position:absolute;left:46px;bottom:34px;font:600 28px SG">Demo client, one run each, 25 Dec 2026</p></div>
+</div>
+<script>
+/* Second screen for "I built him a brain". HyperFrames renders it (window.__timelines); opened in a browser it plays when you click.
+   The numbers are from one real run each on 25 Dec 2026: 8 blanks without the notes, 10 of 10 checks with them. */
+const M="Write Monday's update to Sara about the clinic.".split(' ');document.getElementById('type').innerHTML=M.map(w=>'<span>'+w+'</span>').join(' ');
+const tl=gsap.timeline({paused:true}),up={y:40,opacity:0,duration:.45,ease:'power3.out'};
+const show=(id,a,b)=>{tl.set(id,{opacity:1},a);if(b)tl.set(id,{opacity:0},b)};
+const count=(id,to,at,d)=>{const o={v:0};tl.to(o,{v:to,duration:d,ease:'none',onUpdate(){document.querySelector(id).textContent=Math.round(o.v)}},at)};
+show('#a',0,3.3);tl.from('.q',{scale:.3,rotation:-30,duration:.4,stagger:.06,ease:'back.out(2)'},0).to('.q',{opacity:0,duration:.25},1.1)
+.from('.file',{z:900,rotationY:70,rotationX:-40,x:i=>i%2?500:-500,opacity:0,duration:.7,stagger:.12,ease:'power4.out'},1).from('line',{strokeDashoffset:600,duration:.45,stagger:.12,ease:'power2.out'},1.5)
+.to('#core',{scale:1.14,duration:.25,yoyo:true,repeat:1},2.2).to('#core',{backgroundColor:'#B9F12F',color:'#0B3048',duration:.2},2.25).set('#core',{innerHTML:'I know<br>Sara'},2.25);
+show('#b',3.3,9.2);tl.to('#type span',{opacity:1,duration:.01,stagger:.36},5.3);count('#n',8,5.3,2.8);tl.to('#cnt',{scale:1.12,transformOrigin:'0 50%',duration:.2,yoyo:true,repeat:1},8.2);
+show('#c',9.2,11.9);tl.from('#c .mail',{...up,rotationY:-25},9.2).from('#c i',{backgroundColor:'#FFC9BD00',scale:.8,duration:.15,stagger:.17,ease:'back.out(3)'},9.5);count('#k',8,9.5,1.35);tl.to('#c .big',{scale:1.2,duration:.2,yoyo:true,repeat:1},10.85);
+show('#d',11.9,16);tl.from('#d .mail div',{opacity:0,x:-24,duration:.25,stagger:.26},12).to('#d u',{backgroundSize:'100% 100%',duration:.2,stagger:.27},12.25);count('#g',10,12.25,2.5);tl.to('#d .big',{scale:1.2,duration:.22,yoyo:true,repeat:1},14.75);
+show('#e',16,20.4);tl.from('#e .row',{rotationX:-80,y:60,opacity:0,transformOrigin:'50% 0',duration:.5,stagger:.6,ease:'power3.out'},16.9);
+show('#f',20.4,25.5);tl.from('#f .day',{...up,rotationY:i=>i?30:-30,stagger:.8},20.6);
+/* the last half second is the first frame again, so the reel loops */
+tl.set('#a',{opacity:1},25.5).set('.file',{opacity:0},25.5).set('line',{opacity:0},25.5).set('.q',{opacity:1},25.5).set('#core',{innerHTML:'Who is<br>Sara?',backgroundColor:'#0B3048',color:'#B9F12F'},25.5).to({}, {duration:.01},25.99);
+window.__timelines=window.__timelines||{};window.__timelines.brain=tl;window.seek=t=>tl.seek(t,false);window.DUR=26;
+if(!window.__hyperframes&&!/[?&]film/.test(location.search)){const r=document.getElementById('root'),fit=()=>{r.style.transform='scale('+Math.min(innerWidth/1080,innerHeight/810)+')'};fit();addEventListener('resize',fit);tl.seek(.6);document.body.style.cursor='pointer';addEventListener('click',()=>tl.restart())}
+</script></body></html>
