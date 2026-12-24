@@ -71,6 +71,7 @@ function md(src){var L=src.split('\n'),o=[],i=0;
  while(i<L.length){var l=L[i];
   if(/^# /.test(l)){o.push('<h1>'+inline(l.slice(2))+'</h1>');i++}
   else if(/^## /.test(l)){o.push('<h2>'+inline(l.slice(3))+'</h2>');i++}
+  else if(/^### /.test(l)){o.push('<h3>'+inline(l.slice(4))+'</h3>');i++}
   else if(/^\|/.test(l)){var rows=[];while(i<L.length&&/^\|/.test(L[i])){rows.push(L[i]);i++}
    var cells=function(r){return r.replace(/^\||\|$/g,'').split('|').map(function(c){return c.trim()})};
    var h=cells(rows[0]),b=rows.slice(2).map(cells);
