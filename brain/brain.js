@@ -1,5 +1,5 @@
 /* The office page. Public code only: every private word (playbooks, goals, notes, reviews) is read from Supabase after login.
-   scene.js draws the rooms, hub.js the big screens that open from their walls. The public visit at /office has its own code in demo/. */
+   scene.js draws the rooms (still.js shows them as pictures where the browser has no 3D), hub.js the big screens that open from their walls. The public visit at /office has its own code in demo/. */
 (function(){
 var OWNER='ac4a171c-c653-4a58-841b-c81679b52209';
 var ROOMS=window.BRAIN_ROOMS,HUB=window.HUB,esc=MM.esc,root=MM.root,toast=MM.toast,md=window.brainMd;
@@ -77,12 +77,28 @@ function shell(){
   if(HUB.valid(data(),location.hash.slice(1))){var o=root.querySelector('.office');paintBadges();sync();setTimeout(function(){if(o.isConnected)build()},80)}
   else{build();sync()}
 }
-function build(){
-  scene=window.BrainScene&&BrainScene(root.querySelector('.stage'),ROOMS,{lite:true,quote:QUOTES[Math.floor(Date.now()/864e5)%QUOTES.length],reduced:MM.REDUCED,phase:phase,onPick:pick,onHot:openScreen,screens:screens,draw:HUB.draw,data:data});
+/* the 3D office, or the same rooms as pictures when the browser gives no 3D. Never an empty page because of an error in the drawing */
+function office(opt){
+  var st=root.querySelector('.stage'),s=null;try{s=window.BrainScene&&BrainScene(st,ROOMS,opt)}catch(e){console.error(e)}
+  if(s)return s;fresh3D();return window.BrainStill?BrainStill(st,ROOMS,opt):null}
+/* a clean stage: a canvas whose graphics were lost cannot be used again */
+function fresh3D(){var st=root.querySelector('.stage'),rc=document.getElementById('rc');st.className='stage';st.innerHTML='<canvas id="sc" aria-hidden="true"></canvas>';st.appendChild(rc)}
+var losses=[],lostT=0;
+/* the graphics stopped while the office was open: build it again where you were. Three times in five minutes and it stays with the pictures, until you ask */
+function lost(){
+  if(lostT)return;var was=scene;losses=losses.filter(function(t){return Date.now()-t<3e5});losses.push(Date.now());
+  lostT=setTimeout(function(){lostT=0;if(scene&&scene===was)again(losses.length>2)},900)}
+function again(pictures){
+  if(!root.querySelector('.office:not(.member)'))return;if(!window.THREE&&!pictures)return location.reload();
+  var id=cur||(scene&&scene.inside())||CEO.id;if(scene)try{scene.destroy()}catch(e){}scene=null;fresh3D();
+  if(pictures){var b=window.BrainScene;window.BrainScene=null;build(id);window.BrainScene=b}else build(id);
+  if(!view){cur=id;paintCard()}}
+function build(at){
+  scene=office({lite:true,quote:QUOTES[Math.floor(Date.now()/864e5)%QUOTES.length],reduced:MM.REDUCED,phase:phase,onPick:pick,onHot:openScreen,computer:'Open the computer',screens:screens,draw:HUB.draw,data:data,onLost:lost,again:again});
   window.brainScene=scene;
   paintBadges();
   if(!scene)root.querySelector('.office').classList.add('flat');
-  else{scene.start();go(CEO.id);if(document.fonts)document.fonts.ready.then(function(){if(scene)scene.repaint()})}
+  else{scene.start();if(at)scene.enter(at,function(){});else go(CEO.id);if(document.fonts)document.fonts.ready.then(function(){if(scene)scene.repaint()})}
   if(scene&&view)scene.pause();
 }
 /* the sky follows the real clock when you arrive; the menu changes it */
@@ -103,20 +119,20 @@ function toOffice(){closeSheet();cur=null;paintCard();scene.leave()}
 function screens(id,tall){var w=tall?1.28:1.76,x=tall?1.35:1.86;return id===CEO.id?[{k:'today',x:-x,label:'Today'},{k:'planner',x:0,label:'Planner 2027'},{k:'clients',x:x,label:'Clients'}].map(function(s){return Object.assign(s,{y:2.1,w:w,h:1.1,px:Math.round(w*500)})}):
   [{k:'board',x:tall?-.86:-.72,y:2.02,w:tall?2.24:2.56,h:1.16,px:tall?1090:1240,label:'Open this project'},{k:'playbook',x:tall?.96:1.42,y:2.02,w:tall?1.28:1.5,h:1.16,px:tall?650:760,label:'Playbook'}]}
 function openScreen(k){
-  if(!cur||view)return;var id=cur,to=id===CEO.id?(k==='computer'?'projects':k):'p-'+id;
-  scene.look(k,function(){show(to);if(k==='playbook'&&curPb(id))playbookWin(id)})}
+  if(!cur||view)return;var id=cur,to=id===CEO.id?(k==='computer'?'today':k):'p-'+id+(k==='board'?'.tasks':k==='playbook'?'.playbook':'');
+  scene.look(k,function(){show(to)})}
 /* at most three buttons in a room. The screens on the wall can be clicked too */
 function paintCard(){
   var el=document.getElementById('rc');if(!el)return;el.hidden=!cur;if(!cur){el.innerHTML='';return}
   var r=room(cur),l=r.ceo?dueTasks():roomTasks(r),n=l.filter(isLate).length,nx=r.ceo&&FLOW.three(data())[0]||l[0],sp=r.ceo?'':FLOW.stopped(r.id);
   el.style.setProperty('--c',r.color);
   el.innerHTML='<h2>'+esc(r.name)+'</h2><p>'+(l.length?plural(l.length,r.ceo?'task':'open task')+(r.ceo?' for today':'')+(n?', '+n+' late':'')+'. '+(sp?'You stopped at: '+esc(sp.length>90?sp.slice(0,88)+'…':sp):'Next: '+esc(nx.title)):r.ceo?'Nothing due today.':'No open tasks here.')+'</p>'+
-    '<button class="btn full" data-k="'+(r.ceo?'today':r.files?'files':'board')+'">'+(r.ceo?'Open Today':r.files?'Open the files':'Open this project')+'</button><div class="go">'+(r.ceo?'<button class="btn ghost" data-k="planner">Planner 2027</button>':r.files?'<button class="btn ghost" data-k="board">Open this project</button>':'<button class="btn ghost" id="sw">Start working</button>')+'<button class="btn ghost" id="of">All rooms</button></div>';
+    '<button class="btn full" data-k="computer">Open the computer</button><div class="go">'+(r.ceo?'<button class="btn ghost" data-k="planner">Planner 2027</button>':r.files?'<button class="btn ghost" data-k="files">Open the files</button>':'<button class="btn ghost" id="sw">Start working</button>')+'<button class="btn ghost" id="of">All rooms</button></div>';
   el.querySelectorAll('[data-k]').forEach(function(b){b.onclick=function(){b.dataset.k==='files'?openFiles(r.id):openScreen(b.dataset.k)}});
   el.querySelector('#of').onclick=toOffice;var c=el.querySelector('#sw');if(c)c.onclick=function(){FLOW.start(r.id)}}
 
 /* ---------- the big screens ----------
-   The open page is in the address (#today, #planner, #projects, #docs, #p-bbb, #files-gwadar), so the back button closes it and it can be bookmarked */
+   The open page is in the address (#today, #planner, #projects, #docs, #p-bbb, #p-bbb.tasks, #files-gwadar), so the back button closes it and it can be bookmarked */
 function show(v){if(view===v)return;if(view)history.replaceState(history.state,'','#'+v);else history.pushState({hub:true},'','#'+v);sync()}
 function sync(){
   var v=location.hash.slice(1),H=data();if(!root.querySelector('.office:not(.member)'))return;flush();
@@ -124,7 +140,7 @@ function sync(){
   if(view)shut()}
 function closeHub(){if(history.state&&history.state.hub)history.back();else{history.replaceState(null,'',location.pathname+location.search);sync()}}
 function shut(){ /* back to the room of the project you were looking at */
-  var id=view.slice(0,2)==='p-'?view.slice(2):FILES.room(view)||null,e=document.getElementById('hub');view=null;closeSheet();FILES.leave();if(e)e.remove();PLAN.reset();
+  var id=HUB.split(view)?HUB.split(view).id:FILES.room(view)||null,e=document.getElementById('hub');view=null;closeSheet();FILES.leave();if(e)e.remove();PLAN.reset();
   if(!scene)return;scene.resume();if(id&&id!==cur||!scene.inside())go(id||CEO.id);else{scene.back();paintCard()}}
 /* the planner lines save when you leave them. The back button and switching apps do not count as leaving, so save them here */
 function flush(){var a=document.activeElement;if(a&&a.dataset&&a.dataset.pli&&a.type!=='range'&&a.value!==a.defaultValue){PLAN.change(a);a.defaultValue=a.value}}
@@ -144,7 +160,7 @@ function paintHub(fresh){
   /* keep what you were still typing, unless the saved text changed meanwhile */
   Object.keys(typed).forEach(function(k){var q=document.getElementById(k);if(q&&q.type!=='range'&&q.defaultValue===typed[k][0])q.value=typed[k][1]});drafts(e,true);if(f){f=document.getElementById(f);if(f)f.focus({preventScroll:true})}
   g=e.querySelector('.pgrid');if(g){var td=g.querySelector('.pcol.on');g.scrollLeft=fresh&&td?td.offsetLeft-60:gy[0];g.scrollTop=gy[1]}
-  if(fresh){var on=e.querySelector('nav .on');if(on){on.focus({preventScroll:true});on.scrollIntoView({block:'nearest',inline:'nearest'})}}}
+  if(fresh){var nv=e.querySelector('nav .on'),on=e.querySelector('.rt .on')||nv;if(nv)nv.scrollIntoView({block:'nearest',inline:'nearest'});if(on){on.focus({preventScroll:true});on.scrollIntoView({block:'nearest',inline:'nearest'})}}}
 function hubClick(e){
   if(PLAN.spot(e))return;
   /* a link from one document to another page of the office stays in this tab */

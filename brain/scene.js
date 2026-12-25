@@ -7,7 +7,11 @@ var canvas=stage.querySelector('canvas'),R;
 /* is there a graphics chip at work? Without one (graphics acceleration off, old drivers) the processor paints every dot, and the office must ask for much less */
 var GPU=(function(){try{var x=document.createElement('canvas').getContext('webgl2'),i=x.getExtension('WEBGL_debug_renderer_info'),s=String(x.getParameter(i?i.UNMASKED_RENDERER_WEBGL:x.RENDERER));x=x.getExtension('WEBGL_lose_context');if(x)x.loseContext();return s}catch(e){return ''}})();
 var SOFT=/swiftshader|basic render|llvmpipe|softpipe|software/i.test(GPU)&&!/[?&]full\b/.test(location.search);
-try{R=new T.WebGLRenderer({canvas:canvas,antialias:!SOFT,powerPreference:'high-performance'})}catch(e){return null}
+/* a browser that is short of memory or just restarted its graphics often says no once and yes to a smaller ask */
+[{antialias:!SOFT,powerPreference:'high-performance'},{antialias:false},{antialias:false,powerPreference:'low-power'}].some(function(o){try{R=new T.WebGLRenderer(Object.assign({canvas:canvas},o));return true}catch(e){return false}});
+if(!R)return null;
+/* the graphics can stop while the page is open (driver restart, laptop waking up). The page then builds the office again on a new canvas */
+if(opt.onLost)canvas.addEventListener('webglcontextlost',function(){if(!dead)opt.onLost()});
 var REDUCED=!!opt.reduced||SOFT,LITE=!!opt.lite,LIME='#B9F12F',NAVY='#0B3048',COMPANY='Murtaza AI Automation';
 var SMALL=window.BrainPeople.small;
 R.shadowMap.enabled=true;R.shadowMap.type=T.PCFShadowMap;R.shadowMap.autoUpdate=false;R.toneMapping=T.NeutralToneMapping;R.toneMappingExposure=.86;R.outputColorSpace=T.SRGBColorSpace;
@@ -124,7 +128,7 @@ function buildRoom(r,n){
   if(!LITE)U.at(x-hw+.1,2.36,z+(r.ceo?1.9:1.7),Math.PI/2,function(){K.ac(U)});
   var name=put(plane(1.9,.24,function(c,W1,H1){c.fillStyle='#22282C';c.font='600 '+H1*.62+'px "Schibsted Grotesk",sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(r.name,W1/2,H1*.54,W1-10)},640),x,2.56,z+RD+.056,0,tops);name.material.toneMapped=true;
   r.door=V(x,0,z+RD+HALL*.5);
-  function desk(ox,oz){K.wide(B,ox,.74,oz);var m=plane(1.16,.47,curved,1024);m.geometry.dispose();m.geometry=K.curve(1.16,.47,1.5);put(m,ox,1.16,oz-.028);r.scr=V(ox,1.16,oz+.03);B.box('plastic',ox,.74,oz+.24,.44,.016,.13,'#D9DBDC',{r:.005});B.box('plastic',ox+.33,.74,oz+.24,.065,.02,.1,'#D9DBDC',{r:.009})}
+  function desk(ox,oz){K.wide(B,ox,.74,oz);var m=plane(1.16,.47,opt.draw&&opt.draw.computer&&opt.data?function(c,a,b){opt.draw.computer(c,a,b,opt.data(r.id),r)}:curved,1024);r.mon=m;m.geometry.dispose();m.geometry=K.curve(1.16,.47,1.5);put(m,ox,1.16,oz-.028);r.scr=V(ox,1.16,oz+.03);B.box('plastic',ox,.74,oz+.24,.44,.016,.13,'#D9DBDC',{r:.005});B.box('plastic',ox+.33,.74,oz+.24,.065,.02,.1,'#D9DBDC',{r:.009})}
   function deskTop(ox,oz){K.paper(B,ox-.55,.74,oz+.1,.2,4);K.mug(B,ox+.52,.74,oz+.02,r.ceo?'#22282C':soft(r.color,.15));K.lamp(B,ox-.62,.74,oz-.22)}
   if(r.ceo){
     /* credenza with the old computer against the wall, the big desk in front of it */
@@ -398,7 +402,7 @@ function buildShell(r){
   function pinup(k,x,y,z,pw,ph,wide,name){var c=document.createElement('canvas');c.width=wide||560;c.height=Math.round(c.width*ph/pw);var t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;
     var f=new T.Mesh(new T.RoundedBoxGeometry(pw+.05,ph+.05,.035,2,.008),K.mat({color:'#23282B',roughness:.4,metalness:.2}));f.position.set(x,y,z);g.add(f);
     var m=new T.Mesh(new T.PlaneGeometry(pw,ph),new T.MeshBasicMaterial({map:t,toneMapped:false,color:'#F4F1EC'}));m.position.set(x,y,z+.019);m.userData.c=c;m.userData.name=name;g.add(m);hot(k,m,x,y-ph/2-.12,z);return m}
-  function zone(k,x,y,z,zw,zh,zd,py){var m=new T.Mesh(new T.BoxGeometry(zw,zh,zd),new T.MeshBasicMaterial({visible:false}));m.position.set(x,y,z);g.add(m);hot(k,m,x,py,z+zd/2)}
+  function zone(k,x,y,z,zw,zh,zd,py){var m=new T.Mesh(new T.BoxGeometry(zw,zh,zd),new T.MeshBasicMaterial({visible:false}));m.position.set(x,y,z);m.userData.name=opt.computer;g.add(m);hot(k,m,x,py,z+zd/2)}
   if(opt.screens){opt.screens(r.id,tall).forEach(function(s){pinup(s.k,s.x,s.y,.125,s.w,s.h,s.px,s.label)});r.ceo?zone('computer',-1.55,1,.42,.75,.75,.7,.82):zone('computer',-.95,1.02,.62,.75,.75,.8,.74);paintBoards();return}
   ['tasks','priority','goal'].forEach(function(k,i){pinup(k,ox+(i-1)*(bw+.08),by,.125,bw,bh)});
   var n0=clocks.length;wallClock(r.ceo?2.62:2.13,r.ceo?2.3:2.32,.12,0,g,r.ceo?.2:.17);clocks[n0].shell=true;var sec=clocks[n0].s;sec.position.add(clocks[n0].g.position);alive.add(sec);
@@ -407,7 +411,8 @@ function buildShell(r){
   var a=acUnit(-w/2+.1,2.36,r.ceo?1.9:1.7,Math.PI/2,alive);a.shell=true;
   paintBoards()}
 function paintBoards(){
-  if(!shell||!opt.data)return;var d=opt.data(inRoom);
+  if(!shell||!opt.data)return;var d=opt.data(inRoom),pc=byId(inRoom).mon;
+  if(pc&&opt.draw&&opt.draw.computer){var pq=pc.userData.c;opt.draw.computer(pq.getContext('2d'),pq.width,pq.height,d,byId(inRoom));pc.material.map.needsUpdate=true}
   hots.forEach(function(q){var c=q.m.userData.c;if(c){var x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);(opt.draw&&opt.draw[q.k]||DRAW[q.k])(x,c.width,c.height,d,byId(inRoom));q.m.material.map.needsUpdate=true}dirty++;q.el.innerHTML='<span></span>';q.el.firstChild.textContent=q.m.userData.name||(d.labels?d.labels[q.k]:'Projects');q.w=q.el.offsetWidth/2+6})}
 function roomCam(r){ /* eye height, just inside the door */
   var a=W/H,w=r.ceo?CW:RW,z=RD-.12,half=r.ceo?2.95:2.42,f=2*Math.atan(Math.max(Math.tan(.41),half/(z-.1)/a))*57.2958;
@@ -613,6 +618,9 @@ return {start:start,stop:stop,tick:tick,intro:intro,skip:skip,visit:visit,enter:
   computer:computer,look:look,resume:function(){paused=false;start()},
   back:function(cb){paused=false;start();var c=roomCam(byId(inRoom));fly(c.p,c.l,.45,function(){mode='room';if(cb)cb()},c.f)}, /* from the computer back into the room */
   inside:function(){return inRoom},
+  /* where the wall screens and the computer are in the picture, corners from 0 to 1. The pictures of still.js are made with it */
+  spots:function(){var r=byId(inRoom);function at(m,x,y){var q=m.localToWorld(V(x,y,0)).project(cam);return [(q.x+1)/2,(1-q.y)/2]}
+    return hots.filter(function(h){return h.m.userData.c}).map(function(h){return [h.k,h.m]}).concat([['computer',r.mon]]).map(function(h){var p=h[1].geometry.parameters,w=h[0]==='computer'?.565:p.width/2,t=h[0]==='computer'?.235:p.height/2;h[1].updateWorldMatrix(true,false);return {k:h[0],q:[at(h[1],-w,t),at(h[1],w,t),at(h[1],w,-t),at(h[1],-w,-t)]}})},
   /* how far the person who works in this room is, 0 to 1 */
   loading:function(id){var p=staff.concat(boss||[]).filter(function(q){return q.room===id})[0];return !p||p.ready||p.failed?1:Math.min(.95,p.got||0)},
   fetch:fetchFor,repaint:function(){paintBoards();paintAsk()},
