@@ -91,7 +91,7 @@ function shell(){
   root.querySelectorAll('.menu [data-go]').forEach(function(b){b.onclick=function(){show(b.dataset.go)}});
   root.querySelectorAll('.rb').forEach(function(b){b.onclick=function(){go(b.dataset.r)}});
   var h=new Date().getHours();
-  scene=window.BrainScene&&BrainScene(root.querySelector('.stage'),rooms,{lite:true,me:st?'tiktok:m':'crochet:f',plate:(st?line.name:MM.me.display_name).toUpperCase().slice(0,12),reduced:MM.REDUCED,phase:h>=5&&h<9?'dawn':h>=9&&h<17?'day':h>=17&&h<20?'dusk':'night',onPick:go,onHot:openScreen,screens:screens,draw:st?Object.assign({plan:drawPlan,mine:drawMine,notes:drawNotes,locked:drawLocked,write:drawWrite},{['files-'+ROOM.id]:drawFiles}):Object.assign({},HUB.draw,{together:drawTogether}),data:st?function(){return {}}:data});
+  scene=window.BrainScene&&BrainScene(root.querySelector('.stage'),rooms,{lite:true,me:st?'tiktok:m':'crochet:f',plate:(st?line.name:MM.me.display_name).toUpperCase().slice(0,12),reduced:MM.REDUCED,phase:h>=5&&h<9?'dawn':h>=9&&h<17?'day':h>=17&&h<20?'dusk':'night',onPick:go,onHot:openScreen,screens:screens,draw:st?Object.assign({plan:drawPlan,mine:drawMine,notes:drawNotes,locked:drawLocked,write:drawWrite},{['files-'+ROOM.id]:drawFiles}):Object.assign({},HUB.draw,{together:drawTogether,computer:null}),data:st?function(){return {}}:data});
   window.brainScene=scene;
   if(!scene)root.querySelector('.office').classList.add('flat');
   else{badges();scene.start();go(ROOM.id);if(document.fonts)document.fonts.ready.then(function(){if(scene)scene.repaint()})}

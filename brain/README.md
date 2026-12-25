@@ -9,6 +9,7 @@ This repository is public, so this folder holds code only. Playbooks, goals, pri
 | `rooms.js` | One line per project: room name, place, colour, and which FMMM task categories show inside it |
 | `demo/` | The public visit at `/office` (visitors give their name, which `sign` saves in the visitor book, and may leave an email or LinkedIn link, which `contactSend` saves; it can read nothing). `work.js` is what each room shows, `visit.js` the front door, receptionist, tour, project pages and contact box, `visit.css` the look. Only work that is already public on the main site goes in `work.js`: no new claims, results or quotes, no proposal pages, nothing from the private office |
 | `scene.js` | The 3D world and camera: gate, garden, lobby, rooms (`buildRoom`, `PROP`), the live boards (`DRAW`), walking, light by time of day (`SKY`), who works where (`CAST`) |
+| `still.js`, `assets/still/` | `/brain` for the owner, when the browser gives no 3D: the same rooms as pictures with the live screens and the computer on them. Same functions as `scene.js`. See "Without 3D" |
 | `kit.js` | Materials drawn in code, furniture, and the batcher that joins still things into a few draw calls |
 | `people.js` | Loads the realistic people and moves them: motion clips, typing, waving, looking at you. In `/brain` you are the CEO at the desk of the CEO Office. In the demo the visitor walks as the character they picked at the door (`LOOKS` in `demo/visit.js`), and the CEO sits in his own office |
 | `office.css` | The receptionist's question, the loading picture, the menu, the list of rooms on phones |
@@ -76,6 +77,15 @@ This repository is public, so this folder holds code only. Playbooks, goals, pri
 - `?speed` in the address shows a readout to screenshot: pictures a second, opening time and the graphics chip.
 - Keep it to three buttons at most inside a room.
 
+## Without 3D
+- A browser can refuse 3D graphics (graphics acceleration off, a crashed driver, low memory). `scene.js` asks three times with less each time and then returns null. `brain.js` (`office`) shows `still.js` instead, which looks for 3D again after 2, 6 and 15 seconds and when you come back to the page, and has a "Try 3D again" button.
+- When the graphics stop while the office is open, `lost` in `brain.js` builds it again in the same room. After three times in five minutes it stays with the pictures.
+- The pictures come from the real rooms, with empty screens. When a room or the list of rooms changes, make them again with `assets/still/make.cjs`, turn them into `.webp`, join the `spots-*.json` files into `spots.json` (`size`, then per room the three shapes), and raise `V` in `still.js`.
+- The offices of Fatema and hired people (`member.js`) still show plain room buttons without 3D. Do not give them these pictures: hired people may not see the other rooms.
+
+## The computer of a room
+Clicking the computer (or "Open the computer") opens `#p-<room>`. Its tabs are `TABS` in `hub.js`, with addresses like `#p-bbb.tasks`. In the CEO Office it opens Today. What stands on the monitor in the 3D room is `draw.computer`. `/office` keeps its old computers.
+
 ## Views
-In `/brain`: all rooms → inside a room (`cur`) → a big screen (`view` in `brain.js`, `#today`, `#clients`, `#planner`, `#projects`, `#docs`, `#doc-<slug>`, `#p-<room>` or `#files-<room>` in the address, so the back button closes it) → a window on top (playbook, list). Escape goes one step back.
+In `/brain`: all rooms → inside a room (`cur`) → a big screen (`view` in `brain.js`, `#today`, `#clients`, `#planner`, `#projects`, `#docs`, `#doc-<slug>`, `#p-<room>`, `#p-<room>.<tab>` or `#files-<room>` in the address, so the back button closes it) → a window on top (playbook, list). Escape goes one step back.
 After changing a file, raise its `?v=` number in `index.html` and `demo/index.html`.
