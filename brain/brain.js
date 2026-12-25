@@ -70,13 +70,13 @@ function shell(){
   document.getElementById('tm').onclick=function(){TEAM.open({sb:sb,win:win,rooms:ROOMS})};
   document.getElementById('pr').onclick=promptDialog;
   var mn=root.querySelector('.menu');mn.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){show(b.dataset.go)}});
-  root.querySelectorAll('.rb').forEach(function(c){c.onclick=function(){go(c.dataset.r)}});
+  root.querySelectorAll('.rb').forEach(function(c){c.onclick=function(){pick(c.dataset.r)}});
   /* a phone needs a moment to build the 3D office, so a page that was asked for (#today) comes first */
   if(HUB.valid(data(),location.hash.slice(1))){var o=root.querySelector('.office');paintBadges();sync();setTimeout(function(){if(o.isConnected)build()},80)}
   else{build();sync()}
 }
 function build(){
-  scene=window.BrainScene&&BrainScene(root.querySelector('.stage'),ROOMS,{lite:true,quote:QUOTES[Math.floor(Date.now()/864e5)%QUOTES.length],reduced:MM.REDUCED,phase:phase,onPick:go,onHot:openScreen,screens:screens,draw:HUB.draw,data:data});
+  scene=window.BrainScene&&BrainScene(root.querySelector('.stage'),ROOMS,{lite:true,quote:QUOTES[Math.floor(Date.now()/864e5)%QUOTES.length],reduced:MM.REDUCED,phase:phase,onPick:pick,onHot:openScreen,screens:screens,draw:HUB.draw,data:data});
   window.brainScene=scene;
   paintBadges();
   if(!scene)root.querySelector('.office').classList.add('flat');
@@ -89,7 +89,10 @@ function isNight(){return phase==='night'||phase==='dusk'}
 function paintBadges(){var b={},l={};ROOMS.forEach(function(r){var t=r.ceo?dueTasks():roomTasks(r);b[r.id]=t.length;l[r.id]=t.some(isLate)});if(scene)scene.setBadges(b,l);
   root.querySelectorAll('.rb').forEach(function(c){var n=b[c.dataset.r],e=c.querySelector('b');e.hidden=!n;e.textContent=n||'';e.className=l[c.dataset.r]?'late':''})}
 /* walk into a room. Without 3D the rooms are buttons, and a button opens the screen of that room */
-function go(id){if(!scene){show(home(id));return}closeSheet();cur=null;paintCard();scene.enter(id,function(){});cur=id;paintCard()}
+function go(id,then){if(!scene){show(home(id));return}closeSheet();cur=null;paintCard();scene.enter(id,then||function(){});cur=id;paintCard()}
+/* a room with files opens them full screen as soon as you are inside. Closing them leaves you in the room */
+function pick(id){if(!room(id).files)return go(id);if(!scene)return openFiles(id);FILES.expand();go(id,function(){setTimeout(function(){if(cur===id&&!view)show('files-'+id)},350)})}
+function openFiles(id){FILES.expand();show('files-'+id)}
 function home(id){return id===CEO.id?'today':'p-'+id}
 function toOffice(){closeSheet();cur=null;paintCard();scene.leave()}
 
@@ -106,12 +109,12 @@ function paintCard(){
   var r=room(cur),l=r.ceo?dueTasks():roomTasks(r),n=l.filter(isLate).length,nx=r.ceo&&FLOW.three(data())[0]||l[0],sp=r.ceo?'':FLOW.stopped(r.id);
   el.style.setProperty('--c',r.color);
   el.innerHTML='<h2>'+esc(r.name)+'</h2><p>'+(l.length?plural(l.length,r.ceo?'task':'open task')+(r.ceo?' for today':'')+(n?', '+n+' late':'')+'. '+(sp?'You stopped at: '+esc(sp.length>90?sp.slice(0,88)+'…':sp):'Next: '+esc(nx.title)):r.ceo?'Nothing due today.':'No open tasks here.')+'</p>'+
-    '<button class="btn full" data-k="'+(r.ceo?'today':'board')+'">'+(r.ceo?'Open Today':'Open this project')+'</button><div class="go">'+(r.ceo?'<button class="btn ghost" data-k="planner">Planner 2027</button>':'<button class="btn ghost" id="sw">Start working</button>')+'<button class="btn ghost" id="of">All rooms</button></div>';
-  el.querySelectorAll('[data-k]').forEach(function(b){b.onclick=function(){openScreen(b.dataset.k)}});
+    '<button class="btn full" data-k="'+(r.ceo?'today':r.files?'files':'board')+'">'+(r.ceo?'Open Today':r.files?'Open the files':'Open this project')+'</button><div class="go">'+(r.ceo?'<button class="btn ghost" data-k="planner">Planner 2027</button>':r.files?'<button class="btn ghost" data-k="board">Open this project</button>':'<button class="btn ghost" id="sw">Start working</button>')+'<button class="btn ghost" id="of">All rooms</button></div>';
+  el.querySelectorAll('[data-k]').forEach(function(b){b.onclick=function(){b.dataset.k==='files'?openFiles(r.id):openScreen(b.dataset.k)}});
   el.querySelector('#of').onclick=toOffice;var c=el.querySelector('#sw');if(c)c.onclick=function(){FLOW.start(r.id)}}
 
 /* ---------- the big screens ----------
-   The open page is in the address (#today, #planner, #projects, #docs, #p-bbb), so the back button closes it and it can be bookmarked */
+   The open page is in the address (#today, #planner, #projects, #docs, #p-bbb, #files-gwadar), so the back button closes it and it can be bookmarked */
 function show(v){if(view===v)return;if(view)history.replaceState(history.state,'','#'+v);else history.pushState({hub:true},'','#'+v);sync()}
 function sync(){
   var v=location.hash.slice(1),H=data();if(!root.querySelector('.office:not(.member)'))return;flush();
@@ -119,7 +122,7 @@ function sync(){
   if(view)shut()}
 function closeHub(){if(history.state&&history.state.hub)history.back();else{history.replaceState(null,'',location.pathname+location.search);sync()}}
 function shut(){ /* back to the room of the project you were looking at */
-  var id=view.slice(0,2)==='p-'?view.slice(2):null,e=document.getElementById('hub');view=null;closeSheet();if(e)e.remove();PLAN.reset();
+  var id=view.slice(0,2)==='p-'?view.slice(2):FILES.room(view)||null,e=document.getElementById('hub');view=null;closeSheet();FILES.leave();if(e)e.remove();PLAN.reset();
   if(!scene)return;scene.resume();if(id&&id!==cur||!scene.inside())go(id||CEO.id);else{scene.back();paintCard()}}
 /* the planner lines save when you leave them. The back button and switching apps do not count as leaving, so save them here */
 function flush(){var a=document.activeElement;if(a&&a.dataset&&a.dataset.pli&&a.type!=='range'&&a.value!==a.defaultValue){PLAN.change(a);a.defaultValue=a.value}}
@@ -131,6 +134,8 @@ function hintNow(q){document.getElementById('hh').innerHTML=FLOW.hint(data(),q.f
 function drafts(e,put){DRAFT.forEach(function(k){var q=e.querySelector('#'+k);if(!q)return;if(!put)return draft(q);try{if(!q.value)q.value=sessionStorage.getItem(draftKey(q))||''}catch(x){}if(k==='hq'&&q.value)hintNow(q)})}
 function paintHub(fresh){
   var e=document.getElementById('hub');if(!e){e=document.createElement('div');e.className='hubs';e.id='hub';e.onclick=hubClick;e.onsubmit=function(x){x.preventDefault();x.target.dataset.plf?PLAN.submit(x.target):addTask(x)};e.onchange=function(x){if(x.target.dataset.pli)PLAN.change(x.target)};e.onpointerdown=PLAN.down;e.oninput=function(x){if(DRAFT.indexOf(x.target.id)>-1)draft(x.target);if(x.target.id==='hq')hintNow(x.target)};root.querySelector('.office').appendChild(e)}
+  /* the files keep their own screen: a refresh of the data does not touch them */
+  if(FILES.valid(view)){if(fresh)FILES.mount(e,view);return}FILES.leave();
   var m=e.querySelector('main'),n=e.querySelector('nav'),y=m&&!fresh?m.scrollTop:0,ny=n?n.scrollTop:0,nx=n?n.scrollLeft:0,typed={},f=fresh?null:document.activeElement&&document.activeElement.id,g=e.querySelector('.pgrid'),gy=g?[g.scrollLeft,g.scrollTop]:[0,44];
   if(!fresh)e.querySelectorAll('input[id],textarea[id]').forEach(function(q){if(q.value!==q.defaultValue)typed[q.id]=[q.defaultValue,q.value]});
   drafts(e);e.innerHTML=HUB.page(view,data());e.querySelector('main').scrollTop=y;n=e.querySelector('nav');n.scrollTop=ny;n.scrollLeft=nx;
@@ -143,7 +148,7 @@ function hubClick(e){
   /* a link from one document to another page of the office stays in this tab */
   var a=e.target.closest('a[href*="/brain#"]'),to=a&&a.hash.slice(1);if(to&&HUB.valid(data(),to)){e.preventDefault();show(to);return}
   var b=e.target.closest('button');if(!b)return;var d=b.dataset;
-  if('close' in d)closeHub();else if(d.go)show(d.go);else if(d.done)finish(d.done,b);else if('visitors' in d)visitorsWin();
+  if('close' in d)closeHub();else if(d.files)openFiles(d.files);else if(d.go)show(d.go);else if(d.done)finish(d.done,b);else if('visitors' in d)visitorsWin();
   else if(d.list)listWin.apply(null,d.list.split(':'));else if(/^link:/.test(d.new||''))linkDialog(d.new.slice(5));else if(d.new)docDialog(d.new.split(':')[0],null,d.new.split(':')[1]);
   else if(d.edit){var x=docs.filter(function(q){return q.id===d.edit})[0];docDialog(x.kind,x,x.room)}
   else if(d.pb)playbookWin(d.pb);else if(d.pbnew)playbookDialog(d.pbnew);
@@ -161,7 +166,7 @@ async function putTask(r,title,due){
   if(!x.error)x=await sb.from('todo_tasks').insert({title:title,list_name:name,bucket:!due?'later':due>MM.addDays(1)?'week':'sprint',due_date:due,priority:2});
   return !x.error}
 var ctx={home:home,put:putTask,sb:function(){return sb},data:data,show:show,refresh:refresh,paint:function(){if(view)paintHub();if(scene)scene.repaint()},
-  task:async function(title,due,quiet){var ok=await putTask(CEO,title,due);if(!quiet){if(ok)await refresh();else toast('Could not save the task. Try again.')}return ok}};PLAN.init(ctx);FLOW.init(ctx);STUDIO.init(ctx);PAPERS.init(ctx);
+  task:async function(title,due,quiet){var ok=await putTask(CEO,title,due);if(!quiet){if(ok)await refresh();else toast('Could not save the task. Try again.')}return ok}};PLAN.init(ctx);FLOW.init(ctx);STUDIO.init(ctx);PAPERS.init(ctx);FILES.init(Object.assign({close:closeHub},ctx));
 async function finish(id,b){
   var t=tasks.filter(function(x){return x.id===id})[0];if(!t)return;b.disabled=true;
   var q=b.getBoundingClientRect(),was={status:t.status,completed_at:null,progress:t.progress||0,tracked_seconds:t.tracked_seconds||0,timer_started_at:t.timer_started_at};
