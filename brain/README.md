@@ -59,6 +59,7 @@ This repository is public, so this folder holds code only. Playbooks, goals, pri
 1. Add a line to `rooms.js` with the next free `spot`.
 2. Add its id to the `room` checks on tables `brain_playbooks` and `brain_docs`, and to the room list inside the function `brain_save_playbook`.
 3. Add its id to the list in `playbook-prompt.md`.
+   Also add it to the `room` check on `office_members` and to `ROOMS` in the edge function `office-team`, so a person can be hired into it. For task titles to show to someone who studies it, add its category names to `office_room_tasks`.
 4. If visitors may see it, add the room to `demo/work.js` with work that is already public. Ask the owner before naming a new client there.
 
 ## Speed
