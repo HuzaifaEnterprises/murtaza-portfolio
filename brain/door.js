@@ -29,7 +29,7 @@ function view(c){ /* c: sb, msg, words {label,title,text,note}, guest(name,passw
     if(!el('lf')||was!==name())return work(false);
     if(!r){if(send){work(false);return say('Could not send a code. Try again in a minute.')}return to('pass')}
     user=r.user||'';if(r.step!=='code')return to('pass');
-    to('code',r.sent?'We sent a code to your email. It works for 10 minutes. Look in Spam too.':r.wait>60?'Too many codes for now. Use the last one, or try again in an hour.':r.wait?'A code was sent a moment ago. Look in your email, and in Spam.':'Type the code that Murtaza sent you.')}
+    to('code',r.sent?'We sent a code to your email. It works for 10 minutes. Look in Spam too.':r.wait>60?'Too many codes for now. Use the last one, or try again in an hour.':r.wait?'A code was sent a moment ago. Look in your email, and in Spam.':'Type the code that Murtaza sent you. No code? Ask Murtaza for one.')}
   un.oninput=function(){if(step!=='name'){user='';el('pw').value=el('cd').value='';say('');to('name')}};
   el('ds').onclick=function(){if(!busy)start(true)};el('dw').onclick=function(){say('');to('pass')};
   f.onsubmit=async function(e){
