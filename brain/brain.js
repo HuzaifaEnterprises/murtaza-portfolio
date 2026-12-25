@@ -4,7 +4,7 @@
 var OWNER='ac4a171c-c653-4a58-841b-c81679b52209';
 var ROOMS=window.BRAIN_ROOMS,HUB=window.HUB,esc=MM.esc,root=MM.root,toast=MM.toast,md=window.brainMd;
 var CEO=ROOMS.filter(function(r){return r.ceo})[0];
-var sb,scene,docs=[],pbs=[],tasks=[],doneTasks=[],visits=[],contacts=[],cur=null,view=null,reopen=null;
+var sb,scene,docs=[],pbs=[],tasks=[],doneTasks=[],visits=[],notes=[],contacts=[],cur=null,view=null,reopen=null;
 function room(id){return ROOMS.filter(function(r){return r.id===id})[0]}
 var KIND={
   goal:{label:'Goals 2027',one:'goal',due:true,check:true,ph:'A goal for 2027, in one line',empty:'No goals yet. Add the 2027 goals for this room.'},
@@ -30,13 +30,15 @@ async function load(){
     readPlaybooks(),
     sb.from('todo_tasks').select('id,title,list_name,due_date,status,priority,progress,tracked_seconds,timer_started_at').neq('status','done'),
     sb.from('todo_tasks').select('id,title,list_name,status,completed_at').eq('status','done').gte('completed_at',new Date(Date.now()-60*864e5).toISOString()).order('completed_at',{ascending:false}),
-    readVisits(),PLAN.load(sb),FLOW.load(sb),STUDIO.load(sb),readContacts(),PAPERS.load(sb)]);
+    readVisits(),readNotes(),PLAN.load(sb),FLOW.load(sb),STUDIO.load(sb),readContacts(),PAPERS.load(sb)]);
   if(r[0].error||r[1].error||r[2].error||r[3].error){toast('No connection. You see what was loaded before.');return false}
   docs=r[0].data||[];pbs=r[1].data||[];tasks=r[2].data||[];doneTasks=r[3].data||[];return true}
 /* who came in through the public office at /office. The database only answers the owner */
 function readVisits(){return sb.from('office_visits').select('id,name,room,visited_at').order('visited_at',{ascending:false}).limit(500).then(function(r){if(!r.error)visits=r.data||[];return r})}
 /* visitors who left an email or LinkedIn link, newest first */
 function readContacts(){return sb.from('office_contacts').select('id,name,contact,process,created_at').order('created_at',{ascending:false}).limit(200).then(function(r){if(!r.error)contacts=r.data||[];return r})}
+/* messages that people with a login wrote in your office, newest first */
+function readNotes(){return sb.from('office_notes').select('id,body,created_at,read_at,office_members(name)').order('created_at',{ascending:false}).limit(200).then(function(r){if(!r.error)notes=r.data||[];return r})}
 function visitsSince(days){var t=Date.now()-days*864e5;return visits.filter(function(v){return new Date(v.visited_at)>t}).length}
 function has(r,name){return r.lists.some(function(x){return x.toLowerCase()===String(name).toLowerCase()})}
 function inRoom(r,l){return l.filter(function(t){return has(r,t.list_name)})}
@@ -50,7 +52,7 @@ function curPb(id){return pbs.filter(function(p){return p.room===id&&p.is_curren
 function lastReviewDays(id){var rv=docs.filter(function(d){return d.kind==='review'&&(!id||id==='ceo'||d.room===id)});if(!rv.length)return null;var m=rv.reduce(function(a,d){return d.created_at>a?d.created_at:a},'');return Math.floor((Date.now()-new Date(m))/864e5)}
 /* what hub.js may ask for */
 function data(){return {rooms:ROOMS,ceo:CEO,docs:docs,tasks:tasks,room:room,isLate:isLate,due:dueTasks,tasksOf:roomTasks,playbook:curPb,visitors:visitsSince,reviewDays:lastReviewDays,
-  roomOf:function(t){return ROOMS.filter(function(r){return has(r,t.list_name)})[0]},done:function(n){return doneSince(n)},doneOf:function(r){return inRoom(r,doneTasks)},plural:plural,late:function(){return tasks.filter(isLate).sort(byDue)},visits:function(){return visits},contacts:function(){return contacts},tick:HUB.tick,dot:HUB.dot}}
+  roomOf:function(t){return ROOMS.filter(function(r){return has(r,t.list_name)})[0]},done:function(n){return doneSince(n)},doneOf:function(r){return inRoom(r,doneTasks)},plural:plural,late:function(){return tasks.filter(isLate).sort(byDue)},visits:function(){return visits},contacts:function(){return contacts},notes:function(){return notes},tick:HUB.tick,dot:HUB.dot}}
 
 /* the framed quote in the CEO Office, a new one every day */
 var QUOTES=[['You do not rise to the level of your goals. You fall to the level of your systems.','James Clear'],['The best way out is always through.','Robert Frost'],['Chance favors only the prepared mind.','Louis Pasteur'],['It is not that we have a short time to live, but that we waste a lot of it.','Seneca'],['What we fear doing most is usually what we most need to do.','Tim Ferriss'],['He who has a why to live for can bear almost any how.','Friedrich Nietzsche']];
@@ -60,13 +62,13 @@ function shell(){
   document.body.classList.add('brain');
   var d=new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'});
   root.innerHTML='<div class="office"><header class="bn"><a class="brand" href="/FMMM"><span class="dot"></span><em>Murtaza AI Automation</em></a><span class="ses" id="ses" hidden></span><span class="sub">'+esc(d)+'</span><button class="pbt" id="pbt"><span>Go or add</span><kbd>Ctrl K</kbd></button>'+
-    '<details class="menu"><summary>Menu</summary><div><button data-go="today">Today</button><button data-go="clients">Clients</button><button data-go="planner">Planner 2027</button><button data-go="projects">Projects</button><button data-go="docs">Documents</button><button id="vb">Visitors</button><button id="rp">Repeating tasks</button><button id="gd">How it works</button><button id="tm">Team</button><button id="pr">Playbook prompt</button><button id="th">'+(isNight()?'Switch to day':'Switch to night')+'</button><button id="so">Sign out</button></div></details></header>'+
+    '<details class="menu"><summary>Menu</summary><div><button data-go="today">Today</button><button data-go="clients">Clients</button><button data-go="planner">Planner 2027</button><button data-go="projects">Projects</button><button data-go="docs">Documents</button><button id="nb">Messages</button><button id="vb">Visitors</button><button id="rp">Repeating tasks</button><button id="gd">How it works</button><button id="tm">Team</button><button id="pr">Playbook prompt</button><button id="th">'+(isNight()?'Switch to day':'Switch to night')+'</button><button id="so">Sign out</button></div></details></header>'+
     '<div class="stage"><canvas id="sc" aria-hidden="true"></canvas><section class="rcard" id="rc" aria-label="This room" hidden></section></div>'+
     '<nav class="rbar" aria-label="Rooms">'+ROOMS.map(function(r){return '<button class="rb'+(r.ceo?' ceo':'')+'" data-r="'+r.id+'" style="--c:'+r.color+'"><i></i>'+esc(r.name)+'<b hidden></b></button>'}).join('')+'</nav></div>';
   document.getElementById('so').onclick=async function(){await sb.auth.signOut();MM.loginView()};
   document.getElementById('th').onclick=function(){phase=isNight()?'day':'night';var t=isNight()?'dark':'light';document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('theme',t)}catch(e){}this.textContent=isNight()?'Switch to day':'Switch to night';if(scene)scene.setPhase(phase)};
   document.getElementById('pbt').onclick=FLOW.palette;FLOW.bar();
-  document.getElementById('vb').onclick=visitorsWin;document.getElementById('rp').onclick=FLOW.repeatWin;document.getElementById('gd').onclick=FLOW.guideWin;
+  document.getElementById('nb').onclick=notesWin;document.getElementById('vb').onclick=visitorsWin;document.getElementById('rp').onclick=FLOW.repeatWin;document.getElementById('gd').onclick=FLOW.guideWin;
   document.getElementById('tm').onclick=function(){TEAM.open({sb:sb,win:win,rooms:ROOMS})};
   document.getElementById('pr').onclick=promptDialog;
   var mn=root.querySelector('.menu');mn.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){show(b.dataset.go)}});
@@ -148,7 +150,7 @@ function hubClick(e){
   /* a link from one document to another page of the office stays in this tab */
   var a=e.target.closest('a[href*="/brain#"]'),to=a&&a.hash.slice(1);if(to&&HUB.valid(data(),to)){e.preventDefault();show(to);return}
   var b=e.target.closest('button');if(!b)return;var d=b.dataset;
-  if('close' in d)closeHub();else if(d.files)openFiles(d.files);else if(d.go)show(d.go);else if(d.done)finish(d.done,b);else if('visitors' in d)visitorsWin();
+  if('close' in d)closeHub();else if(d.files)openFiles(d.files);else if(d.go)show(d.go);else if(d.done)finish(d.done,b);else if('visitors' in d)visitorsWin();else if('notes' in d)notesWin();else if(d.read)readNote(d.read,b);
   else if(d.list)listWin.apply(null,d.list.split(':'));else if(/^link:/.test(d.new||''))linkDialog(d.new.slice(5));else if(d.new)docDialog(d.new.split(':')[0],null,d.new.split(':')[1]);
   else if(d.edit){var x=docs.filter(function(q){return q.id===d.edit})[0];docDialog(x.kind,x,x.room)}
   else if(d.pb)playbookWin(d.pb);else if(d.pbnew)playbookDialog(d.pbnew);
@@ -182,6 +184,13 @@ function win(title,html,tools){
   s.innerHTML='<div class="win" role="dialog" aria-label="'+esc(title)+'"><div class="tb"><span>'+esc(title)+'</span><button data-x>Close ✕</button></div><div class="wb">'+(tools||'')+html+'</div></div>';
   root.querySelector('.office').appendChild(s);s.querySelector('[data-x]').onclick=function(){closeSheet()};return s.firstChild}
 function closeSheet(keep){var e=document.getElementById('sheet');if(e)e.remove();if(!keep)reopen=null}
+/* messages from people with a login: new ones also stand on Today */
+async function readNote(id,b){b.disabled=true;var r=await sb.from('office_notes').update({read_at:new Date().toISOString()}).eq('id',id);if(r.error){b.disabled=false;return toast('Could not save. Try again.')}await readNotes();paintHub();if(reopen===notesWin)notesWin()}
+async function notesWin(){
+  reopen=notesWin;var r=await readNotes();if(r.error)toast('Could not load the messages. Try again.');if(reopen!==notesWin)return;
+  var w=win('Messages',notes.length?'<ul class="items">'+notes.map(function(n){return '<li><div class="it"><b>'+esc(HUB.from(n))+(n.read_at?'':' (new)')+'</b><small>'+esc(MM.ago(n.created_at))+'</small><p class="nbody">'+esc(n.body)+'</p></div>'+(n.read_at?'':'<button class="ed" data-read="'+esc(n.id)+'">Mark read</button>')+'<button class="ed" data-del="'+esc(n.id)+'">Delete</button></li>'}).join('')+'</ul>':'<p class="empty">No messages yet. People you gave a login can write to you when they walk into your office.</p>');
+  w.querySelectorAll('[data-read]').forEach(function(b){b.onclick=function(){readNote(b.dataset.read,b)}});
+  w.querySelectorAll('[data-del]').forEach(function(b){b.onclick=async function(){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to delete';return}b.disabled=true;var x=await sb.from('office_notes').delete().eq('id',b.dataset.del);if(x.error){b.disabled=false;return toast('Could not delete.')}notesWin();await readNotes();paintHub()}})}
 /* the visitor book, newest first */
 async function visitorsWin(){
   reopen=visitorsWin;await Promise.all([readVisits(),readContacts()]).then(function(r){if(r[0].error||r[1].error)toast('Could not load the visitors. Try again.')});if(reopen!==visitorsWin)return;
@@ -269,7 +278,8 @@ document.addEventListener('keydown',function(e){
 
 /* ---------- start ---------- */
 MM.init({
-  login:{label:'Murtaza\'s office',title:'Murtaza AI Automation',text:'Every project in one 3D office. Sign in to walk in.',note:'<p class="lnote">First time here? Put your code in the password box.</p><p class="lnote">Visiting? <a href="/office">Take the demo tour</a>.</p>'},
+  login:{label:'Murtaza\'s office',title:'Murtaza AI Automation',text:'Every project in one 3D office. Write your name or email to walk in.',note:'<p class="lnote">Visiting? <a href="/office">Take the demo tour</a>.</p>'},
+  door:DOOR.view,
   /* the old visitor login, handed out before visitors only had to give a name, still leads to the demo */
   guest:function(u,p){if(u!=='demo'||p!=='126')return false;location.href='/office';return true},
   /* signed in, but not one of the couple: a hired person with an open login, or nobody */

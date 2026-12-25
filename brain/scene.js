@@ -323,7 +323,7 @@ var CAST={crochet:'crochet:f',bbb:'bbb:f',tiktok:'tiktok:m',huzaifa:'huzaifa:m',
 folk.add(bossChair);
 var tier=SMALL;
 function hire(){ /* everyone has a desk. A person is only downloaded when you go to that room, or on a laptop when you look at the whole office */
-  rooms.forEach(function(r,i){if(r.ceo)return;var c=(CAST[r.id]||['extra1:f','extra2:m'][i%2]).split(':');var p=P.add(folk,c[0],c[1],{room:r.id,want:'sit',typing:true,wait:true,onready:function(p){dirty++;blob(p,.95)}});p.chair=K.chair();still(p.chair);folk.add(p.chair);staff.push(p)});seatStaff();if(inRoom)fetchFor(inRoom);if(mode==='overview')fill();dirty++}
+  rooms.forEach(function(r,i){if(r.ceo)return;var c=(r.cast||CAST[r.id]||['extra1:f','extra2:m'][i%2]).split(':');var p=P.add(folk,c[0],c[1],{room:r.id,want:'sit',typing:true,wait:true,onready:function(p){dirty++;blob(p,.95)}});p.chair=K.chair();still(p.chair);folk.add(p.chair);staff.push(p)});seatStaff();if(inRoom)fetchFor(inRoom);if(mode==='overview')fill();dirty++}
 function still(g){g.traverse(function(m){m.castShadow=false})}
 function fetchFor(id){if(boss&&id===ceo.id)boss.load();staff.forEach(function(p){if(p.room===id)p.load()})}
 var filling=false;function fill(){ /* the rest, one at a time, while you look at the overview */

@@ -14,9 +14,11 @@ function adder(H,id){return '<form class="ha" data-add="'+(id||'')+'"><label for
 /* a note whose text is only a web address is a link: those of the CEO Office on Today, the others in their own room. The addresses are private: they live in brain_docs, never in this repository */
 function links(H,id){id=id||H.ceo.id;var l=H.docs.filter(function(d){return d.kind==='note'&&d.room===id&&/^https:\/\/\S+$/.test((d.body||'').trim())}).sort(function(a,b){return a.created_at.localeCompare(b.created_at)});
   return '<div class="hq"><h2>'+(id===H.ceo.id?'My links':'Links')+'</h2>'+l.map(function(d){return '<a class="hb" href="'+esc(d.body.trim())+'" target="_blank" rel="noopener noreferrer">'+esc(d.title||'Link')+' ↗</a>'}).join('')+(l.length?'<button data-list="note:'+id+'">Change</button>':'')+'<button data-new="link:'+id+'">+ Add a link</button></div>'}
+function from(n){return n.office_members&&n.office_members.name||'Someone'}
+function notesCard(H){var l=H.notes().filter(function(n){return !n.read_at});return l.length?'<div class="hg">'+card('Messages for you',String(l.length),'<ul class="hl">'+l.slice(0,5).map(function(n){return '<li><div><b>'+esc(from(n))+'</b><small>'+esc(MM.ago(n.created_at))+'</small><p class="nbody">'+esc(n.body)+'</p></div><button class="hb" data-read="'+esc(n.id)+'">Mark read</button></li>'}).join('')+'</ul><button class="hb" data-notes>All messages</button>')+'</div>':''}
 function today(H){
   var days=H.reviewDays();
-  return '<header><h1>'+esc(new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'}))+'</h1></header>'+adder(H)+FLOW.evening(H)+
+  return '<header><h1>'+esc(new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'}))+'</h1></header>'+adder(H)+notesCard(H)+FLOW.evening(H)+
     '<div class="hg">'+FLOW.here(H)+FLOW.clientsCard(H)+'</div>'+FLOW.guide(H)+links(H)+
     '<div class="hs"><a href="/FMMM/tasks"><b>'+H.done(7).length+'</b>done in 7 days</a><button data-visitors><b>'+H.visitors(7)+'</b>visitors in 7 days</button><button data-new="review:*"><b>'+(days===null?'None':days)+'</b>'+(days===null?'reviews yet. Write one':days===1?'day since your review':'days since your review')+'</button></div>'+
     '<div class="hg">'+dueCard(H)+FLOW.late(H)+FLOW.week(H)+'</div>'}
@@ -60,5 +62,5 @@ var draw={
   playbook:function(c,w,h,H,r){var p=H.playbook(r.id);base(c,w,h,'Playbook',p?'v'+p.version:'');if(!p){txt(c,'None yet',32,170,w-64,'600 38px '+D);return}
     var y=150;p.body.split('\n').map(function(s){return {h:/^#{2,}\s/.test(s),t:s.replace(/^#+\s*|^[-*]\s+(\[.\]\s*)?|^>\s*/,'').replace(/[*_`|]/g,'').replace(/\[([^\]]*)\]\([^)]*\)/g,'$1').trim(),one:/^#\s/.test(s)}}).filter(function(s){return s.t&&!s.one&&!/^[-: ]+$/.test(s.t)}).some(function(s){if(s.h)y+=10;txt(c,s.t,30,y,w-60,(s.h?'600 32px '+D:'400 27px '+F),s.h?NAVY:GREY);y+=s.h?42:37;return y>h-14})}
 };
-return {tick:tick,dot:dot,page:page,valid:valid,draw:draw,plural:plural};
+return {from:from,tick:tick,dot:dot,page:page,valid:valid,draw:draw,plural:plural};
 })();

@@ -91,15 +91,15 @@ function shell(){
   root.querySelectorAll('.menu [data-go]').forEach(function(b){b.onclick=function(){show(b.dataset.go)}});
   root.querySelectorAll('.rb').forEach(function(b){b.onclick=function(){go(b.dataset.r)}});
   var h=new Date().getHours();
-  scene=window.BrainScene&&BrainScene(root.querySelector('.stage'),rooms,{lite:true,me:st?'tiktok:m':'crochet:f',plate:(st?line.name:MM.me.display_name).toUpperCase().slice(0,12),reduced:MM.REDUCED,phase:h>=5&&h<9?'dawn':h>=9&&h<17?'day':h>=17&&h<20?'dusk':'night',onPick:go,onHot:openScreen,screens:screens,draw:st?Object.assign({plan:drawPlan,mine:drawMine,notes:drawNotes,locked:drawLocked},{['files-'+ROOM.id]:drawFiles}):Object.assign({},HUB.draw,{together:drawTogether}),data:st?function(){return {}}:data});
+  scene=window.BrainScene&&BrainScene(root.querySelector('.stage'),rooms,{lite:true,me:st?'tiktok:m':'crochet:f',plate:(st?line.name:MM.me.display_name).toUpperCase().slice(0,12),reduced:MM.REDUCED,phase:h>=5&&h<9?'dawn':h>=9&&h<17?'day':h>=17&&h<20?'dusk':'night',onPick:go,onHot:openScreen,screens:screens,draw:st?Object.assign({plan:drawPlan,mine:drawMine,notes:drawNotes,locked:drawLocked,write:drawWrite},{['files-'+ROOM.id]:drawFiles}):Object.assign({},HUB.draw,{together:drawTogether}),data:st?function(){return {}}:data});
   window.brainScene=scene;
   if(!scene)root.querySelector('.office').classList.add('flat');
   else{badges();scene.start();go(ROOM.id);if(document.fonts)document.fonts.ready.then(function(){if(scene)scene.repaint()})}
   sync()}
 function screens(id,tall){if(kind==='study')return studyScreens(id,tall);if(id!==ROOM.id)return [];var w=tall?1.28:1.76,x=tall?1.35:1.86;return [{k:'today',x:-x,label:'My day'},{k:'planner',x:0,label:'My planner'},{k:'together',x:x,label:'Together'}].map(function(s){return Object.assign(s,{y:2.1,w:w,h:1.1,px:Math.round(w*500)})})}
 function roomOf(id){return rooms.filter(function(r){return r.id===id})[0]}
-function closed(r){if(kind==='study')return toast('This room is locked. It is personal, for Murtaza only.',4500);toast(esc(r.name)+' belongs to '+esc(hisName())+'. You can look around, what is inside is private.',4500)}
-function go(id){var r=roomOf(id);if(!scene){if(r.ceo)show(VIEWS[0]);else closed(r);return}cur=null;paintCard();scene.enter(id,function(){});cur=id;paintCard()}
+function closed(r){if(r.write)return writeWin();if(kind==='study')return toast('This room is locked. It is personal, for Murtaza only.',4500);toast(esc(r.name)+' belongs to '+esc(hisName())+'. You can look around, what is inside is private.',4500)}
+function go(id){var r=roomOf(id);if(!scene){if(r.ceo)show(VIEWS[0]);else closed(r);return}cur=null;paintCard();scene.enter(id,function(){if(r.write)setTimeout(function(){if(cur===id)writeWin()},350)});cur=id;paintCard()}
 function openScreen(k){if(!cur||view)return;if(cur!==ROOM.id)return closed(roomOf(cur));var to=VIEWS.indexOf(k)<0?VIEWS[0]:k;if(FILES.valid(to))FILES.expand();scene.look(k,function(){show(to)})}
 function paintCard(){
   var e=el('mrc');if(!e)return;e.hidden=!cur;if(!cur)return;var r=roomOf(cur);if(kind==='study')return studyCard(e,r);var l=due(),n=l.filter(isLate).length;e.style.setProperty('--c',r.color);
@@ -230,14 +230,23 @@ function notesPage(){
   return '<header><h1>Goals and notes</h1></header>'+(c?'<div class="hg">'+c+'</div>':'<p class="he">Nothing here yet. Goals and notes that Murtaza adds to '+esc(ROOM.name)+' will show up here.</p>')}
 function studyPage(){
   return '<nav aria-label="Pages"><button class="hx" data-close>← Back to the office</button>'+STUDY.map(function(v){return '<button data-go="'+v[0]+'"'+(view===v[0]?' class="on" aria-current="page"':'')+'><span>'+v[1]+'</span></button>'}).join('')+'</nav><main>'+(view==='plan'?planPage():view==='mine'?tasksPage():notesPage())+'</main>'}
+/* Murtaza's own office: it has a name and he sits there, but the only thing to do is to write him a message. The database lets them send, not read */
+function writeWin(){
+  if(document.querySelector('dialog[open]'))return;
+  MM.dialog('Write to Murtaza',MM.field('Your message','<textarea name="body" rows="6" maxlength="2000"></textarea>','Only Murtaza can read this.'),{save:'Send',onsave:async function(v){
+    if(!v.body)return 'Write your message first.';var r=await sb.rpc('office_note_send',{p_body:v.body});
+    if(r.error)return /too many/.test(r.error.message||'')?'That is a lot of messages for one day. Try again tomorrow.':'Could not send it. Try again.';toast('Sent to Murtaza')}})}
+function drawWrite(c,w,h){sheet(c,w,h,'Write to Murtaza');lines(c,w,h,['Leave me a message here.','','Click to write.'],'')}
 function studyScreens(id,tall){
+  if(roomOf(id).write)return [{k:'write',x:0,y:2.02,w:tall?2.2:2.6,h:1.16,px:tall?1090:1240,label:'Write to Murtaza'}];
   if(id!==ROOM.id)return [{k:'locked',x:0,y:2.02,w:tall?2.2:2.6,h:1.16,px:tall?1090:1240,label:'Locked'}];
   var w=tall?1.28:1.76,x=tall?1.35:1.86;return STUDY.slice(0,3).map(function(v,i){return {k:v[0],x:(i-1)*x,y:2.1,w:w,h:1.1,px:Math.round(w*500),label:v[1]}})}
 function studyCard(e,r){
   var l=open();e.style.setProperty('--c',r.color);
   e.innerHTML='<h2>'+esc(r.name)+'</h2>'+(r.ceo?'<p>'+(l.length?'You have '+plural(l.length,'open task')+'. Next: '+esc(l[0].title):'Read the plan to see what we are preparing.')+'</p><button class="btn full" data-k="plan">Read the plan</button><div class="go"><button class="btn ghost" data-k="'+STUDY[1][0]+'">'+STUDY[1][1]+'</button><button class="btn ghost" id="mof">All rooms</button></div>':
+    r.write?'<p>Murtaza’s own work is private. You can leave a message here.</p><button class="btn full" id="mwr">Write to Murtaza</button><div class="go"><button class="btn ghost" id="mho">My room</button><button class="btn ghost" id="mof">All rooms</button></div>':
     '<p>This room is locked. It is personal, for Murtaza only.</p><div class="go"><button class="btn" id="mho">My room</button><button class="btn ghost" id="mof">All rooms</button></div>');
-  cardClicks(e)}
+  cardClicks(e);if(r.write)el('mwr').onclick=writeWin}
 /* the wall screens */
 var WF='"Source Sans 3",system-ui,sans-serif',WD='"Schibsted Grotesk",system-ui,sans-serif';
 function put(c,s,x,y,max,font,col){c.font=font;c.fillStyle=col;s=String(s);if(c.measureText(s).width>max){while(s.length>1&&c.measureText(s+'…').width>max)s=s.slice(0,-1);s=s.trim()+'…'}c.fillText(s,x,y)}
@@ -255,8 +264,8 @@ async function study(client,member){
   var all=window.BRAIN_ROOMS,mine=all.filter(function(r){return r.id===member.room})[0];ROOM={id:mine.id,name:mine.name,color:mine.color,ceo:true,lists:[]};
   STUDY=[['plan','The plan']].concat(mine.files?[['files-'+mine.id,'Files']]:[],[['mine','My tasks'],['notes','Goals and notes']]);VIEWS=STUDY.map(function(v){return v[0]});
   FILES.init({sb:function(){return sb},close:close});
-  /* their room is the big one in the middle. The others keep neither name, colour nor furniture that says what they are */
-  var n=0,L=0,R=0;rooms=[ROOM].concat(all.filter(function(r){return r!==mine}).map(function(){n++;var left=n%2;return {id:'locked-'+n,name:'Locked room '+n,color:'#8D9AA1',side:left?-1:1,spot:left?L++:R++,lists:[]}}));
+  /* their room is the big one in the middle, Murtaza's office is the first one beside it. The others keep neither name, colour nor furniture that says what they are */
+  var n=0,L=1,R=0,ceo=all.filter(function(r){return r.ceo})[0];rooms=[ROOM,{id:'murtaza',name:'Murtaza’s office',color:ceo.color,cast:'ceo:m',write:true,side:-1,spot:0,lists:[]}].concat(all.filter(function(r){return r!==mine&&r!==ceo}).map(function(){n++;var left=!(n%2);return {id:'locked-'+n,name:'Locked room '+n,color:'#8D9AA1',side:left?-1:1,spot:left?L++:R++,lists:[]}}));
   if(!await readRoom()){pb=null;docs=[];work=[]}shell()}
 
 function leave(){if(!kind)return;FILES.leave();kind=null;cur=view=null;if(scene)scene.destroy();scene=null;document.body.classList.remove('brain')}
