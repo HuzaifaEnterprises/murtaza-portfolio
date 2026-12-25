@@ -45,10 +45,12 @@ This repository is public, so this folder holds code only. Playbooks, goals, pri
 | Owner | `brain.js` | Everything in the office |
 | Fatema | `MEMBER.partner` in `member.js` | Their own tasks, planner and goals (`brain_docs`, room `fatema`), the shared Dua e Kaamil and exercise tables, and how many tasks the owner finished today (`office_partner_done`, a number only). Other rooms open without their boards |
 | A hired person | `MEMBER.hire` in `member.js` | Their own line in `office_members` and their own rows in `office_team_tasks`. They answer through `office_task_answer`, which can only change the state and the note |
+| A hired person with `study` on | `study` in `member.js` | The above, plus the current playbook and the `brain_docs` of their one room, and the titles of the owner's tasks for it (`office_room_tasks`, room `gwadar` only so far). Every other room is locked, grey and without its name. The CEO Office can never be read this way |
 | Any other login, or none | sign in page | Nothing |
 
 - `team.js` (Menu > Team) is where the owner adds a person, gives tasks and closes a login.
-- The edge function `office-team` makes logins and passwords. It checks that the caller is the owner. Nothing else can write to `office_members`.
+- The edge function `office-team` makes logins and codes. It checks that the caller is the owner. Nothing else can write to `office_members`.
+- A new login starts with a code (`office_members.code_until`, 7 days). Their page asks for an own password first, and the rules give nothing until `office_code_used` has cleared it.
 - Closing a login takes effect at once, because the rules check `active` on every read.
 
 ## Add a project

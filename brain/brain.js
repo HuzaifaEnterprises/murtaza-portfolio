@@ -264,11 +264,11 @@ document.addEventListener('keydown',function(e){
 
 /* ---------- start ---------- */
 MM.init({
-  login:{label:'Murtaza\'s office',title:'Murtaza AI Automation',text:'Every project in one 3D office. Sign in to walk in.',note:'<p class="lnote">Visiting? <a href="/office">Take the demo tour</a>.</p>'},
+  login:{label:'Murtaza\'s office',title:'Murtaza AI Automation',text:'Every project in one 3D office. Sign in to walk in.',note:'<p class="lnote">First time here? Put your code in the password box.</p><p class="lnote">Visiting? <a href="/office">Take the demo tour</a>.</p>'},
   /* the old visitor login, handed out before visitors only had to give a name, still leads to the demo */
   guest:function(u,p){if(u!=='demo'||p!=='126')return false;location.href='/office';return true},
   /* signed in, but not one of the couple: a hired person with an open login, or nobody */
-  other:async function(uid,c){var r=await c.from('office_members').select('name,room').eq('user_id',uid).maybeSingle();if(r.error||!r.data)return false;await MEMBER.hire(c,r.data);return true},
+  other:async function(uid,c){var r=await c.from('office_members').select('name,username,room,study,code_until').eq('user_id',uid).maybeSingle();if(r.error||!r.data)return false;await MEMBER.hire(c,r.data);return true},
   leave:function(){MEMBER.leave();document.body.classList.remove('brain');cur=view=reopen=null;if(scene)scene.destroy();scene=null},
   ready:async function ready(){
     sb=MM.sb;

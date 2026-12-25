@@ -1,6 +1,7 @@
 /* The office for people who are not the owner. Loaded with /brain, started by brain.js after login.
    MEMBER.partner(sb): Fatema's own room, planner and the things shared as a couple. The other rooms can be walked into, their boards stay empty.
-   MEMBER.hire(sb, line): one room of one hired person, with only the tasks given to them.
+   MEMBER.hire(sb, line): one room of one hired person, with only the tasks given to them. With line.study they also read the plan, goals and notes of that room,
+   and walk through an office where every other room is locked and has no name. line.code_until means they came in with a code and pick their own password first.
    This page never asks for the owner's data. What really keeps it closed are the rules in the database (see README.md, "Who sees what"). */
 window.MEMBER=(function(){
 var esc=MM.esc,root=MM.root,toast=MM.toast,YEAR=2027;
@@ -65,7 +66,7 @@ function togetherPage(){
     card('Exercise','','<ul class="hl">'+c.ex.map(function(p){return '<li>'+dot(p.on?'#5C8A12':'#B1BABC')+'<div><b>'+esc(p.name)+'</b><small>'+(p.on?'Done today':'Not yet today')+'</small></div><span>'+plural(p.row,'day')+' in a row</span></li>'}).join('')+'</ul>'+
       (mine.length?'<h3>Your routine</h3><ul class="hl">'+mine.map(function(e){return '<li><div><b>'+esc(e.name)+'</b></div><span>'+(e.sets>1?e.sets+' × ':'')+(e.mode==='time'?(e.amount%60?e.amount+' sec':e.amount/60+' min'):e.amount+' times')+'</span></li>'}).join('')+'</ul>':'')+'<a class="hb" href="/FMMM#exercise">Open the exercise timer</a>')+
     card(esc(hisName())+' today','','<div class="mbig"><b>'+(his===null?'–':his)+'</b><span>'+(his===1?'task':'tasks')+' finished</span></div><p class="he">Only the number is shared.</p>')+'</div>'}
-var VIEWS=['today','together'].concat(PLAN.views);
+var PARTNER=['today','together'].concat(PLAN.views),VIEWS=PARTNER;
 function page(){
   function a(k,t){return '<button data-go="'+k+'"'+(view===k||k==='planner'&&/^planner-/.test(view)?' class="on" aria-current="page"':'')+'><span>'+t+'</span></button>'}
   return '<nav aria-label="Pages"><button class="hx" data-close>← Back to the office</button>'+a('today','My day')+a('planner','My planner')+a('together','Together')+'</nav><main>'+(view==='today'?todayPage():view==='together'?togetherPage():PLAN.page(view,data()))+'</main>'}
@@ -80,54 +81,54 @@ function drawTogether(c,w,h,H){
   if(y<h-10&&q.his!==null)t(hisName()+' finished '+plural(q.his,'task')+' today',32,Math.min(y,h-24),'600 29px '+F,'#0B3048')}
 
 /* ---- the office itself ---- */
-function badges(){var l=due(),b={},x={};b[ROOM.id]=l.length;x[ROOM.id]=l.some(isLate);if(scene)scene.setBadges(b,x)}
+function badges(){var l=kind==='study'?open():due(),b={},x={};b[ROOM.id]=l.length;x[ROOM.id]=l.some(isLate);if(scene)scene.setBadges(b,x)}
 function shell(){
-  document.body.classList.add('brain');
-  root.innerHTML='<div class="office member">'+bar('<button data-go="today">My day</button><button data-go="planner">My planner</button><button data-go="together">Together</button><button id="mfm">FMMM page</button>')+
+  var st=kind==='study';document.body.classList.add('brain');
+  root.innerHTML='<div class="office member">'+bar(st?STUDY.map(function(v){return '<button data-go="'+v[0]+'">'+v[1]+'</button>'}).join(''):'<button data-go="today">My day</button><button data-go="planner">My planner</button><button data-go="together">Together</button><button id="mfm">FMMM page</button>')+
     '<div class="stage"><canvas id="sc" aria-hidden="true"></canvas><section class="rcard" id="mrc" aria-label="This room" hidden></section></div>'+
     '<nav class="rbar" aria-label="Rooms">'+rooms.map(function(r){return '<button class="rb'+(r.ceo?' ceo':'')+'" data-r="'+r.id+'" style="--c:'+r.color+'"><i></i>'+esc(r.name)+'</button>'}).join('')+'</nav></div>';
-  barClicks();el('mfm').onclick=function(){location.href='/FMMM'};
+  barClicks();if(!st)el('mfm').onclick=function(){location.href='/FMMM'};
   root.querySelectorAll('.menu [data-go]').forEach(function(b){b.onclick=function(){show(b.dataset.go)}});
   root.querySelectorAll('.rb').forEach(function(b){b.onclick=function(){go(b.dataset.r)}});
   var h=new Date().getHours();
-  scene=window.BrainScene&&BrainScene(root.querySelector('.stage'),rooms,{lite:true,me:'crochet:f',plate:MM.me.display_name.toUpperCase().slice(0,12),reduced:MM.REDUCED,phase:h>=5&&h<9?'dawn':h>=9&&h<17?'day':h>=17&&h<20?'dusk':'night',onPick:go,onHot:openScreen,screens:screens,draw:Object.assign({},HUB.draw,{together:drawTogether}),data:data});
+  scene=window.BrainScene&&BrainScene(root.querySelector('.stage'),rooms,{lite:true,me:st?'tiktok:m':'crochet:f',plate:(st?line.name:MM.me.display_name).toUpperCase().slice(0,12),reduced:MM.REDUCED,phase:h>=5&&h<9?'dawn':h>=9&&h<17?'day':h>=17&&h<20?'dusk':'night',onPick:go,onHot:openScreen,screens:screens,draw:st?{plan:drawPlan,mine:drawMine,notes:drawNotes,locked:drawLocked}:Object.assign({},HUB.draw,{together:drawTogether}),data:st?function(){return {}}:data});
   window.brainScene=scene;
   if(!scene)root.querySelector('.office').classList.add('flat');
   else{badges();scene.start();go(ROOM.id);if(document.fonts)document.fonts.ready.then(function(){if(scene)scene.repaint()})}
   sync()}
-function screens(id,tall){if(id!==ROOM.id)return [];var w=tall?1.28:1.76,x=tall?1.35:1.86;return [{k:'today',x:-x,label:'My day'},{k:'planner',x:0,label:'My planner'},{k:'together',x:x,label:'Together'}].map(function(s){return Object.assign(s,{y:2.1,w:w,h:1.1,px:Math.round(w*500)})})}
+function screens(id,tall){if(kind==='study')return studyScreens(id,tall);if(id!==ROOM.id)return [];var w=tall?1.28:1.76,x=tall?1.35:1.86;return [{k:'today',x:-x,label:'My day'},{k:'planner',x:0,label:'My planner'},{k:'together',x:x,label:'Together'}].map(function(s){return Object.assign(s,{y:2.1,w:w,h:1.1,px:Math.round(w*500)})})}
 function roomOf(id){return rooms.filter(function(r){return r.id===id})[0]}
-function closed(r){toast(esc(r.name)+' belongs to '+esc(hisName())+'. You can look around, what is inside is private.',4500)}
-function go(id){var r=roomOf(id);if(!scene){if(r.ceo)show('today');else closed(r);return}cur=null;paintCard();scene.enter(id,function(){});cur=id;paintCard()}
-function openScreen(k){if(!cur||view)return;if(cur!==ROOM.id)return closed(roomOf(cur));var to=VIEWS.indexOf(k)<0?'today':k;scene.look(k,function(){show(to)})}
+function closed(r){if(kind==='study')return toast('This room is locked. It is personal, for Murtaza only.',4500);toast(esc(r.name)+' belongs to '+esc(hisName())+'. You can look around, what is inside is private.',4500)}
+function go(id){var r=roomOf(id);if(!scene){if(r.ceo)show(VIEWS[0]);else closed(r);return}cur=null;paintCard();scene.enter(id,function(){});cur=id;paintCard()}
+function openScreen(k){if(!cur||view)return;if(cur!==ROOM.id)return closed(roomOf(cur));var to=VIEWS.indexOf(k)<0?VIEWS[0]:k;scene.look(k,function(){show(to)})}
 function paintCard(){
-  var e=el('mrc');if(!e)return;e.hidden=!cur;if(!cur)return;var r=roomOf(cur),l=due(),n=l.filter(isLate).length;e.style.setProperty('--c',r.color);
+  var e=el('mrc');if(!e)return;e.hidden=!cur;if(!cur)return;var r=roomOf(cur);if(kind==='study')return studyCard(e,r);var l=due(),n=l.filter(isLate).length;e.style.setProperty('--c',r.color);
   e.innerHTML='<h2>'+esc(r.name)+'</h2>'+(r.ceo?'<p>'+(l.length?plural(l.length,'task')+' for today'+(n?', '+n+' late':'')+'. Next: '+esc(l[0].title):'Nothing due today.')+'</p><button class="btn full" data-k="today">Open my day</button><div class="go"><button class="btn ghost" data-k="planner">My planner</button><button class="btn ghost" id="mof">All rooms</button></div>':
     '<p>This room belongs to '+esc(hisName())+'. What is inside is private.</p><div class="go"><button class="btn" id="mho">My room</button><button class="btn ghost" id="mof">All rooms</button></div>');
-  e.querySelectorAll('[data-k]').forEach(function(b){b.onclick=function(){openScreen(b.dataset.k)}});
-  el('mof').onclick=overview;if(el('mho'))el('mho').onclick=function(){go(ROOM.id)}}
+  cardClicks(e)}
+function cardClicks(e){e.querySelectorAll('[data-k]').forEach(function(b){b.onclick=function(){openScreen(b.dataset.k)}});el('mof').onclick=overview;if(el('mho'))el('mho').onclick=function(){go(ROOM.id)}}
 function overview(){cur=null;paintCard();scene.leave()}
 
 /* the open page is in the address, so the back button closes it */
 function show(v){if(view===v)return;if(view)history.replaceState(history.state,'','#'+v);else history.pushState({hub:true},'','#'+v);sync()}
 function sync(){
-  if(kind!=='partner'||!root.querySelector('.office.member'))return;var v=location.hash.slice(1);
+  if(kind!=='partner'&&kind!=='study'||!root.querySelector('.office.member'))return;var v=location.hash.slice(1);
   if(VIEWS.indexOf(v)>-1){var was=view;view=v;paint(v!==was);if(scene)scene.pause();return}
   if(view){var e=el('mhub');view=null;if(e)e.remove();PLAN.reset();if(scene){scene.resume();if(cur!==ROOM.id||!scene.inside())go(ROOM.id);else{scene.back();paintCard()}}}}
 function close(){if(history.state&&history.state.hub)history.back();else{history.replaceState(null,'',location.pathname+location.search);sync()}}
 function paint(fresh){
   if(!view)return;var e=el('mhub');
-  if(!e){e=document.createElement('div');e.className='hubs';e.id='mhub';e.onclick=click;e.onsubmit=function(x){x.preventDefault();x.target.dataset.plf?PLAN.submit(x.target):addTask(x.target)};e.onchange=function(x){if(x.target.dataset.pli)PLAN.change(x.target)};e.onpointerdown=PLAN.down;root.querySelector('.office').appendChild(e)}
+  if(!e){e=document.createElement('div');e.className='hubs';e.id='mhub';e.onclick=click;e.onsubmit=function(x){x.preventDefault();if(kind==='study')sent(x);else x.target.dataset.plf?PLAN.submit(x.target):addTask(x.target)};e.onchange=function(x){if(x.target.dataset.pli)PLAN.change(x.target)};e.onpointerdown=PLAN.down;root.querySelector('.office').appendChild(e)}
   var m=e.querySelector('main'),y=m&&!fresh?m.scrollTop:0,typed={},f=fresh?null:document.activeElement&&document.activeElement.id,g=e.querySelector('.pgrid'),gy=g?[g.scrollLeft,g.scrollTop]:[0,44];
   if(!fresh)e.querySelectorAll('input[id],textarea[id]').forEach(function(q){if(q.value!==q.defaultValue)typed[q.id]=[q.defaultValue,q.value]});
-  e.innerHTML=page();e.querySelector('main').scrollTop=y;
+  e.innerHTML=kind==='study'?studyPage():page();e.querySelector('main').scrollTop=y;
   Object.keys(typed).forEach(function(k){var q=el(k);if(q&&q.type!=='range'&&q.defaultValue===typed[k][0])q.value=typed[k][1]});if(f){f=el(f);if(f)f.focus({preventScroll:true})}
   g=e.querySelector('.pgrid');if(g){var td=g.querySelector('.pcol.on');g.scrollLeft=fresh&&td?td.offsetLeft-60:gy[0];g.scrollTop=gy[1]}
   if(fresh){var on=e.querySelector('nav .on');if(on)on.focus({preventScroll:true})}}
-async function refresh(){if(!await load())return;badges();if(scene)scene.repaint();if(cur)paintCard();paint()}
+async function refresh(){if(!await (kind==='study'?readRoom():load()))return;badges();if(scene)scene.repaint();if(cur)paintCard();paint()}
 function click(e){
-  if(PLAN.spot(e))return;var b=e.target.closest('button');if(!b)return;var d=b.dataset;
-  if('close' in d)close();else if(d.go)show(d.go);else if(d.done)finish(d.done,b);else if(d.one)one(d.one,b);
+  if(kind!=='study'&&PLAN.spot(e))return;var b=e.target.closest('button');if(!b)return;var d=b.dataset;
+  if('close' in d)close();else if(d.go)show(d.go);else if(d.jump)jump(+d.jump);else if(d.again)answer(d.again,false,null,b);else if(d.done)finish(d.done,b);else if(d.one)one(d.one,b);
   else if(d.new)goalDialog();else if(d.edit)goalDialog(docs.filter(function(x){return x.id===d.edit})[0]);
   else if(d.pl)PLAN.click(d.pl)}
 async function putTask(title,list,when){
@@ -153,7 +154,7 @@ function goalDialog(d){
      remove:d?'Delete':null,onremove:async function(){var r=await sb.from('brain_docs').delete().eq('id',d.id);if(r.error)return 'Could not delete.';await refresh();toast('Deleted')}})}
 
 async function partner(client){
-  sb=client;kind='partner';cur=view=null;
+  sb=client;kind='partner';cur=view=null;VIEWS=PARTNER;
   ROOM={id:'fatema',name:MM.me.display_name+'’s Room',color:'#FF9E7A',ceo:true,lists:[]};
   /* the names of the rooms are the same for everyone. The CEO Office moves to the end of the left row, because the big room in the middle is theirs here */
   var all=window.BRAIN_ROOMS,last=Math.max.apply(null,all.filter(function(r){return r.side===-1}).map(function(r){return r.spot}));
@@ -165,29 +166,98 @@ async function partner(client){
 /* ================= a hired person ================= */
 var line=null,given=[];
 async function readGiven(){var r=await sb.from('office_team_tasks').select('id,title,details,due_date,status,reply,done_at,created_at').order('created_at');if(r.error)return false;given=r.data||[];return true}
-function hirePage(){
-  var open=given.filter(function(t){return t.status!=='done'}).sort(byDue),fin=given.filter(function(t){return t.status==='done'}).sort(function(a,b){return String(b.done_at).localeCompare(String(a.done_at))});
-  return '<main><header><h1>'+dot(ROOM.color)+esc(ROOM.name)+'</h1></header><p class="he">'+MM.greet()+', '+esc(line.name)+'. '+(open.length?'You have '+plural(open.length,'open task')+'.':'You have no open tasks.')+' Write a note under a task to ask something or to say what you did.</p>'+
-    '<div class="hg">'+open.map(function(t){return '<form class="hc mtk" data-t="'+esc(t.id)+'"><div class="ht"><h2>'+esc(t.title)+'</h2>'+(t.due_date?'<span'+(isLate(t)?' class="mlate"':'')+'>'+(isLate(t)?'Was due ':'Due ')+esc(MM.fmt(t.due_date).replace(/^(Today|Tomorrow|Yesterday)$/,function(x){return x.toLowerCase()}))+'</span>':'')+'</div>'+(t.details?'<div class="md-wrap">'+window.brainMd(t.details)+'</div>':'')+
+function open(){return given.filter(function(t){return t.status!=='done'}).sort(byDue)}
+function hirePage(){return '<main>'+tasksPage()+'</main>'}
+function tasksPage(){
+  var l=open(),fin=given.filter(function(t){return t.status==='done'}).sort(function(a,b){return String(b.done_at).localeCompare(String(a.done_at))});
+  return '<header><h1>'+(kind==='study'?'My tasks':dot(ROOM.color)+esc(ROOM.name))+'</h1></header><p class="he">'+MM.greet()+', '+esc(line.name)+'. '+(l.length?'You have '+plural(l.length,'open task')+'.':'You have no open tasks.')+' Write a note under a task to ask something or to say what you did.</p>'+
+    '<div class="hg">'+l.map(function(t){return '<form class="hc mtk" data-t="'+esc(t.id)+'"><div class="ht"><h2>'+esc(t.title)+'</h2>'+(t.due_date?'<span'+(isLate(t)?' class="mlate"':'')+'>'+(isLate(t)?'Was due ':'Due ')+esc(MM.fmt(t.due_date).replace(/^(Today|Tomorrow|Yesterday)$/,function(x){return x.toLowerCase()}))+'</span>':'')+'</div>'+(t.details?'<div class="md-wrap">'+window.brainMd(t.details)+'</div>':'')+
       '<label class="mnote">Your note<textarea id="mn-'+esc(t.id)+'" name="note" rows="2" maxlength="2000">'+esc(t.reply)+'</textarea></label><div class="mgo"><button class="hb lit" value="done">Mark done</button><button class="hb" value="note">Save note</button></div></form>'}).join('')+'</div>'+
-    (fin.length?card('Done',String(fin.length),'<ul class="hl">'+fin.slice(0,30).map(function(t){return '<li><div><b>'+esc(t.title)+'</b><small>'+(t.done_at?esc(MM.ago(t.done_at)):'')+(t.reply?'. '+esc(t.reply):'')+'</small></div><button class="hb" data-again="'+esc(t.id)+'">Open again</button></li>'}).join('')+'</ul>'):'')+'</main>'}
+    (fin.length?card('Done',String(fin.length),'<ul class="hl">'+fin.slice(0,30).map(function(t){return '<li><div><b>'+esc(t.title)+'</b><small>'+(t.done_at?esc(MM.ago(t.done_at)):'')+(t.reply?'. '+esc(t.reply):'')+'</small></div><button class="hb" data-again="'+esc(t.id)+'">Open again</button></li>'}).join('')+'</ul>'):'')}
 function paintHire(){
   var e=el('mhire'),typed={},y=e.firstChild?e.firstChild.scrollTop:0;e.querySelectorAll('textarea').forEach(function(q){if(q.value!==q.defaultValue)typed[q.id]=q.value});
   e.innerHTML=hirePage();Object.keys(typed).forEach(function(k){if(el(k))el(k).value=typed[k]});e.firstChild.scrollTop=y}
 async function answer(id,ok,note,b){
   b.disabled=true;var r=await sb.rpc('office_task_answer',{p_id:id,p_done:ok,p_reply:note});if(r.error){b.disabled=false;return err()}
-  var q=el('mn-'+id);if(q)q.defaultValue=q.value;await readGiven();paintHire();toast(ok?'Marked done':'Saved')}
+  var q=el('mn-'+id);if(q)q.defaultValue=q.value;await readGiven();if(kind==='study'){badges();if(scene)scene.repaint();if(cur)paintCard();paint()}else paintHire();toast(ok?'Marked done':'Saved')}
+function sent(x){var f=x.target,b=x.submitter||f.querySelector('button');answer(f.dataset.t,b.value==='done',f.elements.note.value.trim(),b)}
 async function hire(client,member){
+  if(member.code_until)return firstTime(client,member);
+  if(member.study)return study(client,member);
   sb=client;kind='hire';line=member;var r=window.BRAIN_ROOMS.filter(function(x){return x.id===member.room})[0]||{name:'Your room',color:'#B9F12F'};ROOM={id:r.id,name:r.name,color:r.color};
   document.body.classList.add('brain');root.innerHTML='<div class="office member">'+bar('')+'<div class="hubs" id="mhire"></div></div>';barClicks();
   var e=el('mhire');if(!await readGiven()){e.innerHTML='<main><p class="he">Could not load your tasks. Reload the page.</p></main>';return}paintHire();
-  e.onsubmit=function(x){x.preventDefault();var f=x.target,b=x.submitter||f.querySelector('button');answer(f.dataset.t,b.value==='done',f.elements.note.value.trim(),b)};
+  e.onsubmit=function(x){x.preventDefault();sent(x)};
   e.onclick=function(x){var b=x.target.closest('[data-again]');if(b)answer(b.dataset.again,false,null,b)}}
+
+/* the first time: they signed in with the code they were given, and pick their own password. The database keeps the room shut until office_code_used says yes */
+function firstTime(client,member){
+  sb=client;kind='code';line=member;document.body.classList.remove('brain');var over=new Date(member.code_until)<new Date();
+  root.innerHTML='<div class="login"><form class="lcard" id="cf"><h1>'+(over?'This code has run out':'Welcome, '+esc(member.name))+'</h1><p>'+(over?'Ask Murtaza for a new one.':'Choose your own password. The code stops working after this.')+'</p>'+
+    (over?'':'<input type="text" autocomplete="username" value="'+esc(member.username||'')+'" hidden><div class="field"><label class="label" for="c1">New password</label><input id="c1" type="password" autocomplete="new-password" required></div><div class="field"><label class="label" for="c2">Once more</label><input id="c2" type="password" autocomplete="new-password" required></div><p>At least 10 characters. Use one that you use nowhere else.</p>')+
+    '<button class="btn full">'+(over?'Back to sign in':'Save and open my room')+'</button><div class="err" id="er" role="alert"></div></form></div>';
+  el('cf').onsubmit=async function(x){
+    x.preventDefault();if(over){await sb.auth.signOut();location.replace('/brain');return}
+    var a=el('c1').value,b=this.querySelector('button'),say=function(m){b.disabled=false;el('er').textContent=m};
+    if(a.length<10)return say('Use at least 10 characters.');if(a!==el('c2').value)return say('The two are not the same.');
+    b.disabled=true;el('er').textContent='';var r=await sb.auth.updateUser({password:a});
+    /* same_password: the first try saved it, but the line below did not get through */
+    if(r.error&&!(this.saved===a&&r.error.code==='same_password'))return say(r.error.code==='same_password'?'Choose a password that is different from the code.':'Could not save it. Try a longer password, or try again.');
+    this.saved=a;r=await sb.rpc('office_code_used');if(r.error)return say('Could not open the room. Try again.');
+    await hire(sb,Object.assign({},member,{code_until:null}));toast('Password saved')}}
+
+/* ================= someone who studies one room ================= */
+var STUDY=[['plan','The plan'],['mine','My tasks'],['notes','Goals and notes']],pb=null,work=[];
+var NOTE={goal:'Goals',priority:'Priorities',note:'Notes',review:'Reviews'};
+async function readRoom(){
+  var r=await Promise.all([sb.from('brain_playbooks').select('id,title,body,version,created_at').eq('room',ROOM.id).eq('is_current',true).maybeSingle(),sb.from('brain_docs').select('id,kind,title,body,due_date,status,created_at').eq('room',ROOM.id).order('created_at'),sb.rpc('office_room_tasks'),readGiven()]);
+  if(r[0].error||r[1].error||r[2].error||!r[3]){toast('Could not load everything. Reload the page.');return false}
+  pb=r[0].data;docs=r[1].data||[];work=r[2].data||[];return true}
+function ofKind(k){return docs.filter(function(d){return d.kind===k}).sort(function(a,b){return (a.status==='done')-(b.status==='done')||String(b.created_at).localeCompare(String(a.created_at))})}
+function planPage(){
+  if(!pb)return '<header><h1>The plan</h1></header><p class="he">There is no plan here yet.</p>';
+  var heads=(pb.body.match(/^## .+$/gm)||[]).map(function(s){return s.slice(3).replace(/[*_`]/g,'').trim()});
+  return '<header><h1>'+esc(pb.title)+'</h1></header><p class="he">Version '+esc(pb.version)+', saved '+esc(MM.ago(pb.created_at))+'. You can read it here. Only Murtaza can change it.</p>'+
+    (heads.length>1?'<div class="mjump" role="group" aria-label="Jump to a part">'+heads.map(function(t,i){return '<button class="hb" data-jump="'+(i+1)+'">'+esc(t)+'</button>'}).join('')+'</div>':'')+'<section class="hc mplan">'+window.brainMd(pb.body.replace(/^\s*# .+\n+/,''))+'</section>'}
+function jump(n){var h=root.querySelectorAll('.mplan h2, .mplan h3, .mplan h4'),t=(pb.body.match(/^## .+$/gm)||[])[n-1];if(!t)return;t=t.slice(3).replace(/[*_`]/g,'').trim();for(var i=0;i<h.length;i++)if(h[i].textContent.trim()===t){h[i].tabIndex=-1;h[i].focus({preventScroll:true});h[i].scrollIntoView({behavior:MM.REDUCED?'auto':'smooth',block:'start'});return}}
+function notesPage(){
+  var l=work.filter(function(t){return t.status!=='done'}).sort(byDue),fin=work.filter(function(t){return t.status==='done'});
+  function item(t){return '<li><div><b>'+esc(t.title)+'</b></div><span'+(t.status!=='done'&&isLate(t)?' class="late"':'')+'>'+(t.status==='done'?'Done':t.due_date?esc(MM.fmt(t.due_date)):'')+'</span></li>'}
+  var c=Object.keys(NOTE).map(function(k){var d=ofKind(k);return d.length?card(NOTE[k],String(d.length),d.map(function(x){return '<div class="mdoc"><h3>'+esc(x.title||'(no title)')+(x.status==='done'?' <small>Done</small>':x.due_date?' <small>By '+esc(MM.fmt(x.due_date))+'</small>':'')+'</h3>'+(x.body?window.brainMd(x.body):'')+'</div>'}).join('')):''}).join('')+
+    (work.length?card('Murtaza’s tasks for '+esc(ROOM.name),String(l.length),'<ul class="hl">'+l.concat(fin).map(item).join('')+'</ul>'):'');
+  return '<header><h1>Goals and notes</h1></header>'+(c?'<div class="hg">'+c+'</div>':'<p class="he">Nothing here yet. Goals and notes that Murtaza adds to '+esc(ROOM.name)+' will show up here.</p>')}
+function studyPage(){
+  return '<nav aria-label="Pages"><button class="hx" data-close>← Back to the office</button>'+STUDY.map(function(v){return '<button data-go="'+v[0]+'"'+(view===v[0]?' class="on" aria-current="page"':'')+'><span>'+v[1]+'</span></button>'}).join('')+'</nav><main>'+(view==='plan'?planPage():view==='mine'?tasksPage():notesPage())+'</main>'}
+function studyScreens(id,tall){
+  if(id!==ROOM.id)return [{k:'locked',x:0,y:2.02,w:tall?2.2:2.6,h:1.16,px:tall?1090:1240,label:'Locked'}];
+  var w=tall?1.28:1.76,x=tall?1.35:1.86;return STUDY.map(function(v,i){return {k:v[0],x:(i-1)*x,y:2.1,w:w,h:1.1,px:Math.round(w*500),label:v[1]}})}
+function studyCard(e,r){
+  var l=open();e.style.setProperty('--c',r.color);
+  e.innerHTML='<h2>'+esc(r.name)+'</h2>'+(r.ceo?'<p>'+(l.length?'You have '+plural(l.length,'open task')+'. Next: '+esc(l[0].title):'Read the plan to see what we are preparing.')+'</p><button class="btn full" data-k="plan">Read the plan</button><div class="go"><button class="btn ghost" data-k="mine">My tasks</button><button class="btn ghost" id="mof">All rooms</button></div>':
+    '<p>This room is locked. It is personal, for Murtaza only.</p><div class="go"><button class="btn" id="mho">My room</button><button class="btn ghost" id="mof">All rooms</button></div>');
+  cardClicks(e)}
+/* the wall screens */
+var WF='"Source Sans 3",system-ui,sans-serif',WD='"Schibsted Grotesk",system-ui,sans-serif';
+function put(c,s,x,y,max,font,col){c.font=font;c.fillStyle=col;s=String(s);if(c.measureText(s).width>max){while(s.length>1&&c.measureText(s+'…').width>max)s=s.slice(0,-1);s=s.trim()+'…'}c.fillText(s,x,y)}
+function sheet(c,w,h,title){c.textAlign='left';c.textBaseline='alphabetic';c.fillStyle='#F2F0E9';c.fillRect(0,0,w,h);c.fillStyle='#0B3048';c.fillRect(0,0,w,92);put(c,title,32,62,w-64,'700 46px '+WD,'#F2F0E9')}
+function lines(c,w,h,l,empty){(l.length?l:[empty]).slice(0,Math.floor((h-120)/56)).forEach(function(s,i){put(c,s,32,150+i*56,w-64,(l.length?'600':'400')+' 32px '+WF,l.length?'#0B3048':'#4A6474')})}
+function drawPlan(c,w,h){sheet(c,w,h,'The plan');lines(c,w,h,pb?(pb.body.match(/^## .+$/gm)||[pb.title]).map(function(s){return s.replace(/^## /,'')}):[],'Nothing here yet')}
+function drawMine(c,w,h){sheet(c,w,h,'My tasks');lines(c,w,h,open().map(function(t){return t.title}),'No open tasks')}
+function drawNotes(c,w,h){sheet(c,w,h,'Goals and notes');lines(c,w,h,docs.filter(function(d){return d.status!=='done'}).map(function(d){return d.title}).concat(work.filter(function(t){return t.status!=='done'}).map(function(t){return t.title})),'Nothing here yet')}
+function drawLocked(c,w,h){
+  c.fillStyle='#0B3048';c.fillRect(0,0,w,h);var x=w/2,y=h*.36;c.strokeStyle='#B9F12F';c.lineWidth=15;c.beginPath();c.arc(x,y-22,38,Math.PI,0);c.lineTo(x+38,y+12);c.moveTo(x-38,y-22);c.lineTo(x-38,y+12);c.stroke();
+  c.fillStyle='#B9F12F';c.beginPath();c.roundRect(x-62,y+4,124,92,14);c.fill();c.textAlign='center';c.textBaseline='alphabetic';c.font='700 58px '+WD;c.fillStyle='#F2F0E9';c.fillText('Locked',x,h*.76);c.font='400 36px '+WF;c.fillText('Personal, for Murtaza only',x,h*.88)}
+async function study(client,member){
+  sb=client;kind='study';line=member;cur=view=null;VIEWS=STUDY.map(function(v){return v[0]});
+  var all=window.BRAIN_ROOMS,mine=all.filter(function(r){return r.id===member.room})[0];ROOM={id:mine.id,name:mine.name,color:mine.color,ceo:true,lists:[]};
+  /* their room is the big one in the middle. The others keep neither name, colour nor furniture that says what they are */
+  var n=0,L=0,R=0;rooms=[ROOM].concat(all.filter(function(r){return r!==mine}).map(function(){n++;var left=n%2;return {id:'locked-'+n,name:'Locked room '+n,color:'#8D9AA1',side:left?-1:1,spot:left?L++:R++,lists:[]}}));
+  if(!await readRoom()){pb=null;docs=[];work=[]}shell()}
 
 function leave(){if(!kind)return;kind=null;cur=view=null;if(scene)scene.destroy();scene=null;document.body.classList.remove('brain')}
 addEventListener('popstate',sync);
-addEventListener('keydown',function(e){if(e.key!=='Escape'||kind!=='partner'||document.querySelector('dialog[open]'))return;if(view)close();else if(cur&&scene&&!scene.isBusy())overview()});
+addEventListener('keydown',function(e){if(e.key!=='Escape'||kind!=='partner'&&kind!=='study'||document.querySelector('dialog[open]'))return;if(view)close();else if(cur&&scene&&!scene.isBusy())overview()});
 /* new tasks show up when they come back to the page */
-document.addEventListener('visibilitychange',async function(){if(document.hidden||document.querySelector('dialog[open]'))return;if(kind==='hire'&&el('mhire')&&await readGiven())paintHire()});
+document.addEventListener('visibilitychange',async function(){if(document.hidden||document.querySelector('dialog[open]'))return;if(kind==='hire'&&el('mhire')&&await readGiven())paintHire();if(kind==='study')refresh()});
 return {partner:partner,hire:hire,leave:leave};
 })();
