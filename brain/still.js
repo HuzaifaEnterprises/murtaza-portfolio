@@ -3,7 +3,7 @@
    It looks for 3D again by itself and calls opt.again() when the browser can do it.
    Pictures and the places of the screens: assets/still/ (made from the real 3D rooms by assets/still/make.cjs, screens empty). */
 window.BrainStill=function(stage,rooms,opt){
-var SPOTS=null,pic=null,all=null,cur=null,badge={},late={},dead=false,timers=[],paused=false,V='?v=1';
+var SPOTS=null,pic=null,all=null,cur=null,badge={},late={},dead=false,timers=[],paused=false,V='?v=2';
 stage.classList.add('still');
 function make(tag,cls,html){var e=document.createElement(tag);e.className=cls;if(html)e.innerHTML=html;return e}
 function byId(id){return rooms.filter(function(r){return r.id===id})[0]}

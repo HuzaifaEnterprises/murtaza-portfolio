@@ -619,7 +619,7 @@ return {start:start,stop:stop,tick:tick,intro:intro,skip:skip,visit:visit,enter:
   back:function(cb){paused=false;start();var c=roomCam(byId(inRoom));fly(c.p,c.l,.45,function(){mode='room';if(cb)cb()},c.f)}, /* from the computer back into the room */
   inside:function(){return inRoom},
   /* where the wall screens and the computer are in the picture, corners from 0 to 1. The pictures of still.js are made with it */
-  spots:function(){var r=byId(inRoom);function at(m,x,y){var q=m.localToWorld(V(x,y,0)).project(cam);return [(q.x+1)/2,(1-q.y)/2]}
+  spots:function(){var r=byId(inRoom);function at(m,x,y){var q=m.localToWorld(V(x,y,m===r.mon?.106:0)).project(cam);return [(q.x+1)/2,(1-q.y)/2]}
     return hots.filter(function(h){return h.m.userData.c}).map(function(h){return [h.k,h.m]}).concat([['computer',r.mon]]).map(function(h){var p=h[1].geometry.parameters,w=h[0]==='computer'?.565:p.width/2,t=h[0]==='computer'?.235:p.height/2;h[1].updateWorldMatrix(true,false);return {k:h[0],q:[at(h[1],-w,t),at(h[1],w,t),at(h[1],w,-t),at(h[1],-w,-t)]}})},
   /* how far the person who works in this room is, 0 to 1 */
   loading:function(id){var p=staff.concat(boss||[]).filter(function(q){return q.room===id})[0];return !p||p.ready||p.failed?1:Math.min(.95,p.got||0)},
