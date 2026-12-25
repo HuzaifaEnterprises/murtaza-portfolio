@@ -1,1 +1,1 @@
-<resources><color name="navy">#0B3048</color><string name="about">Shows two small bubbles while Instagram is open. When you tap one, it presses Share and Copy link for you and saves that link to your private page. It only looks at the screen inside Instagram, only when you tap a bubble.</string></resources>
+<resources><color name="navy">#0B3048</color><string name="about">On a reel press Share, then Copy link, then tap a bubble. The app reads the copied link only when you tap. It cannot see your screen or press anything. Hold a bubble to hide them.</string></resources>

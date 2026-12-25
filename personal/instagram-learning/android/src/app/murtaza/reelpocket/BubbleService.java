@@ -1,13 +1,17 @@
 package app.murtaza.reelpocket;
 
-import android.accessibilityservice.AccessibilityService;
+import android.app.Notification;
+import android.app.NotificationManager;
+import android.app.PendingIntent;
+import android.app.Service;
 import android.content.ClipData;
 import android.content.ClipDescription;
 import android.content.ClipboardManager;
 import android.content.Context;
+import android.content.Intent;
 import android.graphics.PixelFormat;
-import android.graphics.Rect;
 import android.os.Handler;
+import android.os.IBinder;
 import android.os.Looper;
 import android.provider.Settings;
 import android.util.DisplayMetrics;
@@ -16,242 +20,159 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewConfiguration;
 import android.view.WindowManager;
-import android.view.accessibility.AccessibilityEvent;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.view.accessibility.AccessibilityWindowInfo;
 import android.widget.LinearLayout;
 import android.widget.Toast;
-import java.util.List;
 
-/**
- * Two bubbles over Instagram. A tap presses Share, then Copy link, then reads the link that was just copied.
- * If Instagram changes its buttons, the person copies the link by hand and taps the bubble again.
- */
-public class BubbleService extends AccessibilityService {
-  private static final String INSTAGRAM = "com.instagram.android";
-  private static final long BY_HAND = 60000;
+/** Two bubbles over other apps. A tap saves the Instagram link that was just copied. Hold to hide. */
+public class BubbleService extends Service {
+  private static final int OVERLAY = 2038; /* TYPE_APPLICATION_OVERLAY, Android 8 */
+  private static final long FRESH = 5 * 60000;
   private final Handler h = new Handler(Looper.getMainLooper());
   private WindowManager wm;
   private LinearLayout pill;
   private WindowManager.LayoutParams at;
-  private boolean busy;
   private View eye; /* the invisible window that reads the clipboard */
-  private long handSince; /* when the person was asked to copy by hand, 0 if not */
+  private boolean busy;
+  private long copied; /* when the link being saved was copied */
 
-  @Override protected void onServiceConnected() {
-    wm = (WindowManager) getSystemService(Context.WINDOW_SERVICE);
-    AccessibilityNodeInfo r = instagram();
-    if (r != null) show();
+  @Override public IBinder onBind(Intent i) { return null; }
+
+  @Override public int onStartCommand(Intent i, int flags, int id) {
+    if (!Settings.canDrawOverlays(this)) { stopSelf(); return START_NOT_STICKY; }
+    stay(); show();
+    return START_STICKY;
+  }
+  @Override public void onDestroy() {
+    h.removeCallbacksAndMessages(null); closeEye();
+    if (pill != null) try { wm.removeView(pill); } catch (RuntimeException e) { /* already gone */ }
+    pill = null;
+    super.onDestroy();
   }
 
-  @Override public void onAccessibilityEvent(AccessibilityEvent e) {
-    if (e.getEventType() != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED || e.getPackageName() == null) return;
-    String pkg = e.getPackageName().toString();
-    if (pkg.equals(INSTAGRAM)) { show(); return; }
-    if (pkg.equals("com.android.systemui")) return;
-    if (pkg.equals(getPackageName()) && busy) return;
-    String ime = Settings.Secure.getString(getContentResolver(), Settings.Secure.DEFAULT_INPUT_METHOD);
-    if (ime != null && ime.startsWith(pkg + "/")) return;
-    hide();
+  /** A quiet notification keeps Android from closing the bubbles. Reflection: the build uses the Android 6 library. */
+  private void stay() {
+    try {
+      Class<?> c = Class.forName("android.app.NotificationChannel");
+      Object ch = c.getConstructor(String.class, CharSequence.class, int.class).newInstance("bubbles", "Bubbles", 1);
+      NotificationManager.class.getMethod("createNotificationChannel", c).invoke(getSystemService(Context.NOTIFICATION_SERVICE), ch);
+      Notification.Builder n = Notification.Builder.class.getConstructor(Context.class, String.class).newInstance(this, "bubbles");
+      n.setSmallIcon(R.mipmap.ic_fg).setContentTitle("Reel Pocket bubbles are on").setContentText("Tap to show or hide them")
+        .setContentIntent(PendingIntent.getActivity(this, 0, new Intent(this, MainActivity.class), PendingIntent.FLAG_IMMUTABLE));
+      startForeground(1, n.build());
+    } catch (Exception e) { /* the bubbles still work, Android may just close them sooner */ }
   }
-  @Override public void onInterrupt() {}
-  @Override public boolean onUnbind(android.content.Intent i) { hide(); return super.onUnbind(i); }
-  @Override public void onDestroy() { hide(); super.onDestroy(); }
 
   private int dp(float v) { return Math.round(v * getResources().getDisplayMetrics().density); }
 
   private WindowManager.LayoutParams box(int w, int hh, int flags) {
-    WindowManager.LayoutParams p = new WindowManager.LayoutParams(w, hh, WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY, flags, PixelFormat.TRANSLUCENT);
+    WindowManager.LayoutParams p = new WindowManager.LayoutParams(w, hh, OVERLAY, flags, PixelFormat.TRANSLUCENT);
     p.gravity = Gravity.TOP | Gravity.LEFT;
     return p;
   }
 
   private void show() {
-    if (pill != null || wm == null) return;
+    if (pill != null) return;
+    wm = (WindowManager) getSystemService(Context.WINDOW_SERVICE);
     pill = new LinearLayout(this);
     pill.setOrientation(LinearLayout.VERTICAL);
-    pill.setAlpha(.92f);
+    pill.setAlpha(.88f);
     for (String kind : new String[] {"learn", "music"}) {
       Bubble b = new Bubble(this, kind);
-      LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(dp(44), dp(44));
+      LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(dp(42), dp(42));
       lp.bottomMargin = dp(4);
       pill.addView(b, lp);
       b.setOnTouchListener(new Drag(b));
     }
     DisplayMetrics m = getResources().getDisplayMetrics();
     at = box(WindowManager.LayoutParams.WRAP_CONTENT, WindowManager.LayoutParams.WRAP_CONTENT, WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE);
-    at.x = Math.min(Api.prefs(this).getInt("x", dp(8)), m.widthPixels - dp(44));
+    at.x = Math.min(Api.prefs(this).getInt("x", dp(8)), m.widthPixels - dp(42));
     at.y = Math.min(Api.prefs(this).getInt("y", m.heightPixels * 3 / 10), m.heightPixels - dp(120));
-    try { wm.addView(pill, at); } catch (RuntimeException x) { pill = null; return; }
+    try { wm.addView(pill, at); } catch (RuntimeException e) { pill = null; stopSelf(); return; }
     if (Api.waiting(this) > 0) Api.flush(this, null);
   }
 
-  private void closeEye() {
-    if (eye == null) return;
-    try { wm.removeView(eye); } catch (RuntimeException x) { /* already gone */ }
-    eye = null;
-  }
-
-  private void hide() {
-    closeEye(); /* never leave it holding the focus */
-    if (pill == null) return;
-    try { wm.removeView(pill); } catch (RuntimeException x) { /* already gone */ }
-    pill = null; busy = false; handSince = 0;
-    h.removeCallbacksAndMessages(null);
-  }
-
-  /** Drag moves both bubbles, a short tap saves. */
+  /** Drag moves both bubbles, a short tap saves, a long press hides them. */
   private class Drag implements View.OnTouchListener {
     final Bubble b; float sx, sy; int ox, oy; boolean moved;
+    final Runnable hold = new Runnable() { public void run() {
+      moved = true;
+      Api.prefs(BubbleService.this).edit().putBoolean("on", false).commit();
+      say("Bubbles hidden. Open Reel Pocket to bring them back");
+      stopSelf();
+    } };
     Drag(Bubble b) { this.b = b; }
     @Override public boolean onTouch(View v, MotionEvent e) {
       if (pill == null) return true;
       switch (e.getActionMasked()) {
         case MotionEvent.ACTION_DOWN:
-          sx = e.getRawX(); sy = e.getRawY(); ox = at.x; oy = at.y; moved = false; b.setScaleX(.88f); b.setScaleY(.88f); break;
+          sx = e.getRawX(); sy = e.getRawY(); ox = at.x; oy = at.y; moved = false; b.setScaleX(.88f); b.setScaleY(.88f);
+          h.postDelayed(hold, 900); break;
         case MotionEvent.ACTION_MOVE:
           float dx = e.getRawX() - sx, dy = e.getRawY() - sy;
           if (!moved && Math.hypot(dx, dy) < ViewConfiguration.get(BubbleService.this).getScaledTouchSlop()) break;
-          moved = true;
+          moved = true; h.removeCallbacks(hold);
           DisplayMetrics m = getResources().getDisplayMetrics();
           at.x = Math.max(0, Math.min(m.widthPixels - pill.getWidth(), ox + (int) dx));
           at.y = Math.max(0, Math.min(m.heightPixels - pill.getHeight(), oy + (int) dy));
           wm.updateViewLayout(pill, at); break;
         case MotionEvent.ACTION_UP:
-          b.setScaleX(1); b.setScaleY(1);
+          h.removeCallbacks(hold); b.setScaleX(1); b.setScaleY(1);
           if (moved) Api.prefs(BubbleService.this).edit().putInt("x", at.x).putInt("y", at.y).apply();
           else tap(b);
           break;
-        case MotionEvent.ACTION_CANCEL: b.setScaleX(1); b.setScaleY(1); break;
+        case MotionEvent.ACTION_CANCEL: h.removeCallbacks(hold); b.setScaleX(1); b.setScaleY(1); break;
       }
       return true;
     }
   }
 
+  private void say(String s) { Toast.makeText(this, s, Toast.LENGTH_SHORT).show(); }
+
+  /** Android only lets the window in focus read the clipboard, so an invisible one takes focus for a moment. */
   private void tap(Bubble b) {
     if (busy) return;
     busy = true; b.state(Bubble.BUSY);
-    long now = System.currentTimeMillis();
-    if (handSince > 0 && now - handSince < BY_HAND) { new Clip(b, handSince, 3, true).start(); return; }
-    begin(b);
+    eye = new View(this);
+    try {
+      wm.addView(eye, box(1, 1, WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL | WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE | WindowManager.LayoutParams.FLAG_ALT_FOCUSABLE_IM));
+    } catch (RuntimeException e) { eye = null; finish(b, Bubble.HELP, "Could not read the link. Try again"); return; }
+    look(b, 8);
   }
-
-  private void begin(Bubble b) {
-    handSince = 0;
-    long since = System.currentTimeMillis();
-    AccessibilityNodeInfo root = instagram();
-    AccessibilityNodeInfo copy = find(root, true);
-    if (copy != null && press(copy)) { new Clip(b, since, 8, false).start(); return; }
-    AccessibilityNodeInfo share = find(root, false);
-    if (share == null || !press(share)) { byHand(b, "Press Share, Copy link, then tap me again"); return; }
-    waitForCopy(b, since, 18);
-  }
-
-  private void waitForCopy(final Bubble b, final long since, final int left) {
+  private void look(final Bubble b, final int left) {
     h.postDelayed(new Runnable() { public void run() {
-      AccessibilityNodeInfo copy = find(instagram(), true);
-      if (copy != null && press(copy)) new Clip(b, since, 8, false).start();
-      else if (left > 0) waitForCopy(b, since, left - 1);
-      else byHand(b, "Press Copy link, then tap me again");
-    } }, 220);
+      boolean focus = eye != null && eye.hasWindowFocus();
+      if (!focus && left > 0) { look(b, left - 1); return; }
+      String url = focus ? link(b.kind) : null;
+      closeEye();
+      if (url == null) finish(b, Bubble.HELP, "Press Share, then Copy link, then tap me");
+      else send(b, url);
+    } }, 100);
+  }
+  private void closeEye() {
+    if (eye == null) return;
+    try { wm.removeView(eye); } catch (RuntimeException e) { /* already gone */ }
+    eye = null;
   }
 
-  private void byHand(Bubble b, String msg) { handSince = System.currentTimeMillis(); finish(b, Bubble.HELP, msg); }
-
-  private void finish(final Bubble b, int state, String msg) {
-    b.state(state);
-    Toast.makeText(this, msg, Toast.LENGTH_SHORT).show();
-    h.postDelayed(new Runnable() { public void run() { b.state(Bubble.IDLE); busy = false; } }, 900);
+  /** Only a link copied in the last minutes and not saved here yet, so an older reel is never saved by mistake. */
+  private String link(String kind) {
+    try {
+      ClipData d = ((ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE)).getPrimaryClip();
+      if (d == null || d.getItemCount() == 0) return null;
+      copied = (Long) ClipDescription.class.getMethod("getTimestamp").invoke(d.getDescription());
+      if (System.currentTimeMillis() - copied > FRESH || copied == Api.prefs(this).getLong("last_" + kind, 0)) return null;
+      return Api.link(d.getItemAt(0).coerceToText(this));
+    } catch (Exception e) { return null; }
   }
 
   private void send(final Bubble b, String url) {
-    handSince = 0;
+    Api.prefs(this).edit().putLong("last_" + b.kind, copied).apply();
     Api.save(this, url, b.kind, new Api.Done() { public void on(String r) {
       finish(b, r.equals("bad_link") ? Bubble.HELP : Bubble.OK, Api.words(r, b.kind));
     } });
   }
-
-  /* ---------- finding Instagram's own buttons ---------- */
-
-  private AccessibilityNodeInfo instagram() {
-    try {
-      for (AccessibilityWindowInfo w : getWindows()) {
-        AccessibilityNodeInfo r = w.getRoot();
-        if (r != null && INSTAGRAM.contentEquals(r.getPackageName() == null ? "" : r.getPackageName())) return r;
-      }
-    } catch (RuntimeException e) { /* the screen changed while reading it */ }
-    AccessibilityNodeInfo r = getRootInActiveWindow();
-    return r != null && r.getPackageName() != null && INSTAGRAM.contentEquals(r.getPackageName()) ? r : null;
-  }
-
-  private AccessibilityNodeInfo best; private double bestFar; private int seen;
-
-  /** The matching button nearest to the middle of the screen, because the next reel is loaded below this one. */
-  private AccessibilityNodeInfo find(AccessibilityNodeInfo root, boolean copy) {
-    best = null; bestFar = Double.MAX_VALUE; seen = 0;
-    if (root != null) walk(root, copy, 0);
-    return best;
-  }
-  private void walk(AccessibilityNodeInfo n, boolean copy, int deep) {
-    if (n == null || deep > 60 || ++seen > 4000) return;
-    if (n.isVisibleToUser() && (copy ? isCopy(n) : isShare(n))) {
-      Rect r = new Rect(); n.getBoundsInScreen(r);
-      DisplayMetrics m = getResources().getDisplayMetrics();
-      double far = Math.abs(r.centerY() - m.heightPixels / 2.0);
-      if (!r.isEmpty() && far < bestFar) { best = n; bestFar = far; }
-    }
-    for (int i = 0; i < n.getChildCount(); i++) walk(n.getChild(i), copy, deep + 1);
-  }
-  private static boolean says(CharSequence s, String... words) {
-    if (s == null) return false;
-    String t = s.toString().trim();
-    for (String w : words) if (t.equalsIgnoreCase(w)) return true;
-    return false;
-  }
-  private static boolean isCopy(AccessibilityNodeInfo n) { return says(n.getText(), "Copy link") || says(n.getContentDescription(), "Copy link"); }
-  private static boolean isShare(AccessibilityNodeInfo n) {
-    String id = n.getViewIdResourceName();
-    if (id != null && (id.endsWith("/direct_share_button") || id.endsWith("/row_feed_button_share"))) return true;
-    return says(n.getContentDescription(), "Share", "Share reel", "Send post", "Share post");
-  }
-  private static boolean press(AccessibilityNodeInfo n) {
-    for (int i = 0; n != null && i < 6; i++, n = n.getParent())
-      if (n.isClickable() && n.performAction(AccessibilityNodeInfo.ACTION_CLICK)) return true;
-    return false;
-  }
-
-  /* ---------- reading the copied link ---------- */
-
-  /** Android only lets the window in focus read the clipboard, so an invisible one takes focus for a moment. */
-  private class Clip implements Runnable {
-    final Bubble b; final long since; int left; final boolean hand;
-    Clip(Bubble b, long since, int tries, boolean hand) { this.b = b; this.since = since; this.left = tries; this.hand = hand; }
-    void start() {
-      h.postDelayed(new Runnable() { public void run() {
-        eye = new View(BubbleService.this);
-        try {
-          wm.addView(eye, box(1, 1, WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL | WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE | WindowManager.LayoutParams.FLAG_ALT_FOCUSABLE_IM));
-        } catch (RuntimeException e) { byHand(b, "Could not read the link. Try again"); return; }
-        h.postDelayed(Clip.this, 150);
-      } }, 250);
-    }
-    @Override public void run() {
-      String url = eye != null && eye.hasWindowFocus() ? fresh(since) : null;
-      if (url == null && left-- > 0) { h.postDelayed(this, 200); return; }
-      closeEye();
-      if (url != null) send(b, url);
-      else if (hand) begin(b);
-      else byHand(b, "Press Share, Copy link, then tap me again");
-    }
-  }
-
-  /** Only a link copied after this moment counts, so an older reel is never saved by mistake. */
-  private String fresh(long since) {
-    try {
-      ClipData d = ((ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE)).getPrimaryClip();
-      if (d == null || d.getItemCount() == 0) return null;
-      long t = (Long) ClipDescription.class.getMethod("getTimestamp").invoke(d.getDescription());
-      return t < since ? null : Api.link(d.getItemAt(0).coerceToText(this));
-    } catch (Exception e) { return null; }
+  private void finish(final Bubble b, int state, String msg) {
+    b.state(state); say(msg);
+    h.postDelayed(new Runnable() { public void run() { b.state(Bubble.IDLE); busy = false; } }, 900);
   }
 }

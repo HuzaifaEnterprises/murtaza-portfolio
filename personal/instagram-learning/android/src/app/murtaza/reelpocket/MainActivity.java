@@ -29,7 +29,9 @@ public class MainActivity extends Activity {
   }
   @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); pair(i); }
   @Override protected void onResume() {
-    super.onResume(); draw();
+    super.onResume();
+    if (allowed() && Api.prefs(this).getBoolean("on", true)) bubbles(true);
+    draw();
     if (Api.waiting(this) > 0) Api.flush(this, new Api.Done() { public void on(String r) { draw(); } });
   }
 
@@ -47,9 +49,11 @@ public class MainActivity extends Activity {
       } }).show();
   }
 
-  private boolean bubblesOn() {
-    String on = Settings.Secure.getString(getContentResolver(), Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES);
-    return on != null && on.contains(getPackageName() + "/");
+  private boolean allowed() { return Settings.canDrawOverlays(this); }
+  private void bubbles(boolean on) {
+    Api.prefs(this).edit().putBoolean("on", on).commit();
+    Intent i = new Intent(this, BubbleService.class);
+    if (on) startService(i); else stopService(i);
   }
 
   private void draw() {
@@ -60,7 +64,7 @@ public class MainActivity extends Activity {
     box.addView(row);
     text("Reel Pocket", 32, 0xFFF2F0E9, true);
     text("Tap a bubble on Instagram and the reel is saved.", 16, 0xFFB1BABC, false);
-    boolean linked = !Api.prefs(this).getString("key", "").isEmpty(), on = bubblesOn();
+    boolean linked = !Api.prefs(this).getString("key", "").isEmpty(), ok = allowed(), on = ok && Api.prefs(this).getBoolean("on", true);
 
     text((linked ? "\u2713  " : "1.  ") + (linked ? "Phone connected" : "Connect this phone"), 19, 0xFFF2F0E9, true);
     if (!linked) text("Open your page, sign in and press Connect.", 15, 0xFFB1BABC, false);
@@ -68,9 +72,14 @@ public class MainActivity extends Activity {
 
     text((on ? "\u2713  " : "2.  ") + (on ? "Bubbles are on" : "Turn on the bubbles"), 19, 0xFFF2F0E9, true);
     text(getString(R.string.about), 15, 0xFFB1BABC, false);
-    if (!on) text("If Android says \"Restricted setting\": open App info below, tap the three dots at the top, choose \"Allow restricted settings\", then come back.", 15, 0xFFB1BABC, false);
-    button(on ? "Bubble settings" : "Turn on bubbles", linked && !on, new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS));
-    if (!on) button("App info", false, new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + getPackageName())));
+    if (!ok) {
+      text("Android will ask to let Reel Pocket display over other apps. If that switch is grey, open App info, tap the three dots and choose \"Allow restricted settings\".", 15, 0xFFB1BABC, false);
+      button("Allow bubbles", linked, new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:" + getPackageName())));
+      button("App info", false, new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + getPackageName())));
+    } else {
+      final boolean next = !on;
+      button(on ? "Hide bubbles" : "Show bubbles", next, null).setOnClickListener(new View.OnClickListener() { public void onClick(View v) { bubbles(next); draw(); } });
+    }
 
     text("Without bubbles", 19, 0xFFF2F0E9, true);
     text("On a reel press Share, then Share to, then Save to Learn or Save to Music.", 15, 0xFFB1BABC, false);
@@ -86,7 +95,7 @@ public class MainActivity extends Activity {
     if (bold) { t.setTypeface(Typeface.DEFAULT_BOLD); t.setPadding(0, dp(size > 20 ? 12 : 28), 0, dp(4)); }
     box.addView(t);
   }
-  private void button(String s, boolean main, final Intent go) {
+  private Button button(String s, boolean main, final Intent go) {
     Button b = new Button(this); b.setText(s); b.setAllCaps(false); b.setTextSize(16); b.setStateListAnimator(null);
     GradientDrawable g = new GradientDrawable(); g.setCornerRadius(dp(8));
     if (main) g.setColor(0xFFB9F12F); else g.setStroke(dp(1), 0xFF4A6B80);
@@ -95,5 +104,6 @@ public class MainActivity extends Activity {
       try { startActivity(go); } catch (RuntimeException e) { /* nothing on this phone opens it */ }
     } });
     LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-1, dp(50)); p.topMargin = dp(12); box.addView(b, p);
+    return b;
   }
 }
