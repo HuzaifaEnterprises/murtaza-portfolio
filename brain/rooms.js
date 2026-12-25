@@ -3,7 +3,8 @@
    To add a project: add a line here with side (-1 left, 1 right) and spot (0, 1, 2, 3, 4..., back first).
    Also add the id to the room check on table brain_playbooks and to playbook-prompt.md. See README.md.
    The public visit at /office has its own room list, with public work only, in demo/work.js.
-   lists = names of FMMM task categories whose open tasks show up inside that room. */
+   lists = names of FMMM task categories whose open tasks show up inside that room.
+   files = this room has files that open full screen when you walk in (files.js). */
 window.BRAIN_ROOMS=[
   {id:'crochet', name:'Crochet by FM',       side:-1,spot:0,color:'#E58BA8',lists:['FM','Crochet','Crochet by FM']},
   {id:'bbb',     name:'Bubble Bath Bars',    side:1,spot:0,color:'#5CC8E8',lists:['BBB','Bubble Bath Bar','Bubble Bath Bars']},
@@ -19,5 +20,5 @@ window.BRAIN_ROOMS=[
   {id:'trent',   name:'Trent Rhodes',        side:-1,spot:5,color:'#7FA7B8',lists:['Trent','Trentt','Trent Rhodes','Trentt Rhodes']},
   {id:'gta',     name:'GTA VI',              side:1,spot:5,color:'#D86FB0',lists:['GTA','GTA VI','GTA 6','Gaming']},
   {id:'content', name:'Content Creation Murtaza',side:-1,spot:6,color:'#E3A857',lists:['Content','Content Creation','Content Creation Murtaza','Reels']},
-  {id:'gwadar',  name:'Gwadar Plan',         side:1,spot:6,color:'#3FA7A0',lists:['Gwadar','Gwadar Plan']}
+  {id:'gwadar',  name:'Gwadar Plan',         side:1,spot:6,color:'#3FA7A0',lists:['Gwadar','Gwadar Plan'],files:true}
 ];

@@ -19,6 +19,7 @@ This repository is public, so this folder holds code only. Playbooks, goals, pri
 | `studio.js`, `studio.css` | `/brain` only, the recorder of the Content room: reads `reels_scripts`, writes `status` and `reels_posts`. Videos never leave the device |
 | `flow.js`, `flow.css` | `/brain` only, the daily flow: "Pick up here" and the work timer of a project, the box behind Ctrl K (`route` finds the project and the day in a line), "Start here", late tasks, "Close my day" (picks tomorrow's 3, saved as `three` in `day:<date>`), and Clients (`#clients`). A LinkedIn profile address in any box adds a person. It never sends a message to anyone: it only copies drafts |
 | `papers.js`, `papers.css` | `/brain` only, Documents (`#docs`, one document at `#doc-<slug>`): plans and drafts that used to be Claude artifacts. Read, copy, edit. The text is private and lives in `office_papers`, never in this repository |
+| `files.js`, `files.css`, `room-files/` | `/brain` only: the files of a room (`files:true` in `rooms.js`), full screen, one after the other (`#files-<room>`). They open when you walk into the room. The files in `room-files/<room>/` are locked with AES-GCM because this repository is public; the key is in `office_room_files`. To add or replace a file, run `room-files/pack.py` (how is written at its top) and push |
 | `planner.js`, `planner.css` | `/brain` only: Planner 2027 with Day, Week, 2027 and Map (`#planner`, `#planner-week`, `#planner-year`, `#planner-map`). "Clear your head" sorts lines by the day and time in them (`parse`) |
 | `enhance-prompt.md` | A prompt to paste into Claude to improve this page further |
 | `markdown.js`, `markdown.css` | Turns saved Markdown into safe, tidy HTML: tables, nested lists, checklists, links |
@@ -35,6 +36,7 @@ This repository is public, so this folder holds code only. Playbooks, goals, pri
 - `office_visits`: the visitor book of `/office`: name, time, and the room if the link had one. Visitors can only add a line, through `office_visit(name, room)`, which cleans the name and stops at 300 visits an hour and 1,000 a day. Only the owner's login can read it (Menu > Visitors, or the computer in the CEO Office).
 - `office_contacts`: visitors of `/office` who left an email or LinkedIn link in the Get in touch box, with the process they named. Written only through `office_contact(name, contact, process)` (30 an hour, 150 a day), read only by the owner: Clients page, Today and Menu > Visitors.
 - `office_papers`: the documents, owner only. `kind` `text` is Markdown (a ```` ```chart ```` block with JSON draws a line chart), `page` is a whole HTML page shown in a closed frame. A change keeps the text before it in `previous`. Claude edits one through the connector with `update public.office_papers set body = replace(body, 'old', 'new') where slug = '...'`.
+- `office_room_files`: one key per room for its locked files, owner only. Whoever has the key can read the files, so never print it in a commit, a page or a playbook.
 - `todo_tasks`: the FMMM tasks. Here they can be added and marked done (with undo). Edit them on `/FMMM/tasks`. A project without its own category gets one (`todo_lists`) with its first task.
 
 ## Who sees what
@@ -68,5 +70,5 @@ This repository is public, so this folder holds code only. Playbooks, goals, pri
 - Keep it to three buttons at most inside a room.
 
 ## Views
-In `/brain`: all rooms → inside a room (`cur`) → a big screen (`view` in `brain.js`, `#today`, `#clients`, `#planner`, `#projects`, `#docs`, `#doc-<slug>` or `#p-<room>` in the address, so the back button closes it) → a window on top (playbook, list). Escape goes one step back.
+In `/brain`: all rooms → inside a room (`cur`) → a big screen (`view` in `brain.js`, `#today`, `#clients`, `#planner`, `#projects`, `#docs`, `#doc-<slug>`, `#p-<room>` or `#files-<room>` in the address, so the back button closes it) → a window on top (playbook, list). Escape goes one step back.
 After changing a file, raise its `?v=` number in `index.html` and `demo/index.html`.
