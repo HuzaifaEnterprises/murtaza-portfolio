@@ -9,6 +9,11 @@ button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px soli
 .btn:hover{background:#FFD76B}.btn.dark{background:var(--ink);color:var(--milk)}.btn.dark:hover{background:var(--teal)}
 .btn.line{background:none;box-shadow:inset 0 0 0 2px currentColor;color:var(--milk)}.btn.line:hover{background:rgba(255,253,245,.12)}
 
+/* links at the top */
+.bar{background:var(--ink);color:var(--milk);font-weight:600;font-size:16px}.bar .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:56px}
+.bar a{padding:12px 0}.bar .me{font:700 19px/1 var(--d);text-decoration:none}.bar nav{display:flex;gap:28px}.bar a:hover{color:var(--sun)}
+.all{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:30px;font-weight:600}
+
 /* hero */
 .hero{background:var(--sun);padding:44px 0 0;overflow:hidden}
 .hero .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:20px 48px;align-items:center;padding-bottom:44px}
@@ -92,6 +97,7 @@ figure{position:relative}figure img{width:min(100%,400px);margin-inline:auto;bor
 .end{background:linear-gradient(var(--teal),var(--teal))}.end .foot{border-top:1px solid rgba(255,253,245,.35);font-size:15px;line-height:1.5;padding-top:18px;margin-top:0;max-width:none}
 
 @media (max-width:900px){
+ .bar{font-size:15.5px}.bar .me{display:none}.bar .wrap{min-height:48px}.bar nav{width:100%;justify-content:space-between;gap:14px}.bar a{white-space:nowrap}
  .hero{padding-top:24px}.hero .grid{grid-template-columns:minmax(0,1fr);padding-bottom:32px;gap:22px}h1{margin:12px 0 14px;font-size:clamp(38px,11.4vw,64px)}.sub{font-size:18px;max-width:48ch}
  .bubble{padding:12px 16px;min-height:152px}.bubble p{font-size:17px}.ask{display:grid;grid-template-columns:1fr 1fr}.ask button{font-size:15.5px;padding:8px 10px}
  .score,.shift,.work{padding:64px 0}
