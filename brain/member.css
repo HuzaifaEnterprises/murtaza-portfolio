@@ -8,3 +8,6 @@
 .tmp{border-top:1px solid var(--line);padding:16px 0 4px}.tmp h2{font:600 21px/1.2 var(--display);margin:0}.tmp h2 small{font:500 13px/1 var(--mono);background:#FFD3DB;color:#3A0A14;border-radius:8px;padding:4px 8px;vertical-align:middle}.tmp>p{margin:4px 0 12px;color:var(--muted)}.tmp .items{margin-bottom:12px}.tmp .items li{flex-wrap:wrap}.tmr{order:3;flex:1 1 100%;margin:0;padding:8px 11px;border-radius:7px;background:#E1F0B1;white-space:pre-wrap;overflow-wrap:anywhere}.tmh{border-top:1px solid var(--line);padding-top:14px;color:var(--muted)}
 .mjump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}.mplan{overflow-wrap:anywhere;font-size:17px;line-height:1.55}.mplan h2,.mplan h3,.mplan h4{scroll-margin-top:16px;outline:0}
 .mdoc+.mdoc{border-top:1px solid #E3DFD2;margin-top:12px;padding-top:12px}.mdoc h3{margin:0 0 4px}.mdoc h3 small{font-weight:400;color:#3E5A6B}
+/* the sign-in page (door.js) and messages to the owner */
+.dmore{display:grid;gap:4px;justify-items:start}.dmore button{background:none;border:0;padding:9px 0;font:inherit;color:var(--fg);text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left}.dmore button:disabled{opacity:.5}.door [hidden]{display:none}
+.nbody{margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}

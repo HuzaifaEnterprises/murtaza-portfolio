@@ -47,12 +47,16 @@ This repository is public, so this folder holds code only. Playbooks, goals, pri
 | Owner | `brain.js` | Everything in the office |
 | Fatema | `MEMBER.partner` in `member.js` | Their own tasks, planner and goals (`brain_docs`, room `fatema`), the shared Dua e Kaamil and exercise tables, and how many tasks the owner finished today (`office_partner_done`, a number only). Other rooms open without their boards |
 | A hired person | `MEMBER.hire` in `member.js` | Their own line in `office_members` and their own rows in `office_team_tasks`. They answer through `office_task_answer`, which can only change the state and the note |
-| A hired person with `study` on | `study` in `member.js` | The above, plus the current playbook, the `brain_docs` and the locked files (`office_room_files`) of their one room, and the titles of the owner's tasks for it (`office_room_tasks`, room `gwadar` only so far). Every other room is locked, grey and without its name. The CEO Office can never be read this way |
+| A hired person with `study` on | `study` in `member.js` | The above, plus the current playbook, the `brain_docs` and the locked files (`office_room_files`) of their one room, and the titles of the owner's tasks for it (`office_room_tasks`, room `gwadar` only so far). Every other room is locked, grey and without its name, except Murtaza's office, where they can only send a message. The CEO Office can never be read this way |
 | Any other login, or none | sign in page | Nothing |
 
 - `team.js` (Menu > Team) is where the owner adds a person, gives tasks and closes a login.
 - The edge function `office-team` makes logins and codes. It checks that the caller is the owner. Nothing else can write to `office_members`.
 - A new login starts with a code (`office_members.code_until`, 7 days). Their page asks for an own password first, and the rules give nothing until `office_code_used` has cleared it.
+- `door.js` is the sign-in page: name or email first, then a password or a code. The edge function `office-door` answers before anyone is signed in. For a person in the Team with an email it sends a 10-digit code (10 minutes, 5 tries, one a minute, 5 an hour, 10 a day, all counted in `office_codes`). A right code becomes the password for one hour and `code_until` is set, so the normal first-time page follows. Everyone else, and everyone when the function is down, gets the password box.
+- `office-door` sends through the owner's Gmail with the secret `GMAIL_APP_PASSWORD` (Supabase > Edge Functions > Secrets). Without it no email goes out and only codes from the Team window work. Emails never hold a link.
+- Someone who studies a room sees one more named room, Murtaza's office. The only thing in it is a pop-up to write to the owner (`office_note_send`, 30 a day, into `office_notes`). They cannot read messages back. The owner reads them on Today and under Menu > Messages.
+- A new table that a public page may read with `true` is also readable with a Team login. Add the rule `not office_is_hired()` if that matters.
 - Closing a login takes effect at once, because the rules check `active` on every read.
 
 ## Add a project

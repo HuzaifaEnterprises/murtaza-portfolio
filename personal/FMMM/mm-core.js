@@ -65,6 +65,7 @@ function byTitle(a,b){return az(a.title,b.title)}
 var hooks={};
 function loginView(msg){
   if(hooks.leave)hooks.leave();
+  if(hooks.door)return hooks.door({sb:sb,msg:msg,words:hooks.login,guest:hooks.guest,domain:DOMAIN,open:function(){boot(true)}}); /* /brain has its own sign-in page */
   var c=hooks.login||{}; /* a page can bring its own words: label, title, text, note (HTML) */
   root.innerHTML='<div class="login"><form class="lcard" id="lf" autocomplete="on">'+
   '<span class="label">'+(c.label||'Murtaza &amp; Fatema')+'</span>'+
