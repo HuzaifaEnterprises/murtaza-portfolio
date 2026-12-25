@@ -14,6 +14,10 @@ Files are grouped in folders, and `vercel.json` rewrites keep every public addre
 - `website/`: the main site pages (`about`, `case-studies`, `contact`, `free-process-review`, `murtaza-can-do`). `hollerback/` is in here too. The home page and `assets/` stay at the root
 - `personal/`: private tools such as `FMMM` and `asbaaq`
 
+## Instagram learning
+
+`/instagram-learning` (`personal/instagram-learning`) keeps saved reel links in the Supabase table `saved_reels`, private per user, with the same sign-in as `/FMMM`. `reel-pocket.apk` is the Android app with the two floating bubbles; its source and `build.sh` are in `android/` (not deployed). To process saved reels, read the rows with `status = 'new'`, fill `category`, then set `status = 'done'`.
+
 ## Rebuilding the portfolio pages
 
     OUT_DIR=. node build.mjs          # macOS / Linux / Git Bash

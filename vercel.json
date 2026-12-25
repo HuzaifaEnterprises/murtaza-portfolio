@@ -3,6 +3,14 @@
   "trailingSlash": false,
   "headers": [
     {
+      "source": "/instagram-learning",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
+      "source": "/instagram-learning/(.*)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }, { "key": "Cache-Control", "value": "no-cache" }]
+    },
+    {
       "source": "/TikTok-December",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     },
@@ -264,6 +272,8 @@
     }
   ],
   "rewrites": [
+    { "source": "/instagram-learning", "destination": "/personal/instagram-learning" },
+    { "source": "/instagram-learning/:path*", "destination": "/personal/instagram-learning/:path*" },
     { "source": "/office", "destination": "/brain/demo" },
     { "source": "/FMMM", "destination": "/personal/FMMM" },
     { "source": "/FMMM/:path*", "destination": "/personal/FMMM/:path*" },

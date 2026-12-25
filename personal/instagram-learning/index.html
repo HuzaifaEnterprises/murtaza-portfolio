@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0B3048">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<title>Instagram learning</title>
+<link rel="icon" href="/instagram-learning/icon-192.png">
+<link rel="manifest" href="/instagram-learning/manifest.webmanifest">
+<link rel="stylesheet" href="/FMMM/mm.css">
+<style>
+.top{padding:36px 0 20px;display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.top h1{font:500 clamp(34px,9vw,48px)/1.05 var(--display);letter-spacing:-.03em;margin:0}
+.add{display:grid;grid-template-columns:1fr auto auto;gap:8px;margin-bottom:24px}
+.add input,.row select,.row .nt{min-width:0;height:48px;border-radius:6px;border:1px solid var(--line);background:var(--surface);padding:0 14px}
+.tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.tab{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;font-weight:600}
+.tab[aria-pressed=true]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 12px;flex-wrap:wrap}
+.bar select{height:44px;border-radius:6px;border:1px solid var(--line);background:var(--surface);padding:0 10px;max-width:100%}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.row{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:10px}
+.row.done{opacity:.62}
+.row .hd{display:flex;align-items:center;gap:12px}
+.row .hd a{font-weight:600;color:var(--fg);text-underline-offset:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:10px 0}
+.row .hd small{color:var(--muted);display:block}
+.row .hd>div{flex:1;min-width:0}
+.ico{width:40px;height:40px;flex:none}
+.row .ed{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:8px}
+.row select,.row .nt{height:44px;background:var(--bg);width:100%}
+.sq{width:44px;height:44px;flex:none;border:0;background:transparent;border-radius:6px;display:grid;place-items:center;color:var(--muted)}
+.sq:hover{background:var(--accent-soft);color:var(--fg)}
+.sq svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.row.done .ok{color:var(--fg)}
+.empty{border:1px dashed var(--line);border-radius:12px;padding:32px 20px;text-align:center;color:var(--muted)}
+.empty .pair{display:flex;justify-content:center;gap:10px;margin-bottom:12px}.empty .ico{width:56px;height:56px}
+.steps{margin:0;padding-left:22px}.steps li{margin-bottom:18px}.steps .btn{margin-top:8px}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:560px){.add{grid-template-columns:1fr 1fr}.add input{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<main id="root"></main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/FMMM/mm-core.js?v=6"></script>
+<script>
+(function(){
+var root=MM.root,esc=MM.esc,toast=MM.toast,ICON=MM.ICON,sb,rows=[],kind='learn',cat='',poll;
+var CATS=['Claude & prompts','AI tools','Automation','Marketing','Sales & clients','Video & design','Business','Personal','Other'];
+var APK='/instagram-learning/reel-pocket.apk';
+var FACE={
+ learn:'<svg class="ico" viewBox="3 3 38 38" aria-hidden="true"><circle cx="22" cy="22" r="18" fill="#B9F12F"/><path d="M15 14q0-2 2-2h10q2 0 2 2v18l-7-4.5L15 32z" fill="#0B3048"/><g fill="#B9F12F"><circle cx="19.2" cy="18.6" r="1.05"/><circle cx="24.8" cy="18.6" r="1.05"/></g><path d="M20.5 20.7q1.5 1.6 3 0" fill="none" stroke="#B9F12F" stroke-linecap="round"/></svg>',
+ music:'<svg class="ico" viewBox="3 3 38 38" aria-hidden="true"><circle cx="22" cy="22" r="18" fill="#0B3048" stroke="#B9F12F"/><g fill="#B9F12F"><circle cx="18" cy="27" r="5.6"/><rect x="21.2" y="12" width="2.4" height="15.5" rx="1.2"/><path d="M22 12q1.5 5 7.5 6.5.5 2.5-1 4Q27.500 19.500 22 18.500z"/></g><g fill="#0B3048"><circle cx="16.100" cy="26.400" r="1.050"/><circle cx="19.900" cy="26.400" r="1.050"/></g><path d="M16.600 28.400q1.400 1.500 2.800 0" fill="none" stroke="#0B3048" stroke-linecap="round"/></svg>'};
+function name(u){var m=u.match(/instagram\.com\/(.+?)\/?$/);return m?m[1]:u}
+
+async function load(){
+  var r=await sb.from('saved_reels').select('*').order('created_at',{ascending:false}).limit(1000);
+  if(r.error)return false;rows=r.data;return true}
+function mine(){return rows.filter(function(r){return r.kind===kind&&(!cat||(cat==='-'?!r.category:r.category===cat))})}
+function count(k){return rows.filter(function(r){return r.kind===k&&r.status==='new'}).length}
+function opts(v){return '<option value="">Not sorted</option>'+CATS.concat(v&&CATS.indexOf(v)<0?[v]:[]).map(function(c){return '<option'+(c===v?' selected':'')+'>'+esc(c)+'</option>'}).join('')}
+
+function render(){
+  root.innerHTML=MM.nav('reels')+'<div class="wrap"><div class="top"><h1>Saved <span class="accent-word">reels</span></h1><button class="btn spark" id="setup">Set up my phone</button></div>'+
+  '<form class="add" id="add"><input id="link" type="url" inputmode="url" placeholder="Paste an Instagram link" aria-label="Instagram link" required><button class="btn" value="learn">Learn</button><button class="btn ghost" style="min-height:48px" value="music">Music</button></form>'+
+  '<div class="tabs"><button class="tab" data-k="learn">Learn <span id="nl"></span></button><button class="tab" data-k="music">Music <span id="nm"></span></button></div>'+
+  '<div class="bar"><select id="cat" aria-label="Show category"><option value="">All categories</option><option value="-">Not sorted</option>'+CATS.map(function(c){return '<option>'+esc(c)+'</option>'}).join('')+'</select><button class="btn ghost" id="copy">Copy new links</button></div><ul class="list" id="list"></ul></div>';
+  MM.bindNav();
+  document.getElementById('setup').onclick=setup;
+  document.getElementById('add').onsubmit=async function(e){e.preventDefault();var i=document.getElementById('link'),k=e.submitter&&e.submitter.value||'learn';if(await add(i.value,k))i.value=''};
+  root.querySelectorAll('.tab').forEach(function(b){b.onclick=function(){kind=b.dataset.k;list()}});
+  var c=document.getElementById('cat');c.value=cat;c.onchange=function(){cat=c.value;list()};
+  document.getElementById('copy').onclick=async function(){
+    var l=mine().filter(function(r){return r.status==='new'});if(!l.length)return toast('No new links here');
+    try{await navigator.clipboard.writeText(l.map(function(r){return r.url+(r.category?'  ['+r.category+']':'')+(r.note?'  '+r.note:'')}).join('\n'));toast(l.length+(l.length===1?' link copied':' links copied'))}catch(e){toast('Could not copy')}};
+  list();
+}
+function list(){
+  root.querySelectorAll('.tab').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.k===kind)});
+  document.getElementById('nl').textContent=count('learn')||'';document.getElementById('nm').textContent=count('music')||'';
+  var l=mine(),ul=document.getElementById('list');
+  if(!l.length){ul.innerHTML='<li class="empty"><div class="pair">'+FACE.learn+FACE.music+'</div>'+(rows.length?'Nothing here yet.':'No reels yet. Set up your phone, then tap a bubble on Instagram.')+'</li>';return}
+  ul.innerHTML=l.map(function(r){return '<li class="row'+(r.status==='done'?' done':'')+'" data-id="'+r.id+'"><div class="hd">'+FACE[r.kind]+'<div><a href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer">'+esc(name(r.url))+'</a><small>'+MM.ago(r.created_at)+(r.status==='done'?' · done':'')+'</small></div>'+
+    '<button class="sq ok" data-a="done" aria-label="'+(r.status==='done'?'Mark as new':'Mark as done')+'">'+ICON.check+'</button><button class="sq" data-a="del" aria-label="Delete">'+ICON.del+'</button></div>'+
+    '<div class="ed"><select aria-label="Category">'+opts(r.category)+'</select><input class="nt" aria-label="Note" maxlength="1900" placeholder="Note" value="'+esc(r.note||'')+'"></div></li>'}).join('');
+  ul.querySelectorAll('.row').forEach(function(li){
+    var r=rows.find(function(x){return x.id===li.dataset.id});
+    li.querySelector('select').onchange=function(){save(r,{category:this.value||null})};
+    li.querySelector('.nt').onchange=function(){save(r,{note:this.value.trim()||null})};
+    li.querySelector('[data-a=done]').onclick=async function(){if(await save(r,{status:r.status==='done'?'new':'done'}))list()};
+    li.querySelector('[data-a=del]').onclick=async function(){
+      if(!this.dataset.sure){this.dataset.sure=1;this.style.color='var(--warn-fg)';toast('Tap again to delete');var b=this;setTimeout(function(){delete b.dataset.sure;b.style.color=''},3000);return}
+      var x=await sb.from('saved_reels').delete().eq('id',r.id);if(x.error)return toast('Could not delete. Try again.');rows=rows.filter(function(y){return y!==r});list()};
+  });
+}
+async function save(r,p){var x=await sb.from('saved_reels').update(p).eq('id',r.id);if(x.error){toast('Could not save. Try again.');return false}Object.assign(r,p);return true}
+async function add(text,k){
+  var c=await sb.rpc('reel_clean_url',{p:text.slice(0,2000)});
+  if(c.error){toast('Could not save. Check your connection.');return false}
+  if(!c.data){toast('That is not a reel link');return false}
+  var x=await sb.from('saved_reels').insert({url:c.data,kind:k});
+  if(x.error&&x.error.code!=='23505'){toast('Could not save. Try again.');return false}
+  toast(x.error?'Already saved':'Saved to '+(k==='music'?'Music':'Learn'));await load();kind=k;cat='';render();return true}
+
+function setup(){
+  var d=MM.dialog('Set up my phone','<ol class="steps"><li><b>Install Reel Pocket</b> (Android). Your phone will ask you to allow installing from Chrome.<br><a class="btn spark" href="'+APK+'" download>Download the app</a></li>'+
+   '<li><b>Connect it.</b> Press this on the same phone after installing. It replaces any phone connected before.<br><button type="button" class="btn" id="pair">Connect</button></li>'+
+   '<li><b>Turn on the bubbles.</b> The app takes you to the right setting.</li></ol>',{save:false});
+  d.querySelector('#pair').onclick=async function(){
+    if(!/Android/i.test(navigator.userAgent))return d.querySelector('.derr').textContent='Open this page on your Android phone to connect it.';
+    this.disabled=true;var r=await sb.rpc('reel_new_key');this.disabled=false;
+    if(r.error)return d.querySelector('.derr').textContent='Could not connect. Try again.';
+    location.href='intent://pair?key='+r.data+'#Intent;scheme=reelpocket;package=app.murtaza.reelpocket;end'};
+}
+/* installed as a web app, this page is also in the share menu */
+function shared(){
+  var q=new URLSearchParams(location.search),t=[q.get('url'),q.get('text'),q.get('title')].join(' ');
+  if(t.indexOf('instagram.com')<0)return;
+  var d=MM.dialog('Save this reel','<div class="pick"><button type="button" class="btn spark" data-k="learn">Learn</button><button type="button" class="btn" data-k="music">Music</button></div>',{save:false});
+  d.querySelectorAll('[data-k]').forEach(function(b){b.onclick=async function(){d.close();if(await add(t,b.dataset.k))history.replaceState(null,'','/instagram-learning')}});
+}
+function busy(){var a=document.activeElement;return document.querySelector('dialog[open]')||(a&&/^(INPUT|SELECT)$/.test(a.tagName))}
+async function again(){if(!document.hidden&&!busy()&&await load())list()}
+async function ready(){
+  sb=MM.sb;if(!await load())return MM.retryView(ready);
+  render();shared();if(location.hash==='#connect'){history.replaceState(null,'',location.pathname);setup()}
+  leave();poll=setInterval(again,60000);document.addEventListener('visibilitychange',again)}
+function leave(){clearInterval(poll);document.removeEventListener('visibilitychange',again)}
+MM.init({ready:ready,leave:leave,login:{label:'Private',title:'Reels',text:'Your saved Instagram reels. Same sign-in as FMMM.',note:' '}});
+})();
+</script>
+</body>
+</html>
