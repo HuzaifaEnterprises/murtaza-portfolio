@@ -225,6 +225,14 @@
       ]
     },
     {
+      "source": "/huseinscales",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
+      "source": "/huseinscales/(.*)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
       "source": "/kutlerri",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     },
@@ -337,6 +345,8 @@
     { "source": "/gwadar-playbook/:path*", "destination": "/clients/gwadar-playbook/:path*" },
     { "source": "/hadarbarzakai", "destination": "/clients/hadarbarzakai" },
     { "source": "/hadarbarzakai/:path*", "destination": "/clients/hadarbarzakai/:path*" },
+    { "source": "/huseinscales", "destination": "/clients/huseinscales" },
+    { "source": "/huseinscales/:path*", "destination": "/clients/huseinscales/:path*" },
     { "source": "/ismail-landed-cost", "destination": "/clients/ismail-landed-cost" },
     { "source": "/ismail-landed-cost/:path*", "destination": "/clients/ismail-landed-cost/:path*" },
     { "source": "/joel-vorpahl", "destination": "/clients/joel-vorpahl" },
