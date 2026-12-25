@@ -59,7 +59,7 @@ function show(k){
   card.innerHTML+='<div class="go">'+(r.mine?'<a class="btn" href="#ledger">See what I would build</a>':'<button class="btn" data-k>Go to the Kutlerri room</button>')+'<button class="btn quiet" data-all>All rooms</button></div>';
   card.hidden=false;var b=$('[data-k]',card);if(b)b.onclick=function(){go('kutlerri')};$('[data-all]',card).onclick=out}
 function go(id){if(!scene)return;cur=null;hero.classList.add('in');card.hidden=true;scene.enter(id,function(){cur=id;show('room')})}
-function out(){cur=null;card.hidden=true;hero.classList.remove('in');scene.leave();frame()}
+function out(){if(dead){cur=null;card.hidden=true;hero.classList.remove('in');$('#poster').classList.remove('inside');return}cur=null;card.hidden=true;hero.classList.remove('in');scene.leave();frame()}
 function hot(k){var r=room(cur);if(!r)return;
   if(k==='note'&&!r.mine)k='room';
   if(r.mine&&k==='goal'){$('#ledger').scrollIntoView();return}
@@ -71,11 +71,13 @@ function frame(){if(scene)scene.setShift(innerWidth>900?Math.min(330,innerWidth*
 
 /* ---------- load the 3D after the page is readable. The picture stays if a device cannot show it ---------- */
 var enter=$('#enter'),want=false;
-enter.onclick=function(){if(scene&&scene.shown)go('kutlerri');else if(dead){$('#brain').scrollIntoView()}else{want=true;enter.textContent='Opening the door';}
+enter.onclick=function(){if(scene&&scene.shown)go('kutlerri');else if(dead)still();else{want=true;enter.textContent='Opening the door';}
   if(innerWidth<=900)$('#stage').scrollIntoView({block:'center'})};
 var dead=false;
 function add(src){return new Promise(function(ok,no){var s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
-function fail(){dead=true;enter.textContent='See how I built it';if(want)$('#brain').scrollIntoView()}
+/* no 3D here: the same two views as pictures */
+function fail(e){dead=true;enter.textContent='Look inside the Kutlerri room';var h=$('#hint');h.textContent=e?'The live 3D did not load, so these are pictures of it.':'This browser can\u2019t show live 3D, so these are pictures of it.';h.hidden=false;if(want)still()}
+function still(){cur='kutlerri';$('#poster').classList.add('inside');hero.classList.add('in');show('room')}
 function load(){
   Promise.all([add('/brain/vendor/three.min.js?v=3'),add('/brain/kit.js?v=4'),add('/brain/people.js?v=6')]).then(function(){return add('/kutlerri/scene.js?v=1')}).then(function(){return document.fonts?Promise.all([document.fonts.load('700 40px "Bricolage Grotesque"'),document.fonts.load('600 30px "Instrument Sans"')]).catch(function(){}):0}).then(function(){
     scene=window.BrainScene($('#stage'),ROOMS,{reduced:REDUCED,phase:'kutlerri',demo:true,visitor:['client2','m'],draw:draw,data:data,onHot:hot,onPick:go,desk:function(){}});
@@ -85,7 +87,7 @@ function load(){
     addEventListener('resize',frame);
     /* rest while it is off the screen */
     new IntersectionObserver(function(e){e[0].isIntersecting?scene.resume():scene.pause()}).observe(hero)
-  }).catch(function(e){console.warn(e);fail()})}
+  }).catch(function(e){console.warn(e);fail(e||1)})}
 if(document.readyState==='complete')setTimeout(load,200);else addEventListener('load',function(){setTimeout(load,200)});
 
 /* ---------- pictures of the real thing ---------- */
