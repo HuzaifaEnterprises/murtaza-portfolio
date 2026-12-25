@@ -14,8 +14,8 @@
 <style>
 .top{padding:36px 0 20px;display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
 .top h1{font:500 clamp(34px,9vw,48px)/1.05 var(--display);letter-spacing:-.03em;margin:0}
-.add{display:grid;grid-template-columns:1fr auto auto;gap:8px;margin-bottom:24px}
-.add input,.row select,.row .nt{min-width:0;height:48px;border-radius:6px;border:1px solid var(--line);background:var(--surface);padding:0 14px}
+.addreel{display:grid;grid-template-columns:1fr auto auto;gap:8px;margin-bottom:24px}
+.addreel input,.row select,.row .nt{min-width:0;height:48px;border-radius:6px;border:1px solid var(--line);background:var(--surface);padding:0 14px}
 .tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
 .tab{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;font-weight:600}
 .tab[aria-pressed=true]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
@@ -29,7 +29,7 @@
 .row .hd small{color:var(--muted);display:block}
 .row .hd>div{flex:1;min-width:0}
 .ico{width:40px;height:40px;flex:none}
-.row .ed{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:8px}
+.row .ed{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .row select,.row .nt{height:44px;background:var(--bg);width:100%}
 .sq{width:44px;height:44px;flex:none;border:0;background:transparent;border-radius:6px;display:grid;place-items:center;color:var(--muted)}
 .sq:hover{background:var(--accent-soft);color:var(--fg)}
@@ -39,7 +39,7 @@
 .empty .pair{display:flex;justify-content:center;gap:10px;margin-bottom:12px}.empty .ico{width:56px;height:56px}
 .steps{margin:0;padding-left:22px}.steps li{margin-bottom:18px}.steps .btn{margin-top:8px}
 .pick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-@media(max-width:560px){.add{grid-template-columns:1fr 1fr}.add input{grid-column:1/-1}}
+@media(max-width:560px){.addreel{grid-template-columns:1fr 1fr}.addreel input{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -66,7 +66,7 @@ function opts(v){return '<option value="">Not sorted</option>'+CATS.concat(v&&CA
 
 function render(){
   root.innerHTML=MM.nav('reels')+'<div class="wrap"><div class="top"><h1>Saved <span class="accent-word">reels</span></h1><button class="btn spark" id="setup">Set up my phone</button></div>'+
-  '<form class="add" id="add"><input id="link" type="url" inputmode="url" placeholder="Paste an Instagram link" aria-label="Instagram link" required><button class="btn" value="learn">Learn</button><button class="btn ghost" style="min-height:48px" value="music">Music</button></form>'+
+  '<form class="addreel" id="add"><input id="link" type="url" inputmode="url" placeholder="Paste an Instagram link" aria-label="Instagram link" required><button class="btn" value="learn">Learn</button><button class="btn ghost" style="min-height:48px" value="music">Music</button></form>'+
   '<div class="tabs"><button class="tab" data-k="learn">Learn <span id="nl"></span></button><button class="tab" data-k="music">Music <span id="nm"></span></button></div>'+
   '<div class="bar"><select id="cat" aria-label="Show category"><option value="">All categories</option><option value="-">Not sorted</option>'+CATS.map(function(c){return '<option>'+esc(c)+'</option>'}).join('')+'</select><button class="btn ghost" id="copy">Copy new links</button></div><ul class="list" id="list"></ul></div>';
   MM.bindNav();
