@@ -16,6 +16,7 @@ trent = Trent Rhodes
 gta = GTA VI
 content = Content Creation Murtaza (LinkedIn reels and the AI content team)
 gwadar = Gwadar Plan (laptop and AI course for students in Gwadar)
+aey = Alifya Early Years (social media posts for a preschool)
 
 STEP 2. Write the playbook in Markdown, using exactly these headings in this order:
 
