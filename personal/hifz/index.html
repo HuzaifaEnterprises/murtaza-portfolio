@@ -101,7 +101,8 @@ details summary{cursor:pointer;color:var(--mute);font-size:14px}
 </main>
 <script>
 (function(){
-var SURAHS={1:'Al-Fatiha',114:'An-Nas',113:'Al-Falaq',112:'Al-Ikhlas',111:'Al-Masad',110:'An-Nasr'};
+var SURAHS={1:'Al-Fatiha',114:'An-Nas',113:'Al-Falaq',112:'Al-Ikhlas',111:'Al-Masad',110:'An-Nasr',109:'Al-Kafirun',108:'Al-Kawthar',107:'Al-Maun',106:'Quraysh',105:'Al-Fil',104:'Al-Humazah',103:'Al-Asr',102:'At-Takathur',101:'Al-Qariah',100:'Al-Adiyat',99:'Az-Zalzalah',98:'Al-Bayyinah',97:'Al-Qadr'};
+var ORDER=[1,114,113,112,111,110,109,108,107,106,105,104,103,102,101,100,99,98,97];
 var SRC='https://quran-json.risanb.com/text/';
 var $=function(i){return document.getElementById(i)};
 var cache={},cur=null,rec=null,finals='',interim='';
@@ -213,7 +214,7 @@ $('reset').onclick=function(){localStorage.removeItem('hifz-test');tally()};
 var ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua);
 $('priv').textContent=ios?'On iPhone, Safari uses Apple’s speech recognition. Apple may process the audio on its servers.':/Android/.test(ua)?'On Android, Chrome sends your voice to Google’s speech recognition to turn it into text. Nothing is stored by this page.':'This browser’s own speech recognition is used. Chrome sends the voice to Google; Safari uses Apple.';
 
-Object.keys(SURAHS).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=k+'. '+SURAHS[k];$('surah').appendChild(o)});
+ORDER.forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=k+'. '+SURAHS[k];$('surah').appendChild(o)});
 tally();pick();
 })();
 </script>
