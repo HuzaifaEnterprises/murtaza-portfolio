@@ -42,22 +42,23 @@
 
 <section id="live">
 <h2>2. Pages that are live</h2>
-<p class="use"><b>Use when:</b> you need an address, price or block height. All addresses were opened on 23 Dec 2026.</p>
+<p class="use"><b>Use when:</b> you need an address, price or block height. Prices are Deluxe / Standard / Basic. All pages were published and checked on 26 Dec 2026.</p>
 <table>
 <tr><th>Page</th><th>Address</th><th>Price shown (CAD)</th><th>Block height, laptop / phone (px)</th><th>Notes</th></tr>
 <tr><td>PTS Intro</td><td>/pts-intro</td><td>free</td><td>5548 / 7060</td><td>Old page at /pts-intro-old. /pts-intro-html and /psychic-training-school-intro redirect to the live page</td></tr>
-<tr><td>Baby Witch Workshop</td><td>/babywitchworkshop</td><td>unchanged from the old page</td><td>6500 / 9720</td><td>Shows 5.92 hours, from the old page</td></tr>
-<tr><td>Divination Baby</td><td>/divinationbabycourse</td><td>$195</td><td>4440 / 5490</td><td>Wix charges $184</td></tr>
-<tr><td>DIY Witch Kit</td><td>/diywitchkit</td><td>$162, deep dive $297</td><td>4950 / 6570</td><td>Shows 4.04 hours. Buy buttons go to the course and the bundles page</td></tr>
-<tr><td>Ritual Baby</td><td>/ritualbabycourse</td><td>$357 / $177 / $88.50</td><td>5930 / 8900</td><td>No old page existed</td></tr>
-<tr><td>Psychic Baby</td><td>/psychicbabycourse</td><td>$976.80 / $616.80 / $370</td><td>7780 / 11045</td><td>Old page at /psychicbabycourse-old. The old single $188 price was removed</td></tr>
-<tr><td>Healing Baby</td><td>/healingbabycourse</td><td>course $210, deep dive $330, basic $126</td><td>4560 / 6060</td><td>Basic is 60% of the course price</td></tr>
+<tr><td>Baby Witch Workshop</td><td>/babywitchworkshop</td><td>$412 / $292 / $146</td><td>6615 / 10110</td><td>7.31 hours, 90 pages</td></tr>
+<tr><td>Divination Baby</td><td>/divinationbabycourse</td><td>$363 / $243 / $122</td><td>4570 / 5860</td><td>6.08 hours, 110 pages</td></tr>
+<tr><td>DIY Witch Kit</td><td>/diywitchkit</td><td>$470 / $290 / $145</td><td>5060 / 6930</td><td>7.24 hours, 166 pages. Deluxe has 1.5 hours of 1:1</td></tr>
+<tr><td>Ritual Baby</td><td>/ritualbabycourse</td><td>$334 / $154 / $77</td><td>5930 / 8900</td><td>3.85 hours, 136 pages. Deluxe has 1.5 hours of 1:1. No old page existed</td></tr>
+<tr><td>Psychic Baby</td><td>/psychicbabycourse</td><td>$996 / $636 / $318</td><td>7780 / 11110</td><td>15.89 hours (13.85 of video plus 2.04 of exercises), 256 pages. Deluxe has 3 hours of 1:1. Old page at /psychicbabycourse-old</td></tr>
+<tr><td>Healing Baby</td><td>/healingbabycourse</td><td>$430 / $310 / $155</td><td>4560 / 6060</td><td>7.75 hours, 144 pages</td></tr>
+<tr><td>Psychic Training School</td><td>/psychictrainingschool</td><td>$8,496 / $4,896 / $2,448</td><td>native Wix page</td><td>204 hours. 12 months: $708 / $408 / $204. 24 months: $371.70 / $214.20 / $107.10</td></tr>
 <tr><td>Relationships + Regulation</td><td>/relationships-and-regulation</td><td>program tiers</td><td>6060 / 8640</td><td>Built from /r+r/program1. Old page at /relationships-regulation-old; /relationships-regulation redirects to the new page</td></tr>
 </table>
 <ul>
 <li><b>Old pages</b> are kept, hidden from the menu and not indexed, at the same address plus <code>-old</code>.</li>
 <li><b>Program addresses for buying:</b> /challenge-page/ritual-baby-course, /challenge-page/psychic-baby-course, /challenge-page/healing-baby-course.</li>
-<li><b>Basic plans</b> of Ritual, Psychic and Healing Baby do not unlock the program, because Basic has no teaching videos. Those buyers get nothing automatically: someone must send their material.</li>
+<li><b>Basic plans</b> of all six paid Foundation courses do not unlock the program, because Basic has no teaching videos. Those buyers get nothing automatically: someone must send their material.</li>
 <li><b>Source files:</b> project files, folders <code>pts-course-pages</code> (seven course pages, build scripts, lessons.md) and <code>rr-program-page</code> (R+R).</li>
 </ul>
 </section>
@@ -210,7 +211,8 @@
 </ol>
 <ul>
 <li><b>Several programs or bundles:</b> link to /pricing-plans/list. Wix makes a new checkout address on each click, so a single plan cannot be linked.</li>
-<li><b>Prices:</b> keep the old page's prices unless Murtaza says otherwise (22 Dec 2026).</li>
+<li><b>Prices:</b> work them out with <a href="/TTWH-Playbook#pricing">Heidi's price rule</a>. When hours change, update the sheet, the pricing doc, the page and the checkout together (Murtaza, 26 Dec 2026).</li>
+<li><b>Where a price lives:</b> Standard of Baby Witch, Divination, DIY, Healing and PTS is the program's own price; every other tier is a pricing plan. A new plan needs its own variant id when made through the API.</li>
 <li><b>Program image:</b> set it in the Wix dashboard; the API refuses it.</li>
 <li><b>R+R plans</b> exist but unlock nothing yet. Connect them when each course goes on sale.</li>
 <li><b>Workbook lesson:</b> every program needs one. See <a href="/TTWH-Playbook/workbook#wixlesson">workbook playbook, 4c</a>.</li>
@@ -220,17 +222,8 @@
 <section id="open">
 <h2>11. Open points</h2>
 <h3>For Murtaza or Heidi to decide</h3>
-<div class="q"><b>Divination Baby price:</b> the page shows $195, Wix charges $184.</div>
-<div class="q"><b>DIY Witch Kit:</b> the page shows $162 and 4.04 hours; Heidi's doc says $125 and 3.5 hours. The 37 video lengths add up to about 7.2 hours.</div>
-<div class="q"><b>Baby Witch Workshop hours:</b> the page shows 5.92; Heidi's doc says 8.</div>
-<div class="q"><b>Ritual Baby Basic</b> is 50% of Standard; Heidi's rule is about 60%.</div>
-<div class="q"><b>Basic buyers</b> of Ritual, Psychic and Healing Baby: how do they get the workbook and tutoring videos?</div>
+<div class="q"><b>Basic buyers</b> of the six paid Foundation courses: how do they get the workbook and tutoring videos?</div>
 <h3>To fix</h3>
-<div class="q"><b>/roadmap</b> still says "Coming soon" under Ritual Baby (checked 23 Dec 2026).</div>
-<div class="q"><b>Ritual Baby pill</b> is plain text on the course pages built before it. Link it to /ritualbabycourse.</div>
-<div class="q"><b>Phone price line:</b> PTS Intro and Baby Witch Workshop still show the stray line (fix in <a href="#layout">section 5</a>).</div>
-<div class="q"><b>PTS Intro share text</b> says "over 5 hours" and "98-page workbook"; the videos add up to about 4 hours and the workbook has 92 pages (checked 23 Dec 2026). Check the page itself too.</div>
-<div class="q"><b>Share text</b> of Baby Witch Workshop and DIY Witch Kit still comes from "culty situations".</div>
 <div class="q"><b>Not tested:</b> no real phone and no test purchase.</div>
 </section>
 
@@ -238,6 +231,7 @@
 <h2>Change log</h2>
 <table>
 <tr><th>Date</th><th>Change</th></tr>
+<tr><td>26 Dec 2026</td><td>All Foundation pages and the PTS page published with Heidi's new prices, final hours and page counts; checkout changed at the same moment; roadmap and share text fixed</td></tr>
 <tr><td>23 Dec 2026</td><td>Page created from section 7 of the master playbook. The notes from each page build were merged into one method, and steps that later builds replaced were removed</td></tr>
 </table>
 </section>
