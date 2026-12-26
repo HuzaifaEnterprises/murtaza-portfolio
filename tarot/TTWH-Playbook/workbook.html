@@ -233,7 +233,10 @@
 <h3>How it works for students</h3>
 <ul>
 <li><b>Sign in:</b> the email they joined the course with, plus a one-time code sent to it. No password. Sign-up and sign-in are the same step, and they land in the workbook they clicked.</li>
-<li><b>One code per device:</b> they stay signed in with no time limit of ours, and the page remembers their email. A new code is needed only on a new device, after signing out, or if the browser clears its data (browsers do that after 400 days without a visit).</li>
+<li><b>One code per device:</b> they stay signed in with no time limit of ours. After one code on a device, the email alone signs in there, also after signing out (Murtaza, 26 Dec 2026). A new device always needs a code.</li>
+<li><b>Signing out:</b> "my own device" keeps the device remembered, "shared device: forget me here" makes the next sign-in need a code.</li>
+<li><b>My workbooks page:</b> a search bar, then foundation, expansion, deepen and advanced psychic development, with PTS Intro first. A student with workbooks in both PTS and R+R chooses the program first; team accounts always see both. No R+R workbook exists yet (26 Dec 2026).</li>
+<li><b>New workbook:</b> add its line in <code>lib/student/library.ts</code> (program, category, order, colour) and map its Wix program in <code>wb_program_workbooks</code>. A test fails while the line is missing.</li>
 <li><b>Who gets in:</b> only emails with an active enrolment in the matching Wix program, checked at sign-in and again daily. When a student leaves the program, that workbook closes at the next check. An unknown email sees the same message as any other.</li>
 <li><b>Joining another course:</b> pressing the button in its lesson checks Wix again and adds that workbook, without a new code. All seven programs are already matched to their workbooks.</li>
 <li><b>Answers:</b> saved to the account and open on any device. If the same answer was changed on two devices, the student chooses which to keep. Offline answers wait and save later. Students can download or delete their answers.</li>
@@ -244,6 +247,7 @@
 <ul>
 <li><b>Team accounts:</b> Heidi's and Murtaza's emails open all seven workbooks, with an emailed code like everyone else.</li>
 <li><b>Codes and questions:</b> codes come from Murtaza's Gmail, signed "Murtaza Mustafa, AI Systems Designer, Tarot Times with Heidi". Every student question, technical or about the course, goes to that address.</li>
+<li><b>Logo in emails:</b> white on a purple picture with no see-through parts, so it stays readable when Gmail's dark mode turns the page black (26 Dec 2026).</li>
 </ul>
 <h3>Hosting, keep-awake and backups</h3>
 <ul>
@@ -298,6 +302,7 @@
 <p class="meta">Newest first. One line per change.</p>
 <table>
 <tr><th>Date</th><th>Change</th></tr>
+<tr><td>26 Dec 2026</td><td>New My workbooks page (categories, search, program choice), email-only sign-in on remembered devices, white logo in the code email (4d)</td></tr>
 <tr><td>26 Dec 2026</td><td>All seven Foundation workbooks complete: every video lesson in Wix is in its workbook with the same length. Healing Baby gained its last 12 lessons (38 lessons, 144 pages, 7.75 hours)</td></tr>
 <tr><td>25 Dec 2026</td><td>Wording fixed online: Ritual Baby Unit 2 "seven exercises"→"eight exercises"; Psychic Baby Unit 4 plants sentence→"It can be common in psychic communities for a psychic's own experience to flatten how they see the plant." Heidi's docs still have the old wording</td></tr>
 <tr><td>24 Dec 2026</td><td>Divination Baby (4k, 5d, 5e, 5h) and Healing Baby (3a, 3b, 3ci, 3cii) lessons added, with minutes under their videos in Wix</td></tr>
