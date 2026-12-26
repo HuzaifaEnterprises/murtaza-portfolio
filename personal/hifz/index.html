@@ -63,6 +63,7 @@ details summary{cursor:pointer;color:var(--mute);font-size:14px}
     <div class="label">Result</div>
     <div class="score" id="score"></div>
     <div class="ar" id="diff"></div>
+    <details><summary>Show raw text compared</summary><pre id="dbg" class="note" style="white-space:pre-wrap;direction:rtl;text-align:right;font-size:16px"></pre></details>
     <p class="legend"><span class="ok">green</span> said right · <span class="near"><b>yellow</b></span> heard almost right · <span class="miss"><b>red</b></span> missed or different · <span class="add">small red</span> extra word</p>
     <div id="mist" hidden>
       <div class="label">Did you make a mistake on purpose?</div>
@@ -111,7 +112,7 @@ function esc(s){return String(s).replace(/[&<>"']/g,function(c){return({'&':'&am
 // Remove vowel marks and unify letter shapes, so a spoken transcript can be compared with the written text.
 function norm(s){
   return s.replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,'')
-    .replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ء/g,'')
+    .replace(/[یۍې]/g,'ي').replace(/[کڪ]/g,'ك').replace(/[ہھۃۀە]/g,'ه').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ء/g,'')
     .replace(/[^\u0621-\u064A\s]/g,' ').replace(/\s+/g,' ').trim();
 }
 function words(s){var n=norm(s);return n?n.split(' '):[]}
@@ -154,7 +155,7 @@ function pick(){
     var total=q.c.length,shown=1+Math.floor(Math.random()*(total-1)); // 1..total-1, so there is always something after it
     var last=Math.min(total,shown+3);
     var exp=[];for(var i=shown;i<last;i++)exp.push(q.c[i]);
-    cur={n:n,shown:shown,last:last,E:words(exp.join(' ')),expText:q.u.slice(shown,last)};
+    cur={n:n,shown:shown,shownText:q.c[shown-1],last:last,E:words(exp.join(' ')),expText:q.u.slice(shown,last)};
     $('plabel').textContent='Surah '+SURAHS[n]+' · ayah '+shown;
     $('shown').textContent=q.u[shown-1];
     $('ask').textContent='Recite from ayah '+(shown+1)+(last>shown+1?' to ayah '+last:'')+', from memory.';
@@ -162,8 +163,15 @@ function pick(){
   }).catch(function(e){$('plabel').innerHTML='<span class="err">'+esc(e.message)+'. Check the connection and press “New ayah”.</span>'});
 }
 
+var BISM=['بسم','الله','الرحمن','الرحيم'];
+// A reciter often repeats the shown ayah or starts with Bismillah: drop those leading words from what was heard.
+function trimLead(H,shownText){
+  var lead=[BISM,words(shownText)],cut=0,i;
+  for(i=0;i<lead.length;i++){var L=lead[i],k=0;while(k<L.length&&k<H.length-cut&&(H[cut+k]===L[k]||near(H[cut+k],L[k])))k++;if(k>=Math.min(3,L.length)&&k>=L.length-1)cut+=k;}
+  return H.slice(cut);
+}
 function show(heard){
-  var H=words(heard),ops=align(cur.E,H);
+  var H=trimLead(words(heard),cur.shownText),ops=align(cur.E,H);
   var uw=cur.expText.join(' ').split(/\s+/); // display words (with vowel marks), same count as expected words
   var okc=0,html='';
   ops.forEach(function(o){
@@ -174,7 +182,7 @@ function show(heard){
   });
   var pct=cur.E.length?Math.round(okc/cur.E.length*100):0;
   $('score').textContent=okc+' / '+cur.E.length+' words ('+pct+'%)';
-  $('diff').innerHTML=html;$('res').hidden=false;$('mist').hidden=false;
+  $('diff').innerHTML=html;$('dbg').textContent='Heard: '+H.join(' ')+'\nExpected: '+cur.E.join(' ');$('res').hidden=false;$('mist').hidden=false;
   $('res').scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 
