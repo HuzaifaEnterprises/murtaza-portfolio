@@ -34,6 +34,13 @@ button:disabled{opacity:.5}
 .legend b{font-weight:600}
 .live{color:var(--mute);min-height:2.4em;direction:rtl;text-align:right;font-size:20px}
 .err{color:var(--bad)}
+.vow{background:rgba(255,178,92,.24);color:#ffb25c;text-decoration:underline}
+.seg{display:flex;gap:6px;background:#0d3752;border-radius:12px;padding:4px}
+.seg button{flex:1;padding:10px 8px;border-radius:9px;background:transparent;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--lime);color:#0B3048;font-weight:700}
+#fix{margin:10px 0 0;padding:0;list-style:none}
+#fix li{border-top:1px solid var(--line);padding:8px 0}
+#fix .ar{font-size:24px;line-height:1.8;color:#ffb25c}
 small,.note{color:var(--mute);font-size:13px}
 details summary{cursor:pointer;color:var(--mute);font-size:14px}
 </style>
@@ -41,13 +48,19 @@ details summary{cursor:pointer;color:var(--mute);font-size:14px}
 <body>
 <main>
   <h1>Hifz listener <span style="font-size:13px;color:var(--lime)">test</span></h1>
-  <p class="sub">Open, tap once, recite from memory, see the result. Nothing is saved or sent anywhere except by your phone's own speech recognition.</p>
+  <p class="sub">Open, tap once, recite from memory, see the result. Nothing is saved. The words check uses your phone's own speech recognition; the aeraab check runs on the phone itself.</p>
 
   <div class="card">
     <div class="row">
       <select id="surah" aria-label="Surah"></select>
       <button id="next">New ayah</button>
     </div>
+    <div class="label" style="margin-top:14px">What to check</div>
+    <div class="seg" role="group" aria-label="What to check">
+      <button id="mw" aria-pressed="true">Words only</button>
+      <button id="ma" aria-pressed="false">Words + aeraab (experimental)</button>
+    </div>
+    <div class="note" id="mnote" style="margin-top:8px"></div>
   </div>
 
   <div class="card" id="prompt">
@@ -62,10 +75,11 @@ details summary{cursor:pointer;color:var(--mute);font-size:14px}
   <div class="card" id="res" hidden>
     <div class="label">Result</div>
     <div class="score" id="score"></div>
-    <div class="note" style="color:var(--warn)">Harakat (zabar, zer, pesh), tajweed and pronunciation are NOT checked. Only the words.</div>
+    <div class="note" id="scope" style="color:var(--warn)">Harakat (zabar, zer, pesh), tajweed and pronunciation are NOT checked. Only the words.</div>
     <div class="ar" id="diff"></div>
+    <ul id="fix"></ul>
     <details><summary>Show raw text compared</summary><pre id="dbg" class="note" style="white-space:pre-wrap;direction:rtl;text-align:right;font-size:16px"></pre></details>
-    <p class="legend"><span class="ok">green</span> said right · <span class="near"><b>yellow</b></span> heard almost right · <span class="miss"><b>red</b></span> missed or different · <span class="add">small red</span> extra word</p>
+    <p class="legend"><span class="ok">green</span> said right · <span class="near"><b>yellow</b></span> heard almost right · <span class="miss"><b>red</b></span> missed or different · <span class="add">small red</span> extra word<span id="lgv" hidden> · <span class="vow">orange</span> a zabar, zer or pesh sounded different</span></p>
     <div id="mist" hidden>
       <div class="label">Did you make a mistake on purpose?</div>
       <div class="row">
@@ -83,7 +97,15 @@ details summary{cursor:pointer;color:var(--mute);font-size:14px}
   </div>
 
   <div class="card">
-    <details open><summary>How to run the test</summary>
+    <details open><summary>How to test aeraab (10 ayahs)</summary>
+      <ol class="note">
+        <li>Choose <b>Words + aeraab</b>. The first time, wait for the download (use Wi-Fi).</li>
+        <li>Recite 5 times correctly, and press <b>No mistake</b> each time. Note any orange word that you said right.</li>
+        <li>Recite 5 times with one zabar, zer or pesh changed on purpose, in the middle of a word. Press whether it was caught.</li>
+        <li>The tally above shows the score. Aeraab results have their own tally.</li>
+      </ol>
+    </details>
+    <details><summary>How to test the words check</summary>
       <ol class="note">
         <li>Recite correctly twice. It should show all green.</li>
         <li>Then recite on purpose with a mistake: skip a word, say a word from another ayah, swap two words, or change a letter (for example read “qul” as “kul”).</li>
@@ -95,9 +117,11 @@ details summary{cursor:pointer;color:var(--mute);font-size:14px}
     </details>
     <details><summary>Where the voice goes</summary>
       <p class="note" id="priv"></p>
+      <p class="note">With <b>Words + aeraab</b>, the recording is checked inside this browser and then dropped. It is not sent anywhere.</p>
     </details>
     <details><summary>Text source</summary>
       <p class="note">Quran text: Tanzil Project (tanzil.net), CC BY 3.0, unmodified, loaded from quran-json (quran-json.risanb.com).</p>
+      <p class="note">Aeraab check: HisnLabs tajweed-v2 sound model (Apache-2.0), expected sounds from quran-transcript (MIT), onnxruntime-web (MIT).</p>
     </details>
   </div>
 </main>
@@ -150,7 +174,9 @@ function load(n){
    .then(function(j){cache[n]={u:j[0].verses.map(function(v){return v.text}),c:j[1].verses.map(function(v){return v.text})};return cache[n]});
 }
 
+var busy=false;
 function pick(){
+  if(busy||rec||mr)return;
   var n=+$('surah').value;$('go').disabled=true;$('plabel').textContent='Loading…';$('shown').textContent='';$('res').hidden=true;$('livecard').hidden=true;
   load(n).then(function(q){
     var total=q.c.length,shown=1+Math.floor(Math.random()*(total-1)); // 1..total-1, so there is always something after it
@@ -160,7 +186,7 @@ function pick(){
     $('plabel').textContent='Surah '+SURAHS[n]+' · ayah '+shown;
     $('shown').textContent=q.u[shown-1];
     $('ask').textContent='Recite from ayah '+(shown+1)+(last>shown+1?' to ayah '+last:'')+', from memory.';
-    $('go').disabled=false;
+    $('go').disabled=mode==='a'&&!ready;
   }).catch(function(e){$('plabel').innerHTML='<span class="err">'+esc(e.message)+'. Check the connection and press “New ayah”.</span>'});
 }
 
@@ -182,8 +208,8 @@ function show(heard){
     html+='<span class="w '+(o.t==='ok'?'ok':o.t)+'">'+esc(w)+'</span> ';
   });
   var pct=cur.E.length?Math.round(okc/cur.E.length*100):0;
-  $('score').textContent=okc+' / '+cur.E.length+' words ('+pct+'%)';
-  $('diff').innerHTML=html;$('dbg').textContent='Heard: '+H.join(' ')+'\nExpected: '+cur.E.join(' ');$('res').hidden=false;$('mist').hidden=false;
+  $('score').style.fontSize='';  $('score').textContent=okc+' / '+cur.E.length+' words ('+pct+'%)';
+  $('fix').innerHTML='';$('lgv').hidden=true;$('scope').textContent=SCOPE;$('diff').innerHTML=html;$('dbg').textContent='Heard: '+H.join(' ')+'\nExpected: '+cur.E.join(' ');$('res').hidden=false;$('mist').hidden=false;
   $('res').scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 
@@ -209,22 +235,90 @@ function done(){
   if(!all){$('live').innerHTML='<span class="err">Nothing heard. Try again closer to the mic.</span>';return}
   $('live').textContent=all;show(all);
 }
-$('go').onclick=function(){rec?stop():start()};
+$('go').onclick=function(){if(mode==='a'){mr?aStop():aStart()}else{rec?stop():start()}};
+
+// ---- Aeraab check: a sound model that runs inside this browser. The words-only check above does not depend on it. ----
+var mode='w',wk=null,ready=false,mr=null,stream=null,tmr=null,job=0,failed='',SCOPE=$('scope').textContent;
+var HN={'\u064E':'zabar','\u0650':'zer','\u064F':'pesh'};
+function setMode(m){
+  if(rec||mr||busy)return;mode=m;try{localStorage.setItem('hifz-mode',m)}catch(x){}
+  $('mw').setAttribute('aria-pressed',m==='w');$('ma').setAttribute('aria-pressed',m==='a');
+  $('res').hidden=true;$('livecard').hidden=true;tally();
+  if(m==='a')prepare();else{$('mnote').textContent=failed;$('go').disabled=!cur}
+}
+function fail(msg){
+  busy=false;ready=false;if(wk){wk.terminate();wk=null}
+  failed='The aeraab check could not run on this phone ('+msg+'). The words check still works.';
+  aLabel('Tap and continue reciting','primary');if(mode==='a')setMode('w');$('mnote').textContent=failed;
+}
+function prepare(){
+  if(ready){$('mnote').textContent='Aeraab check is ready. Your voice stays on this phone.';$('go').disabled=!cur;return}
+  $('go').disabled=true;$('mnote').textContent='Getting the aeraab checker ready…';failed='';
+  if(!window.Worker||!window.WebAssembly||!navigator.mediaDevices||!window.MediaRecorder)return fail('this browser is too old');
+  if(wk)return;
+  try{wk=new Worker('/personal/hifz/aeraab/worker.js',{type:'module'})}catch(x){return fail('it did not start')}
+  wk.onerror=function(){fail('it did not load')};
+  wk.onmessage=function(e){var d=e.data;
+    if(d.type==='progress'){if(mode==='a'&&!ready)$('mnote').textContent=d.pct<100?'Downloading the aeraab checker, once only (38 MB): '+d.pct+'%':'Starting the aeraab checker…'}
+    else if(d.type==='ready'){ready=true;if(mode==='a')prepare()}
+    else if(d.type==='error')fail(d.message);
+    else if(d.type==='result'&&d.id===job){busy=false;aShow(d)}};
+  wk.postMessage({type:'load'});
+}
+function aLabel(t,c,off){$('go').textContent=t;$('go').className='big '+c;$('go').disabled=!!off}
+function aErr(t){busy=false;aLabel('Tap and continue reciting','primary');$('livecard').hidden=false;$('live').innerHTML='<span class="err">'+esc(t)+'</span>'}
+function aStart(){
+  if(busy)return;busy=true;$('res').hidden=true;
+  navigator.mediaDevices.getUserMedia({audio:{channelCount:1,noiseSuppression:false,echoCancellation:false,autoGainControl:true}}).then(function(s){
+    stream=s;var parts=[];mr=new MediaRecorder(s);busy=false;
+    mr.ondataavailable=function(e){if(e.data&&e.data.size)parts.push(e.data)};
+    mr.onstop=function(){var b=new Blob(parts,{type:mr.mimeType});mr=null;stream.getTracks().forEach(function(t){t.stop()});stream=null;aJudge(b)};
+    mr.start();$('livecard').hidden=false;$('live').textContent='…';aLabel('Tap when you finish','rec');
+    tmr=setTimeout(aStop,90000);
+  }).catch(function(e){aErr('Mic problem: '+(e&&e.name==='NotAllowedError'?'allow the microphone for this page':(e&&e.message||e)))});
+}
+function aStop(){clearTimeout(tmr);if(mr&&mr.state!=='inactive')mr.stop()}
+function to16k(blob){
+  var AC=window.AudioContext||window.webkitAudioContext,ac=new AC();
+  return blob.arrayBuffer().then(function(b){return new Promise(function(ok,no){ac.decodeAudioData(b,ok,no)})}).then(function(a){
+    if(ac.close)ac.close();var O=window.OfflineAudioContext||window.webkitOfflineAudioContext,o=new O(1,Math.max(1,Math.ceil(a.duration*16000)),16000),s=o.createBufferSource();
+    s.buffer=a;s.connect(o.destination);s.start();return o.startRendering()}).then(function(r){return r.getChannelData(0)});
+}
+function aJudge(blob){
+  busy=true;aLabel('Listening back…','primary',true);
+  to16k(blob).then(function(x){x=new Float32Array(x);wk.postMessage({type:'judge',id:++job,audio:x,surah:cur.n,shown:cur.shown,last:cur.last},[x.buffer])})
+    .catch(function(){aErr('The recording could not be read. Try again.')});
+}
+function aShow(d){
+  if(d.empty){aErr('Nothing heard. Try again closer to the mic.');return}
+  aLabel('Tap and continue reciting','primary');$('livecard').hidden=true;
+  var uw=cur.expText.join(' ').split(/\s+/),said=0,v=0,html='',fix='';
+  d.words.forEach(function(w,i){var t=uw[i]||'';if(w.state!=='miss')said++;if(w.state==='vowel')v++;
+    html+='<span class="w '+(w.state==='miss'?'miss':w.state==='vowel'?'vow':'ok')+'">'+esc(t)+'</span> ';
+    w.vowels.forEach(function(x){fix+='<li><span class="ar">'+esc(t)+'</span><br>On <b>'+esc(x.on)+'</b> it heard <b>'+HN[x.got]+'</b>. It should be <b>'+HN[x.want]+'</b>.</li>'})});
+  $('score').style.fontSize='22px';  $('score').textContent=said+' / '+d.words.length+' words · '+(v?v+' with a different aeraab':'no aeraab mistake heard');
+  $('diff').innerHTML=html;$('fix').innerHTML=fix;$('lgv').hidden=false;
+  $('scope').textContent=(d.clarity<0.8?'This recording was hard to hear, so do not trust the orange words. Try again closer to the phone, in a quiet place. ':'')+'Experimental: not yet tested on your own voice. It can miss a mistake or mark a correct word. The last harakah of a word you stop on is not spoken, so it is not checked. Tajweed, and a single changed letter, are not checked here.';
+  $('dbg').textContent='Heard: '+d.heard+'\nExpected: '+d.expected+'\n('+d.ms+' ms, '+d.threads+' threads)';$('res').hidden=false;$('mist').hidden=false;
+  $('res').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+$('mw').onclick=function(){setMode('w')};$('ma').onclick=function(){setMode('a')};
 $('next').onclick=pick;$('surah').onchange=pick;
 
 // Test tally on this phone only
-function tally(){var t=JSON.parse(localStorage.getItem('hifz-test')||'{"y":0,"n":0,"x":0}');
+function key(){return mode==='a'?'hifz-test-aeraab':'hifz-test'}
+function tally(){var t=JSON.parse(localStorage.getItem(key())||'{"y":0,"n":0,"x":0}');
   var m=t.y+t.n;$('tally').innerHTML=m?('Deliberate mistakes: <b>'+m+'</b> · caught <b>'+t.y+'</b> · missed <b>'+t.n+'</b> ('+Math.round(t.y/m*100)+'% caught). Clean recitations: '+t.x+'.'):'No tests yet.'+(t.x?(' Clean recitations: '+t.x+'.'):'')}
-function mark(k){var t=JSON.parse(localStorage.getItem('hifz-test')||'{"y":0,"n":0,"x":0}');t[k]++;localStorage.setItem('hifz-test',JSON.stringify(t));$('mist').hidden=true;tally()}
+function mark(k){var t=JSON.parse(localStorage.getItem(key())||'{"y":0,"n":0,"x":0}');t[k]++;localStorage.setItem(key(),JSON.stringify(t));$('mist').hidden=true;tally()}
 $('y').onclick=function(){mark('y')};$('n').onclick=function(){mark('n')};$('x').onclick=function(){mark('x')};
-$('reset').onclick=function(){localStorage.removeItem('hifz-test');tally()};
+$('reset').onclick=function(){localStorage.removeItem(key());tally()};
 
 // Who hears the voice
 var ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua);
 $('priv').textContent=ios?'On iPhone, Safari uses Apple’s speech recognition. Apple may process the audio on its servers.':/Android/.test(ua)?'On Android, Chrome sends your voice to Google’s speech recognition to turn it into text. Nothing is stored by this page.':'This browser’s own speech recognition is used. Chrome sends the voice to Google; Safari uses Apple.';
 
 ORDER.forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=k+'. '+SURAHS[k];$('surah').appendChild(o)});
-tally();pick();
+tally();pick();try{if(localStorage.getItem('hifz-mode')==='a')setMode('a')}catch(x){}
 })();
 </script>
 </body>

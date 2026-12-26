@@ -41,3 +41,7 @@ The main site pages load `/assets/track.js`, which sends one beacon per page per
 - To see the numbers, open the views `portfolio_visits_daily`, `portfolio_visits_pages`, `portfolio_visits_sources` and `portfolio_visits_countries` in Supabase.
 - To stop counting your own visits on a device, open any page with `?notrack=1` once (undo with `?notrack=0`).
 - Add `?ref=linkedin` (or `?utm_source=...`) to links you share, to see which channel brought the visit.
+
+## Hifz listener
+
+`/hifz` (`personal/hifz`) has two checks. "Words only" uses the phone's speech recognition. "Words + aeraab" (experimental) runs a sound model inside the browser, from `personal/hifz/aeraab` (38 MB, downloaded once, licences in `NOTICE.txt`); the recording never leaves the phone. If that part fails to load, the page goes back to the words check. `refs.json` holds the expected sounds for the surahs in the menu, so adding a surah means adding it there too. The COOP/COEP headers in `vercel.json` let the model use several processor cores.
