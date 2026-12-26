@@ -222,21 +222,19 @@
 
 <section id="basic">
 <h2>10b. Basic plans: materials sent automatically</h2>
-<p class="use"><b>Status, 26 Dec 2026:</b> built, not switched on yet. The Wix part is ready and tested; the database change waits for Murtaza's OK. Until then a Basic buyer still gets nothing automatically.</p>
+<p class="use"><b>Live since 26 Dec 2026</b> on all 12 Basic plans, PTS and R+R (Murtaza). Nothing has to be sent by hand.</p>
 <ul>
 <li><b>What a Basic buyer gets:</b> the online workbook, the tutoring videos and the free tutoring links. Never the teaching videos.</li>
 <li><b>Hidden programs:</b> seven Wix programs named "... - basic" (Baby Witch, Divination, DIY, Healing, Psychic, Ritual, and one for R+R with both workbooks). Visibility stays Secret, so only their buyers see them.</li>
 <li><b>Plans:</b> each of the 12 Basic plans is connected to its programs. A PTS plan opens all six courses plus the free PTS Intro.</li>
-<li><b>Automatic joining:</b> a setting on each plan. When it is on, Wix adds the buyer at once and closes access when the plan is cancelled. Tested with a made-up buyer.</li>
-<li><b>Welcome email:</b> once switched on, one email within about five minutes with the workbooks, tutoring links and class pages. It comes from the same address as the sign-in codes.</li>
+<li><b>Automatic joining:</b> a setting on each plan, on for all 12. Wix adds the buyer at once and closes access when the plan is cancelled. Tested with a made-up buyer.</li>
+<li><b>Welcome email:</b> one email within about ten minutes with the workbooks, tutoring links and class pages. It comes from the same address as the sign-in codes.</li>
 </ul>
-<h3>To switch it on</h3>
-<ol class="steps">
-<li>Run <code>supabase/student-login/009_basic_plans.sql</code> (branch <code>basic-plans</code> of ttwh-app), then <code>tests/student-login.sql</code></li>
-<li>Deploy the <code>student-code</code> function, then run <code>010_welcome_schedule.sql</code></li>
-<li>Test with a made-up buyer; an @example.com address sends its welcome to our own inbox</li>
-<li>Turn on automatic joining on the 12 Basic plans, merge the branch, and update this section</li>
-</ol>
+<h3>To test or check it</h3>
+<ul>
+<li><b>Test buyer:</b> use a made-up member with an @example.com address on a private $0 plan. Its welcome email goes to our own inbox. Cancel the order, archive the plan and delete the member afterwards.</li>
+<li><b>A buyer says nothing came:</b> check their status in the "- basic" program in Wix, then <code>wb_enrolments.welcomed_at</code>. More in docs/RUNBOOK.md of ttwh-app, "Student login".</li>
+</ul>
 <h3>When something new is added</h3>
 <ul>
 <li><b>New tutoring video:</b> add it to the full program and to the "- basic" program. On 26 Dec only Psychic Baby had tutoring videos (two).</li>
@@ -247,7 +245,6 @@
 <section id="open">
 <h2>11. Open points</h2>
 <h3>For Murtaza or Heidi to decide</h3>
-<div class="q"><b>Ritual Baby in the PTS program:</b> no PTS deluxe or standard plan opens it. Connect it?</div>
 <div class="q"><b>Deluxe and standard buyers of R+R and of single courses</b> must press "join" in Wix themselves, because automatic joining is off on those plans. Turn it on?</div>
 <h3>To fix</h3>
 <div class="q"><b>Not tested:</b> no real phone and no test purchase.</div>
@@ -257,7 +254,8 @@
 <h2>Change log</h2>
 <table>
 <tr><th>Date</th><th>Change</th></tr>
-<tr><td>26 Dec 2026</td><td>Section 10b added: seven hidden programs for Basic buyers, connected to the 12 Basic plans; not switched on yet</td></tr>
+<tr><td>26 Dec 2026</td><td>Section 10b added: seven hidden programs for Basic buyers, connected to the 12 Basic plans, with a welcome email</td></tr>
+<tr><td>26 Dec 2026</td><td>Ritual Baby added to the six full PTS deluxe and standard plans</td></tr>
 <tr><td>26 Dec 2026</td><td>PTS program prices put back to $7,200 / $3,600 / $2,160 on the page and checkout; hours stay at 204</td></tr>
 <tr><td>26 Dec 2026</td><td>All Foundation pages and the PTS page published with Heidi's new prices, final hours and page counts; checkout changed at the same moment; roadmap and share text fixed</td></tr>
 <tr><td>23 Dec 2026</td><td>Page created from section 7 of the master playbook. The notes from each page build were merged into one method, and steps that later builds replaced were removed</td></tr>
