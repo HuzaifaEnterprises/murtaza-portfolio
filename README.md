@@ -44,13 +44,14 @@ The main site pages load `/assets/track.js`, which sends one beacon per page per
 
 ## Hifz revision
 
-`/hifz` (`personal/hifz`) gives revision tests on Al-Fatiha, the 30th Siparah (An-Naba to An-Nas) and siparas 1 to 6: a range of surahs or siparas, 5 or 10 pages, one surah, or everything, with any number of questions up to 200. Everything is kept in the browser's localStorage.
+`/hifz` (`personal/hifz`) gives one revision test (recite, and it listens) and four exercises on Al-Fatiha, the 30th Siparah (An-Naba to An-Nas) and siparas 1 to 6. The person first chooses a part: a range of pages, any surahs, or whole siparahs. The test takes up to 200 questions. Everything is kept in the browser's localStorage.
 
-- `plan.js` picks the questions, spread over the range, with surahs that were not asked lately first. `quran.json` holds the text, the letters-only text and the page starts (604-page Madani mushaf).
+- `drills.js` makes the material for the exercises (next ayah, missing words, build the ayah, hide and recall) and `exercises.js` runs them. Ayat that went wrong are kept in `hifz-weakayat` and come back more often.
+- `plan.js` turns the choice into units and picks the questions, spread over the range, with surahs that were not asked lately first. `quran.json` holds the text, the letters-only text and the page starts (604-page Medina mushaf, the same as tanzil.net; all 144 page starts and the siparah starts were compared with the quran-meta package on 28 Dec 2026).
 - `app.js` is the page. "I said this right" is remembered for that word and that sound, so it is not marked again.
 - `aeraab/match.js` finds what was recited, for both checks. It follows the recitation through the whole text, so the question can be repeated, and a wrong, skipped or similar ayah is named.
 - "Words only" uses the browser's speech recognition. "Words + aeraab" runs a sound model inside the browser, from `aeraab/` (38 MB, downloaded once, licences in `NOTICE.txt`); the recording never leaves the phone. If that part fails to load, the page goes back to the words check.
 - `aeraab/refs.json` holds the expected sounds, four forms per word (joined, started on, stopped on, alone), and must have exactly the same words as `quran.json`. Both were made with quran-transcript (Hafs, all madd lengths 4). `aeraab/limits.js` says which changed vowels and letters are looked for and how sure the check must be for each. A margin between `SOFT` in `engine.js` and that limit turns the word yellow ("listen to this one again") and is not counted.
 - Measured on 28 Dec 2026 with 9 reciters that the limits were not made from, played as a phone in a room hears them. One sound changed per recording: 140 of 163 wrong vowels and 117 of 201 wrong letters caught (before: 138 and 45). Correct recitation: 85 of 4,810 words wrongly marked (before: 66). Weakest: laam, meem and noon against each other.
-- Siparas 1 to 6 load only when chosen: `quran-1-6.json` (text, pages, sipara starts) and `aeraab/refs-1.json` to `refs-6.json` (expected sounds of one sipara and 3 ayat on each side, so a recitation is only compared with its own sipara).
+- Siparas 1 to 6: `quran-1-6.json` loads after the page is drawn (text, pages, sipara starts) and `aeraab/refs-1.json` to `refs-6.json` (expected sounds of one sipara and 3 ayat on each side, so a recitation is only compared with its own sipara).
 - The COOP/COEP headers in `vercel.json` let the model use several processor cores.
