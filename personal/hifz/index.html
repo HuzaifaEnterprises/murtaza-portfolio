@@ -109,9 +109,9 @@ button:focus-visible,select:focus-visible,.w:focus-visible{outline:2px solid var
     </div>
     <div class="card">
       <details><summary>What it can and cannot judge</summary>
-        <p class="note"><b>Words + aeraab</b> listens to the sounds. It can hear a wrong, skipped or extra word, a different ayah, a changed zabar, zer or pesh, and some changed letters (for example qaf and kaf, or saad and seen).</p>
+        <p class="note"><b>Words + aeraab</b> listens to the sounds. It can hear a wrong, skipped or extra word, a different ayah, a changed zabar, zer or pesh, and a changed letter when the two sound alike (for example qaf and kaf, saad and seen, haa and ha, ain and hamza, laam and raa). Where it is not sure it turns the word yellow and asks you to listen again.</p>
         <p class="note"><b>Words only</b> uses the speech recognition of your browser. That can quietly correct a small mistake, or write a clear word wrongly.</p>
-        <p class="note">It does <b>not</b> check tajweed, the length of a madd, ain against hamza, zal against dal or za against daad, or the last harakah of a word you stop on. A teacher still has the final word.</p>
+        <p class="note">It does <b>not</b> check tajweed, the length of a madd, a missing shadda, or the last harakah of a word you stop on. A teacher still has the final word.</p>
       </details>
       <details><summary>Where the voice goes</summary>
         <p class="note" id="priv"></p>
@@ -141,7 +141,7 @@ button:focus-visible,select:focus-visible,.w:focus-visible{outline:2px solid var
       <div class="score" id="score" style="font-size:24px"></div>
       <div id="infos"></div>
       <div class="ar" id="diff"></div>
-      <p class="legend"><span class="ok">green</span> right · <span class="near">yellow</span> not heard clearly, not counted · <span class="miss">red</span> wrong or left out<span id="lgv"> · <span class="vow">orange</span> zabar, zer, pesh or a letter</span></p>
+      <p class="legend"><span class="ok">green</span> right · <span class="near">yellow</span> not sure, not counted · <span class="miss">red</span> wrong or left out<span id="lgv"> · <span class="vow">orange</span> zabar, zer, pesh or a letter</span></p>
       <audio id="play" controls hidden></audio>
       <div id="fix"></div>
       <div class="row" style="margin-top:6px"><button class="small" id="allok">I recited all of it right</button><button class="small" id="missed">It missed my mistake</button></div>

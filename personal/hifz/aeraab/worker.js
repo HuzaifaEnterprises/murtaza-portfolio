@@ -1,6 +1,7 @@
 // Aeraab checker worker: loads the sound model once (kept in the browser cache) and judges recordings on this device.
 import * as ort from './ort.wasm.bundle.min.mjs';
 import './match.js';
+import './limits.js';
 import './engine.js';
 const A=self.Aeraab,CACHE='hifz-aeraab-v1',parts={};
 let session=null,refs=null;

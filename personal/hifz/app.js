@@ -146,7 +146,7 @@ function groups(){
   var g=[],W=last.words,i=0;
   while(i<W.length){
     if(W[i].state==='miss'){var j=i;while(j+1<W.length&&(W[j+1].state==='miss'||W[j+1].state==='unsure'&&j+2<W.length&&W[j+2].state==='miss'))j++;g.push({a:i,b:j,miss:true});i=j+1}
-    else{if(BAD[W[i].state])g.push({a:i,b:i});i++}
+    else{if(BAD[W[i].state])g.push({a:i,b:i});else if(W[i].state==='unsure'&&W[i].notes.length)g.push({a:i,b:i,soft:true});i++}
   }
   // what was recited in the place of each missed stretch
   var pos=-1,idx={};cur.id.forEach(function(x,k){idx[x.join(':')]=k});
@@ -170,7 +170,7 @@ function draw(){
   var W=last.words,bad=0,html='',n=W.length;
   W.forEach(function(w){if(BAD[w.state]&&!w.mine)bad++});
   html=W.map(function(w,i){var c=w.mine?'mine':{ok:'ok',near:'near',unsure:'unsure',miss:'miss',vowel:'vow',letter:'vow'}[w.state];
-    return'<span class="w '+c+'"'+(BAD[w.state]?' role="button" tabindex="0" data-i="'+i+'"':'')+'>'+esc(cur.U[i])+'</span>'+mark(i)}).join(' ');
+    return'<span class="w '+c+'"'+(BAD[w.state]||w.state==='unsure'&&w.notes.length?' role="button" tabindex="0" data-i="'+i+'"':'')+'>'+esc(cur.U[i])+'</span>'+mark(i)}).join(' ');
   $('diff').innerHTML=html;
   var ord=order(),g=groups(),info=[];
   if(last.runs.some(function(r){return r.c==='lead'&&r.w.length>1})&&last.runs[0]&&last.runs.slice(0,3).some(function(r){return r.c==='lead'}))info.push('You read the question first. That is fine and was not counted.');
@@ -182,13 +182,17 @@ function draw(){
   var wrong=g.filter(function(x){return x.run&&x.run.c==='other'&&!taken(x)}).length;
   $('score').textContent=bad||wrong?(wrong?'Wrong ayah recited · ':'')+(n-bad)+' of '+n+' words right':'All '+n+' words right';
   $('fix').innerHTML=g.map(function(x,k){return card(x,k)}).join('');
-  $('allok').hidden=!g.some(function(x){return!x.extra&&!taken(x)});
+  $('allok').hidden=!g.some(function(x){return!x.extra&&!x.soft&&!taken(x)});
   $('fix').onclick=function(e){var b=e.target.closest('button[data-g]');if(!b)return;var x=g[+b.dataset.g],l=[];for(var i=x.a;i<=x.b;i++)if(BAD[last.words[i].state])l.push(i);setMine(l,!taken(x))};
   function pick(e){var s=e.target.closest('.w[data-i]');if(!s)return;var i=+s.dataset.i;g.forEach(function(x,k){if(x.a<=i&&i<=x.b){var el=$('g'+k);el.scrollIntoView({behavior:'smooth',block:'center'})}})}
   $('diff').onclick=pick;$('diff').onkeydown=function(e){if(e.key==='Enter')pick(e)};
 }
-function taken(x){if(x.extra)return false;for(var i=x.a;i<=x.b;i++)if(BAD[last.words[i].state]&&!last.words[i].mine)return false;return true}
+function taken(x){if(x.extra||x.soft)return false;for(var i=x.a;i<=x.b;i++)if(BAD[last.words[i].state]&&!last.words[i].mine)return false;return true}
+function heardAs(m){
+  return m.kind==='vowel'?'<div class="cmp"><div><span class="note">I heard</span><div class="ar said">'+esc(say(m.on+m.got))+'</div>'+HN[m.got]+'</div><div><span class="note">Correct</span><div class="ar right">'+esc(say(m.on+m.want))+'</div>'+HN[m.want]+'</div></div>'
+    :'<div class="cmp"><div><span class="note">I heard</span><div class="ar said">'+esc(m.got)+'</div></div><div><span class="note">Correct</span><div class="ar right">'+esc(m.want)+'</div></div></div>'}
 function card(x,k){
+  if(x.soft){var s=last.words[x.a].notes[0];return'<div class="item soft" id="g'+k+'"><h3>Listen to this one again</h3><div class="ar">'+lit(cur.U[x.a],s)+'</div>'+(s.kind==='vowel'?'I am not sure whether it was '+HN[s.want]+' or '+HN[s.got]+'.':'I am not sure whether it was <span class="ar" style="font-size:22px">'+esc(s.want)+'</span> or <span class="ar" style="font-size:22px">'+esc(s.got)+'</span>.')+' It is not counted as a mistake.</div>'}
   var t=!x.extra&&taken(x),h='',W=last.words,want=x.extra?'':cur.U.slice(x.a,x.b+1).join(' ');
   if(x.run&&x.run.c==='other'){
     h='<h3>'+(x.extra?'An extra ayah from another place':'Wrong ayah')+'</h3>You recited <b>'+esc(ref(x.run))+'</b>:<div class="ar said">'+esc(textOf(x.run.w))+'</div>'+(want?'It should be <b>ayah '+cur.id[x.a][1]+'</b>:<div class="ar right">'+esc(want)+'</div>':'It does not belong here.');
@@ -202,9 +206,7 @@ function card(x,k){
     if(sim)h+='<div class="info">You mixed it with <b>Surah '+esc(name(sim[0]))+', ayah '+sim[1]+'</b>:<div class="ar">'+esc(ayah(sim[0],sim[1]))+'</div></div>';
   }else{
     var q=W[x.a],full2=q.notes[0];
-    h='<h3>'+(q.state==='letter'?'A letter sounded different':'Zabar, zer or pesh')+'</h3><div class="ar">'+lit(cur.U[x.a],full2)+'</div>'+q.notes.map(function(m){
-      return m.kind==='vowel'?'<div class="cmp"><div><span class="note">I heard</span><div class="ar said">'+esc(say(m.on+m.got))+'</div>'+HN[m.got]+'</div><div><span class="note">Correct</span><div class="ar right">'+esc(say(m.on+m.want))+'</div>'+HN[m.want]+'</div></div>'
-        :'<div class="cmp"><div><span class="note">I heard</span><div class="ar said">'+esc(m.got)+'</div></div><div><span class="note">Correct</span><div class="ar right">'+esc(m.want)+'</div></div></div>'}).join('');
+    h='<h3>'+(q.state==='letter'?'A letter sounded different':'Zabar, zer or pesh')+'</h3><div class="ar">'+lit(cur.U[x.a],full2)+'</div>'+q.notes.map(heardAs).join('');
   }
   if(!x.extra)h+='<button class="small" data-g="'+k+'">'+(t?'Undo: it was my mistake':'I said this right')+'</button>'+(t?' <span class="note">'+(W[x.a].known?'You marked this as right before.':'Counted as right.')+'</span>':'');
   return'<div class="item'+(t?' taken':'')+'" id="g'+k+'">'+h+'</div>';

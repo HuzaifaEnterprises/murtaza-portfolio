@@ -5,7 +5,8 @@
 'use strict';
 var MARK=/[\u064E\u0650\u064F\u0627\u06E6\u06E5\u06BA\u06FE]/g; // sounds that are not a letter of their own
 var DIAG=1,INS=2,DEL=3,JUMP=4;
-var COST={target:3,lead:3,free:3,after:3.5,other:6,noise:3,noiseStep:0.6};
+// the question itself is a little cheaper, so that an ayah which also comes earlier word for word (109:3 and 109:5, 2:134 and 2:141) counts as the one asked
+var COST={target:2.9,lead:3,free:3,after:3.5,other:6,noise:3,noiseStep:0.6};
 /* words: [{t:text, c:'target'|'lead'|'free'|'other'}] in reading order. heard: string without spaces.
    Returns [{w, a, b, cost}] : word index, heard span [a,b) and the number of differing symbols; w=-1 is speech that fits no ayah. */
 function locate(words,heard){
