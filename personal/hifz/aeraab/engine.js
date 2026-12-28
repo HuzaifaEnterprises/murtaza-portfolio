@@ -30,32 +30,37 @@ function pieces(a){var out=[],s=0;while(a.length-s>27*SR){var best=s+27*SR,be=1e
 /* ---------- reading the model's output ---------- */
 function decode(lp,C,ph){var T=lp.length/C,o='',prev=0;for(var t=0;t<T;t++){var b=0,m=-1e9;for(var c=0;c<C;c++)if(lp[t*C+c]>m){m=lp[t*C+c];b=c}if(b!==prev&&b)o+=ph[b-1];prev=b}return o}
 function lae(a,b){if(a===-Infinity)return b;if(b===-Infinity)return a;return a>b?a+Math.log1p(Math.exp(b-a)):b+Math.log1p(Math.exp(a-b))}
-/* margin > 0: the recording fits the other vowel better than the correct one */
+/* Letters that are easily mixed up. A changed letter is only looked for inside these groups.
+   Left out on purpose: ain/hamza, zal/dal and za/dad, because the sound model itself mixes them up on a professional reciter. */
+var MIX={};['\u0642\u0643','\u0635\u0633\u062B','\u0636\u062F','\u0637\u062A','\u062D\u0647\u062E','\u063A\u062E','\u0630\u0632','\u0634\u0633'].forEach(function(g){g.split('').forEach(function(x){MIX[x]=(MIX[x]||'')+g.split('').filter(function(y){return y!==x&&(MIX[x]||'').indexOf(y)<0}).join('')})});
+/* margin > 0: the recording fits another vowel (or a similar letter) better than the correct one */
 function margins(lp,C,ref,ID){
   var T=lp.length/C,U=ref.length,S=2*U+1,E=new Int32Array(S),A=new Float64Array(T*S).fill(-Infinity),B=new Float64Array(T*S).fill(-Infinity),t,k,x;
+  if(!T||U<3)return[];
   for(k=0;k<U;k++)E[2*k+1]=ID[ref[k]];
   A[0]=lp[0];A[1]=lp[E[1]];
   for(t=1;t<T;t++)for(k=0;k<S;k++){x=A[(t-1)*S+k];if(k)x=lae(x,A[(t-1)*S+k-1]);if(k>1&&E[k]&&E[k]!==E[k-2])x=lae(x,A[(t-1)*S+k-2]);A[t*S+k]=x+lp[t*C+E[k]]}
   B[(T-1)*S+S-1]=0;B[(T-1)*S+S-2]=0;
   for(t=T-2;t>=0;t--)for(k=0;k<S;k++){x=B[(t+1)*S+k]+lp[(t+1)*C+E[k]];if(k+1<S)x=lae(x,B[(t+1)*S+k+1]+lp[(t+1)*C+E[k+1]]);if(k+2<S&&E[k+2]&&E[k]!==E[k+2])x=lae(x,B[(t+1)*S+k+2]+lp[(t+1)*C+E[k+2]]);B[t*S+k]=x}
   var total=lae(A[T*S-1],A[T*S-2]),out=[];
-  if(!(total>-Infinity))return null;
-  for(var i=1;i<U-1;i++){var c=ref[i];if(V.indexOf(c)<0)continue;var j=i+1;while(j<U&&ref[j]===LONG[c])j++;
+  if(!(total>-Infinity))return[];
+  for(var i=0;i<U-1;i++){var c=ref[i],vow=V.indexOf(c)>=0,alts=vow?V:MIX[c],j=i+1;if(!alts)continue;
+    if(vow){if(!i)continue;while(j<U&&ref[j]===LONG[c])j++}else{if(i&&ref[i-1]===c)continue;while(j<U&&ref[j]===c)j++}
     var best=null;
-    for(var q=0;q<3;q++){var v=V[q];if(v===c)continue;
-      var n=2*(j-i)-1,e=[];for(k=0;k<n;k++)e.push(k%2?0:ID[k?LONG[v]:v]);
+    for(var q=0;q<alts.length;q++){var v=alts[q];if(v===c)continue;
+      var n=2*(j-i)-1,e=[];for(k=0;k<n;k++)e.push(k%2?0:ID[vow&&k?LONG[v]:v]);
       var g=new Float64Array(n).fill(-Infinity),sc=-Infinity,b0=2*i;
       for(t=0;t<T;t++){var h=new Float64Array(n);
         for(k=0;k<n;k++){x=g[k];if(k)x=lae(x,g[k-1]);if(k>1&&e[k]&&e[k]!==e[k-2])x=lae(x,g[k-2]);
-          if(t){if(k===0){x=lae(x,A[(t-1)*S+b0]);if(E[b0-1]!==e[0])x=lae(x,A[(t-1)*S+b0-1])}else if(k===1);}
+          if(k===0){if(t){x=lae(x,A[(t-1)*S+b0]);if(b0&&E[b0-1]!==e[0])x=lae(x,A[(t-1)*S+b0-1])}else if(!i)x=0}
           h[k]=x+lp[t*C+e[k]]}
         g=h;
         if(t<T-1){x=B[(t+1)*S+2*j]+lp[(t+1)*C];if(2*j+1<S&&E[2*j+1]!==e[n-1])x=lae(x,B[(t+1)*S+2*j+1]+lp[(t+1)*C+E[2*j+1]]);sc=lae(sc,g[n-1]+x)}
         else if(j===U)sc=lae(sc,g[n-1]);
       }
-      if(!best||sc-total>best.m)best={i:i,want:c,got:v,m:sc-total};
+      if(!best||sc-total>best.m)best={i:i,want:c,got:v,vow:vow,m:sc-total};
     }
-    out.push(best)}
+    if(best)out.push(best)}
   return out;
 }
 /* ---------- which words were said, and where the reciter stopped ---------- */
@@ -71,29 +76,54 @@ function phrases(ayat,heard){
     if(!bn||bc>best-3)break;best=bc;ph=bn}
   return{F:F,ph:ph,cost:best};
 }
-function path(a,b){ // for each symbol of a: index in b, -1 if missing, -2 if another sound
-  var m=a.length,n=b.length,D=[],i,j;for(i=0;i<=m;i++){D[i]=new Int32Array(n+1);D[i][0]=i}for(j=0;j<=n;j++)D[0][j]=j;
-  for(i=1;i<=m;i++)for(j=1;j<=n;j++)D[i][j]=Math.min(D[i-1][j-1]+(a[i-1]===b[j-1]?0:1),D[i-1][j]+1,D[i][j-1]+1);
-  var r=new Array(m);i=m;j=n;while(i>0){if(j>0&&D[i][j]===D[i-1][j-1]+(a[i-1]===b[j-1]?0:1)){r[i-1]=a[i-1]===b[j-1]?j-1:-2;i--;j--}else if(D[i][j]===D[i-1][j]+1){r[i-1]=-1;i--}else j--}return r}
-
-/* lp: model output [frames x C]. target: ayat to recite. lead: optional ayat that may come first (Bismillah, the shown ayah). */
-function judge(lp,C,ph,target,leads,thr){
-  thr=thr||2;var ID={};ph.forEach(function(c,k){ID[c]=k+1});
-  var heard=decode(lp,C,ph);if(heard.length<3)return{heard:heard,empty:true};
-  var best=null;[[]].concat(leads||[]).forEach(function(L){var r=phrases(L.concat(target),heard);r.skip=L.reduce(function(s,a){return s+a.length},0);if(!best||r.cost<best.cost)best=r});
-  var words=[],k;for(k=best.skip;k<best.F.length;k++)words.push({state:'miss',vowels:[]});
-  // each word as it was said (a word repeated after a stop is judged on its last reading)
-  var seq=[],s='';best.ph.forEach(function(p){for(var k=p[0];k<p[1];k++){var f=form(best.F,k,p[0],p[1]);seq.push({w:k-best.skip,f:f,a:s.length});s+=f}});
-  var al=path(s,heard);
-  seq.forEach(function(q){var n=0,ok=0;for(var k=0;k<q.f.length;k++)if(MARKS.indexOf(q.f[k])<0){n++;if(al[q.a+k]>=0)ok++}q.fit=n?ok/n:1;q.said=q.fit>=0.5});
-  var r='',said=seq.filter(function(q){return q.said});said.forEach(function(q){q.b=r.length;r+=q.f});
-  var m=r.length>2?margins(lp,C,r,ID):[];if(!m)m=[];
-  said.forEach(function(q){if(q.w<0)return;var W={state:'ok',fit:q.fit,vowels:[]};
-    m.forEach(function(x){if(x.i>=q.b&&x.i<q.b+q.f.length&&x.m>thr)W.vowels.push({on:r[x.i-1],want:x.want,got:x.got,margin:x.m})});
-    if(W.vowels.length)W.state='vowel';words[q.w]=W});
-  var cn=0,co=0;said.forEach(function(q){for(var k=0;k<q.f.length;k++)if(MARKS.indexOf(q.f[k])<0){cn++;if(al[q.a+k]>=0)co++}});
-  return{heard:heard,expected:s,words:words,margins:m,ref:r,clarity:cn?co/cn:0};
+/* Decode, keeping the time of every sound. */
+function decodeT(lp,C,ph){var T=lp.length/C,o='',fr=[],prev=0;for(var t=0;t<T;t++){var b=0,m=-1e9;for(var c=0;c<C;c++)if(lp[t*C+c]>m){m=lp[t*C+c];b=c}if(b!==prev&&b){o+=ph[b-1];fr.push(t)}prev=b}return{s:o,fr:fr}}
+/* The same sounds without length marks, for finding the place in the Quran. map: index in the full string. */
+var SAME={'\u0639':'\u0621','\u0630':'\u062F','\u0638':'\u0636'}; // pairs the sound model mixes up
+function plain(s){var o='',map=[];for(var i=0;i<s.length;i++){if('\u0687\u06DC\u06EA\u0640'.indexOf(s[i])>=0||s[i]===s[i-1])continue;o+=SAME[s[i]]||s[i];map.push(i)}map.push(s.length);return{s:o,map:map}}
+var corpus=null;
+function book(refs){
+  if(corpus&&corpus.refs===refs)return corpus;var W=[],F=[],wasl={};(refs.wasl||[]).forEach(function(x){wasl[x]=1});var first={};
+  (refs.extra||[]).forEach(function(a,i){a.forEach(function(f,k){W.push({t:plain(f[0]).s,S:0,A:i+1,K:k,c:'free'});F.push(f)})});
+  Object.keys(refs.surahs).map(Number).sort(function(a,b){return a-b}).forEach(function(S){refs.surahs[S].forEach(function(a,i){a.forEach(function(f,k){if(!k&&wasl[S+':'+(i+1)])first[W.length]=1;W.push({t:plain(f[0]).s,S:S,A:i+1,K:k,end:k===a.length-1,c:'other'});F.push(f)})})});
+  return corpus={refs:refs,W:W,F:F,wasl:first};
 }
+/* The question: recite ayat from..to (1-based) of a surah. Everything before it in the surah, the ayat after it, A'udhu and Bismillah are allowed. */
+function classes(W,q){W.forEach(function(w){w.c=!w.S||(w.S===1&&w.A===1)?'free':'other';if(w.S===q.surah)w.c=w.A<q.from?'lead':w.A>q.to?'after':'target'})}
+
+/* which one of the same letters in the word: 0 = the first */
+function nth(s,a,i){var c=s[i],n=0;while(i>a&&s[i-1]===c)i--;for(var k=a;k<i;k++)if(s[k]===c&&s[k-1]!==c)n++;return n}
+
+function judge(lp,C,ph,refs,q,thr,thrL){
+  thr=thr||THR;thrL=thrL||THRL;var ID={};ph.forEach(function(c,k){ID[c]=k+1});
+  var dec=decodeT(lp,C,ph),heard=dec.s;if(heard.length<3)return{heard:heard,empty:true};
+  var bk=book(refs),P=plain(heard);classes(bk.W,q);
+  var runs=root.HifzMatch.read(bk.W,P.s,0.5),words=[],at={},n=0;
+  bk.W.forEach(function(w,i){if(w.c==='target'){at[i]=n++;words.push({state:'miss',heard:'',notes:[]})}});
+  var cn=0,co=0,all=[],T=lp.length/C;
+  runs.forEach(function(r){r.text=heard.slice(P.map[r.a],P.map[r.b])});
+  // cut the recording into stretches of words that were really said, each at most one ayah
+  runs.forEach(function(r){if(r.c==='noise')return;var ch=null;
+    r.w.forEach(function(x){var i=x.w,w=bk.W[i],t=at[i];
+      if(t!==undefined&&x.a>=0)words[t]={state:x.said?'ok':'miss',heard:heard.slice(P.map[x.a],P.map[x.b]),notes:[],fit:x.fit,lfit:x.lfit,letters:x.letters};
+      if(!x.said){ch=null;return}
+      if(!ch||ch.last!==i-1){ch={w:[],a:x.a};all.push(ch);ch.target=t!==undefined}
+      ch.w.push(i);ch.last=i;ch.b=x.b;cn+=w.t.length;co+=x.hit;if(w.end)ch=null})});
+  all.forEach(function(ch){if(!ch.target)return;
+    var a=P.map[ch.a],b=P.map[ch.b],h=heard.slice(a,b),F=ch.w.map(function(i){return bk.F[i]});
+    if(F[0][0]!==F[0][1]&&lev(F[0][0],h.slice(0,F[0][0].length))<=lev(F[0][1],h.slice(0,F[0][1].length)))F[0]=[F[0][0],F[0][0],F[0][2],F[0][2]];
+    var pr=phrases([F],h),seq=[],s='';pr.ph.forEach(function(p){for(var k=p[0];k<p[1];k++){var f=form(F,k,p[0],p[1]);seq.push({i:ch.w[k],a:s.length,b:s.length+f.length,wasl:f[0]==='\u0621'&&(F[k][0][0]!=='\u0621'||bk.wasl[ch.w[k]])});s+=f}});
+    var t0=a?Math.floor((dec.fr[a-1]+dec.fr[a])/2)+1:0,t1=b<heard.length?Math.floor((dec.fr[b-1]+dec.fr[b])/2)+1:T;
+    var m=margins(lp.subarray(t0*C,t1*C),C,s,ID);ch.m=m;ch.s=s;
+    seq.forEach(function(x){var W=words[at[x.i]];W.notes=[];W.state='ok';
+      m.forEach(function(y){if(y.i<x.a||y.i>=x.b||(x.wasl&&y.i<x.a+2))return; // the helping alif of a joined word is not judged
+       if(y.m>(y.vow?thr:thrL))W.notes.push({kind:y.vow?'vowel':'letter',on:y.vow?s[y.i-1]:y.want,want:y.want,got:y.got,nth:nth(s,x.a,y.vow?y.i-1:y.i),margin:y.m})});
+      if(W.notes.length)W.state=W.notes.some(function(y){return y.kind==='letter'})?'letter':'vowel'})});
+  // a short word between two good ones that was heard badly: say so, but do not call it a mistake
+  words.forEach(function(w,i){if(w.state==='miss'&&w.heard&&(!i||words[i-1].state!=='miss')&&(i===words.length-1||words[i+1].state!=='miss')&&(w.letters<=2||w.lfit>=0.4))w.state='unsure'});
+  return{heard:heard,words:words,similar:root.HifzMatch.similar(bk.W,P.s,runs),runs:runs.map(function(r){return{c:r.c,text:r.text,w:r.w.map(function(x){var w=bk.W[x.w];return[w.S,w.A,w.K,x.said?1:0]})}}),clarity:cn?co/cn:0,chunks:all};
+}
+var THR=5,THRL=5;
 var api={mel:mel,pieces:pieces,decode:decode,margins:margins,judge:judge,phrases:phrases};
-if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.Aeraab=api;
+if(typeof module!=='undefined'&&module.exports){root.HifzMatch=require('./match.js');module.exports=api}else root.Aeraab=api;
 })(typeof self!=='undefined'?self:this);

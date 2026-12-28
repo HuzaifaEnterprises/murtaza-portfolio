@@ -1,5 +1,6 @@
 // Aeraab checker worker: loads the sound model once (kept in the browser cache) and judges recordings on this device.
 import * as ort from './ort.wasm.bundle.min.mjs';
+import './match.js';
 import './engine.js';
 const A=self.Aeraab,CACHE='hifz-aeraab-v1';
 let session=null,refs=null;
@@ -41,8 +42,7 @@ onmessage=async e=>{const q=e.data;
     if(q.type==='load'){await load();postMessage({type:'ready'});return}
     await load();const t=performance.now(),s=q.audio.length>1600?await sounds(q.audio):null;
     if(!s||!s.lp.length){postMessage({type:'result',id:q.id,empty:true});return}
-    const S=refs.surahs[q.surah],B=refs.surahs[1][0],sh=S[q.shown-1];
-    const j=A.judge(s.lp,s.C,refs.phonemes,S.slice(q.shown,q.last),[[B],[sh],[B,sh]]);
-    postMessage({type:'result',id:q.id,empty:!!j.empty,words:j.words,heard:j.heard,expected:j.expected,clarity:j.clarity,threads:ort.env.wasm.numThreads,ms:Math.round(performance.now()-t)});
+    const j=A.judge(s.lp,s.C,refs.phonemes,refs,{surah:q.surah,from:q.from,to:q.to});
+    postMessage({type:'result',id:q.id,empty:!!j.empty,words:j.words,runs:j.runs,similar:j.similar,heard:j.heard,clarity:j.clarity,threads:ort.env.wasm.numThreads,ms:Math.round(performance.now()-t)});
   }catch(x){postMessage({type:'error',id:q.id,message:String(x&&x.message||x)})}
 };
