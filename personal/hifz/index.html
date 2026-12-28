@@ -39,6 +39,10 @@ button:disabled{opacity:.5}
 .seg{display:flex;gap:6px;background:#0d3752;border-radius:12px;padding:4px}
 .seg button{flex:1;padding:10px 8px;border-radius:9px;background:transparent;font-size:14px}
 .seg button[aria-pressed=true]{background:var(--lime);color:#0B3048;font-weight:700}
+.num{display:flex;gap:8px;align-items:stretch}.num button{padding:10px 14px;border:1px solid transparent;font-size:15px}#less,#plus{font-size:22px;min-width:48px;line-height:1}
+.num input{width:76px;font:inherit;font-size:20px;font-weight:700;text-align:center;color:var(--ink);background:#0d3752;border:1px solid var(--line);border-radius:14px;-moz-appearance:textfield;appearance:textfield}
+.num input::-webkit-inner-spin-button,.num input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.num input:focus-visible{outline:2px solid var(--lime);outline-offset:2px}#every{flex:1}#every[aria-pressed=true]{background:var(--lime);color:#0B3048;font-weight:700}
 small,.note{color:var(--mute);font-size:13px}
 details summary{cursor:pointer;color:var(--mute);font-size:14px}
 .wrap{display:flex;flex-direction:column;gap:8px}
@@ -82,7 +86,13 @@ button:focus-visible,select:focus-visible,.w:focus-visible{outline:2px solid var
     </div>
     <div class="card">
       <div class="label">How many questions</div>
-      <div class="seg" id="counts" role="group" aria-label="How many questions"></div>
+      <div class="num" role="group" aria-label="How many questions">
+        <button id="less" aria-label="One less">&minus;</button>
+        <input id="num" type="number" inputmode="numeric" min="1" max="200" aria-label="Number of questions" placeholder="all">
+        <button id="plus" aria-label="One more">+</button>
+        <button id="every" aria-pressed="false"></button>
+      </div>
+      <div class="note" id="few" style="margin-top:6px"></div>
       <div class="label" style="margin-top:14px">What to check</div>
       <div class="seg" role="group" aria-label="What to check">
         <button id="mw" aria-pressed="true">Words only</button>

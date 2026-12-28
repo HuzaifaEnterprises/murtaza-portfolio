@@ -2,7 +2,7 @@
 import * as ort from './ort.wasm.bundle.min.mjs';
 import './match.js';
 import './engine.js';
-const A=self.Aeraab,CACHE='hifz-aeraab-v1';
+const A=self.Aeraab,CACHE='hifz-aeraab-v1',parts={};
 let session=null,refs=null;
 const url=f=>new URL(f,import.meta.url).href;
 async function get(file,total,done){
@@ -23,6 +23,14 @@ async function load(){
   ort.env.wasm.numThreads=self.crossOriginIsolated?Math.max(1,Math.min(4,(navigator.hardwareConcurrency||2)-1)):1;ort.env.wasm.wasmBinary=wasm;
   session=await ort.InferenceSession.create(new Uint8Array(model),{executionProviders:['wasm']});
 }
+// Siparas 1 to 6: the expected sounds of one sipara (with a few ayat around it) replace those of the 30th.
+function part(n){
+  if(!n)return Promise.resolve(refs);
+  return parts[n]=parts[n]||fetch(url('refs-'+n+'.json')).then(r=>{if(!r.ok)throw new Error('sipara '+n+' did not load');return r.json()})
+    .then(j=>{const s={1:refs.surahs[1]},from={};for(const k in j.surahs){s[k]=j.surahs[k].a;from[k]=j.surahs[k].from}
+      return{phonemes:refs.phonemes,extra:refs.extra,wasl:j.wasl.concat(refs.wasl.filter(x=>x.startsWith('1:'))),surahs:s,from}})
+    .catch(e=>{delete parts[n];throw e});
+}
 // drop the silence before and after the recitation (it only costs time)
 function trim(a){const w=1600,e=[];for(let i=0;i+w<=a.length;i+=w){let s=0;for(let k=0;k<w;k+=2)s+=a[i+k]*a[i+k];e.push(s)}
   if(e.length<8)return a;const mx=Math.max(...e),th=mx*0.0005;let i=0,j=e.length-1;while(i<j&&e[i]<th)i++;while(j>i&&e[j]<th)j--;
@@ -40,9 +48,11 @@ const SIZES={wasm:14848852,model:23173931};
 onmessage=async e=>{const q=e.data;
   try{
     if(q.type==='load'){await load();postMessage({type:'ready'});return}
-    await load();const t=performance.now(),s=q.audio.length>1600?await sounds(q.audio):null;
+    if(q.type==='part'){if(refs)part(q.part).catch(()=>{});return}
+    await load();let R;try{R=await part(q.part)}catch(e){postMessage({type:'retry',id:q.id});return}
+    const t=performance.now(),s=q.audio.length>1600?await sounds(q.audio):null;
     if(!s||!s.lp.length){postMessage({type:'result',id:q.id,empty:true});return}
-    const j=A.judge(s.lp,s.C,refs.phonemes,refs,{surah:q.surah,from:q.from,to:q.to});
+    const j=A.judge(s.lp,s.C,R.phonemes,R,{surah:q.surah,from:q.from,to:q.to});
     postMessage({type:'result',id:q.id,empty:!!j.empty,words:j.words,runs:j.runs,similar:j.similar,heard:j.heard,clarity:j.clarity,threads:ort.env.wasm.numThreads,ms:Math.round(performance.now()-t)});
   }catch(x){postMessage({type:'error',id:q.id,message:String(x&&x.message||x)})}
 };

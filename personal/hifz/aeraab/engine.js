@@ -85,7 +85,7 @@ var corpus=null;
 function book(refs){
   if(corpus&&corpus.refs===refs)return corpus;var W=[],F=[],wasl={};(refs.wasl||[]).forEach(function(x){wasl[x]=1});var first={};
   (refs.extra||[]).forEach(function(a,i){a.forEach(function(f,k){W.push({t:plain(f[0]).s,S:0,A:i+1,K:k,c:'free'});F.push(f)})});
-  Object.keys(refs.surahs).map(Number).sort(function(a,b){return a-b}).forEach(function(S){refs.surahs[S].forEach(function(a,i){a.forEach(function(f,k){if(!k&&wasl[S+':'+(i+1)])first[W.length]=1;W.push({t:plain(f[0]).s,S:S,A:i+1,K:k,end:k===a.length-1,c:'other'});F.push(f)})})});
+  Object.keys(refs.surahs).map(Number).sort(function(a,b){return a-b}).forEach(function(S){var o=refs.from&&refs.from[S]||1;refs.surahs[S].forEach(function(a,i){a.forEach(function(f,k){if(!k&&wasl[S+':'+(i+o)])first[W.length]=1;W.push({t:plain(f[0]).s,S:S,A:i+o,K:k,end:k===a.length-1,c:'other'});F.push(f)})})});
   return corpus={refs:refs,W:W,F:F,wasl:first};
 }
 /* The question: recite ayat from..to (1-based) of a surah. Everything before it in the surah, the ayat after it, A'udhu and Bismillah are allowed. */

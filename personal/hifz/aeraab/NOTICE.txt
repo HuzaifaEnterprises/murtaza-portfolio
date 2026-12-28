@@ -1,5 +1,5 @@
 model-v2.onnx: HisnLabs/tajweed-v2 (onnx/model-int8.onnx, unmodified), Apache-2.0, https://huggingface.co/Hisnlabs/tajweed-v2
-refs.json: expected sounds generated with quran-transcript (MIT), https://github.com/obadx/quran-transcript
+refs.json, refs-1.json to refs-6.json: expected sounds generated with quran-transcript (MIT), https://github.com/obadx/quran-transcript
 ort.*, ort-wasm-*: onnxruntime-web 1.31.1 (MIT), https://github.com/microsoft/onnxruntime
-../quran.json: Quran text from the Tanzil Project (https://tanzil.net), CC BY 3.0, unmodified, through quran-transcript
+../quran.json, ../quran-1-6.json: Quran text from the Tanzil Project (https://tanzil.net), CC BY 3.0, unmodified, through quran-transcript
 ../fonts/amiri-quran.woff2: Amiri Quran, SIL Open Font License 1.1 (../fonts/OFL.txt)

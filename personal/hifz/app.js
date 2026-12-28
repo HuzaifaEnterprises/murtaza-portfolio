@@ -8,11 +8,23 @@ function show(id){['setup','test','end'].forEach(function(x){$(x).hidden=x!==id}
 function plural(n,w){return n+' '+w+(n===1?'':'s')}
 function name(S){return B.names[S]}
 function ayah(S,A){return B.surahs[S][A-1][0]}
+function total(S){return B.total&&B.total[S]||B.surahs[S].length}
+/* The text of siparas 1 to 6 is only fetched when it is needed. */
+var bigJob=null;
+function big(){
+  if(B.juz)return Promise.resolve();
+  return bigJob=bigJob||fetch('/personal/hifz/quran-1-6.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+    ['names','surahs'].forEach(function(k){Object.keys(j[k]).forEach(function(S){B[k][S]=j[k][S]})});B.total=j.total;B.pages2=j.pages2;B.juz=j.juz}).catch(function(){bigJob=null;throw 0});
+}
+function isBig(S){return S>1&&S<78}
+/* which sipara (1 to 6) an ayah of the long surahs is in; 0 = Al-Fatiha and the 30th */
+function sip(S,A){if(!isBig(S))return 0;var j=1;while(j<6&&(S>B.juz[j][0]||(S===B.juz[j][0]&&A>=B.juz[j][1])))j++;return j}
 
 /* ---------- 1. choosing ---------- */
-var RANGES=[['asr','Alham to Wal Asr','14 short surahs'],['balad','Alham to Al-Balad',''],['naba','Full 30th Separa','Alham to An-Naba'],['p5','5 pages',''],['p10','10 pages',''],['one','One surah',''],['two','From … to …','choose both']];
+var RANGES=[['asr','Alham to Wal Asr','14 short surahs'],['balad','Alham to Al-Balad',''],['naba','Full 30th Separa','Alham to An-Naba'],['sip','Separa 1 to 6',''],['p5','5 pages',''],['p10','10 pages',''],['one','One surah',''],['two','From … to …','choose both']];
 var set=get('setup',{r:'asr',n:6,one:78,a:1,b:90,p5:0,p10:0}),mode=get('mode2','a')==='w'?'w':'a';
 function units(){
+  if(set.r==='sip')return B.juz?P.sipUnits(B,set.j1||1,set.j2||set.j1||1):[];
   if(set.r==='p5'||set.r==='p10'){var b=P.blocks(B,set.r==='p5'?5:10);b=b[set[set.r]]||b[0];return P.pageUnits(B,b[0],b[1])}
   if(set.r==='one')return P.surahUnits(B,set.one,set.one);
   if(set.r==='two')return P.surahUnits(B,set.a,set.b);
@@ -20,21 +32,36 @@ function units(){
 }
 function options(sel){return P.ORDER.map(function(S){return'<option value="'+S+'"'+(S===sel?' selected':'')+'>'+S+'. '+esc(name(S))+'</option>'}).join('')}
 function drawSetup(){
-  $('ranges').innerHTML=RANGES.map(function(r){return'<button data-r="'+r[0]+'" aria-pressed="'+(set.r===r[0])+'">'+r[1]+(r[0]==='asr'?'<small>'+P.surahUnits(B,1,103).length+' surahs</small>':r[0]==='balad'?'<small>'+P.surahUnits(B,1,90).length+' surahs</small>':r[2]?'<small>'+r[2]+'</small>':'<small>'+({p5:'choose which 5',p10:'choose which 10',one:'choose which'})[r[0]]+'</small>')+'</button>'}).join('');
+  $('ranges').innerHTML=RANGES.map(function(r){return'<button data-r="'+r[0]+'" aria-pressed="'+(set.r===r[0])+'">'+r[1]+(r[0]==='asr'?'<small>'+P.surahUnits(B,1,103).length+' surahs</small>':r[0]==='balad'?'<small>'+P.surahUnits(B,1,90).length+' surahs</small>':r[2]?'<small>'+r[2]+'</small>':'<small>'+({sip:'choose which',p5:'choose which 5',p10:'choose which 10',one:'choose which'})[r[0]]+'</small>')+'</button>'}).join('');
   var h='';
   if(set.r==='one')h='<label class="f">Surah<select id="s1">'+options(set.one)+'</select></label>';
   if(set.r==='two')h='<label class="f">From<select id="s2">'+options(set.a)+'</select></label><label class="f">To<select id="s3">'+options(set.b)+'</select></label>';
   if(set.r==='p5'||set.r==='p10')h='<label class="f">Which pages<select id="s4">'+P.blocks(B,set.r==='p5'?5:10).map(function(b,i){var u=P.pageUnits(B,b[0],b[1]);return'<option value="'+i+'"'+(i===set[set.r]?' selected':'')+'>'+b[0]+' to '+b[1]+' ('+esc(name(u[0].S))+' to '+esc(name(u[u.length-1].S))+')</option>'}).join('')+'</select></label>';
+  if(set.r==='sip'){var jo=function(sel){return[1,2,3,4,5,6].map(function(j){return'<option value="'+j+'"'+(j===sel?' selected':'')+'>Separa '+j+'</option>'}).join('')};
+    h='<div class="cmp"><label class="f">From<select id="s5">'+jo(set.j1||1)+'</select></label><label class="f">To<select id="s6">'+jo(set.j2||set.j1||1)+'</select></label></div>'}
   $('pick').innerHTML=h;
+  if($('s5')){$('s5').onchange=function(){set.j1=+this.value;if((set.j2||0)<set.j1)set.j2=set.j1;drawSetup()};$('s6').onchange=function(){set.j2=+this.value;if((set.j1||1)>set.j2)set.j1=set.j2;drawSetup()}}
+  if(set.r==='sip'&&!B.juz){$('cover').textContent='Getting the text of siparas 1 to 6…';put('setup',set);gate();
+    big().then(function(){drawSetup();gate()},function(){$('cover').innerHTML='<span class="err">Siparas 1 to 6 did not load. Check the connection and tap the button again.</span>'});return}
   [['s1','one'],['s2','a'],['s3','b'],['s4',set.r]].forEach(function(x){if($(x[0]))$(x[0]).onchange=function(){set[x[1]]=+this.value;drawSetup()}});
   var u=units(),asked=get('asked',{}),month=Date.now()-30*864e5,done=u.filter(function(x){for(var a=x.lo;a<=x.hi;a++)if((asked[x.S+':'+a]||0)>month)return true}).length;
-  $('cover').textContent=u.length>1?'You were asked from '+done+' of these '+u.length+' surahs in the last 30 days. Surahs you were not asked lately come first.':'';
-  var c=[5,6,10];if(u.length>1)c.push('all');if(c.indexOf(set.n)<0)set.n=6;
-  $('counts').innerHTML=c.map(function(n){return'<button data-n="'+n+'" aria-pressed="'+(set.n===n)+'">'+(n==='all'?'Every surah':n)+'</button>'}).join('');
-  put('setup',set);tally();
+  var part=set.r==='sip'?'pages':'surahs';
+  $('cover').textContent=u.length>1?'You were asked from '+done+' of these '+u.length+' '+part+' in the last 30 days. Those you were not asked lately come first.':'';
+  if(set.n!=='all'&&!(set.n>=1&&set.n<=MAXQ))set.n=6;if(set.n==='all'&&u.length<2)set.n=6;
+  $('every').hidden=u.length<2;$('every').textContent='Every '+part.slice(0,-1)+' ('+u.length+')';$('every').setAttribute('aria-pressed',set.n==='all');
+  if(set.n!=='all'){if(document.activeElement!==$('num')||+$('num').value!==set.n)$('num').value=set.n}else $('num').value='';
+  // a short part holds fewer different questions than the person may ask for
+  var can=set.n==='all'?0:P.make(B,u,set.n,{}).length;
+  $('few').textContent=can&&can<set.n?'This part is short: it gives about '+plural(can,'different question')+'.':'';
+  put('setup',set);tally();gate();
 }
 $('ranges').onclick=function(e){var b=e.target.closest('button');if(b){set.r=b.dataset.r;drawSetup()}};
-$('counts').onclick=function(e){var b=e.target.closest('button');if(b){set.n=b.dataset.n==='all'?'all':+b.dataset.n;drawSetup()}};
+var MAXQ=200;
+function setN(n){set.n=Math.max(1,Math.min(MAXQ,Math.round(n)||1));drawSetup()}
+$('every').onclick=function(){set.n=set.n==='all'?6:'all';drawSetup()};
+$('less').onclick=function(){setN(set.n==='all'?units().length-1:set.n-1)};$('plus').onclick=function(){setN(set.n==='all'?units().length:set.n+1)};
+$('num').oninput=function(){var v=parseInt(this.value,10);if(v>=1)setN(v)};
+$('num').onfocus=function(){this.select()};$('num').onblur=function(){this.value=set.n==='all'?'':set.n}; // no redraw here: it would swallow the tap that ended the typing
 
 /* ---------- 2. the test ---------- */
 var T=null,cur=null; // T: {q:[{S,from,to}], i, r:[{ok,n,skip}]}
@@ -48,7 +75,7 @@ function question(){
   $('where').textContent='Question '+(T.i+1)+' of '+T.q.length;$('prog').style.width=(T.i/T.q.length*100)+'%';
   $('plabel').textContent='Surah '+name(q.S)+(whole?'':' · ayah '+(q.from-1));
   $('shown').textContent=whole?ayah(q.S,1).split(' ').slice(0,2).join(' ')+' …':ayah(q.S,q.from-1);
-  var n=B.surahs[q.S].length;
+  var n=total(q.S);cur.sip=sip(q.S,q.from);if(cur.sip&&wk)wk.postMessage({type:'part',part:cur.sip});
   $('ask').innerHTML=whole?(q.to===n?'Recite the <b>whole surah</b> from memory.':'Recite from the <b>beginning to ayah '+q.to+'</b> from memory.'):'Continue from memory: <b>'+(q.to>q.from?'ayah '+q.from+' to '+q.to:'ayah '+q.from)+'</b>'+(q.to===n?', to the end of the surah.':'.');
   $('ask').innerHTML+=' <span class="note">('+plural(q.to-q.from+1,'ayah').replace('ayahs','ayat')+')</span>';
   $('test').querySelector('.card .note[style]').textContent=whole?'You may start with Bismillah.':'You may read this ayah first to get into the rhythm. It is not counted.';
@@ -74,7 +101,9 @@ $('more').onclick=function(){startTest(P.make(B,units(),set.n,get('asked',{})))}
 function home(){$('resume').hidden=true;drawSetup();show('setup')}
 $('home').onclick=home;
 $('begin').onclick=function(){$('resume').hidden=true;startTest(P.make(B,units(),set.n,get('asked',{})))};
-$('cont').onclick=function(){T=get('test',null);if(T)question();else home()};$('drop').onclick=function(){put('test',null);home()};
+function needBig(t){return t.q.some(function(q){return isBig(q.S)})}
+$('cont').onclick=function(){T=get('test',null);if(!T)return home();if(!needBig(T))return question();
+  $('cont').disabled=true;big().then(function(){$('cont').disabled=false;question()},function(){$('cont').disabled=false;$('cont').textContent='No connection. Try again'})};$('drop').onclick=function(){put('test',null);home()};
 function mark(i){var a=cur.id[i],b=cur.id[i+1];return!b||b[1]!==a[1]?' <span class="note" style="font-size:15px">('+a[1]+')</span>':''}
 
 /* ---------- 3. the result ---------- */
@@ -188,10 +217,11 @@ function tally(){var t=get('tally2',{q:0,flag:0,mine:0,missed:0});
 $('forget').onclick=function(){put('accept',{});tally()};
 
 /* ---------- words check: the browser's own speech recognition ---------- */
-var W0=null;
-function letters(){ // the whole book as letters
-  if(W0)return W0;W0=[];B.extra.forEach(function(e,i){e[1].split(' ').forEach(function(t,k){W0.push({t:t,S:0,A:i+1,K:k})})});
-  Object.keys(B.surahs).map(Number).sort(function(a,b){return a-b}).forEach(function(S){B.surahs[S].forEach(function(v,i){v[1].split(' ').forEach(function(t,k){W0.push({t:t,S:S,A:i+1,K:k})})})});return W0}
+var W0=null,W0p=-1;
+function letters(){ // the 30th sipara, or the sipara of the question with a few ayat around it, as letters
+  var p=cur.sip||0,J=B.juz;if(W0&&W0p===p)return W0;W0=[];W0p=p;B.extra.forEach(function(e,i){e[1].split(' ').forEach(function(t,k){W0.push({t:t,S:0,A:i+1,K:k})})});
+  Object.keys(B.surahs).map(Number).sort(function(a,b){return a-b}).forEach(function(S){B.surahs[S].forEach(function(v,i){if(p?S>1&&!near(S,i+1,p):isBig(S))return;v[1].split(' ').forEach(function(t,k){W0.push({t:t,S:S,A:i+1,K:k})})})});return W0}
+function near(S,A,p){if(!isBig(S))return false;return sip(S,A)===p||sip(S,Math.min(A+3,B.surahs[S].length))===p||sip(S,Math.max(1,A-3))===p}
 function norm(s){
   return s.replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,'')
     .replace(/[\u06CC\u06CD\u06D0]/g,'\u064A').replace(/[\u06A9\u06AA]/g,'\u0643').replace(/[\u06C1\u06BE\u06C3\u06C0\u06D5]/g,'\u0647').replace(/[\u0623\u0625\u0622\u0671]/g,'\u0627').replace(/\u0649/g,'\u064A').replace(/\u0629/g,'\u0647').replace(/\u0624/g,'\u0648').replace(/\u0626/g,'\u064A').replace(/\u0621/g,'')
@@ -247,7 +277,7 @@ function wDone(){
 /* ---------- aeraab check: a sound model that runs inside this browser ---------- */
 var wk=null,ready=false,mr=null,stream=null,tmr=null,job=0,busy=false,failed='',src='';
 function note(t){$('mnote').textContent=t;$('tnote').textContent=ready||mode==='w'?'':t}
-function gate(){$('begin').disabled=!B;$('go').disabled=busy||(mode==='a'&&!ready)}
+function gate(){$('begin').disabled=!B||(set.r==='sip'&&!B.juz);$('go').disabled=busy||(mode==='a'&&!ready)}
 function setMode(m){
   if(!idle())return;mode=m;put('mode2',m);$('mw').setAttribute('aria-pressed',m==='w');$('ma').setAttribute('aria-pressed',m==='a');
   if(m==='a')prepare();else note(failed||'Uses the speech recognition of this browser. It can miss small mistakes.');gate();
@@ -267,6 +297,7 @@ function prepare(){
     if(d.type==='progress'){if(mode==='a'&&!ready)note(d.pct<100?'Downloading the aeraab checker, once only (38 MB): '+d.pct+'%':'Starting the aeraab checker…')}
     else if(d.type==='ready'){ready=true;if(mode==='a')prepare();gate()}
     else if(d.type==='error')fail(d.message);
+    else if(d.type==='retry'){if(d.id===job)err('The sounds of this sipara did not load. Check the connection and try again.')}
     else if(d.type==='result'&&d.id===job){busy=false;label();if(d.empty)return err('Nothing heard. Try again closer to the mic.');d.heardText=say(d.heard);$('play').src=src;$('play').hidden=false;result(d)}};
   wk.postMessage({type:'load'});
 }
@@ -279,7 +310,7 @@ function aStart(){
     stream=s;var parts=[],r=mr=new MediaRecorder(s);busy=false;
     r.ondataavailable=function(e){if(e.data&&e.data.size)parts.push(e.data)};
     r.onstop=function(){var b=new Blob(parts,{type:r.mimeType});mr=null;s.getTracks().forEach(function(t){t.stop()});stream=null;if(r.dropped)return label();aJudge(b)};
-    r.start();$('livecard').hidden=false;$('live').textContent='Listening…';label('Tap when you finish','rec');tmr=setTimeout(aStop,180000);
+    r.start();$('livecard').hidden=false;$('live').textContent='Listening…';label('Tap when you finish','rec');tmr=setTimeout(aStop,300000);
   }).catch(function(e){err('Mic problem: '+(e&&e.name==='NotAllowedError'?'allow the microphone for this page':(e&&e.message||e)))});
 }
 function aStop(){clearTimeout(tmr);if(mr&&mr.state!=='inactive')mr.stop()}
@@ -292,7 +323,7 @@ function to16k(blob){
 function aJudge(blob){
   busy=true;label('Listening back…','primary',true);$('live').textContent='Checking your recitation…';if(src)URL.revokeObjectURL(src);src=URL.createObjectURL(blob);
   var id=++job,q=cur;
-  to16k(blob).then(function(x){if(!wk||id!==job)return;x=new Float32Array(x);wk.postMessage({type:'judge',id:id,audio:x,surah:q.S,from:q.from,to:q.to},[x.buffer])})
+  to16k(blob).then(function(x){if(!wk||id!==job)return;x=new Float32Array(x);wk.postMessage({type:'judge',id:id,audio:x,part:q.sip,surah:q.S,from:q.from,to:q.to},[x.buffer])})
     .catch(function(){if(id===job)err('The recording could not be read. Try again.')});
 }
 function abort(){want=false;if(rec){rec.onend=null;try{rec.abort()}catch(x){}rec=null}clearTimeout(tmr);if(mr){mr.dropped=true;aStop()}job++;busy=false;label()}

@@ -11,13 +11,23 @@ function pageUnits(book,p1,p2){
   return out;
 }
 function count(book,S,a,b){var n=0;for(var i=a;i<=b;i++)n+=book.surahs[S][i-1][1].split(' ').length;return n}
+/* Siparas 1 to 6 are revised page by page: one unit is one page (or the part of it that belongs to one surah). */
+function sipUnits(book,j1,j2){
+  var J=book.juz,P=book.pages2,out=[];if(j1>j2){var t=j1;j1=j2;j2=t}
+  function lt(a,b){return a[0]<b[0]||(a[0]===b[0]&&a[1]<b[1])}
+  for(var j=j1;j<=j2;j++)for(var p=0;p<P.length;p++){
+    var a=P[p],z=P[p+1]||J[j];if(lt(a,J[j-1]))a=J[j-1];if(lt(J[j],z))z=J[j];if(!lt(a,z))continue;
+    for(var S=a[0];S<=z[0];S++){var lo=S===a[0]?a[1]:1,hi=S===z[0]?z[1]-1:book.surahs[S].length;if(hi>=lo)out.push({S:S,lo:lo,hi:hi,p:p+1,j:j})}
+  }
+  return out;
+}
 /* asked: {'78:5': time it was last asked}. */
 function window_(book,u,lo,hi,asked,rnd){
   // a short surah is asked whole, from its beginning
   if(u.hi-u.lo+1<=MAX_AYAT&&count(book,u.S,u.lo,u.hi)<=MAX_WORDS+15)return{S:u.S,from:u.lo,to:u.hi};
-  var best=null;
+  var best=null,top=u.hi-MAX_AYAT+2,f=u.hi;while(f>u.lo&&count(book,u.S,f,u.hi)<25)f--;if(f>top)top=f; // long ayat: the last ones must be asked too
   for(var i=0;i<10;i++){
-    var from=lo+Math.floor(rnd()*(hi-lo+1));from=Math.max(u.lo,Math.min(from,u.hi-MAX_AYAT+2));if(from===2)from=1;
+    var from=lo+Math.floor(rnd()*(hi-lo+1));from=Math.max(u.lo,Math.min(from,top));if(from===2)from=1;
     var to=from,n=count(book,u.S,from,from);while(to<u.hi&&to-from+1<MAX_AYAT){var m=count(book,u.S,to+1,to+1);if(n+m>MAX_WORDS&&to-from>=1)break;n+=m;to++}
     if(u.hi-to===1&&n+count(book,u.S,u.hi,u.hi)<=MAX_WORDS+10)to=u.hi;
     var old=0;for(var a=from;a<=to;a++)old+=asked[u.S+':'+a]||0;old/=(to-from+1);
@@ -49,6 +59,6 @@ function make(book,units,n,asked,rnd){
 /* Page blocks counted from the end of the Quran: the last 5 pages, the 5 before them, and so on. */
 function blocks(book,size){var end=book.firstPage+book.pages.length-1,out=[];while(end>=book.firstPage){var a=Math.max(book.firstPage,end-size+1);out.push([a,end]);end=a-1}
   var l=out[out.length-1];if(out.length>1&&l[1]-l[0]+1<size)l[1]=Math.min(book.firstPage+size-1,book.firstPage+book.pages.length-1);return out}
-var api={ORDER:ORDER,surahUnits:surahUnits,pageUnits:pageUnits,make:make,blocks:blocks};
+var api={ORDER:ORDER,surahUnits:surahUnits,pageUnits:pageUnits,sipUnits:sipUnits,make:make,blocks:blocks};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.HifzPlan=api;
 })(typeof self!=='undefined'?self:this);
