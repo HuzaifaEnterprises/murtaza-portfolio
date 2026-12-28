@@ -54,12 +54,15 @@
 <tr><td>Healing Baby</td><td>/healingbabycourse</td><td>$438 / $318 / $159</td><td>4560 / 6060</td><td>7.94 hours, 152 pages</td></tr>
 <tr><td>Psychic Training School</td><td>/psychictrainingschool</td><td>$7,200 / $3,600 / $2,160</td><td>native Wix page</td><td>204 hours. 12 months: $600 / $300 / $180. 24 months: $315 / $157.50 / $90. Prices stay until the whole program is edited (Murtaza, 26 Dec)</td></tr>
 <tr><td>Relationships + Regulation</td><td>/relationships-and-regulation</td><td>program tiers</td><td>6060 / 8640</td><td>Built from /r+r/program1. Old page at /relationships-regulation-old; /relationships-regulation redirects to the new page</td></tr>
+<tr><td>R+R Intro</td><td>/rr-intro</td><td>free</td><td>6650 / 10640</td><td>8.58 hours, 5 units, 28 lessons, 206 pages. Live 28 Dec 2026. No old page existed</td></tr>
+<tr><td>Regulation (R+R)</td><td>/regulation</td><td>no single price: "part of r+r / included"</td><td>6975 / 11640</td><td>11.51 hours, 6 units, 32 lessons, 296 pages. Live 28 Dec 2026. Sold only inside the R+R program (Murtaza, 28 Dec), so its button opens the program page. No old page existed</td></tr>
 </table>
 <ul>
 <li><b>Old pages</b> are kept, hidden from the menu and not indexed, at the same address plus <code>-old</code>.</li>
 <li><b>Program addresses for buying:</b> /challenge-page/ritual-baby-course, /challenge-page/psychic-baby-course, /challenge-page/healing-baby-course.</li>
 <li><b>Basic plans</b> of all six paid Foundation courses do not unlock the full program, because Basic has no teaching videos. They get their own hidden program: see <a href="#basic">10b</a>.</li>
-<li><b>Source files:</b> project files, folders <code>pts-course-pages</code> (seven course pages, build scripts, lessons.md) and <code>rr-program-page</code> (R+R).</li>
+<li><b>Source files:</b> project files, folders <code>pts-course-pages</code> (seven course pages, build scripts, lessons.md) and <code>rr-program-page</code> (R+R program). The two R+R course pages are in the site repo: <code>tarot/r+r/course-pages-src</code>. Run <code>build.py</code> there to rebuild both; previews are at murtazamustafa.vercel.app/r+r/rr-intro and /r+r/regulation. Remove the robots line before pasting in Wix.</li>
+<li><b>Next R+R course page:</b> duplicate the Regulation page in Wix, add its content to <code>build.py</code>, and put the new page's own six anchor ids in <code>anchors</code>.</li>
 </ul>
 </section>
 
@@ -150,10 +153,12 @@
 <li><b>Set a height:</b> select the item in Layers and type in the toolbar's H field. A value set by JavaScript followed by Enter also works. Give Section, Strip and HTML the same number, or the footer covers the page or a gap is left.</li>
 <li><b>Measure the real height:</b> use a temporary script that posts <code>main.getBoundingClientRect().bottom + scrollY</code> and the section tops, with the tallest tab open. <code>scrollHeight</code> alone is capped by the frame. Remove the script afterwards. Headless Chrome lacks Futura and the hand font, so its heights are about 1% low.</li>
 <li><b>Without touching the block:</b> load the code in a hidden srcdoc iframe at 1251, 980 and 320 px wide. Use the 980 px height for laptop, because tablets get it.</li>
-<li><b>Course page anchors:</b> pts-start, pts-school, pts-inside, pts-foryou, pts-pricing. The order in Layers can differ from the order on the page, so read the real ids. A page with more sections needs more anchors: duplicate one and rename it.</li>
+<li><b>Course page anchors:</b> pts-start, pts-school, pts-inside, pts-foryou, pts-pricing. R+R course pages have six: rr-start, rr-program, rr-inside, rr-foryou, rr-tutoring, rr-get. The order in Layers can differ from the order on the page, so read the real ids. A page with more sections needs more anchors: duplicate one and rename it.</li>
 <li><b>Anchor position:</b> about 9 px above its section. Y = section top + 159 on laptop, + 87 on phone. Set it in the toolbar's Y field, and re-measure after any code change.</li>
 <li><b>Find anchor ids:</b> in the #preview iframe, inside the page's own section, every element whose id starts with <code>comp-</code> and is 21 px high on laptop is an anchor, in order.</li>
 <li><b>Lost anchors:</b> copy the Section from a finished live page. All its anchors come with it, with new ids.</li>
+<li><b>Check the Section too:</b> adding an anchor can make the laptop Section 21 px taller than the Strip, which leaves a white line above the footer. Set the Section last, then read all three numbers again.</li>
+<li><b>Testing phone jumps:</b> on <code>?showMobileView=true</code> a section link reloads the page in laptop view, because the link has no such ending. Scroll to the anchor positions instead. Real phones are not affected.</li>
 <li><b>Phone block position:</b> after a paste the HTML block can land too low. Set its Y to 96.</li>
 </ul>
 </section>
@@ -170,6 +175,7 @@
 <ul>
 <li><b>Never use Reset to Site Pages.</b> It wipes Heidi's arrangement.</li>
 <li><b>Dragging in the laptop bar:</b> a new item lands at the bottom. With both rows visible, use a real mouse drag from the item's name to the lower part of the target row, 10 to 30 px to the right so it becomes a sub-item. A long way up can need two or three moves.</li>
+<li><b>Long way up:</b> collapse the groups in between with their arrows, drag the item to the end of the target group first, then move the others below it. "Move under" only offers the group just above.</li>
 <li><b>Hover the laptop menu in Preview</b> before publishing.</li>
 </ul>
 </section>
@@ -254,6 +260,7 @@
 <h2>Change log</h2>
 <table>
 <tr><th>Date</th><th>Change</th></tr>
+<tr><td>28 Dec 2026</td><td>R+R Intro and Regulation course pages live, in both menus. Regulation has no single price. Notes added on source files, six anchors, moving menu items and phone testing. To go back: Site History version of 28 Dec 2026, 4:24 PM</td></tr>
 <tr><td>28 Dec 2026</td><td>Healing Baby: page, Wix checkout and app changed to $438 / $318 / $159, 7.94 hours, 152 pages (was $430 / $310 / $155, 7.75 hours, 144 pages)</td></tr>
 <tr><td>28 Dec 2026</td><td>Home page: "get the app" button added for laptop and phone. On phone the first box and its section are 62 px taller to fit it</td></tr>
 <tr><td>26 Dec 2026</td><td>Section 10b added: seven hidden programs for Basic buyers, connected to the 12 Basic plans, with a welcome email</td></tr>
