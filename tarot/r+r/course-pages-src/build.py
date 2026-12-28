@@ -120,7 +120,7 @@ INTRO = dict(
  body=leaf("start", 1, "start here before you begin", """<p>Most people who get this Intro course will be taking the entire Relationships + Regulation program, but some people will be here because they're taking one individual course. <strong>Everybody gets the Intro course either way.</strong></p>
 <p>There are things I want you to know about how I teach, how to use the material, what support is available, and what you can expect before we get into whichever course you're taking. This is a program about relationships, but we're obviously going to have to talk about you if we're going to talk about your relationships.</p>""" +
    facts([("8.58 hours", "of orientation, in short videos"), ("5 units", "28 lessons, in order"), ("206-page", "workbook, plus your Trigger Journal"), ("free", "with any R+R course")]) +
-   f'<p class="cta">{btn("free with any R+R course", PROGRAM)}</p><div class="polas">{pola(HEART,219,207,"p1")}{pola(SHAKE,231,231,"p2")}{pola(HANDS,150,150,"p3")}</div>')
+   f'<p class="cta">{btn("free with any r+r course", PROGRAM)}</p><div class="polas">{pola(HEART,219,207,"p1")}{pola(SHAKE,231,231,"p2")}{pola(HANDS,150,150,"p3")}</div>')
   + leaf("program", 2, "relationships + regulation", "<p>A collection of online courses designed to help you better understand your relational patterns, emotional responses, and attachment dynamics. The Intro is where everybody starts.</p>" + roadmap("R+R intro") + LIVING + SEE)
   + BAND
   + leaf("inside", 3, "what's inside", "<p>During this Intro, we're going to go over things like:</p>" + ticks(["How to use the course material", "Your workbook and Trigger Journal", "Free Tutoring", "The Support Group", "What I'm expecting from you", "What you can expect from me", "How to ask for help when you need it", "Accessibility, learning needs, and adapting the material", "Pacing yourself through a large amount of personal-development work", "What is in the program and why it's organized this way"]) + tabs(INTRO_UNITS) + CARE +
@@ -140,7 +140,7 @@ INTRO = dict(
     ("You are tired of limiting beliefs","And are ready to question the internal narratives that shape how you see yourself and others"),
     ("It feels exhausting to be triggered so often","And you're ready to understand what's happening in those moments—and how to move through them differently")]) + '<p class="starred" aria-live="polite">nothing starred yet. pick at least one to guide you.</p>')
   + leaf("tutoring", 5, "free tutoring is an exchange", TUTORING),
- get=dict(h="how do i get the intro?", tiers=[("R+R intro", "free", "included with the Relationships + Regulation program, or any individual course you take from the program", "explore the program", PROGRAM)],
+ get=dict(h="how do i get the intro?", tiers=[("r+r intro", "free", "included with the Relationships + Regulation program, or any individual course you take from the program", "explore the program", PROGRAM)],
    fine="This course isn't about becoming perfect or never getting triggered again. It's about becoming more aware, more regulated, more accountable, and more intentional."))
 
 REG = dict(
@@ -168,7 +168,7 @@ REG = dict(
     ("You want practical tools, not just theory","You want regulation practices and reflective exercises that help you apply what you're learning to situations in your actual life."),
     ("You're willing to explore yourself honestly","You're open to questioning assumptions, recognizing patterns, and taking responsibility where appropriate, even when what you discover challenges how you've understood yourself or your experiences.")]) + '<p class="starred" aria-live="polite">nothing starred yet. pick at least one to guide you.</p>')
   + leaf("tutoring", 5, "free tutoring is an exchange", TUTORING),
- get=dict(h="how do i get the course?", tiers=[("part of R+R", "included", "Regulation comes with the Relationships + Regulation program, together with the free R+R Intro, the workbook and Free Tutoring", "explore the program", PROGRAM)],
+ get=dict(h="how do i get the course?", tiers=[("part of r+r", "included", "Regulation comes with the Relationships + Regulation program, together with the free R+R Intro, the workbook and Free Tutoring", "explore the program", PROGRAM)],
    fine="This program is spiritual in nature and is not a replacement for medical or mental health care."))
 
 if __name__ == "__main__":
