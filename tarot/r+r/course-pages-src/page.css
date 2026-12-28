@@ -189,3 +189,8 @@ main>.callband:last-child{max-width:none;width:100%;border-radius:0;margin-botto
  .callband{padding:32px 20px}.callband .btn{font-size:19px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+/* Wix gives the block one fixed height per layout; the green pricing area takes up any slack */
+main{min-height:100vh;display:flex;flex-direction:column}
+main>*{flex:none}
+main>.pricing{flex:1 0 auto;display:grid;align-content:center;grid-template-columns:minmax(0,1fr)}
+.sheet{width:100%}
