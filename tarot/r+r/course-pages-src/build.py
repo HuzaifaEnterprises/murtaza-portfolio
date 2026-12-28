@@ -115,7 +115,7 @@ ANCH = ["start", "program", "inside", "foryou", "tutoring", "get"]
 INTRO = dict(
  slug="rr-intro", path="/rr-intro", title="r+r intro", sub="start here before you begin relationships + regulation",
  doc="R+R Intro", desc="Start here before you begin the Relationships + Regulation program: how to use the material, what support is available, and what to expect.",
- meta=["8.58 hours of video", "206-page workbook", "Free Tutoring", "free with any R+R course"], art=(SHAKE, 231, 231), anchors=ANCH,
+ meta=["8.58 hours of video", "206-page workbook", "Free Tutoring", "free with any R+R course"], art=(SHAKE, 231, 231), anchors=["comp-my7gqsui","comp-my7gqsur","comp-my7gqsuw","comp-my7gqsv3","comp-my7gqsv7","comp-my7gzgai"],
  rail=[("start", "start here"), ("program", "relationships + regulation"), ("inside", "what's inside"), ("foryou", "this course is for you if..."), ("tutoring", "free tutoring"), ("get", "how do i get the intro?")],
  body=leaf("start", 1, "start here before you begin", """<p>Most people who get this Intro course will be taking the entire Relationships + Regulation program, but some people will be here because they're taking one individual course. <strong>Everybody gets the Intro course either way.</strong></p>
 <p>There are things I want you to know about how I teach, how to use the material, what support is available, and what you can expect before we get into whichever course you're taking. This is a program about relationships, but we're obviously going to have to talk about you if we're going to talk about your relationships.</p>""" +
