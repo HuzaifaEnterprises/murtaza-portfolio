@@ -146,11 +146,11 @@ INTRO = dict(
 REG = dict(
  slug="regulation", path="/regulation", title="regulation", sub="build a better relationship with your nervous system",
  doc="Regulation", desc="The first course in the Relationships + Regulation program: your nervous system, triggers, projections, your growth edge and attachment.",
- meta=["11.51 hours of video", "296-page workbook", "Free Tutoring", "learn at your own pace"], art=(HEART, 219, 207), anchors=["comp-my7hc5rv","comp-my7hc5ry","comp-my7hc5s1","comp-my7hc5s3","comp-my7hc5s5","comp-my7hc5s62"],
+ meta=["11.51 hours of video", "300-page workbook", "Free Tutoring", "learn at your own pace"], art=(HEART, 219, 207), anchors=["comp-my7hc5rv","comp-my7hc5ry","comp-my7hc5s1","comp-my7hc5s3","comp-my7hc5s5","comp-my7hc5s62"],
  rail=[("start", "welcome to regulation"), ("program", "relationships + regulation"), ("inside", "what's inside"), ("foryou", "this course is for you if..."), ("tutoring", "free tutoring"), ("get", "how do i get the course?")],
  body=leaf("start", 1, "welcome to regulation", """<p>At its core, this course is about helping you build a better relationship with your nervous system. We're going to look at what happens when you're regulated, what happens when you become dysregulated, and how your nervous system can influence your emotions, thoughts, reactions, relationships, and the stories you tell yourself about what's happening around you.</p>
 <p><strong>This isn't about learning how to be calm all the time.</strong> Regulation doesn't mean never getting angry, sad, anxious, overwhelmed, triggered, or uncomfortable. It's about developing more awareness of what's happening inside you and gradually building more capacity and choice around what you do next.</p>""" +
-   facts([("11.51 hours", "of video lessons"), ("6 units", "32 lessons that build on each other"), ("296-page", "workbook, plus your Trigger Journal"), ("self-paced", "go at a pace that actually works for you")]) +
+   facts([("11.51 hours", "of video lessons"), ("6 units", "32 lessons that build on each other"), ("300-page", "workbook, plus your Trigger Journal"), ("self-paced", "go at a pace that actually works for you")]) +
    f'<p class="cta">{btn("begin with regulation", PROGRAM)}</p><div class="polas">{pola(HANDS,150,150,"p1")}{pola(HEART,219,207,"p2")}{pola(SHAKE,231,231,"p3")}</div>')
   + leaf("program", 2, "relationships + regulation", "<p>This Regulation course lays the groundwork for the relationship-focused courses that follow throughout the Relationships + Regulation program. We're beginning with your nervous system because understanding your own responses gives you an important foundation for exploring the more complex relational work ahead.</p>" + roadmap("regulation") + LIVING + SEE)
   + BAND
