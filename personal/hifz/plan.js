@@ -1,26 +1,32 @@
 /* Makes a revision test: picks questions that are spread over the whole range the person chose. No page code in here. */
 (function(root){
 'use strict';
-var ORDER=[1];for(var s=114;s>=78;s--)ORDER.push(s); // the way it is learned: Alham, then An-Nas back to An-Naba
 var MAX_AYAT=6,MAX_WORDS=45;
-/* book: quran.json. A unit is a stretch of one surah: {S, lo, hi}. */
-function surahUnits(book,from,to){var a=ORDER.indexOf(from),b=ORDER.indexOf(to);if(a>b){var t=a;a=b;b=t}return ORDER.slice(a,b+1).map(function(S){return{S:S,lo:1,hi:book.surahs[S].length}})}
-function pageUnits(book,p1,p2){
-  var P=book.pages,a=P[p1-book.firstPage],z=P[p2-book.firstPage+1],out=[];
-  for(var S=a[0];S<=114;S++){var lo=S===a[0]?a[1]:1,hi=book.surahs[S].length;if(z){if(S>z[0]||(S===z[0]&&z[1]===1))break;if(S===z[0])hi=z[1]-1}if(hi>=lo)out.push({S:S,lo:lo,hi:hi})}
-  return out;
+/* The surahs that are in the book, in the order of the mushaf. */
+function order(book){return Object.keys(book.surahs).map(Number).sort(function(a,b){return a-b})}
+/* From one surah to another. In the 30th siparah the hifz order counts: Alham, then An-Nas back towards An-Naba. */
+function between(book,a,b){
+  var L=order(book);function small(s){return s>=78}
+  if(a>b&&!(small(a)&&!small(b)&&b===1)){var t=a;a=b;b=t}else if(a>b){a=1;b=arguments[1]}
+  if(a===1&&small(b))return L.filter(function(s){return s===1||s>=b});
+  return L.filter(function(s){return s>=a&&s<=b});
 }
+function lt(a,b){return a[0]<b[0]||(a[0]===b[0]&&a[1]<b[1])}
+/* Every page that is in the book, cut where a siparah or a surah begins: [{p, j, S, lo, hi}].
+   Page starts are data (pages2: from page 1; pages: from firstPage), so another mushaf only needs other numbers in the two files. */
+function pages(book){
+  if(book.list&&book.listBig===!!book.juz)return book.list;
+  var out=[];function add(p,j,a,z){for(var S=a[0];S<=Math.min(z[0],114);S++){if(!book.surahs[S])continue;var lo=S===a[0]?a[1]:1,hi=S===z[0]?z[1]-1:book.surahs[S].length;if(hi>=lo)out.push({p:p,j:j,S:S,lo:lo,hi:hi})}}
+  if(book.juz){var J=book.juz,P=book.pages2;P.forEach(function(a,i){for(var j=1;j<J.length;j++){var x=lt(a,J[j-1])?J[j-1]:a,z=P[i+1]||J[J.length-1];if(lt(J[j],z))z=J[j];if(lt(x,z))add(i+1,j,x,z)}})}
+  else add(1,1,[1,1],[2,1]);
+  book.pages.forEach(function(a,i){add(book.firstPage+i,30,a,book.pages[i+1]||[115,1])});
+  book.list=out;book.listBig=!!book.juz;return out;
+}
+function byPages(book,p1,p2){return pages(book).filter(function(u){return u.p>=p1&&u.p<=p2})}
+function bySiparah(book,js){return pages(book).filter(function(u){return js.indexOf(u.j)>=0})}
+/* Short surahs are one unit; the long ones are taken page by page. */
+function bySurahs(book,list){var out=[];list.forEach(function(S){if(!book.surahs[S])return;if(S===1||S>=78)out.push({S:S,lo:1,hi:book.surahs[S].length});else pages(book).forEach(function(u){if(u.S===S)out.push(u)})});return out}
 function count(book,S,a,b){var n=0;for(var i=a;i<=b;i++)n+=book.surahs[S][i-1][1].split(' ').length;return n}
-/* Siparas 1 to 6 are revised page by page: one unit is one page (or the part of it that belongs to one surah). */
-function sipUnits(book,j1,j2){
-  var J=book.juz,P=book.pages2,out=[];if(j1>j2){var t=j1;j1=j2;j2=t}
-  function lt(a,b){return a[0]<b[0]||(a[0]===b[0]&&a[1]<b[1])}
-  for(var j=j1;j<=j2;j++)for(var p=0;p<P.length;p++){
-    var a=P[p],z=P[p+1]||J[j];if(lt(a,J[j-1]))a=J[j-1];if(lt(J[j],z))z=J[j];if(!lt(a,z))continue;
-    for(var S=a[0];S<=z[0];S++){var lo=S===a[0]?a[1]:1,hi=S===z[0]?z[1]-1:book.surahs[S].length;if(hi>=lo)out.push({S:S,lo:lo,hi:hi,p:p+1,j:j})}
-  }
-  return out;
-}
 /* asked: {'78:5': time it was last asked}. */
 function window_(book,u,lo,hi,asked,rnd){
   // a short surah is asked whole, from its beginning
@@ -56,9 +62,6 @@ function make(book,units,n,asked,rnd){
   for(var i=out.length-1;i>0;i--){var j=Math.floor(rnd()*(i+1)),x=out[i];out[i]=out[j];out[j]=x}
   return out;
 }
-/* Page blocks counted from the end of the Quran: the last 5 pages, the 5 before them, and so on. */
-function blocks(book,size){var end=book.firstPage+book.pages.length-1,out=[];while(end>=book.firstPage){var a=Math.max(book.firstPage,end-size+1);out.push([a,end]);end=a-1}
-  var l=out[out.length-1];if(out.length>1&&l[1]-l[0]+1<size)l[1]=Math.min(book.firstPage+size-1,book.firstPage+book.pages.length-1);return out}
-var api={ORDER:ORDER,surahUnits:surahUnits,pageUnits:pageUnits,sipUnits:sipUnits,make:make,blocks:blocks};
+var api={order:order,between:between,pages:pages,byPages:byPages,bySiparah:bySiparah,bySurahs:bySurahs,make:make};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.HifzPlan=api;
 })(typeof self!=='undefined'?self:this);

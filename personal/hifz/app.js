@@ -4,13 +4,14 @@ var $=function(i){return document.getElementById(i)},P=window.HifzPlan,M=window.
 function get(k,d){try{var v=JSON.parse(localStorage.getItem('hifz-'+k));return v===null?d:v}catch(x){return d}}
 function put(k,v){try{localStorage.setItem('hifz-'+k,JSON.stringify(v))}catch(x){}}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]})}
-function show(id){['setup','test','end'].forEach(function(x){$(x).hidden=x!==id});window.scrollTo(0,0)}
+function show(id){['setup','test','ex','end'].forEach(function(x){$(x).hidden=x!==id});document.body.classList.toggle('in',id!=='setup');window.scrollTo(0,0)}
 function plural(n,w){return n+' '+w+(n===1?'':'s')}
 function name(S){return B.names[S]}
 function ayah(S,A){return B.surahs[S][A-1][0]}
+function sign(A){return'<span class="end">\u06DD'+String(A).replace(/\d/g,function(d){return String.fromCharCode(0x660+ +d)})+'</span>'}
 function total(S){return B.total&&B.total[S]||B.surahs[S].length}
 /* The text of siparas 1 to 6 is only fetched when it is needed. */
-var bigJob=null;
+var bigJob=null,bigFailed=false;
 function big(){
   if(B.juz)return Promise.resolve();
   return bigJob=bigJob||fetch('/personal/hifz/quran-1-6.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
@@ -21,41 +22,75 @@ function isBig(S){return S>1&&S<78}
 function sip(S,A){if(!isBig(S))return 0;var j=1;while(j<6&&(S>B.juz[j][0]||(S===B.juz[j][0]&&A>=B.juz[j][1])))j++;return j}
 
 /* ---------- 1. choosing ---------- */
-var RANGES=[['asr','Alham to Wal Asr','14 short surahs'],['balad','Alham to Al-Balad',''],['naba','Full 30th Separa','Alham to An-Naba'],['sip','Separa 1 to 6',''],['p5','5 pages',''],['p10','10 pages',''],['one','One surah',''],['two','From … to …','choose both']];
-var set=get('setup',{r:'asr',n:6,one:78,a:1,b:90,p5:0,p10:0}),mode=get('mode2','a')==='w'?'w':'a';
+var mode=get('mode2','a')==='w'?'w':'a',set=get('part',null)||(function(){ // the choice made on the page before the redesign
+  var o=get('setup',{}),k={asr:103,balad:90,naba:78}[o.r]||103,L=[1];for(var s=k;s<=114;s++)L.push(s);return{by:'surah',p1:1,p2:5,sur:L,f:1,t:k,sip:[1],n:o.n||6}})();
+function isSmall(l){return l.every(function(S){return!isBig(S)})}
+/* what the choice needs: the text of siparas 1 to 6, or only the 30th */
+function needs(){return set.by==='page'?set.p1<582&&!(set.p1===1&&set.p2===1):set.by==='surah'?!isSmall(set.sur):set.sip.some(function(j){return j!==30})}
 function units(){
-  if(set.r==='sip')return B.juz?P.sipUnits(B,set.j1||1,set.j2||set.j1||1):[];
-  if(set.r==='p5'||set.r==='p10'){var b=P.blocks(B,set.r==='p5'?5:10);b=b[set[set.r]]||b[0];return P.pageUnits(B,b[0],b[1])}
-  if(set.r==='one')return P.surahUnits(B,set.one,set.one);
-  if(set.r==='two')return P.surahUnits(B,set.a,set.b);
-  return P.surahUnits(B,1,{asr:103,balad:90,naba:78}[set.r]);
+  if(needs()&&!B.juz)return[];
+  return set.by==='page'?P.byPages(B,set.p1,set.p2):set.by==='surah'?P.bySurahs(B,set.sur):P.bySiparah(B,set.sip);
 }
-function options(sel){return P.ORDER.map(function(S){return'<option value="'+S+'"'+(S===sel?' selected':'')+'>'+S+'. '+esc(name(S))+'</option>'}).join('')}
-function drawSetup(){
-  $('ranges').innerHTML=RANGES.map(function(r){return'<button data-r="'+r[0]+'" aria-pressed="'+(set.r===r[0])+'">'+r[1]+(r[0]==='asr'?'<small>'+P.surahUnits(B,1,103).length+' surahs</small>':r[0]==='balad'?'<small>'+P.surahUnits(B,1,90).length+' surahs</small>':r[2]?'<small>'+r[2]+'</small>':'<small>'+({sip:'choose which',p5:'choose which 5',p10:'choose which 10',one:'choose which'})[r[0]]+'</small>')+'</button>'}).join('');
+function pageNos(){var o=[];P.pages(B).forEach(function(u){if(o.indexOf(u.p)<0)o.push(u.p)});return o}
+function pageOptions(sel){
+  var by={},h='',j=0;P.pages(B).forEach(function(u){if(!by[u.p])by[u.p]=u});
+  Object.keys(by).forEach(function(p){var u=by[p];if(u.j!==j){h+=(j?'</optgroup>':'')+'<optgroup label="Separa '+u.j+'">';j=u.j}
+    h+='<option value="'+p+'"'+(+p===sel?' selected':'')+'>'+p+' · '+esc(name(u.S))+' '+u.lo+'</option>'});
+  return h+'</optgroup>';
+}
+function surahOptions(sel){return P.order(B).map(function(S){return'<option value="'+S+'"'+(S===sel?' selected':'')+'>'+S+'. '+esc(name(S))+'</option>'}).join('')}
+function chip(on,attr,t){return'<button aria-pressed="'+on+'" '+attr+'>'+t+'</button>'}
+function ranges(l){ // 1, 91-114
+  var o=[],L=P.order(B),i=0;l=l.slice().sort(function(a,b){return a-b});while(i<l.length){var j=i;while(j+1<l.length&&L.indexOf(l[j+1])===L.indexOf(l[j])+1&&l[j]!==1)j++;o.push(j>i?name(l[i])+' to '+name(l[j]):name(l[i]));i=j+1}return o}
+function describe(){
+  if(set.by==='page')return set.p1===set.p2?'Page '+set.p1:'Pages '+set.p1+' to '+set.p2;
+  if(set.by==='sip')return set.sip.length?'Separa '+set.sip.slice().sort(function(a,b){return a-b}).join(', '):'No separa chosen';
+  var r=ranges(set.sur);return r.length?r.slice(0,5).join(', ')+(r.length>5?' and more':''):'No surah chosen';
+}
+function drawPick(){
   var h='';
-  if(set.r==='one')h='<label class="f">Surah<select id="s1">'+options(set.one)+'</select></label>';
-  if(set.r==='two')h='<label class="f">From<select id="s2">'+options(set.a)+'</select></label><label class="f">To<select id="s3">'+options(set.b)+'</select></label>';
-  if(set.r==='p5'||set.r==='p10')h='<label class="f">Which pages<select id="s4">'+P.blocks(B,set.r==='p5'?5:10).map(function(b,i){var u=P.pageUnits(B,b[0],b[1]);return'<option value="'+i+'"'+(i===set[set.r]?' selected':'')+'>'+b[0]+' to '+b[1]+' ('+esc(name(u[0].S))+' to '+esc(name(u[u.length-1].S))+')</option>'}).join('')+'</select></label>';
-  if(set.r==='sip'){var jo=function(sel){return[1,2,3,4,5,6].map(function(j){return'<option value="'+j+'"'+(j===sel?' selected':'')+'>Separa '+j+'</option>'}).join('')};
-    h='<div class="cmp"><label class="f">From<select id="s5">'+jo(set.j1||1)+'</select></label><label class="f">To<select id="s6">'+jo(set.j2||set.j1||1)+'</select></label></div>'}
-  $('pick').innerHTML=h;
-  if($('s5')){$('s5').onchange=function(){set.j1=+this.value;if((set.j2||0)<set.j1)set.j2=set.j1;drawSetup()};$('s6').onchange=function(){set.j2=+this.value;if((set.j1||1)>set.j2)set.j1=set.j2;drawSetup()}}
-  if(set.r==='sip'&&!B.juz){$('cover').textContent='Getting the text of siparas 1 to 6…';put('setup',set);gate();
-    big().then(function(){drawSetup();gate()},function(){$('cover').innerHTML='<span class="err">Siparas 1 to 6 did not load. Check the connection and tap the button again.</span>'});return}
-  [['s1','one'],['s2','a'],['s3','b'],['s4',set.r]].forEach(function(x){if($(x[0]))$(x[0]).onchange=function(){set[x[1]]=+this.value;drawSetup()}});
-  var u=units(),asked=get('asked',{}),month=Date.now()-30*864e5,done=u.filter(function(x){for(var a=x.lo;a<=x.hi;a++)if((asked[x.S+':'+a]||0)>month)return true}).length;
-  var part=set.r==='sip'?'pages':'surahs';
-  $('cover').textContent=u.length>1?'You were asked from '+done+' of these '+u.length+' '+part+' in the last 30 days. Those you were not asked lately come first.':'';
-  if(set.n!=='all'&&!(set.n>=1&&set.n<=MAXQ))set.n=6;if(set.n==='all'&&u.length<2)set.n=6;
-  $('every').hidden=u.length<2;$('every').textContent='Every '+part.slice(0,-1)+' ('+u.length+')';$('every').setAttribute('aria-pressed',set.n==='all');
+  if(set.by==='page'){
+    var N=pageNos(),i=N.indexOf(set.p1);
+    h='<div class="two"><label class="f">From page<select id="p1">'+pageOptions(set.p1)+'</select></label><label class="f">To page<select id="p2">'+pageOptions(set.p2)+'</select></label></div><div class="chips" id="len">'
+      +[1,5,10,20].map(function(n){return chip(N[Math.min(N.length-1,i+n-1)]===set.p2&&i+n<=N.length,'data-n="'+n+'"',plural(n,'page'))}).join('')+'<button data-n="prev" aria-label="The pages before these">&larr; Earlier</button><button data-n="next" aria-label="The pages after these">Later &rarr;</button></div><div class="note" style="margin-top:8px">Pages 1 to 121 (Separa 1 to 6) and 582 to 604 (Separa 30).</div>';
+  }else if(set.by==='surah'){
+    h='<div class="chips" id="quick">'+[[103,'Alham to Wal Asr'],[90,'Alham to Al-Balad'],[78,'Alham to An-Naba']].map(function(q){return chip(P.between(B,1,q[0]).join()===set.sur.join(),'data-q="'+q[0]+'"',q[1])}).join('')+'</div>'
+      +'<div class="two"><label class="f">From<select id="s1">'+surahOptions(set.f)+'</select></label><label class="f">To<select id="s2">'+surahOptions(set.t)+'</select></label></div>'
+      +'<div class="label" style="margin-top:14px">Or tap surahs to add or remove them</div><div class="chips scroll" id="surs" style="margin-top:0">'+P.order(B).map(function(S){return chip(set.sur.indexOf(S)>=0,'data-s="'+S+'"',S+'. '+esc(name(S)))}).join('')+'</div>';
+  }else h='<div class="chips" id="sips">'+[1,2,3,4,5,6,30].map(function(j){return chip(set.sip.indexOf(j)>=0,'data-j="'+j+'"','Separa '+j)}).join('')+'</div>';
+  var box=$('surs'),top=box?box.scrollTop:0;$('pick').innerHTML=h;if($('surs'))$('surs').scrollTop=top;
+  Array.prototype.forEach.call($('by').children,function(b){b.setAttribute('aria-pressed',b.dataset.by===set.by)});
+}
+$('by').onclick=function(e){var b=e.target.closest('button');if(b&&B){set.by=b.dataset.by;drawSetup()}};
+$('pick').onchange=function(e){var v=+e.target.value;
+  if(e.target.id==='p1'){var N=pageNos(),d=N.indexOf(set.p2)-N.indexOf(set.p1);set.p1=v;set.p2=N[Math.min(N.length-1,N.indexOf(v)+Math.max(0,d))]}
+  if(e.target.id==='p2'){set.p2=v;if(v<set.p1)set.p1=v}
+  if(e.target.id==='s1')set.f=v;if(e.target.id==='s2')set.t=v;if(/^s/.test(e.target.id))set.sur=P.between(B,set.f,set.t);
+  drawSetup();if($(e.target.id))$(e.target.id).focus()};
+$('pick').onclick=function(e){var b=e.target.closest('button');if(!b)return;var d=b.dataset;
+  function flip(l,x){var i=l.indexOf(x);if(i<0)l.push(x);else l.splice(i,1);l.sort(function(a,b){return a-b})}
+  if(d.n){var N=pageNos(),i=N.indexOf(set.p1),n=N.indexOf(set.p2)-i+1;
+    if(d.n==='next')i=Math.min(N.length-n,i+n);else if(d.n==='prev')i=Math.max(0,i-n);else n=+d.n;
+    if(i+n>N.length)i=Math.max(0,N.length-n);set.p1=N[i];set.p2=N[Math.min(N.length-1,i+n-1)]}
+  if(d.q){set.f=1;set.t=+d.q;set.sur=P.between(B,1,+d.q)}
+  if(d.s)flip(set.sur,+d.s);if(d.j)flip(set.sip,+d.j);
+  drawSetup()};
+function drawSetup(){
+  if(!B.juz&&set.by==='page'&&pageNos().indexOf(set.p1)<0){$('pick').innerHTML='';}else drawPick();
+  put('part',set);var u=units(),wait=needs()&&!B.juz;$('chosen').textContent=describe();
+  if(wait){$('cover').textContent=bigFailed?'':'Getting the text…';if(bigFailed)$('cover').innerHTML='<span class="err">The text of separa 1 to 6 did not load. Check the connection and open the page again.</span>'}
+  var asked=get('asked',{}),month=Date.now()-30*864e5,done=u.filter(function(x){for(var a=x.lo;a<=x.hi;a++)if((asked[x.S+':'+a]||0)>month)return true}).length,ay=0;u.forEach(function(x){ay+=x.hi-x.lo+1});
+  var part=u.every(function(x){return!x.p})?'surah':u.every(function(x){return x.p})?'page':'part',cnt=part==='page'?u.filter(function(x,i){return!i||x.p!==u[i-1].p}).length:u.length;
+  if(part==='page'&&cnt!==u.length)part='part'; // a page with several surahs gives a question for each
+  if(!wait)$('cover').textContent=u.length?ay+' ayat. '+(u.length>1?'In the last 30 days you recited from '+done+' of the '+u.length+' '+part+'s.':''):'Tap at least one above.';
+  if(set.n!=='all'&&!(set.n>=1&&set.n<=MAXQ))set.n=6;if(set.n==='all'&&u.length<2&&!wait)set.n=6;
+  $('every').hidden=u.length<2;$('every').textContent='Every '+part+' ('+u.length+')';$('every').setAttribute('aria-pressed',set.n==='all');
   if(set.n!=='all'){if(document.activeElement!==$('num')||+$('num').value!==set.n)$('num').value=set.n}else $('num').value='';
   // a short part holds fewer different questions than the person may ask for
-  var can=set.n==='all'?0:P.make(B,u,set.n,{}).length;
+  var can=set.n==='all'||!u.length?0:P.make(B,u,set.n,{}).length;
   $('few').textContent=can&&can<set.n?'This part is short: it gives about '+plural(can,'different question')+'.':'';
-  put('setup',set);tally();gate();
+  put('part',set);tally();gate();if(H.onSetup)H.onSetup(u.length>0);
 }
-$('ranges').onclick=function(e){var b=e.target.closest('button');if(b){set.r=b.dataset.r;drawSetup()}};
 var MAXQ=200;
 function setN(n){set.n=Math.max(1,Math.min(MAXQ,Math.round(n)||1));drawSetup()}
 $('every').onclick=function(){set.n=set.n==='all'?6:'all';drawSetup()};
@@ -74,11 +109,11 @@ function question(){
   for(var a=q.from;a<=q.to;a++){var u=B.surahs[q.S][a-1][0].split(' '),c=B.surahs[q.S][a-1][1].split(' ');u.forEach(function(w,k){cur.U.push(w);cur.C.push(c[k]);cur.id.push([q.S,a,k])})}
   $('where').textContent='Question '+(T.i+1)+' of '+T.q.length;$('prog').style.width=(T.i/T.q.length*100)+'%';
   $('plabel').textContent='Surah '+name(q.S)+(whole?'':' · ayah '+(q.from-1));
-  $('shown').textContent=whole?ayah(q.S,1).split(' ').slice(0,2).join(' ')+' …':ayah(q.S,q.from-1);
+  $('shown').innerHTML=whole?esc(ayah(q.S,1).split(' ').slice(0,2).join(' '))+' …':esc(ayah(q.S,q.from-1))+' '+sign(q.from-1);
   var n=total(q.S);cur.sip=sip(q.S,q.from);if(cur.sip&&wk)wk.postMessage({type:'part',part:cur.sip});
   $('ask').innerHTML=whole?(q.to===n?'Recite the <b>whole surah</b> from memory.':'Recite from the <b>beginning to ayah '+q.to+'</b> from memory.'):'Continue from memory: <b>'+(q.to>q.from?'ayah '+q.from+' to '+q.to:'ayah '+q.from)+'</b>'+(q.to===n?', to the end of the surah.':'.');
   $('ask').innerHTML+=' <span class="note">('+plural(q.to-q.from+1,'ayah').replace('ayahs','ayat')+')</span>';
-  $('test').querySelector('.card .note[style]').textContent=whole?'You may start with Bismillah.':'You may read this ayah first to get into the rhythm. It is not counted.';
+  $('lead').textContent=whole?'You may start with Bismillah.':'You may read this ayah first to get into the rhythm. It is not counted.';
   $('res').hidden=true;$('go').hidden=false;$('livecard').hidden=true;$('skip').hidden=false;$('next').textContent=T.i+1<T.q.length?'Next question':'Finish';
   label();gate();show('test');
 }
@@ -94,17 +129,18 @@ function finish(){
   var ok=0,n=0,w=0;T.r.forEach(function(r){ok+=r.ok;n+=r.n;if(r.ok<r.n)w++});
   $('esc').textContent=Math.floor(ok/n*100)+'%';
   $('elist').innerHTML=T.q.map(function(q,i){var r=T.r[i],bad=r.n-r.ok;return'<div class="sum"><span>'+esc(name(q.S))+' <span class="note">ayah '+q.from+(q.to>q.from?' to '+q.to:'')+'</span></span><span class="'+(bad?'said':'right')+'">'+(r.skip?'not remembered':bad?plural(bad,'word')+' to fix':'all right')+'</span></div>'}).join('');
-  $('weak').hidden=!w;put('test',null);show('end');
+  $('elabel').textContent='Revision test finished';$('weak').hidden=!w;$('weak').textContent='Ask me the weak ones again';$('more').textContent='New test from the same part';endWeak=null;endMore=null;put('test',null);show('end');
 }
-$('weak').onclick=function(){startTest(T.q.filter(function(q,i){return T.r[i].ok<T.r[i].n}))};
-$('more').onclick=function(){startTest(P.make(B,units(),set.n,get('asked',{})))};
-function home(){$('resume').hidden=true;drawSetup();show('setup')}
+var endWeak=null,endMore=null; // an exercise that ended puts its own actions here
+$('weak').onclick=function(){if(endWeak)return endWeak();startTest(T.q.filter(function(q,i){return T.r[i].ok<T.r[i].n}))};
+$('more').onclick=function(){if(endMore)return endMore();startTest(P.make(B,units(),set.n,get('asked',{})))};
+function home(){H.quit&&H.quit();$('resume').hidden=true;drawSetup();show('setup')}
 $('home').onclick=home;
 $('begin').onclick=function(){$('resume').hidden=true;startTest(P.make(B,units(),set.n,get('asked',{})))};
 function needBig(t){return t.q.some(function(q){return isBig(q.S)})}
 $('cont').onclick=function(){T=get('test',null);if(!T)return home();if(!needBig(T))return question();
   $('cont').disabled=true;big().then(function(){$('cont').disabled=false;question()},function(){$('cont').disabled=false;$('cont').textContent='No connection. Try again'})};$('drop').onclick=function(){put('test',null);home()};
-function mark(i){var a=cur.id[i],b=cur.id[i+1];return!b||b[1]!==a[1]?' <span class="note" style="font-size:15px">('+a[1]+')</span>':''}
+function mark(i){var a=cur.id[i],b=cur.id[i+1];return!b||b[1]!==a[1]?' '+sign(a[1]):''}
 
 /* ---------- 3. the result ---------- */
 /* last: {words:[{state,heard,notes,mine}], runs:[{c,text,w:[[S,A,K,said]]}], clarity, kind} */
@@ -279,7 +315,7 @@ function wDone(){
 /* ---------- aeraab check: a sound model that runs inside this browser ---------- */
 var wk=null,ready=false,mr=null,stream=null,tmr=null,job=0,busy=false,failed='',src='';
 function note(t){$('mnote').textContent=t;$('tnote').textContent=ready||mode==='w'?'':t}
-function gate(){$('begin').disabled=!B||(set.r==='sip'&&!B.juz);$('go').disabled=busy||(mode==='a'&&!ready)}
+function gate(){$('begin').disabled=!B||!units().length;$('go').disabled=busy||(mode==='a'&&!ready)}
 function setMode(m){
   if(!idle())return;mode=m;put('mode2',m);$('mw').setAttribute('aria-pressed',m==='w');$('ma').setAttribute('aria-pressed',m==='a');
   if(m==='a')prepare();else note(failed||'Uses the speech recognition of this browser. It can miss small mistakes.');gate();
@@ -335,7 +371,11 @@ $('mw').onclick=function(){failed='';setMode('w')};$('ma').onclick=function(){se
 /* ---------- start ---------- */
 var ua=navigator.userAgent;
 $('priv').textContent=/iPhone|iPad|iPod/.test(ua)?'Words only: Safari on iPhone uses Apple’s speech recognition. Apple may process the audio on its servers.':/Android/.test(ua)?'Words only: Chrome on Android sends your voice to Google’s speech recognition to turn it into text. This page stores nothing.':'Words only: the speech recognition of this browser is used. Chrome sends the voice to Google; Safari uses Apple.';
+var H=window.Hifz={$:$,get:get,put:put,esc:esc,show:show,plural:plural,name:name,sign:sign,units:units,home:home,book:function(){return B},
+  end:function(weak,more){endWeak=weak;endMore=more}};
 fetch('/personal/hifz/quran.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
   B=j;var t=get('test',null);home();if(t&&t.q&&t.i<t.q.length)$('resume').hidden=false;setMode(mode);
-}).catch(function(){$('mnote').innerHTML='<span class="err">The Quran text did not load. Check the connection and open the page again.</span>'});
+  function redraw(){if(!$('setup').hidden){var r=$('resume').hidden;drawSetup();$('resume').hidden=r}}
+  big().then(redraw,function(){bigFailed=true;redraw()});
+}).catch(function(){$('chosen').innerHTML='<span class="err">The Quran text did not load. Check the connection and open the page again.</span>'});
 })();
