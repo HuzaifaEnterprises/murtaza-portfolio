@@ -204,11 +204,11 @@
 
 <section id="wixlesson">
 <h2>4c. The "here's your workbook" lesson in Wix</h2>
-<p class="use"><b>Use when:</b> linking a workbook in a program. Same wording, button and size in every course. The model is the lesson in PTS Intro.</p>
+<p class="use"><b>Use when:</b> linking a workbook in a program. Same wording, button shape and size in every course; the button colour follows the program. The model is the lesson in PTS Intro.</p>
 <ul>
 <li><b>Where:</b> the last lesson of the first section (Unit 1) of the course's program. A change to a published program is live at once, with no site Publish</li>
 <li><b>What is in it:</b> one short paragraph saying what the workbook holds, the button, then a "How to use it" list</li>
-<li><b>Button:</b> "open your workbook", purple #8341AB, white text, 12 px corners, centred, original size, opens in a new tab. It links to tarottimeswithheidi.vercel.app/my-workbooks/&lt;course&gt;. Same button and size in every course (Murtaza, 23 Dec 2026)</li>
+<li><b>Button:</b> "open your workbook". PTS courses: purple #8341AB, white text. R+R courses: green #73C074, dark text #0E2523 (Murtaza, 28 Dec 2026). Always 12 px corners, centred, original size, opens in a new tab. It links to tarottimeswithheidi.vercel.app/my-workbooks/&lt;course&gt;. Same shape and size in every course (Murtaza, 23 Dec 2026)</li>
 <li><b>Never write</b> that answers stay in one browser or on one device (Murtaza, 23 Dec 2026)</li>
 <li><b>Video length:</b> goes under the video of every lesson (<a href="#added">section 2</a>)</li>
 </ul>
@@ -236,6 +236,7 @@
 <li><b>One code per device:</b> they stay signed in with no time limit of ours. After one code on a device, the email alone signs in there, also after signing out (Murtaza, 26 Dec 2026). A new device always needs a code.</li>
 <li><b>Signing out:</b> "my own device" keeps the device remembered, "shared device: forget me here" makes the next sign-in need a code.</li>
 <li><b>My workbooks page:</b> a search bar, then foundation, expansion, deepen and advanced psychic development, with PTS Intro first. A student with workbooks in both PTS and R+R chooses the program first; team accounts always see both. The first two R+R workbooks, R+R Intro and Regulation, are in since 26 Dec 2026.</li>
+<li><b>R+R look:</b> R+R workbooks use the green of the R+R course pages: green cover, title on paper strips, unit colours in green, yellow and orange, no purple. PTS workbooks stay purple (Murtaza, 28 Dec 2026). A new R+R workbook gets it with <code>"brand": "rr"</code> in its config.json.</li>
 <li><b>New workbook:</b> add its line in <code>lib/student/library.ts</code> (program, category, order, colour) and map its Wix program in <code>wb_program_workbooks</code>. A test fails while the line is missing.</li>
 <li><b>Who gets in:</b> only emails with an active enrolment in the matching Wix program, checked at sign-in and every five minutes. When a student leaves the program, that workbook closes at the next check. An unknown email sees the same message as any other.</li>
 <li><b>Basic plan buyers:</b> their workbooks open by themselves and one welcome email goes out. See <a href="/TTWH-Playbook/wix-pages#basic">Wix pages, 10b</a> (26 Dec 2026).</li>
@@ -287,7 +288,6 @@
 <div class="q"><b>DIY Witch Kit, loose words in the doc:</b> "Tradition" and "For excitement" (Unit 7, From Intention to Flame) and "Neurodivergence" (Unit 8, Problem-Solving) look like unfinished notes. Kept as written until Heidi decides. Also ask whether "You would change your intention while blowing out your candle" is right.</div>
 <div class="q"><b>Healing Baby 4d:</b> what does "needing something from everything" mean? Left as written.</div>
 <div class="q"><b>Healing Baby unit names to check:</b> Unit 1 "Welcome to Healing Baby — Who This Course Is For &amp; Ethics" and Unit 5 "Continuing Your Healing Journey — Resources, Practice &amp; Where to Go From Here" were written from the lessons on 23 Dec and wait for Heidi's confirmation.</div>
-<div class="q"><b>R+R Intro 1d "What I'm Asking From You":</b> written from the video on 26 Dec, waits for Heidi to read it.</div>
 <div class="q"><b>R+R Intro 4d "How to Move Through...":</b> text in the doc, no video in Wix. Is one coming? And 5a says all 16 courses were just walked through, but no lesson does that.</div>
 <div class="q"><b>Regulation:</b> 5a says reparenting was already covered, but it is the next lesson (5b). 6a says the full program is planned for 2029, the Intro says 16 courses as of September 2026.</div>
 <h3>For Murtaza</h3>
@@ -308,6 +308,7 @@
 <p class="meta">Newest first. One line per change.</p>
 <table>
 <tr><th>Date</th><th>Change</th></tr>
+<tr><td>28 Dec 2026</td><td>R+R Intro and Regulation workbooks, their PDFs and their Wix workbook buttons changed from purple to the green R+R look. Sections 4c and 4d updated</td></tr>
 <tr><td>28 Dec 2026</td><td>Healing Baby 4a and 4di have videos in Wix. Their workbook lessons are released (40 lessons, 152 pages)</td></tr>
 <tr><td>26 Dec 2026</td><td>R+R Intro and Regulation programs published in Wix. All 7 R+R deluxe and standard plans open both courses (Murtaza's choice)</td></tr>
 <tr><td>26 Dec 2026</td><td>First two R+R workbooks built and linked in their Wix programs: R+R Intro (206 pages) and Regulation (300 pages), with minutes under all 59 videos</td></tr>
