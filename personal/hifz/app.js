@@ -24,13 +24,16 @@ function sip(S,A){if(!isBig(S))return 0;var j=1;while(j<6&&(S>B.juz[j][0]||(S===
 /* ---------- 1. choosing ---------- */
 var mode=get('mode2','a')==='w'?'w':'a',set=get('part',null)||(function(){ // the choice made on the page before the redesign
   var o=get('setup',{}),k={asr:103,balad:90,naba:78}[o.r]||103,L=[1];for(var s=k;s<=114;s++)L.push(s);return{by:'surah',p1:1,p2:5,sur:L,f:1,t:k,sip:[1],n:o.n||6}})();
+if(!set.pg)set.pg={};
 function isSmall(l){return l.every(function(S){return!isBig(S)})}
 /* what the choice needs: the text of siparas 1 to 6, or only the 30th */
 function needs(){return set.by==='page'?set.p1<582&&!(set.p1===1&&set.p2===1):set.by==='surah'?!isSmall(set.sur):set.sip.some(function(j){return j!==30})}
 function units(){
   if(needs()&&!B.juz)return[];
-  return set.by==='page'?P.byPages(B,set.p1,set.p2):set.by==='surah'?P.bySurahs(B,set.sur):P.bySiparah(B,set.sip);
+  return set.by==='page'?P.byPages(B,set.p1,set.p2):set.by==='surah'?P.bySurahs(B,set.sur):P.bySiparah(B,set.sip,set.pg);
 }
+function sipPages(j){var o=[];P.pages(B).forEach(function(u){if(u.j===j&&o.indexOf(u.p)<0)o.push(u.p)});return o}
+function runsOf(l){var o=[],i=0;while(i<l.length){var j=i;while(l[j+1]===l[j]+1)j++;o.push(j>i?l[i]+' to '+l[j]:l[i]);i=j+1}return o.join(', ')}
 function pageNos(){var o=[];P.pages(B).forEach(function(u){if(o.indexOf(u.p)<0)o.push(u.p)});return o}
 function pageOptions(sel){
   var by={},h='',j=0;P.pages(B).forEach(function(u){if(!by[u.p])by[u.p]=u});
@@ -44,7 +47,8 @@ function ranges(l){ // 1, 91-114
   var o=[],L=P.order(B),i=0;l=l.slice().sort(function(a,b){return a-b});while(i<l.length){var j=i;while(j+1<l.length&&L.indexOf(l[j+1])===L.indexOf(l[j])+1&&l[j]!==1)j++;o.push(j>i?name(l[i])+' to '+name(l[j]):name(l[i]));i=j+1}return o}
 function describe(){
   if(set.by==='page')return set.p1===set.p2?'Page '+set.p1:'Pages '+set.p1+' to '+set.p2;
-  if(set.by==='sip')return set.sip.length?'Separa '+set.sip.slice().sort(function(a,b){return a-b}).join(', '):'No separa chosen';
+  if(set.by==='sip'){var some=set.sip.some(function(j){return(set.pg[j]||[]).length});
+    return!set.sip.length?'No separa chosen':some?set.sip.map(function(j){var l=set.pg[j]||[];return'Separa '+j+(l.length?', page'+(l.length>1?'s ':' ')+runsOf(l):', all pages')}).join(' · '):'Separa '+set.sip.join(', ')}
   var r=ranges(set.sur);return r.length?r.slice(0,5).join(', ')+(r.length>5?' and more':''):'No surah chosen';
 }
 function drawPick(){
@@ -57,7 +61,9 @@ function drawPick(){
     h='<div class="chips" id="quick">'+[[103,'Alham to Wal Asr'],[90,'Alham to Al-Balad'],[78,'Alham to An-Naba']].map(function(q){return chip(P.between(B,1,q[0]).join()===set.sur.join(),'data-q="'+q[0]+'"',q[1])}).join('')+'</div>'
       +'<div class="two"><label class="f">From<select id="s1">'+surahOptions(set.f)+'</select></label><label class="f">To<select id="s2">'+surahOptions(set.t)+'</select></label></div>'
       +'<div class="label" style="margin-top:14px">Or tap surahs to add or remove them</div><div class="chips scroll" id="surs" style="margin-top:0">'+P.order(B).map(function(S){return chip(set.sur.indexOf(S)>=0,'data-s="'+S+'"',S+'. '+esc(name(S)))}).join('')+'</div>';
-  }else h='<div class="chips" id="sips">'+[1,2,3,4,5,6,30].map(function(j){return chip(set.sip.indexOf(j)>=0,'data-j="'+j+'"','Separa '+j)}).join('')+'</div>';
+  }else h='<div class="chips" id="sips">'+[1,2,3,4,5,6,30].map(function(j){return chip(set.sip.indexOf(j)>=0,'data-j="'+j+'"','Separa '+j)}).join('')+'</div>'
+    +set.sip.map(function(j){var N=sipPages(j),l=set.pg[j]||[];return N.length?'<div class="label" style="margin-top:16px">Separa '+j+': which pages?</div><div class="chips pgs" style="margin-top:0">'+chip(!l.length,'data-pj="'+j+'" data-p="0"','All '+N.length+' pages')+N.map(function(p){return chip(l.indexOf(p)>=0,'data-pj="'+j+'" data-p="'+p+'" aria-label="page '+p+'"',p)}).join('')+'</div>':''}).join('')
+    +(set.sip.length?'<div class="note" style="margin-top:8px">Page numbers are those of the 604-page mushaf, where separa 2 starts on page 22.</div>':'');
   var box=$('surs'),top=box?box.scrollTop:0;$('pick').innerHTML=h;if($('surs'))$('surs').scrollTop=top;
   Array.prototype.forEach.call($('by').children,function(b){b.setAttribute('aria-pressed',b.dataset.by===set.by)});
 }
@@ -73,6 +79,7 @@ $('pick').onclick=function(e){var b=e.target.closest('button');if(!b)return;var 
     if(d.n==='next')i=Math.min(N.length-n,i+n);else if(d.n==='prev')i=Math.max(0,i-n);else n=+d.n;
     if(i+n>N.length)i=Math.max(0,N.length-n);set.p1=N[i];set.p2=N[Math.min(N.length-1,i+n-1)]}
   if(d.q){set.f=1;set.t=+d.q;set.sur=P.between(B,1,+d.q)}
+  if(d.pj){var l=set.pg[d.pj]=set.pg[d.pj]||[];if(d.p==='0')set.pg[d.pj]=[];else{flip(l,+d.p);if(l.length===sipPages(+d.pj).length)set.pg[d.pj]=[]}}
   if(d.s)flip(set.sur,+d.s);if(d.j)flip(set.sip,+d.j);
   drawSetup()};
 function drawSetup(){
@@ -87,9 +94,27 @@ function drawSetup(){
   $('every').hidden=u.length<2;$('every').textContent='Every '+part+' ('+u.length+')';$('every').setAttribute('aria-pressed',set.n==='all');
   if(set.n!=='all'){if(document.activeElement!==$('num')||+$('num').value!==set.n)$('num').value=set.n}else $('num').value='';
   // a short part holds fewer different questions than the person may ask for
-  var can=set.n==='all'||!u.length?0:P.make(B,u,set.n,{}).length;
+  var can=set.n==='all'||!u.length?0:P.make(B,u,set.n,{},null,level()).length;
   $('few').textContent=can&&can<set.n?'This part is short: it gives about '+plural(can,'different question')+'.':'';
   put('part',set);tally();gate();if(H.onSetup)H.onSetup(u.length>0);
+}
+/* one level and one timer for the test and the exercises */
+var LEVELS={1:'Easy',2:'Medium',3:'Hard'},THINK=[0,30,15,8];
+function level(){var l=get('lvl',2);return LEVELS[l]?l:2}
+function timer(){var t=get('timer',0);return THINK[t]?t:0}
+function drawLevel(){
+  [['lvl',level()],['tim',timer()]].forEach(function(x){Array.prototype.forEach.call($(x[0]).children,function(b){b.setAttribute('aria-pressed',+b.dataset.v===x[1])})});
+  $('lvlnote').textContent=['','Test: up to 3 ayat at a time. Exercises: short pieces, few choices.','Test: up to 6 ayat at a time. Exercises: medium pieces.','Test: up to 10 ayat at a time, and you see only the last words before them. Exercises: long pieces, many gaps.'][level()];
+  $('timnote').textContent=timer()?'Test: '+THINK[timer()]+' seconds to begin. Your recitation itself is never rushed. Exercises: a time limit for each round.':'No time limit.';
+}
+$('lvl').onclick=function(e){var b=e.target.closest('button');if(b){put('lvl',+b.dataset.v);drawLevel();if(B)drawSetup()}};
+$('tim').onclick=function(e){var b=e.target.closest('button');if(b){put('timer',+b.dataset.v);drawLevel()}};
+/* a countdown; it waits while the page is not on the screen. Without arguments it stops. */
+var ck=null,ckEl=null;
+function clock(el,sec,end){
+  clearInterval(ck);ck=null;if(ckEl)ckEl.hidden=true;ckEl=el||null;if(!el)return;
+  var left=Math.round(sec)*1000,t=Date.now();function face(){var s=Math.max(0,Math.ceil(left/1000));el.textContent=Math.floor(s/60)+':'+('0'+s%60).slice(-2);el.classList.toggle('low',s<=5)}
+  face();el.hidden=false;ck=setInterval(function(){var n=Date.now();if(!document.hidden)left-=Math.min(n-t,1000);t=n;if(left<=0){clock();end()}else face()},200);
 }
 var MAXQ=200;
 function setN(n){set.n=Math.max(1,Math.min(MAXQ,Math.round(n)||1));drawSetup()}
@@ -104,39 +129,45 @@ function startTest(q){T={q:q,i:0,r:[]};put('test',T);question()}
 function idle(){return!rec&&!mr&&!busy}
 function question(){
   if(T.i>=T.q.length)return finish();
-  var q=T.q[T.i],whole=q.from===1;
+  var q=T.q[T.i],whole=q.from===1;clock();
   cur={S:q.S,from:q.from,to:q.to,U:[],C:[],id:[]};
   for(var a=q.from;a<=q.to;a++){var u=B.surahs[q.S][a-1][0].split(' '),c=B.surahs[q.S][a-1][1].split(' ');u.forEach(function(w,k){cur.U.push(w);cur.C.push(c[k]);cur.id.push([q.S,a,k])})}
   $('where').textContent='Question '+(T.i+1)+' of '+T.q.length;$('prog').style.width=(T.i/T.q.length*100)+'%';
   $('plabel').textContent='Surah '+name(q.S)+(whole?'':' · ayah '+(q.from-1));
-  $('shown').innerHTML=whole?esc(ayah(q.S,1).split(' ').slice(0,2).join(' '))+' …':esc(ayah(q.S,q.from-1))+' '+sign(q.from-1);
+  var before=whole?[]:ayah(q.S,q.from-1).split(' '),cut=level()===3&&before.length>4;
+  $('shown').innerHTML=whole?esc(ayah(q.S,1).split(' ').slice(0,2).join(' '))+' …':(cut?'… ':'')+esc((cut?before.slice(-3):before).join(' '))+' '+sign(q.from-1);
   var n=total(q.S);cur.sip=sip(q.S,q.from);if(cur.sip&&wk)wk.postMessage({type:'part',part:cur.sip});
   $('ask').innerHTML=whole?(q.to===n?'Recite the <b>whole surah</b> from memory.':'Recite from the <b>beginning to ayah '+q.to+'</b> from memory.'):'Continue from memory: <b>'+(q.to>q.from?'ayah '+q.from+' to '+q.to:'ayah '+q.from)+'</b>'+(q.to===n?', to the end of the surah.':'.');
   $('ask').innerHTML+=' <span class="note">('+plural(q.to-q.from+1,'ayah').replace('ayahs','ayat')+')</span>';
   $('lead').textContent=whole?'You may start with Bismillah.':'You may read this ayah first to get into the rhythm. It is not counted.';
   $('res').hidden=true;$('go').hidden=false;$('livecard').hidden=true;$('skip').hidden=false;$('next').textContent=T.i+1<T.q.length?'Next question':'Finish';
-  label();gate();show('test');
+  label();gate();show('test');think();
 }
-function record(ok,n,skip){T.r[T.i]={ok:ok,n:n,skip:!!skip};put('test',T)}
+/* The time to begin. It runs once for a question, and only when the check is ready to listen. */
+function think(){
+  $('late').hidden=true;if(!timer()||T.r[T.i]||$('test').hidden||(mode==='a'&&!ready))return;
+  clock($('tclock'),THINK[timer()],function(){cur.late=true;$('late').hidden=false});
+}
+function record(ok,n,skip){T.r[T.i]={ok:ok,n:n,skip:!!skip,late:!!cur.late};put('test',T)}
 $('next').onclick=function(){if(!idle())return;if(!T.r[T.i])record(0,cur.U.length,true);
   var a=get('asked',{}),q=T.q[T.i];for(var i=q.from;i<=q.to;i++)a[q.S+':'+i]=Date.now();put('asked',a);T.i++;put('test',T);question()};
 $('again').onclick=function(){if(!idle())return;$('res').hidden=true;$('go').hidden=false;$('livecard').hidden=true;$('skip').hidden=false;$('go').scrollIntoView({block:'center'})};
-$('skip').onclick=function(){if(!idle())return;last=null;$('skip').hidden=true;record(0,cur.U.length,true);$('livecard').hidden=true;
+$('skip').onclick=function(){if(!idle())return;clock();last=null;$('skip').hidden=true;record(0,cur.U.length,true);$('livecard').hidden=true;
   $('score').textContent='Here it is. Read it a few times.';$('infos').innerHTML='';$('fix').innerHTML='';$('play').hidden=true;$('allok').hidden=$('missed').hidden=true;$('thanks').textContent='';$('dbg').textContent='';
   $('diff').innerHTML=cur.U.map(function(w,i){return'<span class="w">'+esc(w)+'</span>'+mark(i)}).join(' ');$('res').hidden=false;$('go').hidden=true};
 $('quit').onclick=function(){abort();T=null;put('test',null);home()};
 function finish(){
-  var ok=0,n=0,w=0;T.r.forEach(function(r){ok+=r.ok;n+=r.n;if(r.ok<r.n)w++});
+  clock();var ok=0,n=0,w=0;T.r.forEach(function(r){ok+=r.ok;n+=r.n;if(r.ok<r.n)w++});
   $('esc').textContent=Math.floor(ok/n*100)+'%';
-  $('elist').innerHTML=T.q.map(function(q,i){var r=T.r[i],bad=r.n-r.ok;return'<div class="sum"><span>'+esc(name(q.S))+' <span class="note">ayah '+q.from+(q.to>q.from?' to '+q.to:'')+'</span></span><span class="'+(bad?'said':'right')+'">'+(r.skip?'not remembered':bad?plural(bad,'word')+' to fix':'all right')+'</span></div>'}).join('');
-  $('elabel').textContent='Revision test finished';$('weak').hidden=!w;$('weak').textContent='Ask me the weak ones again';$('more').textContent='New test from the same part';endWeak=null;endMore=null;put('test',null);show('end');
+  $('elist').innerHTML=T.q.map(function(q,i){var r=T.r[i],bad=r.n-r.ok;return'<div class="sum"><span>'+esc(name(q.S))+' <span class="note">ayah '+q.from+(q.to>q.from?' to '+q.to:'')+'</span></span><span class="'+(bad?'said':'right')+'">'+(r.skip?'not remembered':bad?plural(bad,'word')+' to fix':'all right')+(r.late&&!r.skip?' · late start':'')+'</span></div>'}).join('');
+  $('elabel').textContent='Revision test finished · '+LEVELS[level()];$('weak').hidden=!w;$('weak').textContent='Ask me the weak ones again';$('more').textContent='New test from the same part';endWeak=null;endMore=null;put('test',null);show('end');
 }
 var endWeak=null,endMore=null; // an exercise that ended puts its own actions here
 $('weak').onclick=function(){if(endWeak)return endWeak();startTest(T.q.filter(function(q,i){return T.r[i].ok<T.r[i].n}))};
-$('more').onclick=function(){if(endMore)return endMore();startTest(P.make(B,units(),set.n,get('asked',{})))};
-function home(){H.quit&&H.quit();$('resume').hidden=true;drawSetup();show('setup')}
+$('more').onclick=function(){if(endMore)return endMore();startTest(P.make(B,units(),set.n,get('asked',{}),null,level()))};
+function home(){clock();H.quit&&H.quit();$('resume').hidden=true;drawSetup();show('setup')}
 $('home').onclick=home;
-$('begin').onclick=function(){$('resume').hidden=true;startTest(P.make(B,units(),set.n,get('asked',{})))};
+$('begin').onclick=function(){$('resume').hidden=true;startTest(P.make(B,units(),set.n,get('asked',{}),null,level()))};
 function needBig(t){return t.q.some(function(q){return isBig(q.S)})}
 $('cont').onclick=function(){T=get('test',null);if(!T)return home();if(!needBig(T))return question();
   $('cont').disabled=true;big().then(function(){$('cont').disabled=false;question()},function(){$('cont').disabled=false;$('cont').textContent='No connection. Try again'})};$('drop').onclick=function(){put('test',null);home()};
@@ -148,19 +179,21 @@ var last=null;
 var BAD={miss:1,vowel:1,letter:1};
 function key(i,w){return cur.id[i].join(':')+'|'+mode+'|'+(w.state==='miss'?'m'+w.heard:w.notes.map(function(x){return x.on+x.nth+x.want+x.got}).join(','))}
 function result(d){
-  last=d;var ok=get('accept',{});
+  last=d;var ok=get('accept',{}),mw=get('myway',{});
+  // a sound that this person marked as right in two or more words is their way of saying it: only pointed out from then on
+  d.words.forEach(function(w){if((w.state==='vowel'||w.state==='letter')&&w.notes.every(function(x){return(mw[x.want+x.got]||0)>=2}))w.state='unsure'});
   d.words.forEach(function(w,i){w.was=w.state;if(BAD[w.state]&&(w.state!=='miss'||w.heard)&&ok[key(i,w)]){w.mine=true;w.known=true}});
   var t=get('tally2',{q:0,flag:0,mine:0,missed:0});t.q++;d.words.forEach(function(w){if(BAD[w.state]&&!w.known)t.flag++});put('tally2',t);
   $('allok').hidden=$('missed').hidden=false;$('thanks').textContent='';$('skip').hidden=true;$('livecard').hidden=true;$('lgv').hidden=mode!=='a';
   $('dbg').textContent=d.heardText;draw();$('res').hidden=false;$('go').hidden=true;$('res').scrollIntoView({behavior:'smooth',block:'start'});
 }
 function setMine(list,on){
-  var ok=get('accept',{}),t=get('tally2',{q:0,flag:0,mine:0,missed:0});
-  list.forEach(function(i){var w=last.words[i];if(!!w.mine===on)return;w.mine=on;if(!w.known)t.mine+=on?1:-1;
+  var ok=get('accept',{}),mw=get('myway',{}),t=get('tally2',{q:0,flag:0,mine:0,missed:0});
+  list.forEach(function(i){var w=last.words[i];if(!!w.mine===on)return;w.mine=on;if(!w.known){t.mine+=on?1:-1;if(w.state!=='miss')w.notes.forEach(function(x){var p=x.want+x.got;mw[p]=Math.max(0,(mw[p]||0)+(on?1:-1))})}
     // remembered for next time only when it is about one word, not a whole missing stretch
     var by=function(k){return last.words[k]&&last.words[k].state==='miss'};
     if(w.state!=='miss'||(w.heard&&!by(i-1)&&!by(i+1))){if(on)ok[key(i,w)]=1;else delete ok[key(i,w)]}});
-  put('accept',ok);put('tally2',t);draw();
+  put('accept',ok);put('myway',mw);put('tally2',t);draw();
 }
 // sounds or letters, written so that they can be read
 function say(s){
@@ -182,7 +215,7 @@ function groups(){
   var g=[],W=last.words,i=0;
   while(i<W.length){
     if(W[i].state==='miss'){var j=i;while(j+1<W.length&&(W[j+1].state==='miss'||W[j+1].state==='unsure'&&j+2<W.length&&W[j+2].state==='miss'))j++;g.push({a:i,b:j,miss:true});i=j+1}
-    else{if(BAD[W[i].state])g.push({a:i,b:i});else if(W[i].state==='unsure'&&W[i].notes.length)g.push({a:i,b:i,soft:true});i++}
+    else{if(BAD[W[i].state])g.push({a:i,b:i});else if(W[i].state==='unsure'&&(W[i].notes.length||W[i].heard)||W[i].state==='near')g.push({a:i,b:i,soft:true});i++}
   }
   // what was recited in the place of each missed stretch
   var pos=-1,idx={};cur.id.forEach(function(x,k){idx[x.join(':')]=k});
@@ -206,7 +239,7 @@ function draw(){
   var W=last.words,bad=0,html='',n=W.length;
   W.forEach(function(w){if(BAD[w.state]&&!w.mine)bad++});
   html=W.map(function(w,i){var c=w.mine?'mine':{ok:'ok',near:'near',unsure:'unsure',miss:'miss',vowel:'vow',letter:'vow'}[w.state];
-    return'<span class="w '+c+'"'+(BAD[w.state]||w.state==='unsure'&&w.notes.length?' role="button" tabindex="0" data-i="'+i+'"':'')+'>'+esc(cur.U[i])+'</span>'+mark(i)}).join(' ');
+    return'<span class="w '+c+'"'+(BAD[w.state]||w.state==='near'||w.state==='unsure'&&(w.notes.length||w.heard)?' role="button" tabindex="0" data-i="'+i+'"':'')+'>'+esc(cur.U[i])+'</span>'+mark(i)}).join(' ');
   $('diff').innerHTML=html;
   var ord=order(),g=groups(),info=[];
   if(last.runs.some(function(r){return r.c==='lead'&&r.w.length>1})&&last.runs[0]&&last.runs.slice(0,3).some(function(r){return r.c==='lead'}))info.push('You read the question first. That is fine and was not counted.');
@@ -228,7 +261,7 @@ function heardAs(m){
   return m.kind==='vowel'?'<div class="cmp"><div><span class="note">I heard</span><div class="ar said">'+esc(say(m.on+m.got))+'</div>'+HN[m.got]+'</div><div><span class="note">Correct</span><div class="ar right">'+esc(say(m.on+m.want))+'</div>'+HN[m.want]+'</div></div>'
     :'<div class="cmp"><div><span class="note">I heard</span><div class="ar said">'+esc(m.got)+'</div></div><div><span class="note">Correct</span><div class="ar right">'+esc(m.want)+'</div></div></div>'}
 function card(x,k){
-  if(x.soft){var s=last.words[x.a].notes[0];return'<div class="item soft" id="g'+k+'"><h3>Listen to this one again</h3><div class="ar">'+lit(cur.U[x.a],s)+'</div>'+(s.kind==='vowel'?'I am not sure whether it was '+HN[s.want]+' or '+HN[s.got]+'.':'I am not sure whether it was <span class="ar" style="font-size:22px">'+esc(s.want)+'</span> or <span class="ar" style="font-size:22px">'+esc(s.got)+'</span>.')+' It is not counted as a mistake.</div>'}
+  if(x.soft){var sw=last.words[x.a],s=sw.notes[0];if(!s)return'<div class="item soft" id="g'+k+'"><h3>Listen to this one again</h3><div class="ar">'+esc(cur.U[x.a])+'</div>'+(sw.heard?'I heard <span class="ar" style="font-size:22px">'+esc(say(sw.heard))+'</span>, but I may have misheard.':'I did not hear this short word.')+' It is not counted as a mistake.</div>';return'<div class="item soft" id="g'+k+'"><h3>Listen to this one again</h3><div class="ar">'+lit(cur.U[x.a],s)+'</div>'+(s.kind==='vowel'?'I am not sure whether it was '+HN[s.want]+' or '+HN[s.got]+'.':'I am not sure whether it was <span class="ar" style="font-size:22px">'+esc(s.want)+'</span> or <span class="ar" style="font-size:22px">'+esc(s.got)+'</span>.')+' It is not counted as a mistake.</div>'}
   var t=!x.extra&&taken(x),h='',W=last.words,want=x.extra?'':cur.U.slice(x.a,x.b+1).join(' ');
   if(x.run&&x.run.c==='other'){
     h='<h3>'+(x.extra?'An extra ayah from another place':'Wrong ayah')+'</h3>You recited <b>'+esc(ref(x.run))+'</b>:<div class="ar said">'+esc(textOf(x.run.w))+'</div>'+(want?'It should be <b>ayah '+cur.id[x.a][1]+'</b>:<div class="ar right">'+esc(want)+'</div>':'It does not belong here.');
@@ -252,7 +285,7 @@ $('missed').onclick=function(){var t=get('tally2',{q:0,flag:0,mine:0,missed:0});
 function tally(){var t=get('tally2',{q:0,flag:0,mine:0,missed:0});
   $('tally').innerHTML=t.q?plural(t.q,'recitation')+' checked. It marked <b>'+plural(t.flag,'word')+'</b>, and you said <b>'+t.mine+'</b> of them were right. Mistakes it missed: <b>'+t.missed+'</b>.':'Nothing recited yet.';
   $('forget').hidden=!Object.keys(get('accept',{})).length}
-$('forget').onclick=function(){put('accept',{});tally()};
+$('forget').onclick=function(){put('accept',{});put('myway',{});tally()};
 
 /* ---------- words check: the browser's own speech recognition ---------- */
 var W0=null,W0p=-1;
@@ -274,7 +307,9 @@ function judgeText(text){
   var runs=M.read(K,h,0.5);
   runs.forEach(function(r){r.text=said(r.a,r.b);r.w.forEach(function(x){var t=at[x.w];if(t===undefined||x.a<0)return;
     var s=h.slice(x.a,x.b),e=K[x.w].t,alif=/\u0627/g,d=dist(s,e),same=s===e||s.replace(alif,'')===e.replace(alif,'');
-    words[t]={state:same?'ok':d<=1&&e.length>=4?'near':'miss',heard:said(x.a,x.b),notes:[]}})});
+    words[t]={state:same?'ok':d<=1&&e.length>=4?'near':'miss',heard:said(x.a,x.b),notes:[],close:d<=Math.max(1,e.length*0.4)}})});
+  // the phone often writes one word wrongly or drops a short one. Alone between good words that is no proof of a mistake
+  words.map(function(w,i){return w.state==='miss'&&(!i||words[i-1].state!=='miss')&&(i===words.length-1||words[i+1].state!=='miss')&&(w.heard?w.close:cur.C[i].length<=3)}).forEach(function(x,i){if(x)words[i].state='near'});
   return{words:words,heardText:text,similar:M.similar(K,h,runs),runs:runs.map(function(r){return{c:r.c,text:r.text,w:r.w.map(function(x){var k=K[x.w],t=at[x.w];return[k.S,k.A,k.K,t!==undefined?(words[t].state!=='miss'?1:0):x.said?1:0]})}})};
 }
 var rec=null,want=false,bag=[],interim='',begun=0,quick=0;
@@ -333,8 +368,9 @@ function prepare(){
   wk.onerror=function(){fail('it did not load')};
   wk.onmessage=function(e){var d=e.data;
     if(d.type==='progress'){if(mode==='a'&&!ready)note(d.pct<100?'Downloading the aeraab checker, once only (38 MB): '+d.pct+'%':'Starting the aeraab checker…')}
-    else if(d.type==='ready'){ready=true;if(mode==='a')prepare();gate()}
+    else if(d.type==='ready'){ready=true;if(mode==='a')prepare();gate();if(!$('test').hidden&&$('res').hidden&&!ck&&cur&&!cur.late)think()}
     else if(d.type==='error')fail(d.message);
+    else if(d.type==='second'){if(d.id===job)$('live').textContent='Listening a second time, to be sure…'}
     else if(d.type==='retry'){if(d.id===job)err('The sounds of this sipara did not load. Check the connection and try again.')}
     else if(d.type==='result'&&d.id===job){busy=false;label();if(d.empty)return err('Nothing heard. Try again closer to the mic.');d.heardText=say(d.heard);$('play').src=src;$('play').hidden=false;result(d)}};
   wk.postMessage({type:'load'});
@@ -365,13 +401,14 @@ function aJudge(blob){
     .catch(function(){if(id===job)err('The recording could not be read. Try again.')});
 }
 function abort(){want=false;if(rec){rec.onend=null;try{rec.abort()}catch(x){}rec=null}clearTimeout(tmr);if(mr){mr.dropped=true;aStop()}job++;busy=false;label()}
-$('go').onclick=function(){if(mode==='a'){mr?aStop():aStart()}else{rec?wStop():wStart()}};
+$('go').onclick=function(){if(mode==='a'){mr?aStop():(clock(),aStart())}else{rec?wStop():(clock(),wStart())}};
 $('mw').onclick=function(){failed='';setMode('w')};$('ma').onclick=function(){setMode('a')};
 
 /* ---------- start ---------- */
+drawLevel();
 var ua=navigator.userAgent;
 $('priv').textContent=/iPhone|iPad|iPod/.test(ua)?'Words only: Safari on iPhone uses Apple’s speech recognition. Apple may process the audio on its servers.':/Android/.test(ua)?'Words only: Chrome on Android sends your voice to Google’s speech recognition to turn it into text. This page stores nothing.':'Words only: the speech recognition of this browser is used. Chrome sends the voice to Google; Safari uses Apple.';
-var H=window.Hifz={$:$,get:get,put:put,esc:esc,show:show,plural:plural,name:name,sign:sign,units:units,home:home,book:function(){return B},
+var H=window.Hifz={$:$,get:get,put:put,esc:esc,show:show,plural:plural,name:name,sign:sign,units:units,home:home,clock:clock,level:level,timer:timer,LEVELS:LEVELS,book:function(){return B},
   end:function(weak,more){endWeak=weak;endMore=more}};
 fetch('/personal/hifz/quran.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
   B=j;var t=get('test',null);home();if(t&&t.q&&t.i<t.q.length)$('resume').hidden=false;setMode(mode);

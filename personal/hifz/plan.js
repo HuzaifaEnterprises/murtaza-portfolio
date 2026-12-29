@@ -1,7 +1,8 @@
 /* Makes a revision test: picks questions that are spread over the whole range the person chose. No page code in here. */
 (function(root){
 'use strict';
-var MAX_AYAT=6,MAX_WORDS=45;
+/* How long one question is: [ayat, words] for easy, medium and hard. */
+var SIZE={1:[3,24],2:[6,45],3:[10,80]},MAX_AYAT=6,MAX_WORDS=45;
 /* The surahs that are in the book, in the order of the mushaf. */
 function order(book){return Object.keys(book.surahs).map(Number).sort(function(a,b){return a-b})}
 /* From one surah to another. In the 30th siparah the hifz order counts: Alham, then An-Nas back towards An-Naba. */
@@ -23,7 +24,8 @@ function pages(book){
   book.list=out;book.listBig=!!book.juz;return out;
 }
 function byPages(book,p1,p2){return pages(book).filter(function(u){return u.p>=p1&&u.p<=p2})}
-function bySiparah(book,js){return pages(book).filter(function(u){return js.indexOf(u.j)>=0})}
+/* only: {siparah: [pages]}. A siparah without chosen pages is taken whole. */
+function bySiparah(book,js,only){return pages(book).filter(function(u){var o=only&&only[u.j];return js.indexOf(u.j)>=0&&(!o||!o.length||o.indexOf(u.p)>=0)})}
 /* Short surahs are one unit; the long ones are taken page by page. */
 function bySurahs(book,list){var out=[];list.forEach(function(S){if(!book.surahs[S])return;if(S===1||S>=78)out.push({S:S,lo:1,hi:book.surahs[S].length});else pages(book).forEach(function(u){if(u.S===S)out.push(u)})});return out}
 function count(book,S,a,b){var n=0;for(var i=a;i<=b;i++)n+=book.surahs[S][i-1][1].split(' ').length;return n}
@@ -31,17 +33,18 @@ function count(book,S,a,b){var n=0;for(var i=a;i<=b;i++)n+=book.surahs[S][i-1][1
 function window_(book,u,lo,hi,asked,rnd){
   // a short surah is asked whole, from its beginning
   if(u.hi-u.lo+1<=MAX_AYAT&&count(book,u.S,u.lo,u.hi)<=MAX_WORDS+15)return{S:u.S,from:u.lo,to:u.hi};
-  var best=null,top=u.hi-MAX_AYAT+2,f=u.hi;while(f>u.lo&&count(book,u.S,f,u.hi)<25)f--;if(f>top)top=f; // long ayat: the last ones must be asked too
+  var best=null,top=u.hi-MAX_AYAT+2,f=u.hi;while(f>u.lo&&count(book,u.S,f,u.hi)<Math.min(25,MAX_WORDS*0.6))f--;if(f>top)top=f; // long ayat: the last ones must be asked too
   for(var i=0;i<10;i++){
     var from=lo+Math.floor(rnd()*(hi-lo+1));from=Math.max(u.lo,Math.min(from,top));if(from===2)from=1;
-    var to=from,n=count(book,u.S,from,from);while(to<u.hi&&to-from+1<MAX_AYAT){var m=count(book,u.S,to+1,to+1);if(n+m>MAX_WORDS&&to-from>=1)break;n+=m;to++}
+    var to=from,n=count(book,u.S,from,from);while(to<u.hi&&to-from+1<MAX_AYAT){var m=count(book,u.S,to+1,to+1);if(n+m>MAX_WORDS&&(to>from||MAX_AYAT<=3))break;n+=m;to++}
     if(u.hi-to===1&&n+count(book,u.S,u.hi,u.hi)<=MAX_WORDS+10)to=u.hi;
     var old=0;for(var a=from;a<=to;a++)old+=asked[u.S+':'+a]||0;old/=(to-from+1);
     if(!best||old<best.old)best={S:u.S,from:from,to:to,old:old};
   }
   return{S:best.S,from:best.from,to:best.to};
 }
-function make(book,units,n,asked,rnd){
+function make(book,units,n,asked,rnd,level){
+  var z=SIZE[level]||SIZE[2];MAX_AYAT=z[0];MAX_WORDS=z[1];
   rnd=rnd||Math.random;asked=asked||{};var out=[],used={};
   var line=[];units.forEach(function(u,k){for(var a=u.lo;a<=u.hi;a++)line.push([k,a])});
   if(n==='all'||n>=units.length&&units.length>1){

@@ -53,7 +53,8 @@ onmessage=async e=>{const q=e.data;
     await load();let R;try{R=await part(q.part)}catch(e){postMessage({type:'retry',id:q.id});return}
     const t=performance.now(),s=q.audio.length>1600?await sounds(q.audio):null;
     if(!s||!s.lp.length){postMessage({type:'result',id:q.id,empty:true});return}
-    const j=A.judge(s.lp,s.C,R.phonemes,R,{surah:q.surah,from:q.from,to:q.to});
+    const ask={surah:q.surah,from:q.from,to:q.to},j=A.judge(s.lp,s.C,R.phonemes,R,ask);
+    if(A.doubt(j)){postMessage({type:'second',id:q.id});let k=null;try{const f=await sounds(A.faster(q.audio));k=A.judge(f.lp,f.C,R.phonemes,R,ask)}catch(e){}A.confirm(j,k)}
     postMessage({type:'result',id:q.id,empty:!!j.empty,words:j.words,runs:j.runs,similar:j.similar,heard:j.heard,clarity:j.clarity,threads:ort.env.wasm.numThreads,ms:Math.round(performance.now()-t)});
   }catch(x){postMessage({type:'error',id:q.id,message:String(x&&x.message||x)})}
 };

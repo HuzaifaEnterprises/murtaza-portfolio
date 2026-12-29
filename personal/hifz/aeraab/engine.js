@@ -122,12 +122,23 @@ function judge(lp,C,ph,refs,q){
     var m=margins(lp.subarray(t0*C,t1*C),C,s,ID);ch.m=m;ch.s=s;
     seq.forEach(function(x){var W=words[at[x.i]];W.notes=[];W.soft=[];W.state='ok';
       m.forEach(function(y){if(y.i<x.a||y.i>=x.b||(x.wasl&&y.i<x.a+2))return; // the helping alif of a joined word is not judged
-       if(y.over>0||y.m>SOFT)(y.over>0?W.notes:W.soft).push({kind:y.vow?'vowel':'letter',on:y.vow?s[y.i-1]:y.want,want:y.want,got:y.got,nth:nth(s,x.a,y.vow?y.i-1:y.i),margin:y.m})});
+       if(y.over>0||y.m>SOFT)(y.over>0?W.notes:W.soft).push({kind:y.vow?'vowel':'letter',on:y.vow?s[y.i-1]:y.want,want:y.want,got:y.got,over:y.over,nth:nth(s,x.a,y.vow?y.i-1:y.i),margin:y.m})});
       if(W.notes.length)W.state=W.notes.some(function(y){return y.kind==='letter'})?'letter':'vowel';else if(W.soft.length){W.state='unsure';W.notes=W.soft}})});
   // a short word between two good ones that was heard badly: say so, but do not call it a mistake
   words.forEach(function(w,i){if(w.state==='miss'&&w.heard&&(!i||words[i-1].state!=='miss')&&(i===words.length-1||words[i+1].state!=='miss')&&(w.letters<=2||w.lfit>=0.4))w.state='unsure'});
   return{heard:heard,words:words,similar:root.HifzMatch.similar(bk.W,P.s,runs),runs:runs.map(function(r){return{c:r.c,text:r.text,w:r.w.map(function(x){var w=bk.W[x.w];return[w.S,w.A,w.K,x.said?1:0]})}}),clarity:cn?co/cn:0,chunks:all};
 }
-var api={limits:limits,mel:mel,pieces:pieces,decode:decode,margins:margins,judge:judge,phrases:phrases};
+/* A mark counts as a mistake only when a second listen, with the recording played a little faster, hears the same change and both
+   together are SURE. Otherwise the word turns yellow. j, k: the results of the two listens; without k only the first one decides. */
+var SURE=4,FAST=1.07;
+function faster(x){var n=Math.floor((x.length-1)/FAST),y=new Float32Array(n);for(var i=0;i<n;i++){var p=i*FAST,q=Math.floor(p);y[i]=x[q]+(x[q+1]-x[q])*(p-q)}return y}
+function doubt(j){return(j.words||[]).some(function(w){return w.state==='vowel'||w.state==='letter'})}
+function confirm(j,k){
+  (j.words||[]).forEach(function(w,i){if(w.state!=='vowel'&&w.state!=='letter')return;var o=k&&k.words&&k.words[i];
+    var sure=w.notes.filter(function(n){if(!k)return n.over>SURE;var m=o&&o.state!=='miss'&&o.notes.filter(function(x){return x.want===n.want&&x.got===n.got&&x.kind===n.kind&&x.nth===n.nth})[0];return!!m&&(n.over+m.over)/2>SURE});
+    if(!sure.length)w.state='unsure';else{w.notes=sure;w.state=sure.some(function(n){return n.kind==='letter'})?'letter':'vowel'}});
+  return j;
+}
+var api={limits:limits,faster:faster,doubt:doubt,confirm:confirm,mel:mel,pieces:pieces,decode:decode,margins:margins,judge:judge,phrases:phrases};
 if(typeof module!=='undefined'&&module.exports){root.HifzMatch=require('./match.js');api.limits(require('./limits.js'));module.exports=api}else{api.limits(root.HifzLimits);root.Aeraab=api}
 })(typeof self!=='undefined'?self:this);
