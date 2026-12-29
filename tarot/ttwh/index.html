@@ -279,65 +279,76 @@ function pProg(a){setProg(a==='rr'?'RR':'PTS');location.hash='#/overview'}
 function pRR(){return pProg('rr')}
 
 /* ---------- podcast outreach role (admin only; the table is also locked by row-level security) ---------- */
-var POD_TARGET={new_blog:4,old_blog:4,old_post:[20,30],ig_post:4};
+var POD_PAGES=[
+ ['reels','Instagram reels','reel','4 a month'],['posts','Instagram posts','ig_post','4 a month'],['newblogs','New blogs','new_blog','4 a month, from course content'],
+ ['oldblogs','Old blogs and old posts','old_blog','4 a month, 5 to 8 old posts each'],['podcasts','Podcasts (small)','podcast','10 a month, under 500 subscribers'],
+ ['visits','In-person visits','event','3 a month'],['scripts','Scripts','script','email and pitch scripts'],['voice','Tarot voice and words','voice',"Heidi's voice, words and look"]];
 function podMonth(){return S.podMonth||(S.podMonth=new Date().toISOString().slice(0,7))}
 function podLoad(){return sb.from('ttwh_role_items').select('*').order('item_date',{ascending:true,nullsFirst:false}).order('id').then(must)}
-function podAdd(row){return sb.from('ttwh_role_items').insert(row).then(must)}
-function pPodcast(){
+function pPodcast(page){
   if(!isAdmin()){location.hash='#/home';return}
   return podLoad().then(function(all){
     var M=podMonth();
     function K(k){return all.filter(function(x){return x.kind===k})}
     function inM(a){return a.filter(function(x){return x.month===M})}
-    var blogsOld=K('old_blog'),posts=K('old_post'),nb=K('new_blog'),ig=K('ig_post'),pods=K('podcast'),evs=K('event');
-    var used=posts.filter(function(p){return p.blog_id});
-    var usedM=posts.filter(function(p){return p.blog_id&&p.month===M});
-    function stat(label,n,t){return '<div class="card"><div class="bar"></div><div class="in"><h3>'+label+'</h3><p style="font-size:1.8rem;font-weight:700;margin:0">'+n+' <span class="small">of '+t+'</span></p></div></div>'}
-    var h='<h2>podcast outreach role · instagram managing</h2><p class="small">Only you can see this page. Heidi\'s login gets nothing from the database. Month: <input type="month" id="pm" value="'+esc(M)+'" style="width:auto;display:inline-block"> <a href="/TTWH-Playbook/#podcast-role" target="_blank" rel="noopener">playbook section</a></p>'
-     +'<div class="grid c3">'+stat('new blogs (from course content)',inM(nb).length,POD_TARGET.new_blog)+stat('blogs from old posts',inM(blogsOld).length,POD_TARGET.old_blog)+stat('old posts used',usedM.length,POD_TARGET.old_post[0]+' to '+POD_TARGET.old_post[1])+stat('new instagram posts',inM(ig).length,POD_TARGET.ig_post)+stat('podcasts contacted',inM(pods).filter(function(x){return !/not contacted/.test(x.status)}).length,10)+stat('places contacted',inM(evs).filter(function(x){return !/not contacted/.test(x.status)}).length,3)+'</div>';
+    var posts=K('old_post');
     function row(x,cols){return '<tr>'+cols.map(function(c){return '<td>'+c+'</td>'}).join('')+'<td><button class="btn sm alt" data-pa="del" data-id="'+x.id+'">delete</button></td></tr>'}
     function link(x){return x.url?'<a href="'+esc(x.url)+'" target="_blank" rel="noopener">open</a>':''}
+    function st(x){return '<input data-pa="status" data-id="'+x.id+'" value="'+esc(x.status)+'">'}
+    function F(n,l,t){return '<label>'+l+'</label>'+(t==='area'?'<textarea name="'+n+'" style="min-height:110px"></textarea>':'<input name="'+n+'" type="'+(t||'text')+'">')}
     function addForm(kind,fields,btn){return '<details style="margin-top:8px"><summary>'+btn+'</summary><div data-form="'+kind+'" style="border:1.5px dashed var(--ink);padding:10px">'+fields+'<p style="margin-top:8px"><button class="btn sm go" data-pa="add" data-kind="'+kind+'">Save</button></p></div></details>'}
-    function F(n,l,t){return '<label>'+l+'</label>'+(t==='area'?'<textarea name="'+n+'" style="min-height:90px"></textarea>':'<input name="'+n+'" type="'+(t||'text')+'">')}
-    // old posts tracker
-    var blogOpts='<option value="">not used yet</option>'+blogsOld.map(function(b){return '<option value="'+b.id+'">'+esc(b.title)+'</option>'}).join('');
-    h+='<div class="card"><div class="bar"></div><div class="in"><h3>1 · old instagram posts tracker</h3><p class="small">'+posts.length+' posts listed, '+used.length+' used. Add posts oldest first. Pick the blog a post went into and the date is kept.</p>'
-     +'<div class="tblwrap"><table><thead><tr><th>Post date</th><th>Post</th><th>Used in blog</th><th></th></tr></thead><tbody>'
-     +(posts.length?posts.map(function(p){return row(p,[esc(p.item_date||''),(p.url?'<a href="'+esc(p.url)+'" target="_blank" rel="noopener">'+esc(p.title)+'</a>':esc(p.title)),'<select data-pa="usedin" data-id="'+p.id+'">'+blogOpts.replace('value="'+p.blog_id+'"','value="'+p.blog_id+'" selected')+'</select>'])}).join(''):'<tr><td colspan="4" class="small">No posts added yet.</td></tr>')
-     +'</tbody></table></div>'+addForm('old_post',F('item_date','Post date','date')+F('title','Short name or first line of the post')+F('url','Instagram link (optional)')+F('details','Theme tag (optional)'),'+ add an old post')+'</div></div>';
-    // old-post blogs
-    h+='<div class="card g"><div class="bar"></div><div class="in"><h3>2 · blogs made from old posts</h3><div class="tblwrap"><table><thead><tr><th>Month</th><th>Blog</th><th>Posts merged</th><th>Status</th><th>Link</th><th></th></tr></thead><tbody>'
-     +(blogsOld.length?blogsOld.map(function(b){var n=posts.filter(function(p){return p.blog_id===b.id}).length;return row(b,[esc(b.month||''),esc(b.title),n+(n<5||n>8?' <span class="small">(aim 5 to 8)</span>':''),'<input data-pa="status" data-id="'+b.id+'" value="'+esc(b.status)+'">',link(b)])}).join(''):'<tr><td colspan="6" class="small">None yet.</td></tr>')
-     +'</tbody></table></div>'+addForm('old_blog',F('title','Blog title')+F('month','Month (YYYY-MM)','month')+F('url','Link to the blog (Wix or draft)')+F('status','Status (e.g. draft, with Heidi, live)'),'+ add a blog from old posts')+'</div></div>';
-    // new blogs
-    h+='<div class="card o"><div class="bar"></div><div class="in"><h3>3 · new blogs (from course content)</h3><div class="tblwrap"><table><thead><tr><th>Month</th><th>Blog</th><th>Status</th><th>Link</th><th></th></tr></thead><tbody>'
-     +(nb.length?nb.map(function(b){return row(b,[esc(b.month||''),esc(b.title),'<input data-pa="status" data-id="'+b.id+'" value="'+esc(b.status)+'">',link(b)])}).join(''):'<tr><td colspan="5" class="small">None yet.</td></tr>')
-     +'</tbody></table></div>'+addForm('new_blog',F('title','Blog title')+F('month','Month (YYYY-MM)','month')+F('url','Link to the blog')+F('status','Status')+F('details','Which course or lesson it came from'),'+ add a new blog')+'</div></div>';
-    // instagram new posts
-    h+='<div class="card m"><div class="bar"></div><div class="in"><h3>4 · new instagram posts</h3><div class="tblwrap"><table><thead><tr><th>Date</th><th>Post</th><th>Status</th><th>Link</th><th></th></tr></thead><tbody>'
-     +(ig.length?ig.map(function(b){return row(b,[esc(b.item_date||b.month||''),esc(b.title),'<input data-pa="status" data-id="'+b.id+'" value="'+esc(b.status)+'">',link(b)])}).join(''):'<tr><td colspan="5" class="small">None yet.</td></tr>')
-     +'</tbody></table></div>'+addForm('ig_post',F('title','Post')+F('item_date','Date','date')+F('url','Link')+F('status','Status')+F('details','Notes'),'+ add a new post')+'</div></div>';
-    // outreach
-    function oc(x){return '<div class="card"><div class="bar"></div><div class="in"><h3 style="font-size:1.05rem">'+esc(x.title)+'</h3><p class="small">'+esc(x.contact||'')+(x.url?' · <a href="'+esc(x.url)+'" target="_blank" rel="noopener">their page</a>':'')+'</p>'
-      +'<label>Status</label><input data-pa="status" data-id="'+x.id+'" value="'+esc(x.status)+'"><label>Details</label><textarea data-pa="details" data-id="'+x.id+'" style="min-height:90px">'+esc(x.details||'')+'</textarea>'
-      +'<details><summary>email script</summary><textarea data-pa="script" data-id="'+x.id+'" style="min-height:220px">'+esc(x.script||'')+'</textarea></details><p style="margin-top:8px"><button class="btn sm alt" data-pa="del" data-id="'+x.id+'">delete</button></p></div></div>'}
-    var oform=function(kind,l){return addForm(kind,F('title','Name')+F('contact','Email and phone')+F('url','Their page or guest form')+F('month','Month (YYYY-MM)','month')+F('status','Status (e.g. researched, not contacted)')+F('details','Details: why it fits, what to ask','area')+F('script','Email script','area'),l)};
-    h+='<div class="card"><div class="bar"></div><div class="in"><h3>5 · podcasters</h3><div class="grid c2">'+pods.map(oc).join('')+'</div>'+oform('podcast','+ add a podcast')+'</div></div>';
-    h+='<div class="card g"><div class="bar"></div><div class="in"><h3>6 · in-person workshop places and events</h3><div class="grid c2">'+evs.map(oc).join('')+'</div>'+oform('event','+ add a place or event')+'</div></div>';
+    function tbl(head,rows,n){return '<div class="tblwrap"><table><thead><tr>'+head.map(function(h){return '<th>'+h+'</th>'}).join('')+'<th></th></tr></thead><tbody>'+(rows.length?rows.join(''):'<tr><td colspan="'+(n+1)+'" class="small">Nothing here yet.</td></tr>')+'</tbody></table></div>'}
+    function stat(label,n,t){return '<div class="card"><div class="bar"></div><div class="in"><h3 style="font-size:1.05rem">'+label+'</h3><p style="font-size:1.8rem;font-weight:700;margin:0">'+n+' <span class="small">of '+t+'</span></p></div></div>'}
+    function head(t,sub){return '<p><a href="#/podcast">← Podcast outreach role</a></p><h2>'+t+'</h2><p class="small">Only you can see this page. '+(sub||'')+'</p>'}
+    var h='';
+    if(!page){
+      var blogsOld=K('old_blog'),used=posts.filter(function(p){return p.blog_id&&p.month===M});
+      h='<h2>podcast outreach role · instagram managing</h2><p class="small">Only you can see this. Heidi\'s login reads nothing from the database. Month: <input type="month" id="pm" value="'+esc(M)+'" style="width:auto;display:inline-block"> <a href="/TTWH-Playbook/#podcast-role" target="_blank" rel="noopener">playbook section</a></p>'
+       +'<div class="grid c3">'+stat('reels',inM(K('reel')).length,4)+stat('instagram posts',inM(K('ig_post')).length,4)+stat('new blogs',inM(K('new_blog')).length,4)+stat('blogs from old posts',inM(blogsOld).length,4)+stat('old posts used',used.length,'20 to 30')+stat('podcasts contacted',inM(K('podcast')).filter(function(x){return !/not contacted/.test(x.status)}).length,10)+stat('places contacted',inM(K('event')).filter(function(x){return !/not contacted/.test(x.status)}).length,3)+'</div>'
+       +'<h3 style="margin-top:20px">pages</h3><div class="grid c2">'+POD_PAGES.map(function(p,i){var n=p[0]==='oldblogs'?blogsOld.length+posts.length:K(p[2]).length;return '<a class="card '+['','g','o','m'][i%4]+'" href="#/podcast/'+p[0]+'" style="text-decoration:none;color:inherit"><div class="bar"></div><div class="in"><h3 style="font-size:1.3rem;margin:0">'+p[1]+'</h3><p class="small" style="margin:4px 0 0">'+p[3]+' · '+n+' saved</p></div></a>'}).join('')+'</div>';
+    }else if(page==='reels'||page==='posts'||page==='newblogs'){
+      var cfg={reels:['Instagram reels','reel','Reel','a reel'],posts:['Instagram posts','ig_post','Post','a post'],newblogs:['New blogs (from course content)','new_blog','Blog','a new blog']}[page];
+      var xs=K(cfg[1]);
+      h=head(cfg[0],'Month counter on the main page uses the Month field.')
+       +tbl(['Month','Date',cfg[2],'Status','Link'],xs.map(function(b){return row(b,[esc(b.month||''),esc(b.item_date||''),esc(b.title)+(b.details?'<br><span class="small">'+esc(b.details)+'</span>':''),st(b),link(b)])}),5)
+       +addForm(cfg[1],F('title',cfg[2]+' title')+F('item_date','Date','date')+F('month','Month (YYYY-MM)','month')+F('url','Link')+F('status','Status (draft, with Heidi, live)')+F('details',page==='newblogs'?'Which course or lesson it came from':'Notes'),'+ add '+cfg[3]);
+    }else if(page==='oldblogs'){
+      var bo=K('old_blog');
+      var opts='<option value="">not used yet</option>'+bo.map(function(b){return '<option value="'+b.id+'">'+esc(b.title)+'</option>'}).join('');
+      h=head('Old blogs and old posts','Posts oldest first. Pick the blog a post went into; the post counts as used that month.')
+       +'<div class="card g"><div class="bar"></div><div class="in"><h3>blogs made from old posts</h3>'
+       +tbl(['Month','Blog','Posts merged','Status','Link'],bo.map(function(b){var n=posts.filter(function(p){return p.blog_id===b.id}).length;return row(b,[esc(b.month||''),esc(b.title),n+(n<5||n>8?' <span class="small">(aim 5 to 8)</span>':''),st(b),link(b)])}),5)
+       +addForm('old_blog',F('title','Blog title')+F('month','Month (YYYY-MM)','month')+F('url','Link to the blog')+F('status','Status'),'+ add a blog from old posts')+'</div></div>'
+       +'<div class="card"><div class="bar"></div><div class="in"><h3>old instagram posts tracker</h3><p class="small">'+posts.length+' listed, '+posts.filter(function(p){return p.blog_id}).length+' used.</p>'
+       +tbl(['Post date','Post','Used in blog'],posts.map(function(p){return row(p,[esc(p.item_date||''),(p.url?'<a href="'+esc(p.url)+'" target="_blank" rel="noopener">'+esc(p.title)+'</a>':esc(p.title))+(p.details?'<br><span class="small">'+esc(p.details)+'</span>':''),'<select data-pa="usedin" data-id="'+p.id+'">'+opts.replace('value="'+p.blog_id+'"','value="'+p.blog_id+'" selected')+'</select>'])}),3)
+       +addForm('old_post',F('item_date','Post date','date')+F('title','Short name or first line')+F('url','Instagram link (optional)')+F('details','Theme tag (optional)'),'+ add an old post')+'</div></div>';
+    }else if(page==='podcasts'||page==='visits'){
+      var kind=page==='podcasts'?'podcast':'event',xs2=K(kind);
+      h=head(page==='podcasts'?'Podcasts (small, under 500 subscribers)':'In-person visits and workshop events','Contact, details and email script on each card. Nothing is sent until Heidi approves.')
+       +'<div class="grid c2">'+xs2.map(function(x){return '<div class="card"><div class="bar"></div><div class="in"><h3 style="font-size:1.05rem">'+esc(x.title)+'</h3><p class="small">'+esc(x.contact||'')+(x.url?' · <a href="'+esc(x.url)+'" target="_blank" rel="noopener">their page</a>':'')+'</p>'
+        +'<label>Status</label>'+st(x)+'<label>Details</label><textarea data-pa="details" data-id="'+x.id+'" style="min-height:90px">'+esc(x.details||'')+'</textarea>'
+        +'<details><summary>email script</summary><textarea data-pa="script" data-id="'+x.id+'" style="min-height:220px">'+esc(x.script||'')+'</textarea></details><p style="margin-top:8px"><button class="btn sm alt" data-pa="del" data-id="'+x.id+'">delete</button></p></div></div>'}).join('')+'</div>'
+       +addForm(kind,F('title','Name')+F('contact','Email and phone')+F('url','Their page or guest form')+F('month','Month (YYYY-MM)','month')+F('status','Status (e.g. researched, not contacted)')+F('details','Details: why it fits, what to ask','area')+F('script','Email script','area'),'+ add '+(page==='podcasts'?'a podcast':'a place or event'));
+    }else if(page==='scripts'||page==='voice'){
+      var kk=page==='scripts'?'script':'voice',xs3=K(kk);
+      h=head(page==='scripts'?'Scripts':'Tarot voice and words',page==='scripts'?'Stock emails and pitch angles. Edit in place; changes save when you click away.':'How Heidi sounds and looks. Read before writing any blog, post or email. Edit in place.')
+       +xs3.map(function(x){return '<div class="card"><div class="bar"></div><div class="in"><h3 style="font-size:1.1rem">'+esc(x.title)+'</h3><textarea data-pa="details" data-id="'+x.id+'" style="min-height:'+(kk==='voice'?'130':'70')+'px">'+esc(x.details||'')+'</textarea>'
+        +(kk==='script'?'<label>Script</label><textarea data-pa="script" data-id="'+x.id+'" style="min-height:260px">'+esc(x.script||'')+'</textarea>':'')+'<p style="margin-top:8px"><button class="btn sm alt" data-pa="del" data-id="'+x.id+'">delete</button></p></div></div>'}).join('')
+       +addForm(kk,F('title','Title')+F('details',kk==='script'?'When to use it':'The guidance','area')+(kk==='script'?F('script','Script','area'):''),'+ add');
+    }else{location.hash='#/podcast';return}
     setPage(h);
-    $('#pm').onchange=function(){S.podMonth=this.value||podMonth();pPodcast()};
+    var pm=$('#pm');if(pm)pm.onchange=function(){S.podMonth=this.value||podMonth();pPodcast()};
     var pg=$('#page');
     pg.onchange=function(e){var t=e.target,a=t.dataset.pa;if(!a||a==='add'||a==='del')return;
-      var upd=a==='usedin'?{blog_id:t.value?Number(t.value):null,month:t.value?((blogsOld.filter(function(b){return String(b.id)===t.value})[0]||{}).month||M):null}:(function(){var o={};o[a]=t.value;return o})();
-      if(a==='usedin'&&!t.value)upd.month=null;
-      sb.from('ttwh_role_items').update(upd).eq('id',t.dataset.id).then(function(r){if(r.error)fail(r.error);else if(a==='usedin')pPodcast()})};
+      var upd={};
+      if(a==='usedin'){var bl=K('old_blog').filter(function(b){return String(b.id)===t.value})[0];upd={blog_id:t.value?Number(t.value):null,month:t.value?((bl&&bl.month)||M):null}}else upd[a]=t.value;
+      sb.from('ttwh_role_items').update(upd).eq('id',t.dataset.id).then(function(r){if(r.error)fail(r.error);else if(a==='usedin')pPodcast(page)})};
     pg.onclick=function(e){var b=e.target.closest('button[data-pa]');if(!b)return;
-      if(b.dataset.pa==='del'){if(!confirm('Delete this item?'))return;sb.from('ttwh_role_items').delete().eq('id',b.dataset.id).then(function(r){if(r.error)fail(r.error);else pPodcast()})}
-      if(b.dataset.pa==='add'){var f=b.closest('[data-form]'),row={kind:b.dataset.kind};$$('[name]',f).forEach(function(i){if(i.value.trim())row[i.name]=i.value.trim()});
-        if(row.item_date&&!row.month)row.month=row.item_date.slice(0,7);
-        if(!row.title){alert('Please add a name or title.');return}
-        if(!row.status)delete row.status;
-        podAdd(row).then(function(){pPodcast()}).catch(fail)}};
+      if(b.dataset.pa==='del'){if(!confirm('Delete this item?'))return;sb.from('ttwh_role_items').delete().eq('id',b.dataset.id).then(function(r){if(r.error)fail(r.error);else pPodcast(page)})}
+      if(b.dataset.pa==='add'){var f=b.closest('[data-form]'),r={kind:b.dataset.kind};$$('[name]',f).forEach(function(i){if(i.value.trim())r[i.name]=i.value.trim()});
+        if(r.item_date&&!r.month)r.month=r.item_date.slice(0,7);
+        if(!r.title){alert('Please add a name or title.');return}
+        sb.from('ttwh_role_items').insert(r).then(function(x){if(x.error)fail(x.error);else pPodcast(page)})}};
   });
 }
 
