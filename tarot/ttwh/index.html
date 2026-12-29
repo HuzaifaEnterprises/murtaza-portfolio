@@ -228,8 +228,8 @@ function lockOf(p,pct){
 /* ---------- shell ---------- */
 var TABS=[['home','← Programs'],['overview','Overview'],['contracts','Contracts'],['payments','Payments'],['progress','Progress'],['final','Final Status']];
 function shell(route,html){
-  var tabs=TABS.slice();
-  app.innerHTML='<header class="hero"><div class="wrap"><h1><span class="strip">ttwh</span> <span class="strip" style="transform:rotate(1deg)">package portal</span></h1><p>One private place for the contract, payments, progress and final links '+(route==='home'?'for each program.':'for the '+PROGS[prog()].name+' package.')+'</p></div></header>'
+  var tabs=route==='podcast'?[TABS[0]]:TABS.slice();
+  app.innerHTML='<header class="hero"><div class="wrap"><h1><span class="strip">ttwh</span> <span class="strip" style="transform:rotate(1deg)">package portal</span></h1><p>One private place for the contract, payments, progress and final links '+(route==='home'?'for each program.':route==='podcast'?'(podcast outreach role, private).':'for the '+PROGS[prog()].name+' package.')+'</p></div></header>'
    +'<nav class="tabs" aria-label="Sections"><div class="wrap">'+(route==='home'?'':tabs.map(function(t){return '<a href="#/'+t[0]+'"'+(route===t[0]?' class="on" aria-current="page"':'')+'>'+t[1]+'</a>'}).join(''))
    +'<button class="btn sm alt" id="logout">Sign out</button></div></nav><main><div class="wrap" id="page">'+html+'</div></main>';
   $('#logout').onclick=function(){S.user=null;S.role=null;sb.auth.signOut().then(function(){history.replaceState(null,'',location.pathname);loginView()},function(){history.replaceState(null,'',location.pathname);loginView()})};
@@ -260,7 +260,7 @@ function boot(){
 function route(){
   if(S.tick){clearInterval(S.tick);S.tick=null}
   var h=(location.hash||'#/home').replace(/^#\//,'').split('/'),r=h[0]||'home';
-  var map={home:pHome,rr:pRR,prog:pProg,overview:pOverview,contracts:pContracts,payments:pPayments,progress:pProgress,final:pFinal,invoice:pInvoice};
+  var map={podcast:pPodcast,home:pHome,rr:pRR,prog:pProg,overview:pOverview,contracts:pContracts,payments:pPayments,progress:pProgress,final:pFinal,invoice:pInvoice};
   if(!map[r]){r='home'}
   if(r==='invoice'){app.innerHTML='<main><div class="wrap" id="page"></div></main>'}
   else shell(r,'<p>Loading…</p>');
@@ -272,10 +272,74 @@ window.addEventListener('hashchange',function(){if(S.user)route()});
 function pHome(){
   setPage('<h2>welcome'+(S.name?', '+esc(S.name):'')+'</h2><p>Choose a program to see its contract, payments, progress and updates.</p><div class="grid c2">'
    +'<a class="card g" href="#/prog/pts" style="text-decoration:none;color:inherit"><div class="bar"></div><div class="in" style="padding:34px 20px;text-align:center"><h3 style="font-size:2.2rem;margin:0">Psychic Training School</h3><p class="small" style="margin:6px 0 0">PTS · open the package portal →</p></div></a>'
-   +'<a class="card o" href="#/prog/rr" style="text-decoration:none;color:inherit"><div class="bar"></div><div class="in" style="padding:34px 20px;text-align:center"><h3 style="font-size:2.2rem;margin:0">Relationships + Regulation</h3><p class="small" style="margin:6px 0 0">R+R · open the package portal →</p></div></a></div>');
+   +'<a class="card o" href="#/prog/rr" style="text-decoration:none;color:inherit"><div class="bar"></div><div class="in" style="padding:34px 20px;text-align:center"><h3 style="font-size:2.2rem;margin:0">Relationships + Regulation</h3><p class="small" style="margin:6px 0 0">R+R · open the package portal →</p></div></a></div>'
+   +(isAdmin()?'<a class="card m" href="#/podcast" style="text-decoration:none;color:inherit;margin-top:12px;display:block"><div class="bar"></div><div class="in" style="padding:26px 20px;text-align:center"><h3 style="font-size:1.8rem;margin:0">PODCAST Outreach role with Instagram managing</h3><p class="small" style="margin:6px 0 0">Only you see this · trackers, blogs, podcasters and events →</p></div></a>':''));
 }
 function pProg(a){setProg(a==='rr'?'RR':'PTS');location.hash='#/overview'}
 function pRR(){return pProg('rr')}
+
+/* ---------- podcast outreach role (admin only; the table is also locked by row-level security) ---------- */
+var POD_TARGET={new_blog:4,old_blog:4,old_post:[20,30],ig_post:4};
+function podMonth(){return S.podMonth||(S.podMonth=new Date().toISOString().slice(0,7))}
+function podLoad(){return sb.from('ttwh_role_items').select('*').order('item_date',{ascending:true,nullsFirst:false}).order('id').then(must)}
+function podAdd(row){return sb.from('ttwh_role_items').insert(row).then(must)}
+function pPodcast(){
+  if(!isAdmin()){location.hash='#/home';return}
+  return podLoad().then(function(all){
+    var M=podMonth();
+    function K(k){return all.filter(function(x){return x.kind===k})}
+    function inM(a){return a.filter(function(x){return x.month===M})}
+    var blogsOld=K('old_blog'),posts=K('old_post'),nb=K('new_blog'),ig=K('ig_post'),pods=K('podcast'),evs=K('event');
+    var used=posts.filter(function(p){return p.blog_id});
+    var usedM=posts.filter(function(p){return p.blog_id&&p.month===M});
+    function stat(label,n,t){return '<div class="card"><div class="bar"></div><div class="in"><h3>'+label+'</h3><p style="font-size:1.8rem;font-weight:700;margin:0">'+n+' <span class="small">of '+t+'</span></p></div></div>'}
+    var h='<h2>podcast outreach role · instagram managing</h2><p class="small">Only you can see this page. Heidi\'s login gets nothing from the database. Month: <input type="month" id="pm" value="'+esc(M)+'" style="width:auto;display:inline-block"> <a href="/TTWH-Playbook/#podcast-role" target="_blank" rel="noopener">playbook section</a></p>'
+     +'<div class="grid c3">'+stat('new blogs (from course content)',inM(nb).length,POD_TARGET.new_blog)+stat('blogs from old posts',inM(blogsOld).length,POD_TARGET.old_blog)+stat('old posts used',usedM.length,POD_TARGET.old_post[0]+' to '+POD_TARGET.old_post[1])+stat('new instagram posts',inM(ig).length,POD_TARGET.ig_post)+stat('podcasts contacted',inM(pods).filter(function(x){return !/not contacted/.test(x.status)}).length,10)+stat('places contacted',inM(evs).filter(function(x){return !/not contacted/.test(x.status)}).length,3)+'</div>';
+    function row(x,cols){return '<tr>'+cols.map(function(c){return '<td>'+c+'</td>'}).join('')+'<td><button class="btn sm alt" data-pa="del" data-id="'+x.id+'">delete</button></td></tr>'}
+    function link(x){return x.url?'<a href="'+esc(x.url)+'" target="_blank" rel="noopener">open</a>':''}
+    function addForm(kind,fields,btn){return '<details style="margin-top:8px"><summary>'+btn+'</summary><div data-form="'+kind+'" style="border:1.5px dashed var(--ink);padding:10px">'+fields+'<p style="margin-top:8px"><button class="btn sm go" data-pa="add" data-kind="'+kind+'">Save</button></p></div></details>'}
+    function F(n,l,t){return '<label>'+l+'</label>'+(t==='area'?'<textarea name="'+n+'" style="min-height:90px"></textarea>':'<input name="'+n+'" type="'+(t||'text')+'">')}
+    // old posts tracker
+    var blogOpts='<option value="">not used yet</option>'+blogsOld.map(function(b){return '<option value="'+b.id+'">'+esc(b.title)+'</option>'}).join('');
+    h+='<div class="card"><div class="bar"></div><div class="in"><h3>1 · old instagram posts tracker</h3><p class="small">'+posts.length+' posts listed, '+used.length+' used. Add posts oldest first. Pick the blog a post went into and the date is kept.</p>'
+     +'<div class="tblwrap"><table><thead><tr><th>Post date</th><th>Post</th><th>Used in blog</th><th></th></tr></thead><tbody>'
+     +(posts.length?posts.map(function(p){return row(p,[esc(p.item_date||''),(p.url?'<a href="'+esc(p.url)+'" target="_blank" rel="noopener">'+esc(p.title)+'</a>':esc(p.title)),'<select data-pa="usedin" data-id="'+p.id+'">'+blogOpts.replace('value="'+p.blog_id+'"','value="'+p.blog_id+'" selected')+'</select>'])}).join(''):'<tr><td colspan="4" class="small">No posts added yet.</td></tr>')
+     +'</tbody></table></div>'+addForm('old_post',F('item_date','Post date','date')+F('title','Short name or first line of the post')+F('url','Instagram link (optional)')+F('details','Theme tag (optional)'),'+ add an old post')+'</div></div>';
+    // old-post blogs
+    h+='<div class="card g"><div class="bar"></div><div class="in"><h3>2 · blogs made from old posts</h3><div class="tblwrap"><table><thead><tr><th>Month</th><th>Blog</th><th>Posts merged</th><th>Status</th><th>Link</th><th></th></tr></thead><tbody>'
+     +(blogsOld.length?blogsOld.map(function(b){var n=posts.filter(function(p){return p.blog_id===b.id}).length;return row(b,[esc(b.month||''),esc(b.title),n+(n<5||n>8?' <span class="small">(aim 5 to 8)</span>':''),'<input data-pa="status" data-id="'+b.id+'" value="'+esc(b.status)+'">',link(b)])}).join(''):'<tr><td colspan="6" class="small">None yet.</td></tr>')
+     +'</tbody></table></div>'+addForm('old_blog',F('title','Blog title')+F('month','Month (YYYY-MM)','month')+F('url','Link to the blog (Wix or draft)')+F('status','Status (e.g. draft, with Heidi, live)'),'+ add a blog from old posts')+'</div></div>';
+    // new blogs
+    h+='<div class="card o"><div class="bar"></div><div class="in"><h3>3 · new blogs (from course content)</h3><div class="tblwrap"><table><thead><tr><th>Month</th><th>Blog</th><th>Status</th><th>Link</th><th></th></tr></thead><tbody>'
+     +(nb.length?nb.map(function(b){return row(b,[esc(b.month||''),esc(b.title),'<input data-pa="status" data-id="'+b.id+'" value="'+esc(b.status)+'">',link(b)])}).join(''):'<tr><td colspan="5" class="small">None yet.</td></tr>')
+     +'</tbody></table></div>'+addForm('new_blog',F('title','Blog title')+F('month','Month (YYYY-MM)','month')+F('url','Link to the blog')+F('status','Status')+F('details','Which course or lesson it came from'),'+ add a new blog')+'</div></div>';
+    // instagram new posts
+    h+='<div class="card m"><div class="bar"></div><div class="in"><h3>4 · new instagram posts</h3><div class="tblwrap"><table><thead><tr><th>Date</th><th>Post</th><th>Status</th><th>Link</th><th></th></tr></thead><tbody>'
+     +(ig.length?ig.map(function(b){return row(b,[esc(b.item_date||b.month||''),esc(b.title),'<input data-pa="status" data-id="'+b.id+'" value="'+esc(b.status)+'">',link(b)])}).join(''):'<tr><td colspan="5" class="small">None yet.</td></tr>')
+     +'</tbody></table></div>'+addForm('ig_post',F('title','Post')+F('item_date','Date','date')+F('url','Link')+F('status','Status')+F('details','Notes'),'+ add a new post')+'</div></div>';
+    // outreach
+    function oc(x){return '<div class="card"><div class="bar"></div><div class="in"><h3 style="font-size:1.05rem">'+esc(x.title)+'</h3><p class="small">'+esc(x.contact||'')+(x.url?' · <a href="'+esc(x.url)+'" target="_blank" rel="noopener">their page</a>':'')+'</p>'
+      +'<label>Status</label><input data-pa="status" data-id="'+x.id+'" value="'+esc(x.status)+'"><label>Details</label><textarea data-pa="details" data-id="'+x.id+'" style="min-height:90px">'+esc(x.details||'')+'</textarea>'
+      +'<details><summary>email script</summary><textarea data-pa="script" data-id="'+x.id+'" style="min-height:220px">'+esc(x.script||'')+'</textarea></details><p style="margin-top:8px"><button class="btn sm alt" data-pa="del" data-id="'+x.id+'">delete</button></p></div></div>'}
+    var oform=function(kind,l){return addForm(kind,F('title','Name')+F('contact','Email and phone')+F('url','Their page or guest form')+F('month','Month (YYYY-MM)','month')+F('status','Status (e.g. researched, not contacted)')+F('details','Details: why it fits, what to ask','area')+F('script','Email script','area'),l)};
+    h+='<div class="card"><div class="bar"></div><div class="in"><h3>5 · podcasters</h3><div class="grid c2">'+pods.map(oc).join('')+'</div>'+oform('podcast','+ add a podcast')+'</div></div>';
+    h+='<div class="card g"><div class="bar"></div><div class="in"><h3>6 · in-person workshop places and events</h3><div class="grid c2">'+evs.map(oc).join('')+'</div>'+oform('event','+ add a place or event')+'</div></div>';
+    setPage(h);
+    $('#pm').onchange=function(){S.podMonth=this.value||podMonth();pPodcast()};
+    var pg=$('#page');
+    pg.onchange=function(e){var t=e.target,a=t.dataset.pa;if(!a||a==='add'||a==='del')return;
+      var upd=a==='usedin'?{blog_id:t.value?Number(t.value):null,month:t.value?((blogsOld.filter(function(b){return String(b.id)===t.value})[0]||{}).month||M):null}:(function(){var o={};o[a]=t.value;return o})();
+      if(a==='usedin'&&!t.value)upd.month=null;
+      sb.from('ttwh_role_items').update(upd).eq('id',t.dataset.id).then(function(r){if(r.error)fail(r.error);else if(a==='usedin')pPodcast()})};
+    pg.onclick=function(e){var b=e.target.closest('button[data-pa]');if(!b)return;
+      if(b.dataset.pa==='del'){if(!confirm('Delete this item?'))return;sb.from('ttwh_role_items').delete().eq('id',b.dataset.id).then(function(r){if(r.error)fail(r.error);else pPodcast()})}
+      if(b.dataset.pa==='add'){var f=b.closest('[data-form]'),row={kind:b.dataset.kind};$$('[name]',f).forEach(function(i){if(i.value.trim())row[i.name]=i.value.trim()});
+        if(row.item_date&&!row.month)row.month=row.item_date.slice(0,7);
+        if(!row.title){alert('Please add a name or title.');return}
+        if(!row.status)delete row.status;
+        podAdd(row).then(function(){pPodcast()}).catch(fail)}};
+  });
+}
 
 /* ---------- overview ---------- */
 function pOverview(){
