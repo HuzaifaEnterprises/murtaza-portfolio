@@ -281,7 +281,7 @@ function pRR(){return pProg('rr')}
 /* ---------- podcast outreach role (admin only; the table is also locked by row-level security) ---------- */
 var POD_PAGES=[
  ['reels','Instagram reels','reel','4 a month'],['posts','Instagram posts','ig_post','4 a month'],['newblogs','New blogs','new_blog','4 a month, from course content'],
- ['oldblogs','Old blogs and old posts','old_blog','4 a month, 5 to 8 old posts each'],['podcasts','Podcasts (small)','podcast','10 a month, under 500 subscribers'],
+ ['oldblogs','Old blogs and old posts','old_blog','4 a month, about 5 old posts each'],['podcasts','Podcasts (small)','podcast','10 a month, under 500 subscribers'],
  ['visits','In-person visits','event','3 a month'],['scripts','Scripts','script','email and pitch scripts'],['voice','Tarot voice and words','voice',"Heidi's voice, words and look"]];
 function podMonth(){return S.podMonth||(S.podMonth=new Date().toISOString().slice(0,7))}
 function podLoad(){return sb.from('ttwh_role_items').select('*').order('item_date',{ascending:true,nullsFirst:false}).order('id').then(must)}
@@ -304,7 +304,7 @@ function pPodcast(page){
     if(!page){
       var blogsOld=K('old_blog'),used=posts.filter(function(p){return p.blog_id&&p.month===M});
       h='<h2>podcast outreach role · instagram managing</h2><p class="small">Only you can see this. Heidi\'s login reads nothing from the database. Month: <input type="month" id="pm" value="'+esc(M)+'" style="width:auto;display:inline-block"> <a href="/TTWH-Playbook/#podcast-role" target="_blank" rel="noopener">playbook section</a></p>'
-       +'<div class="grid c3">'+stat('reels',inM(K('reel')).length,4)+stat('instagram posts',inM(K('ig_post')).length,4)+stat('new blogs',inM(K('new_blog')).length,4)+stat('blogs from old posts',inM(blogsOld).length,4)+stat('old posts used',used.length,M==='2027-01'?'20 at most':'20 to 30')+stat('podcasts contacted',inM(K('podcast')).filter(function(x){return !/not contacted/.test(x.status)}).length,10)+stat('places contacted',inM(K('event')).filter(function(x){return !/not contacted/.test(x.status)}).length,3)+'</div>'
+       +'<div class="grid c3">'+stat('reels',inM(K('reel')).length,4)+stat('instagram posts',inM(K('ig_post')).length,4)+stat('new blogs',inM(K('new_blog')).length,4)+stat('blogs from old posts',inM(blogsOld).length,4)+stat('old posts used',used.length,20)+stat('podcasts contacted',inM(K('podcast')).filter(function(x){return !/not contacted/.test(x.status)}).length,10)+stat('places contacted',inM(K('event')).filter(function(x){return !/not contacted/.test(x.status)}).length,3)+'</div>'
        +'<h3 style="margin-top:20px">pages</h3><div class="grid c2">'+POD_PAGES.map(function(p,i){var n=p[0]==='oldblogs'?blogsOld.length+posts.length:K(p[2]).length;return '<a class="card '+['','g','o','m'][i%4]+'" href="#/podcast/'+p[0]+'" style="text-decoration:none;color:inherit"><div class="bar"></div><div class="in"><h3 style="font-size:1.3rem;margin:0">'+p[1]+'</h3><p class="small" style="margin:4px 0 0">'+p[3]+' · '+n+' saved</p></div></a>'}).join('')+'</div>';
     }else if(page==='reels'||page==='posts'||page==='newblogs'){
       var cfg={reels:['Instagram reels','reel','Reel','a reel'],posts:['Instagram posts','ig_post','Post','a post'],newblogs:['New blogs (from course content)','new_blog','Blog','a new blog']}[page];
@@ -317,7 +317,7 @@ function pPodcast(page){
       var opts='<option value="">not used yet</option>'+bo.map(function(b){return '<option value="'+b.id+'">'+esc(b.title)+'</option>'}).join('');
       h=head('Old blogs and old posts','Posts oldest first. Pick the blog a post went into; the post counts as used that month.')
        +'<div class="card g"><div class="bar"></div><div class="in"><h3>blogs made from old posts</h3>'
-       +tbl(['Month','Blog','Posts merged','Status','Link'],bo.map(function(b){var n=posts.filter(function(p){return p.blog_id===b.id}).length;return row(b,[esc(b.month||''),esc(b.title),n+(n<5||n>8?' <span class="small">(aim 5 to 8)</span>':''),st(b),link(b)])}),5)
+       +tbl(['Month','Blog','Posts merged','Status','Link'],bo.map(function(b){var n=posts.filter(function(p){return p.blog_id===b.id}).length;return row(b,[esc(b.month||''),esc(b.title),n+(n<5||n>8?' <span class="small">(aim about 5)</span>':''),st(b),link(b)])}),5)
        +addForm('old_blog',F('title','Blog title')+F('month','Month (YYYY-MM)','month')+F('url','Link to the blog')+F('status','Status'),'+ add a blog from old posts')+'</div></div>'
        +'<div class="card"><div class="bar"></div><div class="in"><h3>old instagram posts tracker</h3><p class="small">'+posts.length+' listed, '+posts.filter(function(p){return p.blog_id}).length+' used.</p>'
        +tbl(['Post date','Post','Used in blog'],posts.map(function(p){return row(p,[esc(p.item_date||''),(p.url?'<a href="'+esc(p.url)+'" target="_blank" rel="noopener">'+esc(p.title)+'</a>':esc(p.title))+(p.details?'<br><span class="small">'+esc(p.details)+'</span>':''),'<select data-pa="usedin" data-id="'+p.id+'">'+opts.replace('value="'+p.blog_id+'"','value="'+p.blog_id+'" selected')+'</select>'])}),3)
