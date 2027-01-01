@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Trip outfits</title>
 <meta name="robots" content="noindex,nofollow">
-<meta name="claude:search" content="A packing and outfit lookbook for a winter trip. Shows the forecast, ten buying options, and nine outfits laid out flat with photos of owned clothes and drawings of the rest, each with a cold-evening layer and a matching tip. Also called a capsule wardrobe or travel lookbook.">
+<meta name="claude:search" content="A packing and outfit lookbook for a winter trip. Shows the forecast, ten buying options, and eleven outfits laid out flat with photos of owned clothes and drawings of the rest, each with a cold-evening layer and a matching tip. Also called a capsule wardrobe or travel lookbook.">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}
@@ -25,14 +25,15 @@ figcaption b{display:block;font-size:13px;color:#a8300f}.txt{padding:14px 4px 0}
 <p>It is about 23°C in the day and 11 to 14°C on most nights. You need layers, not a heavy coat, and your blue puffer already covers the coldest evenings.</p>
 <p>The daytime outfits are neat, plain and easy to move in.</p></div>
 <div><div id="wx"></div><p class="note">Night low and day high on six typical days. Expect wind in the evenings and one rainy day.</p></div></div></section>
-<section class="band"><div class="in"><h2>Ten things to look for</h2><p>You don't need all ten. Two bottoms and three tops are enough, so buy the ones you find and like. The best ones are first in each list.</p><h3 class="gh">Five bottoms</h3><div class="buys" id="bot"></div><h3 class="gh">Five tops</h3><div class="buys" id="top"></div></div></section>
-<section class="band" style="padding-top:0"><div class="in"><h2>Nine outfits</h2><p>Photos are your own clothes. Drawings are things to buy, or things you own but did not photograph, so their exact shades may differ.</p><div class="looks" id="looks"></div></div></section>
+<section class="band"><div class="in"><h2>Ten things to look for</h2><p>You don't need all ten. With your white shirt, pink shirt and light grey jeans, one or two bottoms and two tops are enough. The best ones are first in each list.</p><h3 class="gh">Five bottoms</h3><div class="buys" id="bot"></div><h3 class="gh">Five tops</h3><div class="buys" id="top"></div></div></section>
+<section class="band" style="padding-top:0"><div class="in"><h2>Eleven outfits</h2><p>Photos are your own clothes. Drawings are things to buy, or things you own but did not photograph, so their exact shades may differ.</p><div class="looks" id="looks"></div></div></section>
 <section class="band sand"><div class="in"><h2>Simple rules</h2><ul>
-<li><b>Zip-necks go on their own:</b> no shirt, polo or T-shirt under them. Only the bomber, the green hoodie or the puffer goes on top.</li>
+<li><b>Zip-necks and the high neck go on their own:</b> no shirt, polo or T-shirt with them. Only the bomber, the green hoodie or the puffer goes on top.</li>
 <li><b>T-shirts, polos and shirts:</b> wear them under the hoodie, bomber or puffer, never under a zip-neck.</li>
 <li><b>Thermals:</b> wear the warmer top under a kurta at night. Keep the bottom for the coldest night or the journey. Both are too hot for the day.</li>
 <li><b>One strong colour at a time:</b> with the green hoodie, green kurta, purple kurta or blue puffer, keep everything else plain.</li>
 <li><b>Bomber with jeans, not kurtas:</b> it stops at the waist, so the kurta hangs out below it. Use the shawl or the puffer.</li>
+<li><b>Two shawls:</b> blue with the white kurta, camel with the green and purple ones.</li>
 <li><b>Two pairs of shoes:</b> take the dark brown boots and the cream slip-ons. The boots suit every kurta and the chinos, and the slip-ons suit jeans, cargos and joggers. Leave the tan lace-ups: they do the same job as the boots and are the bulkiest to pack.</li>
 <li><b>Wear the boots on travel day if your bag is full</b> and pack the slip-ons, which are lighter.</li>
 <li><b>Spare set:</b> the grey sweatshirt and black Under Armour joggers are for your room, sleeping and laundry days.</li>
@@ -55,19 +56,22 @@ const puffer=S(`<path d="M66 40Q62 6 100 6t34 34l30 14 24 130-28 6-16-70v86H56v-
 const P=(f,n)=>({h:`<img src="/outfit/c_${f}.webp" alt="">`,n}),B=(h,n)=>({h,n,b:1}),O=(h,n)=>({h,n});
 const jeans=B(pants('#1f2125'),'Black straight jeans'),chino=B(pants('#55585e'),'Charcoal chinos'),blue=B(pants('#2b3f63'),'Dark blue jeans'),khaki=B(pants('#b79a70'),'Khaki chinos'),cg=B(cargo,'New black cargos'),
 sh=B(shirt,'Light blue shirt'),wt=B(tee('#fbfaf6','#0004'),'White T-shirt'),bt=B(tee('#1f2125','#fff5'),'Black T-shirt'),np=B(polo,'Navy polo'),ck=B(check,'Grey check shirt'),
-sw=O(shawl,'Camel shawl'),bs=P('boots','Dark brown boots'),sn=P('sneak','Cream slip-ons'),pf=O(puffer,'Blue puffer'),bm=P('bomber','Black bomber'),hd=P('hoodie','Green hoodie'),sz=P('sage','Sage zip-neck'),gz=P('greyzip','Grey zip-neck');
+sw=O(shawl,'Camel shawl'),bl=O(shawl.replaceAll('#c39a6b','#3f6690').replaceAll('#b0875a','#365a80').replace('#7d5a36','#1e3650'),'Blue shawl'),ws=O(shirt.replace('#a9c9e6','#fbfaf6').replaceAll('#bcd7ef','#fff'),'White shirt'),pk=O(shirt.replace('#a9c9e6','#f1c9d0').replaceAll('#bcd7ef','#f7d9de'),'Light pink shirt'),lg=O(pants('#b4b8bc'),'Light grey jeans'),bs=P('boots','Dark brown boots'),sn=P('sneak','Cream slip-ons'),pf=O(puffer,'Blue puffer'),bm=P('bomber','Black bomber'),hd=P('hoodie','Green hoodie'),sz=P('sage','Sage zip-neck'),gz=P('greyzip','Grey zip-neck');
+const hn=B(tee('#1f2125','#fff5').replace(/<path d="M70 26.*?\/>/,'<path d="M76 6h48v22q-24 16-48 0z" fill="#2b2d32" stroke="#fff5" stroke-width="2"/>').replace('M74 24 44 36 16 84l28 16 12-16v112h88V84l12 16 28-16-28-48-30-12q-26 18-52 0z','M74 24 46 36 16 156l24 8 16-60v92h88v-92l16 60 24-8-30-120-28-12q-26 18-52 0z'),'Black high neck');
 const list=(id,a)=>document.getElementById(id).innerHTML=a.map(([i,w])=>`<div>${i.h}<div><h3>${i.n}</h3><p>${w}</p></div></div>`).join('');
-list('bot',[[jeans,'Goes with every top you own. Buy this one first.'],[chino,'The smart pair. Wear with the blue shirt, polos or the grey zip-neck.'],[blue,'Wear with the grey zip-neck, white T-shirt or beige polo.'],[khaki,'Wear with the sage zip-neck, navy polo or black T-shirt.'],[cg,'Replaces your old pair. Wear with the striped sweatshirt or any T-shirt.']]);
-list('top',[[sh,'The smart one. Wear under the black bomber with any of the five bottoms.'],[wt,'Thick plain cotton. Goes under the hoodie, bomber or puffer.'],[bt,'Best under the green hoodie. Also good with khaki or stone.'],[np,'A second polo for warm days. Wear with khaki or charcoal.'],[ck,'A casual change from plain. Wear with black or blue jeans and the bomber.']]);
+list('bot',[[jeans,'Goes with every top you own. Buy this one first.'],[chino,'The smart pair. Wear with your white or pink shirt, polos or the grey zip-neck.'],[blue,'Wear with the grey zip-neck, white T-shirt or beige polo.'],[khaki,'Wear with the sage zip-neck, navy polo or black T-shirt.'],[cg,'Replaces your old pair. Wear with the striped sweatshirt or any T-shirt.']]);
+list('top',[[hn,'Black, not white. Worn on its own under the bomber or puffer, with light grey, khaki or stone.'],[bt,'Best under the green hoodie, and good with light grey, khaki or stone.'],[wt,'Thick plain cotton. Goes under the hoodie, bomber or puffer.'],[np,'A second polo for warm days. Wear with khaki or charcoal.'],[ck,'A casual change from plain. Wear with black or blue jeans and the bomber.']]);
 const L=[
 ['Travel day','#dfe6d3',[bt,P('stone','Stone joggers'),hd,sn],'Soft and easy to sit in for hours. The black T-shirt keeps the green looking neat.','Zip up the hoodie and keep the blue puffer in your hand.','the white T-shirt or the beige polo under the hoodie.'],
-['First day','#d9c9b6',[O(kurta('#fbfaf5'),'White kurta izar'),sw,bs],'White with camel is clean and respectful. You already own all of it.','Wear the thermal top underneath and wrap the shawl around both shoulders.',''],
-['Work day, smart','#e9d9c4',[sh,chino,bm,bs],'A shirt under the bomber is your smartest look without a kurta. Roll the sleeves for practical work.','Zip the bomber halfway so the collar still shows.','black jeans with the check shirt.'],
-['Work day, relaxed','#cfe0df',[P('polo','Beige polo'),jeans,hd,sn],'The coolest option for a warm room. Cut the tag off the polo.','Put the hoodie on over the polo.','dark blue jeans or new black cargos.'],
-['Work day, cooler morning','#d5dccb',[sz,khaki,bm,bs],'The zip-neck is the top here, with no shirt or T-shirt under it. Sage and khaki are a natural pair.','Add the bomber over the zip-neck.','black jeans.'],
+['First day','#d9c9b6',[O(kurta('#fbfaf5'),'White kurta izar'),bl,bs],'White with blue is clean and respectful. You already own all of it.','Wear the thermal top underneath and wrap the shawl around both shoulders.',''],
+['Work day, smart','#e9d9c4',[ws,chino,bm,bs],'A shirt under the bomber is your smartest look without a kurta. Roll the sleeves for practical work.','Zip the bomber halfway so the collar still shows.','your light grey jeans.'],
+['Work day, lighter','#ecdcdc',[pk,lg,bm,sn],'Pink and light grey are soft together, and the black bomber gives them shape. You already own all of it.','Zip the bomber up, or take the puffer.',''],
+['Work day, relaxed','#cfe0df',[P('polo','Beige polo'),jeans,hd,sn],'The coolest option for a warm room. Cut the tag off the polo.','Put the hoodie on over the polo.','your light grey jeans.'],
+['Work day, cooler morning','#d5dccb',[sz,khaki,bm,bs],'The zip-neck is the top here, with no shirt or T-shirt under it. Sage and khaki are a natural pair.','Add the bomber over the zip-neck.','your light grey jeans.'],
 ['Friday or dinner','#f0dcc0',[O(kurta('#1f4a34'),'Green kurta izar'),sw,bs],'Camel stands out well on dark green. Wear the shawl over one shoulder.','Wrap the shawl around both shoulders, or take the puffer if you will sit outside.',''],
 ['Evening walk','#dbe3ea',[gz,blue,pf,sn],'The grey zip-neck is worn on its own. Plain grey lets the blue puffer be the only strong colour.','Close the puffer and use its hood.','black jeans or charcoal chinos.'],
-['Day off and evening out','#e7cfc2',[P('stripe','Striped sweatshirt'),cg,bm,sn],'Black above and below lets the stripes stand out. Remove the hanging tag from the bomber first.','Zip the bomber up. If it is very windy, take the puffer.','black jeans.'],
+['Dinner or evening out','#dcdfe2',[hn,lg,bm,bs],'Black at the top with light grey jeans is your sharpest look in trousers. Wear the high neck on its own under the bomber.','Swap the bomber for the blue puffer.','the black T-shirt.'],
+['Day off','#e7cfc2',[P('stripe','Striped sweatshirt'),cg,bm,sn],'Black above and below lets the stripes stand out. Remove the hanging tag from the bomber first.','Zip the bomber up. If it is very windy, take the puffer.','black jeans.'],
 ['Last day','#ddd3e4',[O(kurta('#43285c'),'Purple kurta izar'),sw,bs],'Your richest colour for photos. Camel keeps it warm and formal.','Wear the thermal top underneath.','']];
 document.getElementById('looks').innerHTML=L.map(([t,c,it,d,n,x],k)=>`<article><div class="board" style="background:${c}">${it.map(i=>`<figure><div>${i.h}</div><figcaption>${i.n}${i.b?'<b>Buy</b>':''}</figcaption></figure>`).join('')}</div><div class="txt"><h3>${k+1}. ${t}</h3><p>${d}</p><p><b>When it gets cold:</b> ${n}</p>${x?`<p><b>If you can’t find one:</b> use ${x}</p>`:''}</div></article>`).join('');
 }</script></body></html>
