@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trip outfits</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="claude:search" content="A packing and outfit lookbook for a winter trip. Shows the forecast, five things to buy, and seven outfits laid out flat with photos of owned clothes and drawings of the rest, each with a cold-evening layer and a matching tip. Also called a capsule wardrobe or travel lookbook.">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}
+body{margin:0;color-scheme:light;background:#fff;color:#12262b;font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.05;margin:0 0 14px;font-weight:800;text-wrap:balance}h2{font-size:30px;line-height:1.1;margin:0 0 8px}h3{font-size:21px;line-height:1.2;margin:0 0 6px}p{margin:0 0 10px;max-width:66ch}
+.hero{background:#0d5661;color:#fff}.hero .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px;align-items:center}
+.day{display:grid;grid-template-columns:58px 1fr;gap:10px;align-items:center;margin:9px 0;font-size:15px}.tr{position:relative;height:28px;background:#0a464f;border-radius:14px}
+.tr i{position:absolute;top:0;bottom:0;border-radius:14px;background:linear-gradient(90deg,#8fd0d6,#ffc27a);color:#12262b;font:600 14px/28px Figtree,sans-serif;display:flex;justify-content:space-between;padding:0 10px}
+.note{font-size:14px;opacity:.85}a{color:inherit}
+.buys{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:20px 28px;margin-top:22px}.buys>div{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center}.buys svg{width:96px;height:96px;background:#f6e3d3;border-radius:14px;padding:8px}.buys p{font-size:15px;margin:0}
+.looks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:36px 28px;margin-top:24px}
+.board{border-radius:18px;padding:16px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}@media(max-width:600px){.board{grid-template-columns:1fr 1fr}}
+figure{margin:0;display:flex;flex-direction:column;align-items:center;text-align:center;font-size:14px;line-height:1.25}
+figure div{height:clamp(120px,24vw,170px);width:100%;display:flex;align-items:center;justify-content:center}figure img,figure svg{max-width:100%;max-height:100%;filter:drop-shadow(0 4px 5px #0003)}figure svg{height:100%}
+figcaption b{display:block;font-size:13px;color:#a8300f}.txt{padding:14px 4px 0}.txt p{margin-bottom:6px}
+.sand{background:#f6e3d3}ul{padding-left:20px;margin:0;max-width:70ch}li{margin:7px 0}
+</style></head><body>
+<section class="band hero"><div class="in"><div><h1>Pack for warm days and windy nights</h1>
+<p>It is about 23°C in the day and 11 to 14°C on most nights. You need layers, not a heavy coat, and your blue puffer already covers the coldest evenings.</p>
+<p>The daytime outfits are neat, plain and easy to move in.</p></div>
+<div><div id="wx"></div><p class="note">Night low and day high on six typical days. Expect wind in the evenings and one rainy day.</p></div></div></section>
+<section class="band"><div class="in"><h2>Buy these five, in this order</h2><p>If money or time is short, the first three change the most outfits.</p><div class="buys" id="buys"></div></div></section>
+<section class="band" style="padding-top:0"><div class="in"><h2>Your seven outfits</h2><p>Photos are your own clothes. Drawings are things to buy, or things you own but did not photograph, so their exact shades may differ.</p><div class="looks" id="looks"></div></div></section>
+<section class="band sand"><div class="in"><h2>Simple rules</h2><ul>
+<li><b>Thermals:</b> wear the warmer top under a kurta or zip-neck at night. Keep the bottom for the coldest night or the journey. Both are too hot for the day.</li>
+<li><b>One strong colour at a time:</b> with the green hoodie, green kurta, purple kurta or blue puffer, keep everything else plain.</li>
+<li><b>Big logos in the evening:</b> save the bomber and the Jordan hoodie for evenings. Plain clothes suit the day better.</li>
+<li><b>Bomber with jeans, not kurtas:</b> it stops at the waist, so the kurta hangs out below it. Use the waistcoat or shawl.</li>
+<li><b>Two pairs of shoes:</b> take the dark brown boots and the cream slip-ons. The boots suit every kurta and the chinos, and the slip-ons suit jeans and joggers. Leave the tan lace-ups: they do the same job as the boots and are the bulkiest to pack.</li>
+<li><b>Wear the boots on travel day if your bag is full</b> and pack the slip-ons, which are lighter.</li>
+<li><b>Spare set:</b> the grey sweatshirt and black Under Armour joggers are for your room, sleeping and laundry days.</li>
+<li><b>Get the puffer now:</b> it is not with you, so collect it before you travel and zip its hood back on.</li>
+<li><b>Skip:</b> a heavy coat, more sweatshirts and more joggers. You have enough.</li></ul></div></section>
+<script>{
+const wx=[['Day 1',11,23],['Day 2',13,23],['Day 3',14,23],['Day 4',14,23],['Day 5',13,24],['Day 6',19,24]];
+document.getElementById('wx').innerHTML=wx.map(([d,a,b])=>`<div class="day"><span>${d}</span><div class="tr"><i style="left:${(a-8)/18*100}%;right:${(26-b)/18*100}%"><span>${a}°</span><span>${b}°</span></i></div></div>`).join('');
+const S=(b)=>`<svg viewBox="0 0 200 220" aria-hidden="true">${b}</svg>`;
+const st='stroke="#0003" stroke-width="2" stroke-linejoin="round"',ln='fill="none" stroke="#0004" stroke-width="2"';
+const kurta=c=>S(`<path d="M84 128h32l4 88h-17l-3-60-3 60H80z" fill="#f7f5ef" ${st}/><path d="M78 12 50 24 18 112l24 9 16-42-4 97h92l-4-97 16 42 24-9-32-88-28-12q-22 14-44 0z" fill="${c}" ${st}/><path d="M78 12q22 20 44 0M100 24v52M93 76h14M62 146v30M138 146v30" ${ln}/><g fill="#0005"><circle cx="100" cy="38" r="2"/><circle cx="100" cy="52" r="2"/><circle cx="100" cy="66" r="2"/></g>`);
+const pants=c=>S(`<path d="M58 10h84l10 200h-40L100 76 88 210H48z" fill="${c}" ${st}/><path d="M57 26h86M100 26v50M64 28q2 22-8 30M136 28q-2 22 8 30" fill="none" stroke="#fff5" stroke-width="2"/>`);
+const shirt=S(`<path d="M76 20 46 34 16 150l26 8 18-66v108h80V92l18 66 26-8-30-116-30-14-24 14z" fill="#a9c9e6" ${st}/><path d="M76 20l24 14-14 18-16-28zM124 20l-24 14 14 18 16-28z" fill="#bcd7ef" ${st}/><path d="M100 36v164M114 76h22v24h-22z" ${ln}/>`);
+const vest=S(`<path d="M70 16 54 28q8 40-10 66l4 104 50 8 2-96 2 96 50-8 4-104q-18-26-10-66l-16-12-30 76z" fill="#45474d" ${st}/><path d="M100 92v112M58 148h24M118 148h24" stroke="#fff6" stroke-width="2" fill="none"/><g fill="#d9d4c8"><circle cx="107" cy="110" r="3"/><circle cx="107" cy="132" r="3"/><circle cx="107" cy="154" r="3"/><circle cx="107" cy="176" r="3"/></g>`);
+const shawl=S(`<path d="M34 30h132v150H34z" fill="#c39a6b" ${st}/><path d="M34 30h66v150H34z" fill="#b0875a"/><path d="M34 158h132M34 148h132" stroke="#7d5a36" stroke-width="3"/><path d="M38 180v16M50 180v16M62 180v16M74 180v16M86 180v16M98 180v16M110 180v16M122 180v16M134 180v16M146 180v16M160 180v16" stroke="#b0875a" stroke-width="4"/>`);
+const puffer=S(`<path d="M66 40Q62 6 100 6t34 34l30 14 24 130-28 6-16-70v86H56v-86l-16 70-28-6L36 54z" fill="#1c6a9c" ${st}/><path d="M76 42q0-22 24-22t24 22q-24 16-48 0z" fill="#b08a68"/><path d="M100 50v156M56 86h88M56 120h88M56 154h88M56 188h88M30 92l20 6M170 92l-20 6M22 132l20 5M178 132l-20 5" fill="none" stroke="#0d4467" stroke-width="3"/>`);
+const P=(f,n)=>({h:`<img src="/outfit/c_${f}.webp" alt="">`,n}),B=(h,n)=>({h,n,b:1}),O=(h,n)=>({h,n});
+const jeans=B(pants('#1f2125'),'Black straight jeans'),chino=B(pants('#55585e'),'Charcoal chinos'),sh=B(shirt,'Light blue shirt'),wc=B(vest,'Charcoal waistcoat'),sw=B(shawl,'Camel shawl'),bs=P('boots','Dark brown boots'),sn=P('sneak','Cream slip-ons'),pf=O(puffer,'Blue puffer');
+const why=[[jeans,'Replaces your old cargos. Works with the polo, the striped top and the bomber.'],[sh,'Your only proper day shirt. Choose cotton, full sleeves, no logo.'],[chino,'Smart enough for work and comfortable all day.'],[wc,'Makes a plain kurta formal and blocks the evening wind. Goes with all three colours.'],[sw,'Warm over a kurta, and useful as a blanket on the journey. Camel suits green, white and purple.']];
+document.getElementById('buys').innerHTML=why.map(([i,w],k)=>`<div>${i.h}<div><h3>${k+1}. ${i.n}</h3><p>${w}</p></div></div>`).join('');
+const L=[
+['Travel day','#dfe6d3',[P('hoodie','Green hoodie'),P('stone','Stone joggers'),sn,pf],'Green and stone are easy together, and you can sit for hours in both.','Keep the puffer in your hand, not in the checked bag.'],
+['First day','#d9c9b6',[O(kurta('#fbfaf5'),'White kurta izar'),wc,bs,sw],'White with charcoal is respectful and clean for a first impression.','Put the thermal top under the kurta and the shawl over it.'],
+['Work day, smart','#e9d9c4',[sh,chino,P('sage','Sage zip-neck'),bs],'Let the blue collar show above the zip-neck. Roll the sleeves for practical work.','Wear the zip-neck early and late, and take it off by midday.'],
+['Work day, relaxed','#cfe0df',[P('polo','Beige polo'),jeans,P('greyzip','Grey zip-neck'),sn],'The coolest option for a warm room. Cut the tag off the polo.','Zip-neck over the polo, then the puffer outside.'],
+['Friday or dinner','#f0dcc0',[O(kurta('#1f4a34'),'Green kurta izar'),sw,bs,pf],'Camel stands out well on dark green. Fold the shawl long and wear it over one shoulder.','Open the shawl and wrap it around both shoulders. Take the puffer if you will sit outside.'],
+['Day off and evening out','#e7cfc2',[P('stripe','Striped sweatshirt'),jeans,P('bomber','Black bomber'),sn],'Black on both sides lets the stripes stand out. Remove the hanging tag first.','Zip the bomber up. If it is very windy, take the puffer.'],
+['Last day','#ddd3e4',[O(kurta('#43285c'),'Purple kurta izar'),wc,bs,sw],'Your richest colour for photos. Dark purple and charcoal look formal together.','Add the camel shawl on top.']];
+document.getElementById('looks').innerHTML=L.map(([t,c,it,d,n],k)=>`<article><div class="board" style="background:${c}">${it.map(i=>`<figure><div>${i.h}</div><figcaption>${i.n}${i.b?'<b>Buy</b>':''}</figcaption></figure>`).join('')}</div><div class="txt"><h3>${k+1}. ${t}</h3><p>${d}</p><p><b>When it gets cold:</b> ${n}</p></div></article>`).join('');
+}</script></body></html>
