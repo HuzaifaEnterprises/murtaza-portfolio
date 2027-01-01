@@ -71,7 +71,9 @@ li button.del{color:var(--red)}
       <button class="btn" id="submit" disabled>Submit</button>
       <div id="msg" aria-live="polite"></div>
     </form>
-    <div class="card"><h2>Last 10 entries</h2><ul id="recent"></ul></div>
+    <div class="card"><h2 id="tonightH">Tonight</h2>
+      <div class="row"><button class="btn alt" id="copyTonight" type="button">Copy all</button><button class="btn" id="waTonight" type="button" style="font-size:16px">Send on WhatsApp</button></div>
+      <ul id="recent" style="margin-top:12px"></ul></div>
   </section>
   <section id="hist" hidden><div id="days"></div></section>
 </main>
@@ -83,7 +85,7 @@ var mem={};
 function get(k){try{var v=localStorage.getItem(k);return v===null?mem[k]||null:v}catch(e){return mem[k]||null}}
 function set(k,v){mem[k]=v;try{localStorage.setItem(k,v);return true}catch(e){return false}}
 function load(){try{return JSON.parse(get('asbaaq.rows'))||[]}catch(e){return[]}}
-var rows=load(), saved=true, busy=false, again=false, state='';
+var tonight=[],rows=load(), saved=true, busy=false, again=false, state='';
 function persist(){saved=set('asbaaq.rows',JSON.stringify(rows))}
 function fmt(d,o){o.timeZone='Asia/Karachi';return new Intl.DateTimeFormat('en-GB',o).format(new Date(d))}
 function day(d){return fmt(d,{year:'numeric',month:'2-digit',day:'2-digit'})}
@@ -118,17 +120,20 @@ function text(list){
   return 'Asbaaq Attendance\n'+nice(list[0].scanned_at)+'\nTotal: '+list.length+'\n\n'+list.map(function(r){return r.its_no}).join('\n');
 }
 function copy(t,b){
-  var done=function(){b.textContent='Copied ✓';setTimeout(function(){b.textContent='Copy'},1500)};
+  var done=function(){b.textContent='Copied ✓';setTimeout(function(){b.textContent=b.id?'Copy all':'Copy'},1500)};
   var old=function(){var a=el('textarea');a.value=t;document.body.append(a);a.select();var ok=document.execCommand('copy');a.remove();ok?done():prompt('Copy this',t)};
   navigator.clipboard?navigator.clipboard.writeText(t).then(done,old):old();
 }
 function render(){
   var all=live(),today=day(Date.now());
   $('count').textContent=unique(all.filter(function(r){return day(r.scanned_at)===today})).length;
-  var rec=all.slice(-10).reverse();
-  $('recent').replaceChildren.apply($('recent'),rec.length?rec.map(item):[el('li','empty','Nothing scanned yet.')]);
+  var rec=all.filter(function(r){return day(r.scanned_at)===today}).reverse();
+  $('recent').replaceChildren.apply($('recent'),rec.length?rec.map(item):[el('li','empty','Nothing scanned tonight yet.')]);
+  var tu=unique(rec.slice().reverse());tonight=tu;
+  $('tonightH').textContent='Tonight — '+tu.length+' scanned';
+  $('copyTonight').disabled=$('waTonight').disabled=!tu.length;
   var groups={},order=[];
-  all.slice().reverse().forEach(function(r){var k=day(r.scanned_at);if(!groups[k]){groups[k]=[];order.push(k)}groups[k].unshift(r)});
+  all.slice().reverse().forEach(function(r){var k=day(r.scanned_at);if(k===today)return;if(!groups[k]){groups[k]=[];order.push(k)}groups[k].unshift(r)});
   var out=order.map(function(k){
     var g=groups[k],u=unique(g),c=el('div','card'),row=el('div','row'),cp=el('button','btn alt','Copy'),wa=el('button','btn','Send on WhatsApp');
     c.append(el('h2','',nice(g[0].scanned_at)+' — '+u.length+' scanned'));
@@ -138,7 +143,7 @@ function render(){
     var ul=el('ul');ul.style.marginTop='12px';g.slice().reverse().forEach(function(r){ul.append(item(r))});
     c.append(row,ul);return c;
   });
-  $('days').replaceChildren.apply($('days'),out.length?out:[el('div','card empty','No history yet.')]);
+  $('days').replaceChildren.apply($('days'),[el('h2','','Previous record')].concat(out.length?out:[el('div','card empty','No earlier days yet.')]));
   var n=rows.filter(function(r){return r.dirty}).length;
   $('status').textContent=!saved?'⚠ Phone storage blocked':state==='ok'&&!n?'● Backed up':n?'○ '+n+' waiting to upload':navigator.onLine?'● Ready':'○ Offline';
   $('codeBox').hidden=!!get('asbaaq.code')&&state!=='bad';
@@ -176,6 +181,8 @@ $('form').onsubmit=function(ev){
   }
   $('its').value='';$('submit').disabled=true;$('its').focus();render();sync();
 };
+$('copyTonight').onclick=function(){if(tonight.length)copy(text(tonight),this)};
+$('waTonight').onclick=function(){if(tonight.length)window.open('https://wa.me/?text='+encodeURIComponent(text(tonight)),'_blank')};
 $('saveCode').onclick=function(){var v=$('code').value.trim();if(!v)return;set('asbaaq.code',v);state='';say('','');render();sync()};
 function tab(h){$('scan').hidden=h;$('hist').hidden=!h;$('tabHist').className=h?'on':'';$('tabScan').className=h?'':'on'}
 $('tabScan').onclick=function(){tab(false)};$('tabHist').onclick=function(){tab(true)};
