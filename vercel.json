@@ -79,6 +79,14 @@
       "headers": [{ "key": "Cache-Control", "value": "no-cache" }, { "key": "Cross-Origin-Embedder-Policy", "value": "require-corp" }, { "key": "Cross-Origin-Resource-Policy", "value": "same-origin" }]
     },
     {
+      "source": "/outfit",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
+      "source": "/outfit/(.*)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
       "source": "/FMMM",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     },
@@ -284,6 +292,8 @@
     { "source": "/instagram-learning/:path*", "destination": "/personal/instagram-learning/:path*" },
     { "source": "/office", "destination": "/brain/demo" },
     { "source": "/hifz", "destination": "/personal/hifz" },
+    { "source": "/outfit", "destination": "/personal/outfit" },
+    { "source": "/outfit/:path*", "destination": "/personal/outfit/:path*" },
     { "source": "/FMMM", "destination": "/personal/FMMM" },
     { "source": "/FMMM/:path*", "destination": "/personal/FMMM/:path*" },
     { "source": "/TTWH-MM", "destination": "/tarot/TTWH-MM" },
